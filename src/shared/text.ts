@@ -53,10 +53,14 @@ export function methodName(method: string | undefined): string {
     return (method ?? '').replace(/^\w+:/, '');
 }
 
-/** An address shortened as the engine shortens it, four characters each end; text that is not address-like stays whole. */
+/**
+ * An address shortened as the engine shortens it, four characters each
+ * end, a hexadecimal one's four after its `0x`; text that is not
+ * address-like stays whole.
+ */
 export function short(text: string): string {
     if (text.length <= 12 || /[^0-9A-Za-z]/.test(text)) return text;
-    return `${text.slice(0, 4)}…${text.slice(-4)}`;
+    return `${text.slice(0, text.startsWith('0x') ? 6 : 4)}…${text.slice(-4)}`;
 }
 
 /**

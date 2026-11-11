@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { printable, withoutControls } from './text.ts';
+import { printable, short, withoutControls } from './text.ts';
 
 test('control characters become "?", newline and tab stay', () => {
     assert.equal(withoutControls('a\u0000b\u0007c\u001bd\u007fe\u009bf'), 'a?b?c?d?e?f');
@@ -45,4 +45,12 @@ test('a joiner between two characters of scripts that use it stays; one that tou
 test('printable is ASCII alone, cut to its length', () => {
     assert.equal(printable('Phan\u202etom \u{1f47b}', 60), 'Phan?tom ??');
     assert.equal(printable('abcdef', 3), 'abc');
+});
+
+test('an address is shortened as the engine shortens it: four characters each end, after the 0x of a hexadecimal one', () => {
+    assert.equal(short('92HAfjXSQ78JnSSkMUR3FCjzPjY1mv1EnXuAk4cADWZ5'), '92HA…DWZ5');
+    assert.equal(short('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'), '0xA0b8…eB48');
+    // Text that is not an address stays whole.
+    assert.equal(short('short'), 'short');
+    assert.equal(short('the account at table[6]'), 'the account at table[6]');
 });

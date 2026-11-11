@@ -8,6 +8,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- A hexadecimal address is shortened to its `0x`, four digits and its
+  last four (`0xA0b8…eB48`), as the engine shortens it.
 - **A wallet SignLens has not seen is explained as fast as one it has.**
   To know a token account as yours, the API worked out your account's
   address for each of some 4,000 verified tokens, which was nearly all
