@@ -56,6 +56,20 @@ export interface MessagePayload extends FromPage {
     wallet?: unknown;
 }
 
+/** The longest Ethereum request taken, as the JSON text of its method and parameters: under the API's 64 KB with room for what goes beside it. */
+export const MAX_EVM_REQUEST = 60_000;
+
+/** A page asking its Ethereum wallet to sign or send: the request as the page made it. */
+export interface EvmPayload extends FromPage {
+    /** The JSON-RPC method, `personal_sign` and the like. */
+    method?: unknown;
+    /** The request's `params`, as JSON text: the same text the wallet's copy is parsed from (injected.ts). */
+    params?: unknown;
+    /** The chain the wallet said it is on (`eth_chainId`), hexadecimal, or null when it did not say. */
+    chainId?: unknown;
+    wallet?: unknown;
+}
+
 /** A page connecting in watch mode; `silent` when it may only be told what was allowed before, without asking. */
 export interface ConnectPayload extends FromPage {
     silent?: unknown;
@@ -116,6 +130,7 @@ const PAGE: Readonly<Record<SignLensPage.Request, true>> = {
     connect: true,
     explain: true,
     message: true,
+    evm: true,
     wallets: true,
     'connect-failed': true,
     choose: true,
@@ -123,7 +138,7 @@ const PAGE: Readonly<Record<SignLensPage.Request, true>> = {
 export const PAGE_REQUESTS = Object.keys(PAGE) as readonly SignLensPage.Request[];
 
 /** The page's requests that may wait on the user, each over a port of its own named `REQUEST_PORT` (content.ts). */
-export const WAITING_REQUESTS: readonly SignLensPage.Request[] = ['connect', 'explain', 'message', 'choose'];
+export const WAITING_REQUESTS: readonly SignLensPage.Request[] = ['connect', 'explain', 'message', 'evm', 'choose'];
 export const REQUEST_PORT = 'request';
 
 /** What each page request carries, by its type: a request a page may make with no payload here does not compile. */
@@ -131,6 +146,7 @@ export interface PagePayloads extends Record<Exclude<SignLensPage.Request, 'conf
     connect: ConnectPayload;
     explain: ExplainPayload;
     message: MessagePayload;
+    evm: EvmPayload;
     wallets: WalletsPayload;
     'connect-failed': WalletsPayload;
     choose: WalletsPayload;
@@ -158,7 +174,7 @@ export type Message =
 export type MessageType = Message['type'];
 
 /** A page's request that may wait on the user. */
-export type WaitingMessage = Extract<Message, { type: 'connect' | 'explain' | 'message' | 'choose' }>;
+export type WaitingMessage = Extract<Message, { type: 'connect' | 'explain' | 'message' | 'evm' | 'choose' }>;
 
 export function isWaiting(message: Message): message is WaitingMessage {
     return (WAITING_REQUESTS as readonly string[]).includes(message.type);
@@ -170,6 +186,7 @@ export interface Replies {
     connect: ConnectReply;
     explain: Reply;
     message: Reply;
+    evm: Reply;
     wallets: true;
     'connect-failed': boolean;
     choose: ChooseReply;
@@ -209,6 +226,7 @@ const READERS: { [T in MessageType]: Reader<T> } = {
     connect: pageRequest('connect'),
     explain: pageRequest('explain'),
     message: pageRequest('message'),
+    evm: pageRequest('evm'),
     wallets: pageRequest('wallets'),
     'connect-failed': pageRequest('connect-failed'),
     choose: pageRequest('choose'),

@@ -291,6 +291,7 @@ const sectionKind: Read<SectionKind> = (value, path) => {
     const { type, fields: o } = variant(value, path);
     switch (type) {
         case 'summary':
+        case 'message':
         case 'housekeeping':
         case 'signers':
         case 'fees':

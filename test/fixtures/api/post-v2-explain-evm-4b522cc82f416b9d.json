@@ -1,0 +1,215 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "data": "0x095ea7b3"
+        }
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [
+        {
+          "code": "TRANSACTION_NOT_EXPLAINED",
+          "instruction": 0,
+          "message": {
+            "id": "evm-transaction-not-explained",
+            "parts": [
+              {
+                "text": "Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them"
+              }
+            ],
+            "text": "Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them"
+          },
+          "severity": "critical"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-value",
+                "parts": [
+                  {
+                    "text": "Value sent"
+                  }
+                ],
+                "text": "Value sent"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "0",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-selector",
+                "parts": [
+                  {
+                    "text": "Function selector"
+                  }
+                ],
+                "text": "Function selector"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "095ea7b3"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-data",
+                "parts": [
+                  {
+                    "text": "Data"
+                  }
+                ],
+                "text": "Data"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "095ea7b3"
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-call-title",
+            "parts": [
+              {
+                "text": "Call to "
+              },
+              {
+                "short": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0xA0b8…eB48"
+              }
+            ],
+            "text": "Call to 0xA0b8…eB48"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-transaction-summary",
+        "parts": [
+          {
+            "text": "Send a transaction to "
+          },
+          {
+            "short": {
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0xA0b8…eB48"
+          }
+        ],
+        "text": "Send a transaction to 0xA0b8…eB48"
+      },
+      "text": "Send a transaction to 0xA0b8…eB48\nBLOCKED BY DEFAULT (1 critical finding)\n\nFindings:\n  [CRITICAL] Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them (instruction 1)\n\n== Call to 0xA0b8…eB48\n  To: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Value sent: 0 ETH\n  Function selector: 0x095ea7b3\n  Data: 0x095ea7b3\n",
+      "verdict": "block"
+    }
+  }
+}

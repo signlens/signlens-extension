@@ -107,3 +107,11 @@ worker-failed-message-not-base64 = 消息不是 base64 编码
 ## Shared by the messages above
 
 worker-list-separator = 、
+
+## Ethereum (early): drafted 2026-11-11, awaiting review
+
+worker-api-no-evm = 位于 { $url } 的 SignLens API 尚不解释以太坊请求；请更新该 API，或在设置中使用默认 API
+worker-failed-evm-method = 不是签名或发送请求
+worker-failed-evm-request = 请求的参数必须是 JSON 列表
+worker-failed-evm-too-long = 请求超过 { $max } 个字符
+worker-refused-evm-off = SignLens 的设置中已关闭对以太坊请求的解释

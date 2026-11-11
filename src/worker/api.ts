@@ -98,17 +98,43 @@ export async function explainRemotely(
     request: EngineRequest,
     stop?: AbortSignal,
 ): Promise<EngineAnswer> {
+    return explained(apiUrl, '/v2/explain', JSON.stringify({ transaction: toBase64(bytes), ...request }), stop);
+}
+
+/** An Ethereum wallet request as the API's `/v2/explain/evm` takes it: the request as the page made it, and what the extension knows beside it. */
+export interface EvmRequest {
+    method: string;
+    params: unknown;
+    /** The chain the wallet is on, as `eth_chainId` said it. */
+    chain_id?: string;
+    /** The page's origin, sent only for a sign-in message, whose site is checked against it. */
+    origin?: string;
+    render?: boolean;
+    locale?: string[];
+}
+
+/**
+ * Asks the API what the engine makes of an Ethereum wallet request. As
+ * `explainRemotely`: the explanation document or an error document, never
+ * a throw. A request the engine refuses whole (a bare hash, a transaction
+ * it cannot explain yet) is an explanation whose verdict is `block`.
+ */
+export async function explainEvmRemotely(apiUrl: string, request: EvmRequest, stop?: AbortSignal): Promise<EngineAnswer> {
+    return explained(apiUrl, '/v2/explain/evm', JSON.stringify(request), stop);
+}
+
+/** The API's answer to `body` posted to `path`, one of its explain paths. */
+async function explained(apiUrl: string, path: string, body: string, stop?: AbortSignal): Promise<EngineAnswer> {
     const base = root(apiUrl);
     const problem = refusedEndpoint(base, 'API');
     if (problem) return errorDocument('api', problem);
     let response: Response;
     const signal = within(TIMEOUT_MS, stop);
-    const body = JSON.stringify({ transaction: toBase64(bytes), ...request });
     try {
         // An explanation changes nothing on the server, so a deploy or a
         // restart between two tries is no harm.
         response = await withOneRetry(
-            () => fetch(`${base}/v2/explain`, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal }),
+            () => fetch(`${base}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal }),
             signal,
         );
     } catch (error) {
@@ -116,7 +142,7 @@ export async function explainRemotely(
     }
     // An API from before /v2 has no such path, and would say the API lives under /v1.
     if (response.status === 404) {
-        return errorDocument('api', t('worker-api-no-v2', { url: base }));
+        return errorDocument('api', t(path === '/v2/explain' ? 'worker-api-no-v2' : 'worker-api-no-evm', { url: base }));
     }
     // Refused for its limit, in the API's words or not: the calls after it would be refused too.
     const code = response.status === 429 ? LIMITED : 'api';

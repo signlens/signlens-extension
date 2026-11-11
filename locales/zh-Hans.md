@@ -126,4 +126,4 @@ Names and symbols a translation may write in Latin letters, as they are:
 `SignLens` `Solana` `SOL` `USDC` `API` `RPC` `HTTP` `HTTPS` `http` `https`
 `URL` `localhost` `DApp` `Phantom` `Solflare` `Backpack` `MetaMask` `Chrome`
 `Firefox` `JSON` `UTF-8` `base64` `ID` `slot` `epoch` `Unicode` `Wallet`
-`Standard` `base58` `JSON-RPC` `compact-u16` `v2` `explain`
+`Standard` `base58` `JSON-RPC` `compact-u16` `v2` `explain` `Rabby`

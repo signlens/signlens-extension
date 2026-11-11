@@ -22,6 +22,12 @@ interface Window {
     addWallet(name: string, icon?: string): void;
     /** What the wallets `addWallet` registered were asked to sign. */
     otherCalls: { wallet: string; count: number }[];
+    /** The Ethereum wallets that announce themselves (EIP-6963) when the dapp asks, by name. */
+    ethereumWalletNames(): string[];
+    /** Asks the Ethereum wallet named for `method` with `params`: what it answered, or the error it threw. */
+    ethereumRequest(wallet: string, method: string, params?: unknown[]): Promise<{ ok?: unknown; error?: string; code?: number }>;
+    /** What the fake Ethereum wallet was asked. */
+    ethereumCalls: { method: string; params?: unknown }[];
     /** Where the page's code ran on an answer from SignLens, and what `window.event` was there. */
     eventsSeen: string[];
 }

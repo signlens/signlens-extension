@@ -117,3 +117,11 @@ popup-endpoint-none = { $endpoint ->
    *[tokenApiUrl] 未使用：{ $problem }。修正之前，SignLens 不会向任何代币列表发出请求。
 }
 popup-setup-again = 打开初始设置页面
+
+## Ethereum (early): drafted 2026-11-11, awaiting review
+
+popup-evm = { $name } { $more }
+popup-evm-name = 解释以太坊请求（早期功能）
+popup-evm-more = SignLens 也会在以太坊 DApp 中显示为钱包，并将请求转交给您的钱包。消息、登录、代币授权和订单会得到解释；交易暂不解释，会显示为未解释。每个请求都会发送到 SignLens API，网站仅在登录时一并发送
+popup-evm-upstream-label = 以太坊请求转交给
+popup-evm-upstream-note = 钱包在 DApp 的钱包列表中显示的名称，例如 MetaMask 或 Rabby。留空：页面上的第一个钱包。

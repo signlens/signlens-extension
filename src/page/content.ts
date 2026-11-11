@@ -21,8 +21,17 @@
     // What a page may ask, and which of it may wait on the user, in a
     // window, over a port of its own named REQUEST_PORT: as messages.ts has
     // them (protocol.test.ts holds the two to each other).
-    const REQUESTS: readonly SignLensPage.Request[] = ['config', 'connect', 'explain', 'message', 'wallets', 'connect-failed', 'choose'];
-    const WAITING: readonly SignLensPage.Request[] = ['connect', 'explain', 'message', 'choose'];
+    const REQUESTS: readonly SignLensPage.Request[] = [
+        'config',
+        'connect',
+        'explain',
+        'message',
+        'evm',
+        'wallets',
+        'connect-failed',
+        'choose',
+    ];
+    const WAITING: readonly SignLensPage.Request[] = ['connect', 'explain', 'message', 'evm', 'choose'];
     const REQUEST_PORT = 'request';
 
     /**
@@ -115,7 +124,7 @@
         // site allowed or revoked is none of this page's business.
         const sites = changes.watchSites;
         const allowed = sites !== undefined && allowedHere(sites.oldValue) !== allowedHere(sites.newValue);
-        if (!allowed && !['mode', 'address', 'upstream'].some((key) => key in changes)) return;
+        if (!allowed && !['mode', 'address', 'upstream', 'evm', 'evmUpstream'].some((key) => key in changes)) return;
         chrome.runtime
             .sendMessage({ type: 'config' })
             .then((config: SignLensPage.Config | null) =>

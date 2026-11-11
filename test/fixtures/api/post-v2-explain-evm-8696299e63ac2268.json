@@ -1,0 +1,231 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "personal_sign",
+      "params": [
+        "0x6170702e6578616d706c652e6f72672077616e747320796f7520746f207369676e20696e207769746820796f757220457468657265756d206163636f756e743a0a3078643864413642463236393634614639443765456439653033453533343135443337614139363034350a0a5369676e20696e20746f204578616d706c650a0a5552493a2068747470733a2f2f6170702e6578616d706c652e6f72672f6c6f67696e0a56657273696f6e3a20310a436861696e2049443a20310a4e6f6e63653a2033323839313735360a4973737565642041743a20323032362d31312d31305431363a32353a32345a",
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+      ],
+      "chain_id": "0x1",
+      "origin": "https://app.example.org",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "00084d163993dda6807932b5e5e6cd88baabd288327c1fbe5b1da3e7f38961b0",
+        "format": "eip-191"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-site",
+                "parts": [
+                  {
+                    "text": "Site"
+                  }
+                ],
+                "text": "Site"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "app.example.org"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-account",
+                "parts": [
+                  {
+                    "text": "Account"
+                  }
+                ],
+                "text": "Account"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-statement",
+                "parts": [
+                  {
+                    "text": "Statement"
+                  }
+                ],
+                "text": "Statement"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "Sign in to Example"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-uri",
+                "parts": [
+                  {
+                    "text": "Signs you in to"
+                  }
+                ],
+                "text": "Signs you in to"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "https://app.example.org/login"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-chain",
+                "parts": [
+                  {
+                    "text": "Chain"
+                  }
+                ],
+                "text": "Chain"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-chain-named",
+                  "parts": [
+                    {
+                      "text": "Ethereum",
+                      "value": {
+                        "type": "text",
+                        "value": "Ethereum"
+                      }
+                    },
+                    {
+                      "text": " (chain "
+                    },
+                    {
+                      "text": "1",
+                      "value": {
+                        "type": "text",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Ethereum (chain 1)"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-nonce",
+                "parts": [
+                  {
+                    "text": "Nonce"
+                  }
+                ],
+                "text": "Nonce"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "32891756"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-issued-at",
+                "parts": [
+                  {
+                    "text": "Issued at"
+                  }
+                ],
+                "text": "Issued at"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "2026-11-10T16:25:24Z"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-siwe-title",
+            "parts": [
+              {
+                "text": "Sign in"
+              }
+            ],
+            "text": "Sign in"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-siwe-summary",
+        "parts": [
+          {
+            "text": "Sign in to "
+          },
+          {
+            "text": "app.example.org",
+            "value": {
+              "type": "text",
+              "value": "app.example.org"
+            }
+          }
+        ],
+        "text": "Sign in to app.example.org"
+      },
+      "text": "Sign in to app.example.org\nOK\n\n== Sign in\n  Site: app.example.org\n  Account: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Statement: Sign in to Example\n  Signs you in to: https://app.example.org/login\n  Chain: Ethereum (chain 1)\n  Nonce: 32891756\n  Issued at: 2026-11-10T16:25:24Z\n\nRaw: eip-191 (263 bytes)\n  digest: 00084d163993dda6807932b5e5e6cd88baabd288327c1fbe5b1da3e7f38961b0\n",
+      "verdict": "ok"
+    }
+  }
+}

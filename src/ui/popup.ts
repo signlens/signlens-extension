@@ -212,7 +212,11 @@ function save(): void {
         lookupTokens: field('lookupTokens').checked,
         simulate: field('simulate').checked,
         lookupAccounts: field('lookupAccounts').checked,
+        evm: field('evm').checked,
+        evmUpstream: field('evmUpstream').value.trim().slice(0, 60),
     };
+    // The wallet's name is asked for only while SignLens stands before one.
+    byId('evm-upstream-field').hidden = !field('evm').checked;
     void saved(local.set(update));
 }
 
@@ -506,6 +510,7 @@ function layChoices(): void {
     lay('simulate-name', 'simulate-more', (parts) => nodes('popup-simulate', parts));
     lay('accounts-name', 'accounts-more', (parts) => nodes('popup-accounts', parts));
     lay('lookup-name', 'lookup-more', (parts) => nodes('popup-tokens', parts));
+    lay('evm-name', 'evm-more', (parts) => nodes('popup-evm', parts));
 }
 
 /** Whether an address was just added from the requests' own field: it says so there, until the popup closes. */
@@ -551,6 +556,9 @@ async function start(): Promise<void> {
     field('lookupTokens').checked = config.lookupTokens;
     field('simulate').checked = config.simulate;
     field('lookupAccounts').checked = config.lookupAccounts;
+    field('evm').checked = config.evm;
+    field('evmUpstream').value = config.evmUpstream;
+    byId('evm-upstream-field').hidden = !config.evm;
     field('tokenApiUrl').value = config.tokenApiUrl;
     // An address kept from before that is no longer taken (plain http to a
     // LAN host, say) is not used: say so, rather than leave every request

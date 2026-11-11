@@ -53,6 +53,8 @@ worker-api-error-unsaid = the SignLens API answered an error without a message
 # $url: the API's address, as the settings have it; $error: the browser's words for the failure.
 worker-api-no-answer = the SignLens API at { $url } did not answer ({ $error })
 # The API is older than this version of the extension. $url: its address. /v2/explain is the path asked for, as it is.
+# As worker-api-no-v2, for an API that does not explain Ethereum requests yet.
+worker-api-no-evm = the SignLens API at { $url } does not explain Ethereum requests yet: update it, or use the default API in the settings
 worker-api-no-v2 = the SignLens API at { $url } does not serve /v2/explain, which this version needs: update it, or use the default API in the settings
 # $status: the HTTP status code (503).
 worker-api-not-explanation = the SignLens API answered HTTP { $status } with something that is not an explanation
@@ -135,6 +137,8 @@ worker-connect-failed-named =
 ## Why SignLens refused a request, after “Refused by SignLens:” in the popup's history (worker/gate.ts, worker/requests.ts, worker/sites.ts). The page that asked is told the English, which its developers read; the reader reads this.
 
 # The page's tab closed, reloaded or went elsewhere while SignLens was explaining or asking: no one was left to pass the request to.
+# An Ethereum request arrived while explaining them is off in the settings.
+worker-refused-evm-off = explaining Ethereum requests is off in SignLens's settings
 worker-refused-page-gone = the page closed or reloaded
 # The page gave up waiting for an answer (after about ten minutes).
 worker-refused-stopped-waiting = the page stopped waiting
@@ -167,6 +171,12 @@ worker-failed-too-many = { $count } transactions in one request; SignLens explai
 worker-failed-not-list = transactions must be a list of base64 strings
 # $max: the longest transaction SignLens takes, in bytes (4096), written as plain digits.
 worker-failed-too-long = a transaction is longer than { $max } bytes
+# A page sent an Ethereum request that is not one SignLens explains: its method is not one that signs or sends.
+worker-failed-evm-method = not a request to sign or send
+# A page sent an Ethereum request whose parameters are not a list, as JSON.
+worker-failed-evm-request = the request's parameters must be a JSON list
+# $max: the longest Ethereum request SignLens takes, in characters, written as plain digits.
+worker-failed-evm-too-long = the request is longer than { $max } characters
 # A page asked to sign a message without sending one.
 worker-failed-no-message = message is required
 # $max: the longest message SignLens takes, in bytes (65536), written as plain digits.

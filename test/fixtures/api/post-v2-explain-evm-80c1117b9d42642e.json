@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_signTypedData_v4",
+      "params": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "{}"
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "undecodable",
+        "message": "the typed data has no `types`"
+      },
+      "schema": "signlens-api-error/1"
+    }
+  }
+}

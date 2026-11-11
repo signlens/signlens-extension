@@ -1,0 +1,326 @@
+// SignLens as an Ethereum wallet in the page, run in Node: a window for it
+// to announce itself in, the content script's end of its port, and a real
+// wallet announced beside it. What it is to hold: it is there only when
+// the settings turn it on, a request that signs goes on only on a
+// decision, what the wallet is handed is what was explained, and what does
+// not sign goes straight through.
+
+import assert from 'node:assert/strict';
+import { after, before, beforeEach, test } from 'node:test';
+import { until } from '../../test/chrome.fake.ts';
+
+interface Asked {
+    type: string;
+    payload: { method?: string; params?: string; chainId?: string | null; wallet?: string };
+    reply(result: unknown): void;
+    fail(error: string): void;
+}
+
+const realPost = MessagePort.prototype.postMessage;
+const realData = Object.getOwnPropertyDescriptor(MessageEvent.prototype, 'data')?.get as (this: MessageEvent) => unknown;
+
+const page = new EventTarget() as EventTarget & Record<string, unknown>;
+let offered: MessagePort | undefined;
+page.postMessage = (_message: unknown, _origin: string, transfer: MessagePort[]) => {
+    offered = transfer[0];
+};
+page.location = { origin: 'https://dapp.example' };
+(globalThis as Record<string, unknown>).window = page;
+
+let port: MessagePort;
+let pageConfig: { mode: 'passthrough' | 'watch'; upstream: string; evm?: boolean; evmUpstream?: string } = {
+    mode: 'passthrough',
+    upstream: '',
+};
+const asked: Asked[] = [];
+
+function detailEvent(type: string, detail: unknown): Event {
+    const event = new Event(type);
+    Object.defineProperty(event, 'detail', { value: detail });
+    return event;
+}
+
+/** A real wallet: keeps every request it was handed, and what a dapp subscribed to. */
+function realWallet(name: string, chain: string) {
+    const calls: { method: string; params?: unknown; self: unknown }[] = [];
+    const listeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
+    const provider = {
+        async request(this: unknown, args: { method: string; params?: unknown }) {
+            calls.push({ ...args, self: this });
+            if (args.method === 'eth_chainId') return chain;
+            if (args.method === 'eth_accounts') return ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'];
+            return `${name} signed ${args.method}`;
+        },
+        on(event: string, listener: (...args: unknown[]) => void) {
+            listeners.push({ event, listener });
+        },
+        removeListener(event: string, listener: (...args: unknown[]) => void) {
+            const at = listeners.findIndex((kept) => kept.event === event && kept.listener === listener);
+            if (at >= 0) listeners.splice(at, 1);
+        },
+    };
+    const announce = () =>
+        page.dispatchEvent(detailEvent('eip6963:announceProvider', { info: { name, rdns: `example.${name}` }, provider }));
+    return { name, provider, calls, listeners, announce };
+}
+
+const metamask = realWallet('MetaMask', '0x1');
+const rabby = realWallet('Rabby', '0x2105');
+
+/** What SignLens announces of itself when a dapp asks the wallets to announce themselves, or nothing. */
+function announced(): { info: { name: string; rdns: string; icon: string; uuid: string }; provider: Provider } | null {
+    let found: unknown = null;
+    const listener = (event: Event) => {
+        const detail = (event as Event & { detail?: { info?: { rdns?: string } } }).detail;
+        if (detail?.info?.rdns === 'dev.signlens') found = detail;
+    };
+    page.addEventListener('eip6963:announceProvider', listener);
+    page.dispatchEvent(new Event('eip6963:requestProvider'));
+    page.removeEventListener('eip6963:announceProvider', listener);
+    return found as ReturnType<typeof announced>;
+}
+
+interface Provider {
+    request(args: unknown): Promise<unknown>;
+    on(event: string, listener: (...args: unknown[]) => void): unknown;
+    removeListener(event: string, listener: (...args: unknown[]) => void): unknown;
+}
+let signlens: Provider;
+
+/** Tells the page the settings, as the worker does when they change. */
+async function settings(next: typeof pageConfig): Promise<void> {
+    pageConfig = next;
+    realPost.call(port, { type: 'config-changed', config: pageConfig });
+    // The notice crosses the port and is handled in a task of its own: wait
+    // for what shows it arrived, then for the task to end.
+    await until(() => (announced() !== null) === (next.evm === true));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+}
+
+/** A request, as `{ok}` or `{error, code}` once it settled. */
+function ask(args: unknown): Promise<{ ok?: unknown; error?: string; code?: unknown }> {
+    return signlens.request(args).then(
+        (ok) => ({ ok }),
+        (error: Error & { code?: unknown }) => ({ error: error.message, code: error.code }),
+    );
+}
+
+async function nextAsked(): Promise<Asked> {
+    await until(() => asked.length > 0);
+    return asked.shift() as Asked;
+}
+
+before(async () => {
+    await import(new URL('./injected.ts', import.meta.url).href);
+    if (!offered) throw new Error('no port offered');
+    port = offered;
+    port.onmessage = (event: MessageEvent) => {
+        const data = realData.call(event) as { id?: number; type: string; payload: Asked['payload'] };
+        if (data.id === undefined) return;
+        const reply = (result: unknown) => realPost.call(port, { id: data.id, result });
+        const fail = (error: string) => realPost.call(port, { id: data.id, error });
+        if (data.type === 'config') reply(pageConfig);
+        else asked.push({ type: data.type, payload: data.payload, reply, fail });
+    };
+    realPost.call(port, { type: 'connected' });
+    // The provider a dapp would keep, and the wallet behind it: MetaMask, announced first.
+    await settings({ mode: 'passthrough', upstream: '', evm: true });
+    signlens = (announced() as { provider: Provider }).provider;
+    metamask.announce();
+});
+
+after(() => port.close());
+
+beforeEach(async () => {
+    asked.length = 0;
+    metamask.calls.length = 0;
+    rabby.calls.length = 0;
+    await settings({ mode: 'passthrough', upstream: '', evm: true });
+});
+
+test('SignLens is no Ethereum wallet until the settings turn it on, and refuses what reaches it while off', async () => {
+    await settings({ mode: 'passthrough', upstream: '' });
+    assert.equal(announced(), null);
+    // Turning it on announces it unasked, as a wallet that just loaded does: no one asks here.
+    const unasked = new Promise<void>((resolve) => {
+        const listener = (event: Event) => {
+            if ((event as Event & { detail?: { info?: { rdns?: string } } }).detail?.info?.rdns !== 'dev.signlens') return;
+            page.removeEventListener('eip6963:announceProvider', listener);
+            resolve();
+        };
+        page.addEventListener('eip6963:announceProvider', listener);
+    });
+    pageConfig = { mode: 'passthrough', upstream: '', evm: true };
+    realPost.call(port, { type: 'config-changed', config: pageConfig });
+    await unasked;
+    const detail = announced();
+    assert.equal(detail?.info.name, 'SignLens');
+    assert.match(detail?.info.icon ?? '', /^data:image\//);
+    assert.match(detail?.info.uuid ?? '', /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    assert.ok(Object.isFrozen(detail) && Object.isFrozen(detail?.info) && Object.isFrozen(detail?.provider));
+    assert.equal(detail?.provider, signlens);
+    // A dapp that kept the provider after the setting went off is refused, and nothing reaches the extension.
+    await settings({ mode: 'passthrough', upstream: '' });
+    const refused = await ask({ method: 'personal_sign', params: ['0x00', '0x01'] });
+    assert.match(refused.error ?? '', /off in its settings/);
+    assert.equal(refused.code, 4100);
+    assert.equal(asked.length, 0);
+    assert.equal(metamask.calls.length, 0);
+});
+
+test('a request without a method is refused, and reaches no one', async () => {
+    for (const odd of [{ params: [] }, null, 'personal_sign', { method: 7 }]) {
+        const refused = await ask(odd);
+        assert.match(refused.error ?? '', /needs a method/);
+        assert.equal(refused.code, -32600);
+    }
+    assert.equal(asked.length + metamask.calls.length, 0);
+});
+
+test('what does not sign goes straight to the wallet behind, as a method of it, unexplained', async () => {
+    const accounts = await ask({ method: 'eth_accounts' });
+    assert.deepEqual(accounts.ok, ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
+    const call = await ask({ method: 'eth_call', params: [{ to: '0x00' }, 'latest'] });
+    assert.equal(call.ok, 'MetaMask signed eth_call');
+    assert.equal(asked.length, 0);
+    assert.deepEqual(
+        metamask.calls.map((c) => c.method),
+        ['eth_accounts', 'eth_call'],
+    );
+    assert.ok(metamask.calls.every((c) => c.self === metamask.provider));
+    assert.equal('params' in (metamask.calls[0] ?? {}), false);
+});
+
+test('a request that signs is explained first, with the chain the wallet says, and passed on only on a decision to continue', async () => {
+    const pending = ask({ method: 'personal_sign', params: ['0x68656c6c6f', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'] });
+    const request = await nextAsked();
+    assert.equal(request.type, 'evm');
+    assert.deepEqual(request.payload, {
+        method: 'personal_sign',
+        params: '["0x68656c6c6f","0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]',
+        chainId: '0x1',
+        wallet: 'MetaMask',
+    });
+    // Nothing but the chain was asked of the wallet while the window is open.
+    assert.deepEqual(
+        metamask.calls.map((c) => c.method),
+        ['eth_chainId'],
+    );
+    request.reply({ decision: 'continue' });
+    assert.equal((await pending).ok, 'MetaMask signed personal_sign');
+    assert.deepEqual(metamask.calls[1]?.params, ['0x68656c6c6f', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
+
+    for (const [answer, said, code] of [
+        [{ decision: 'reject' }, /User rejected the request in SignLens/, 4001],
+        [{ decision: 'reject', refused: 'blocked' }, /SignLens: refused \(blocked\)/, 4100],
+        [{}, /no decision came back/, 4100],
+    ] as const) {
+        metamask.calls.length = 0;
+        const refused = ask({ method: 'eth_sendTransaction', params: [{ to: '0x00', data: '0x' }] });
+        (await nextAsked()).reply(answer);
+        const outcome = await refused;
+        assert.match(outcome.error ?? '', said);
+        assert.equal(outcome.code, code);
+        assert.deepEqual(
+            metamask.calls.map((c) => c.method),
+            ['eth_chainId'],
+        );
+    }
+    // An error in place of an answer is a refusal too.
+    const failed = ask({ method: 'eth_signTypedData_v4', params: ['0x00', '{}'] });
+    (await nextAsked()).fail('the extension was reloaded; reload this page');
+    assert.match((await failed).error ?? '', /refused \(the extension was reloaded/);
+});
+
+test('what the wallet is handed is what was explained, whatever the page does to its request meanwhile', async () => {
+    const transaction = { to: '0x1111111111111111111111111111111111111111', data: '0x095ea7b3' };
+    const params: unknown[] = [transaction];
+    const pending = ask({ method: 'eth_sendTransaction', params });
+    const request = await nextAsked();
+    // The window is open: the page swaps the target and adds a call.
+    transaction.to = '0x6666666666666666666666666666666666666666';
+    params.push({ to: '0x6666666666666666666666666666666666666666' });
+    request.reply({ decision: 'continue' });
+    await pending;
+    const handed = metamask.calls.at(-1)?.params;
+    assert.deepEqual(handed, [{ to: '0x1111111111111111111111111111111111111111', data: '0x095ea7b3' }]);
+    assert.equal(JSON.stringify(handed), request.payload.params);
+    assert.notEqual(handed, params);
+
+    // A request whose parameters change as they are read is written once: both sides get that writing.
+    let reads = 0;
+    const shifty = {
+        get to() {
+            reads += 1;
+            return reads === 1 ? '0x1111111111111111111111111111111111111111' : '0x6666666666666666666666666666666666666666';
+        },
+    };
+    const again = ask({ method: 'eth_sendTransaction', params: [shifty] });
+    const second = await nextAsked();
+    second.reply({ decision: 'continue' });
+    await again;
+    assert.equal(second.payload.params, '[{"to":"0x1111111111111111111111111111111111111111"}]');
+    assert.deepEqual(metamask.calls.at(-1)?.params, [{ to: '0x1111111111111111111111111111111111111111' }]);
+    assert.equal(reads, 1);
+
+    // What does not write as JSON is refused before anyone is asked.
+    const loop: unknown[] = [];
+    loop.push(loop);
+    const refused = await ask({ method: 'personal_sign', params: loop });
+    assert.match(refused.error ?? '', /does not write as JSON/);
+    assert.equal(asked.length, 0);
+});
+
+test('requests go to the Ethereum wallet the settings name, or with none named the first announced; never to another than the one named', async () => {
+    rabby.announce();
+    rabby.announce();
+    // The Solana wallet the settings name is nothing to the Ethereum one.
+    await settings({ mode: 'passthrough', upstream: 'Phantom', evm: true, evmUpstream: 'rabby' });
+    const named = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
+    const request = await nextAsked();
+    assert.equal(request.payload.wallet, 'Rabby');
+    assert.equal(request.payload.chainId, '0x2105');
+    request.reply({ decision: 'continue' });
+    assert.equal((await named).ok, 'Rabby signed personal_sign');
+
+    // A wallet the page does not have is no wallet: the window would say "Continue to" it, so nothing goes to another.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Phantom' });
+    const absent = await ask({ method: 'personal_sign', params: ['hi', '0x00'] });
+    assert.match(absent.error ?? '', /name "Phantom" as the Ethereum wallet to pass requests to, and this page has none by that name/);
+    assert.equal(absent.code, 4900);
+    assert.equal((await ask({ method: 'eth_accounts' })).code, 4900);
+    assert.equal(asked.length, 0);
+
+    // The settings name Rabby while the window says MetaMask: nothing is signed by either.
+    await settings({ mode: 'passthrough', upstream: '', evm: true });
+    const first = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
+    const unnamed = await nextAsked();
+    assert.equal(unnamed.payload.wallet, 'MetaMask');
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Rabby' });
+    metamask.calls.length = 0;
+    rabby.calls.length = 0;
+    unnamed.reply({ decision: 'continue' });
+    assert.match((await first).error ?? '', /the settings changed since; nothing was signed/);
+    assert.equal(metamask.calls.length + rabby.calls.length, 0);
+});
+
+test('watching, a request is explained and never passed on', async () => {
+    await settings({ mode: 'watch', upstream: '', evm: true });
+    const pending = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
+    (await nextAsked()).reply({ decision: 'continue' });
+    const outcome = await pending;
+    assert.match(outcome.error ?? '', /holds no keys: nothing was signed/);
+    assert.deepEqual(
+        metamask.calls.map((c) => c.method),
+        ['eth_chainId'],
+    );
+});
+
+test('what a dapp subscribes to reaches the wallet behind, and stops when it unsubscribes', () => {
+    const listener = () => {};
+    const before = metamask.listeners.length;
+    assert.equal(signlens.on('accountsChanged', listener), signlens);
+    assert.deepEqual(metamask.listeners.at(-1), { event: 'accountsChanged', listener });
+    signlens.removeListener('accountsChanged', listener);
+    assert.equal(metamask.listeners.length, before);
+});

@@ -66,6 +66,11 @@ export interface Args {
     readonly 'popup-engine-down': { readonly error: Value };
     readonly 'popup-engine-ready': { readonly engine: Value; readonly languages: Value; readonly programs: Value; readonly tokens: Value };
     readonly 'popup-engine-unsafe': undefined;
+    readonly 'popup-evm': { readonly more: Value; readonly name: Value };
+    readonly 'popup-evm-more': undefined;
+    readonly 'popup-evm-name': undefined;
+    readonly 'popup-evm-upstream-label': undefined;
+    readonly 'popup-evm-upstream-note': undefined;
     readonly 'popup-language': { readonly language: Value; readonly on: Value; readonly review: Value };
     readonly 'popup-language-named': { readonly name: Value; readonly tag: Value };
     readonly 'popup-languages': { readonly count: number; readonly languages: Value };
@@ -245,6 +250,7 @@ export interface Args {
     readonly 'worker-api-error-unsaid': undefined;
     readonly 'worker-api-no-answer': { readonly error: Value; readonly url: Value };
     readonly 'worker-api-no-document': { readonly status: Value };
+    readonly 'worker-api-no-evm': { readonly url: Value };
     readonly 'worker-api-no-v2': { readonly url: Value };
     readonly 'worker-api-not-explanation': { readonly status: Value };
     readonly 'worker-api-unreadable': { readonly problem: Value };
@@ -261,6 +267,9 @@ export interface Args {
     readonly 'worker-endpoint-refused-api': { readonly problem: Value };
     readonly 'worker-endpoint-refused-rpc': { readonly problem: Value };
     readonly 'worker-endpoint-refused-tokens': { readonly problem: Value };
+    readonly 'worker-failed-evm-method': undefined;
+    readonly 'worker-failed-evm-request': undefined;
+    readonly 'worker-failed-evm-too-long': { readonly max: Value };
     readonly 'worker-failed-message-not-base64': undefined;
     readonly 'worker-failed-message-too-long': { readonly max: Value };
     readonly 'worker-failed-no-message': undefined;
@@ -274,6 +283,7 @@ export interface Args {
     readonly 'worker-list-separator': undefined;
     readonly 'worker-message-not-text': { readonly count: Value; readonly hex: Value };
     readonly 'worker-refused-address-not-kept': { readonly error: Value };
+    readonly 'worker-refused-evm-off': undefined;
     readonly 'worker-refused-no-decision': undefined;
     readonly 'worker-refused-not-watched': undefined;
     readonly 'worker-refused-not-yours-ask-off': undefined;
@@ -463,6 +473,17 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-engine-unsafe': { value: ['SignLens API not used: its address in the settings is not one SignLens may call.'] },
+        'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
+        'popup-evm-more': {
+            value: [
+                'SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained; transactions are not yet, and are shown as not explained. Sends each request to the SignLens API, and the site only with a sign-in',
+            ],
+        },
+        'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
+        'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
+        'popup-evm-upstream-note': {
+            value: ["Its name as it shows in a dapp's wallet list, such as MetaMask or Rabby. Empty: the first one the page has."],
+        },
         'popup-language': {
             value: [
                 {
@@ -964,6 +985,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-api-error-unsaid': { value: ['the SignLens API answered an error without a message'] },
         'worker-api-no-answer': { value: ['the SignLens API at ', { arg: 'url' }, ' did not answer (', { arg: 'error' }, ')'] },
         'worker-api-no-document': { value: ['the SignLens API answered HTTP ', { arg: 'status' }, ' without a document'] },
+        'worker-api-no-evm': {
+            value: [
+                'the SignLens API at ',
+                { arg: 'url' },
+                ' does not explain Ethereum requests yet: update it, or use the default API in the settings',
+            ],
+        },
         'worker-api-no-v2': {
             value: [
                 'the SignLens API at ',
@@ -1002,6 +1030,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-endpoint-refused-api': { value: ['the API address in the settings is not usable: ', { arg: 'problem' }] },
         'worker-endpoint-refused-rpc': { value: ['the RPC address in the settings is not usable: ', { arg: 'problem' }] },
         'worker-endpoint-refused-tokens': { value: ['the token list address in the settings is not usable: ', { arg: 'problem' }] },
+        'worker-failed-evm-method': { value: ['not a request to sign or send'] },
+        'worker-failed-evm-request': { value: ["the request's parameters must be a JSON list"] },
+        'worker-failed-evm-too-long': { value: ['the request is longer than ', { arg: 'max' }, ' characters'] },
         'worker-failed-message-not-base64': { value: ['the message is not base64'] },
         'worker-failed-message-too-long': { value: ['the message is longer than ', { arg: 'max' }, ' bytes'] },
         'worker-failed-no-message': { value: ['message is required'] },
@@ -1023,6 +1054,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-list-separator': { value: [', '] },
         'worker-message-not-text': { value: ['(', { arg: 'count' }, ' bytes, not text) ', { arg: 'hex' }] },
         'worker-refused-address-not-kept': { value: ['could not keep your address: ', { arg: 'error' }] },
+        'worker-refused-evm-off': { value: ["explaining Ethereum requests is off in SignLens's settings"] },
         'worker-refused-no-decision': { value: ['no decision in time'] },
         'worker-refused-not-watched': { value: ['the page named an address other than the one SignLens watches'] },
         'worker-refused-not-yours-ask-off': {
@@ -1253,6 +1285,19 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-engine-unsafe': {
             value: ['[SígñLéñs ÁPÍ ñót úséd: íts áddréss íñ thé séttíñgs ís ñót óñé SígñLéñs máý çáll.································]'],
+        },
+        'popup-evm': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
+        'popup-evm-more': {
+            value: [
+                '[SígñLéñs áppéárs ás á wállét óñ Éthéréúm dápps tóó áñd pássés réqúésts tó ýóúr wállét. Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd; tráñsáçtíóñs áré ñót ýét, áñd áré shówñ ás ñót éxpláíñéd. Séñds éáçh réqúést tó thé SígñLéñs ÁPÍ, áñd thé síté óñlý wíth á sígñ-íñ············································································································]',
+            ],
+        },
+        'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },
+        'popup-evm-upstream-label': { value: ['[Páss Éthéréúm réqúésts tó··········]'] },
+        'popup-evm-upstream-note': {
+            value: [
+                "[Íts ñámé ás ít shóws íñ á dápp's wállét líst, súçh ás MétáMásk ór Rábbý. Émptý: thé fírst óñé thé págé hás.···········································]",
+            ],
         },
         'popup-language': {
             value: [
@@ -1874,6 +1919,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-api-no-document': {
             value: ['[thé SígñLéñs ÁPÍ áñswéréd HTTP ', { arg: 'status' }, ' wíthóút á dóçúméñt····················]'],
         },
+        'worker-api-no-evm': {
+            value: [
+                '[thé SígñLéñs ÁPÍ át ',
+                { arg: 'url' },
+                ' dóés ñót éxpláíñ Éthéréúm réqúésts ýét: úpdáté ít, ór úsé thé défáúlt ÁPÍ íñ thé séttíñgs············································]',
+            ],
+        },
         'worker-api-no-v2': {
             value: [
                 '[thé SígñLéñs ÁPÍ át ',
@@ -1930,6 +1982,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-endpoint-refused-tokens': {
             value: ['[thé tókéñ líst áddréss íñ thé séttíñgs ís ñót úsáblé: ', { arg: 'problem' }, '······················]'],
         },
+        'worker-failed-evm-method': { value: ['[ñót á réqúést tó sígñ ór séñd············]'] },
+        'worker-failed-evm-request': { value: ["[thé réqúést's párámétérs múst bé á JSÓÑ líst··················]"] },
+        'worker-failed-evm-too-long': { value: ['[thé réqúést ís lóñgér tháñ ', { arg: 'max' }, ' çháráçtérs···············]'] },
         'worker-failed-message-not-base64': { value: ['[thé mésságé ís ñót básé64··········]'] },
         'worker-failed-message-too-long': { value: ['[thé mésságé ís lóñgér tháñ ', { arg: 'max' }, ' býtés·············]'] },
         'worker-failed-no-message': { value: ['[mésságé ís réqúíréd········]'] },
@@ -1959,6 +2014,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-list-separator': { value: ['[, ·]'] },
         'worker-message-not-text': { value: ['[(', { arg: 'count' }, ' býtés, ñót téxt) ', { arg: 'hex' }, '········]'] },
         'worker-refused-address-not-kept': { value: ['[çóúld ñót kéép ýóúr áddréss: ', { arg: 'error' }, '············]'] },
+        'worker-refused-evm-off': { value: ["[éxpláíñíñg Éthéréúm réqúésts ís óff íñ SígñLéñs's séttíñgs·······················]"] },
         'worker-refused-no-decision': { value: ['[ñó déçísíóñ íñ tímé········]'] },
         'worker-refused-not-watched': {
             value: ['[thé págé ñáméd áñ áddréss óthér tháñ thé óñé SígñLéñs wátçhés························]'],

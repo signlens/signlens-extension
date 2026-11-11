@@ -108,6 +108,8 @@ export type SectionKind =
     | { type: 'summary' }
     | { type: 'instruction'; value: { index: number } }
     | { type: 'nested'; value: { parent: number; index: number } }
+    /** What is signed off-chain and is not a transaction: a text, a sign-in, typed data. */
+    | { type: 'message' }
     | { type: 'housekeeping' }
     | { type: 'signers' }
     | { type: 'fees' }

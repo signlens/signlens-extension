@@ -298,6 +298,11 @@ For a full breakdown of every network request and payload, see
 [Privacy in Using SignLens](docs/guide.md#privacy) and the privacy policy at
 <https://signlens.dev/privacy>.
 
+With the early Ethereum setting on (it is off by default), an Ethereum request
+you sign through SignLens goes to the API as the dapp made it, with the chain,
+and the site only for a sign-in message; see
+[Ethereum](docs/guide.md#ethereum-early-off-by-default).
+
 ## Verifying a package
 
 Each release corresponds to a `vX.Y.Z` tag on the default branch matching the

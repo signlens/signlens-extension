@@ -1,0 +1,675 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_signTypedData_v4",
+      "params": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "{\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"message\":{\"owner\":\"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\",\"spender\":\"0x000000000022D473030F116dDEE9F6B43aC78BA3\",\"value\":\"115792089237316195423570985008687907853269984665640564039457584007913129639935\",\"nonce\":0,\"deadline\":\"1794268800\"}}"
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-delegate",
+            "parts": [
+              {
+                "text": "Allow "
+              },
+              {
+                "text": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " to spend "
+              },
+              {
+                "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": null,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": null,
+                      "trust": "fact"
+                    },
+                    "bound": "unlimited",
+                    "note": null,
+                    "note_words": null,
+                    "units": "340282366920938463463374607431768211455",
+                    "words": {
+                      "id": "amount-unverified",
+                      "parts": [
+                        {
+                          "text": "an "
+                        },
+                        {
+                          "emphasis": true,
+                          "text": "UNLIMITED"
+                        },
+                        {
+                          "text": " amount of unverified token "
+                        },
+                        {
+                          "short": {
+                            "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "fact",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xA0b8…eB48"
+                        }
+                      ],
+                      "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+          },
+          "type": "delegate",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": null,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": null,
+                "trust": "fact"
+              },
+              "bound": "unlimited",
+              "note": null,
+              "note_words": null,
+              "units": "340282366920938463463374607431768211455",
+              "words": {
+                "id": "amount-unverified",
+                "parts": [
+                  {
+                    "text": "an "
+                  },
+                  {
+                    "emphasis": true,
+                    "text": "UNLIMITED"
+                  },
+                  {
+                    "text": " amount of unverified token "
+                  },
+                  {
+                    "short": {
+                      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xA0b8…eB48"
+                  }
+                ],
+                "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+              }
+            },
+            "delegate": {
+              "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "subject": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "PERMIT_UNLIMITED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit-unlimited",
+            "parts": [
+              {
+                "text": "This lets "
+              },
+              {
+                "short": {
+                  "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x0000…8BA3"
+              },
+              {
+                "text": " take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
+              }
+            ],
+            "text": "This lets 0x0000…8BA3 take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
+          },
+          "severity": "high"
+        },
+        {
+          "code": "TOKEN_UNVERIFIED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit-token-unverified",
+            "parts": [
+              {
+                "text": "The contract "
+              },
+              {
+                "short": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0xA0b8…eB48"
+              },
+              {
+                "text": " is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does"
+              }
+            ],
+            "text": "The contract 0xA0b8…eB48 is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does"
+          },
+          "severity": "warning"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "35edad0a2744aa7b217364035207d764e9d5193653105110610956f320b21b69",
+        "format": "eip-712"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-verifying-contract",
+                "parts": [
+                  {
+                    "text": "Contract that checks the signature"
+                  }
+                ],
+                "text": "Contract that checks the signature"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-chain",
+                "parts": [
+                  {
+                    "text": "Chain"
+                  }
+                ],
+                "text": "Chain"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-chain-named",
+                  "parts": [
+                    {
+                      "text": "Ethereum",
+                      "value": {
+                        "type": "text",
+                        "value": "Ethereum"
+                      }
+                    },
+                    {
+                      "text": " (chain "
+                    },
+                    {
+                      "text": "1",
+                      "value": {
+                        "type": "text",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Ethereum (chain 1)"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-app-name",
+                "parts": [
+                  {
+                    "text": "Name it gives itself"
+                  }
+                ],
+                "text": "Name it gives itself"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "USD Coin"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-app-version",
+                "parts": [
+                  {
+                    "text": "Version"
+                  }
+                ],
+                "text": "Version"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-typed-domain-title",
+            "parts": [
+              {
+                "text": "Who the signature is for"
+              }
+            ],
+            "text": "Who the signature is for"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-token",
+                "parts": [
+                  {
+                    "text": "Token contract"
+                  }
+                ],
+                "text": "Token contract"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-owner",
+                "parts": [
+                  {
+                    "text": "Owner"
+                  }
+                ],
+                "text": "Owner"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-spender",
+                "parts": [
+                  {
+                    "text": "Spender"
+                  }
+                ],
+                "text": "Spender"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": null,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": null,
+                    "trust": "fact"
+                  },
+                  "bound": "unlimited",
+                  "note": null,
+                  "note_words": null,
+                  "units": "340282366920938463463374607431768211455",
+                  "words": {
+                    "id": "amount-unverified",
+                    "parts": [
+                      {
+                        "text": "an "
+                      },
+                      {
+                        "emphasis": true,
+                        "text": "UNLIMITED"
+                      },
+                      {
+                        "text": " amount of unverified token "
+                      },
+                      {
+                        "short": {
+                          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "fact",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xA0b8…eB48"
+                      }
+                    ],
+                    "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-deadline",
+                "parts": [
+                  {
+                    "text": "Usable until"
+                  }
+                ],
+                "text": "Usable until"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "timestamp",
+                "value": 1794268800
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-nonce",
+                "parts": [
+                  {
+                    "text": "Nonce"
+                  }
+                ],
+                "text": "Nonce"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "0"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-permit-title",
+            "parts": [
+              {
+                "text": "Token permit"
+              }
+            ],
+            "text": "Token permit"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-domain-hash",
+                "parts": [
+                  {
+                    "text": "Domain hash"
+                  }
+                ],
+                "text": "Domain hash"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-message-hash",
+                "parts": [
+                  {
+                    "text": "Message hash"
+                  }
+                ],
+                "text": "Message hash"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "1a00c07dfa9af97ca341c85b886923eb52e68a717186ee351ab017191c69c63a"
+              }
+            }
+          ],
+          "kind": {
+            "type": "raw"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-typed-hashes-title",
+            "parts": [
+              {
+                "text": "Hashes a hardware wallet shows"
+              }
+            ],
+            "text": "Hashes a hardware wallet shows"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-permit-summary",
+        "parts": [
+          {
+            "text": "Let "
+          },
+          {
+            "short": {
+              "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0x0000…8BA3"
+          },
+          {
+            "text": " spend "
+          },
+          {
+            "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "unlimited",
+                "note": null,
+                "note_words": null,
+                "units": "340282366920938463463374607431768211455",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "an "
+                    },
+                    {
+                      "emphasis": true,
+                      "text": "UNLIMITED"
+                    },
+                    {
+                      "text": " amount of unverified token "
+                    },
+                    {
+                      "short": {
+                        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0xA0b8…eB48"
+                    }
+                  ],
+                  "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                }
+              }
+            }
+          },
+          {
+            "text": " from your account"
+          }
+        ],
+        "text": "Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account"
+      },
+      "text": "Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x0000…8BA3 take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n  [WARNING] The contract 0xA0b8…eB48 is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does\n\n== Who the signature is for\n  Contract that checks the signature: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Chain: Ethereum (chain 1)\n  Name it gives itself: USD Coin\n  Version: 2\n\n== Token permit\n  Token contract: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Owner: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Spender: 0x000000000022D473030F116dDEE9F6B43aC78BA3\n  Amount: an UNLIMITED amount of unverified token 0xA0b8…eB48\n  Usable until: 2026-11-10 00:00:00 UTC\n  Nonce: 0\n\n== Hashes a hardware wallet shows [collapsed]\n  Domain hash: 0x06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335\n  Message hash: 0x1a00c07dfa9af97ca341c85b886923eb52e68a717186ee351ab017191c69c63a\n\nEffects:\n  - Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n\nRaw: eip-712 (66 bytes)\n  digest: 35edad0a2744aa7b217364035207d764e9d5193653105110610956f320b21b69\n",
+      "verdict": "warn"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { objectFields } from '../shared/json.ts';
 import type {
     ChooseReply,
     ConnectReply,
+    EvmPayload,
     ExplainPayload,
     MessagePayload,
     Reply,
@@ -20,6 +21,7 @@ import { session } from '../shared/store.ts';
 import { describe, logged, printable } from '../shared/text.ts';
 import { worstVerdict } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
+import { explainEvm } from './evm.ts';
 import { explainTransactions, showMessage } from './explain.ts';
 import * as gate from './gate.ts';
 import { remember, showBadge } from './history.ts';
@@ -27,14 +29,15 @@ import { connectWatch } from './sites.ts';
 import { isAddress } from './solana.ts';
 
 /** What the history keeps of where a request came from, whatever became of it. */
-function about(payload: ExplainPayload & MessagePayload, config: Settings): Omit<HistoryEntry, 'rows'> {
+function about(payload: ExplainPayload & MessagePayload, config: Settings, ethereum = false): Omit<HistoryEntry, 'rows'> {
     const method = printable(payload.method, 60);
     return {
         time: Date.now(),
         ...(payload.origin ? { origin: payload.origin } : {}),
         ...(method ? { method } : {}),
         mode: config.mode,
-        upstream: config.upstream,
+        // The wallet the settings name for this kind of request: what the window's button says.
+        upstream: ethereum ? config.evmUpstream : config.upstream,
         // The page's word for its wallet, in plain ASCII: no character that could reorder or disguise the window's text.
         ...(config.mode === 'passthrough' && typeof payload.wallet === 'string' && printable(payload.wallet, 60).trim()
             ? { wallet: printable(payload.wallet, 60).trim() }
@@ -121,7 +124,11 @@ async function yours(
  * window is not to be asked and nothing stopped it (watch mode passes
  * nothing on).
  */
-async function answer(type: 'explain' | 'message', payload: ExplainPayload & MessagePayload, flight: gate.InFlight): Promise<Reply> {
+async function answer(
+    type: 'explain' | 'message' | 'evm',
+    payload: ExplainPayload & MessagePayload & EvmPayload,
+    flight: gate.InFlight,
+): Promise<Reply> {
     let config: Settings;
     try {
         config = await settings();
@@ -129,6 +136,8 @@ async function answer(type: 'explain' | 'message', payload: ExplainPayload & Mes
         // Without settings nothing can be shown or trusted: refused.
         return { decision: 'reject', refused: `could not read its settings: ${describe(error)}` };
     }
+    // An Ethereum request from a page that kept its provider after the setting went off: refused, not explained.
+    if (type === 'evm' && !config.evm) return refusal('worker-refused-evm-off');
     let ownKeys: string[] = [];
     if (type === 'explain') {
         const who = await yours(payload, config, flight);
@@ -137,6 +146,7 @@ async function answer(type: 'explain' | 'message', payload: ExplainPayload & Mes
     }
     const explain = async (using: Settings, english = false): Promise<Entry> => {
         try {
+            if (type === 'evm') return await explainEvm(payload, using, flight.signal, english ? ['en'] : undefined);
             return type === 'message'
                 ? showMessage(payload)
                 : await explainTransactions(
@@ -156,7 +166,7 @@ async function answer(type: 'explain' | 'message', payload: ExplainPayload & Mes
     if (gate.withdrawn(flight)) return { ...gate.GONE };
     const worst = worstVerdict(result.rows);
     await showBadge(worst).catch(logged('show the badge'));
-    let entry: HistoryEntry = { ...about(payload, config), rows: result.rows };
+    let entry: HistoryEntry = { ...about(payload, config, type === 'evm'), rows: result.rows };
     // "Try again" in the window: explained anew with the settings as they
     // are now (an RPC changed since, say), for the same "you"; where it goes
     // and how it is decided on stay as they were when it arrived. "Show in

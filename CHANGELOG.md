@@ -6,6 +6,25 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Ethereum, early and off by default.** With "Explain Ethereum requests
+  (early)" on in the settings, SignLens appears in an Ethereum dapp's
+  wallet list (EIP-6963) and explains what the dapp asks to be signed
+  before handing it, unchanged, to the wallet named under "Pass Ethereum
+  requests to", or the first the page has. A text and a sign-in message
+  are explained, the sign-in's site checked against the page that asks;
+  so are token permits, Permit2 allowances and transfers, UniswapX
+  orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend an
+  UNLIMITED amount of unverified token 0xA0b8…eB48 from your account").
+  Other typed data, a bare hash and, for now, every transaction are shown
+  and blocked, with "Continue anyway" for whoever insists. What does not
+  sign goes straight to the wallet. The request is sent to the SignLens
+  API with the chain, the site only with a sign-in, and no address as
+  yours; an Ethereum request is never sent with a rating. Needs an API
+  that serves `/v2/explain/evm`. The new words are in English until
+  their Chinese is reviewed.
+
 ### Changed
 
 - A hexadecimal address is shortened to its `0x`, four digits and its

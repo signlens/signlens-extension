@@ -1,0 +1,204 @@
+// An Ethereum wallet request a page made, explained, in Node: the worker's
+// pipeline with the API answering what a running one answered (recorded
+// under test/fixtures/api). What goes out, what never does, and what the
+// window gets.
+
+import assert from 'node:assert/strict';
+import { afterEach, beforeEach, test } from 'node:test';
+import { startTestServer, type TestServer } from '../../test/server.ts';
+import { MAX_EVM_REQUEST } from '../shared/messages.ts';
+import { type Entry, type Row, requestError } from '../shared/model.ts';
+import { DEFAULTS, type Settings } from '../shared/settings.ts';
+import { asksToSignIn, EVM_SIGNING, explainEvm } from './evm.ts';
+
+const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+const PAGE = { origin: 'https://app.example.org' };
+const SIGN_IN = `app.example.org wants you to sign in with your Ethereum account:\n${ACCOUNT}\n\nSign in to Example\n\nURI: https://app.example.org/login\nVersion: 1\nChain ID: 1\nNonce: 32891756\nIssued At: 2026-11-10T16:25:24Z`;
+const PERMIT = {
+    types: {
+        EIP712Domain: [
+            { name: 'name', type: 'string' },
+            { name: 'version', type: 'string' },
+            { name: 'chainId', type: 'uint256' },
+            { name: 'verifyingContract', type: 'address' },
+        ],
+        Permit: [
+            { name: 'owner', type: 'address' },
+            { name: 'spender', type: 'address' },
+            { name: 'value', type: 'uint256' },
+            { name: 'nonce', type: 'uint256' },
+            { name: 'deadline', type: 'uint256' },
+        ],
+    },
+    primaryType: 'Permit',
+    domain: { name: 'USD Coin', version: '2', chainId: 1, verifyingContract: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' },
+    message: {
+        owner: ACCOUNT,
+        spender: '0x000000000022D473030F116dDEE9F6B43aC78BA3',
+        value: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+        nonce: 0,
+        deadline: '1794268800',
+    },
+};
+
+let server: TestServer;
+beforeEach(async () => {
+    server = await startTestServer();
+});
+afterEach(() => server.close());
+
+function config(): Settings {
+    return { ...DEFAULTS, apiUrl: server.api, evm: true };
+}
+
+function rowOf<K extends Row['kind']>(entry: Entry, kind: K): Extract<Row, { kind: K }> {
+    const row = entry.rows[0];
+    assert.equal(row?.kind, kind, JSON.stringify(row));
+    return row as Extract<Row, { kind: K }>;
+}
+
+/** What the API was sent in its call number `index`, from 0. */
+function sent(index: number): Record<string, unknown> {
+    const body = server.apiCalls[index]?.body;
+    assert.ok(typeof body === 'object' && body !== null, `no call ${index}`);
+    return body as Record<string, unknown>;
+}
+
+/** Explains `method` with `params`, in English, as the page at PAGE asked it on mainnet. */
+function explain(method: string, params: unknown, page = PAGE): Promise<Entry> {
+    return explainEvm({ ...page, method, params: JSON.stringify(params), chainId: '0x1' }, config(), undefined, ['en']);
+}
+
+test('a request that is not a method that signs with a JSON list within bounds is refused before anyone is asked', async () => {
+    const refused: { method?: unknown; params?: unknown }[] = [
+        { params: '[]' },
+        { method: 'eth_call', params: '[]' },
+        { method: 7, params: '[]' },
+        { method: 'personal_sign' },
+        { method: 'personal_sign', params: ['hi'] },
+        { method: 'personal_sign', params: '{"0":"hi"}' },
+        { method: 'personal_sign', params: '[' },
+        { method: 'personal_sign', params: `["${'a'.repeat(MAX_EVM_REQUEST)}"]` },
+    ];
+    for (const payload of refused) {
+        const entry = await explainEvm({ ...PAGE, ...payload }, config());
+        assert.match(
+            requestError(entry) ?? '',
+            /not a request to sign or send|must be a JSON list|longer than 60000 characters/,
+            JSON.stringify(payload).slice(0, 80),
+        );
+    }
+    assert.deepEqual(server.apiCalls, []);
+});
+
+test('a text to sign goes to the API as the page asked it, with the chain and without the site or any address of yours', async () => {
+    const row = rowOf(await explain('personal_sign', ['I agree to the terms.', ACCOUNT]), 'explained');
+    assert.equal(row.verdict, 'ok');
+    assert.equal(row.summary.text, 'Sign a text message');
+    assert.deepEqual(
+        row.sections.map((section) => section.kind.type),
+        ['message'],
+    );
+    // What a rating names it by: the digest that is signed, as the API's feedback takes one; never the message.
+    assert.match(row.digest ?? '', /^[0-9a-f]{64}$/);
+    assert.equal(row.transaction, '');
+    assert.equal(row.capture, '');
+    assert.deepEqual(server.apiCalls, [
+        {
+            method: 'POST',
+            path: '/v2/explain/evm',
+            body: { method: 'personal_sign', params: ['I agree to the terms.', ACCOUNT], chain_id: '0x1', render: true, locale: ['en'] },
+        },
+    ]);
+});
+
+test('a sign-in is the one request the site goes with, and a sign-in to another site is blocked', async () => {
+    const hex = `0x${Buffer.from(SIGN_IN).toString('hex')}`;
+    const here = rowOf(await explain('personal_sign', [hex, ACCOUNT]), 'explained');
+    assert.equal(here.verdict, 'ok');
+    assert.equal(here.summary.text, 'Sign in to app.example.org');
+    assert.equal(sent(0).origin, 'https://app.example.org');
+
+    const elsewhere = rowOf(await explain('personal_sign', [hex, ACCOUNT], { origin: 'https://app.example.org.claims.io' }), 'explained');
+    assert.equal(elsewhere.verdict, 'blocked');
+    assert.deepEqual(
+        elsewhere.findings.map((finding) => finding.code),
+        ['SIGN_IN_OTHER_SITE'],
+    );
+    // A page with no origin to speak of sends none, and the engine says the site was not checked.
+    const nowhere = rowOf(await explain('personal_sign', [hex, ACCOUNT], { origin: 'null' }), 'explained');
+    assert.equal('origin' in sent(2), false);
+    assert.deepEqual(
+        nowhere.findings.map((finding) => finding.code),
+        ['SIGN_IN_SITE_UNCHECKED'],
+    );
+});
+
+test('which requests are sign-ins is read as the engine reads the parameters', () => {
+    const hex = `0x${Buffer.from(SIGN_IN).toString('hex')}`;
+    assert.equal(asksToSignIn('personal_sign', [SIGN_IN, ACCOUNT]), true);
+    assert.equal(asksToSignIn('personal_sign', [hex, ACCOUNT]), true);
+    // The account first, as some dapps send it.
+    assert.equal(asksToSignIn('personal_sign', [ACCOUNT, hex]), true);
+    assert.equal(asksToSignIn('personal_sign', ['Please sign in', ACCOUNT]), false);
+    assert.equal(asksToSignIn('personal_sign', [`${SIGN_IN.split('\n')[0]} and more\nrest`, ACCOUNT]), false);
+    assert.equal(asksToSignIn('personal_sign', [7, ACCOUNT]), false);
+    assert.equal(asksToSignIn('personal_sign', []), false);
+    assert.equal(asksToSignIn('eth_signTypedData_v4', [ACCOUNT, SIGN_IN]), false);
+});
+
+test('a permit is explained as the approval it is, typed data given as text or as an object', async () => {
+    const asText = rowOf(await explain('eth_signTypedData_v4', [ACCOUNT, JSON.stringify(PERMIT)]), 'explained');
+    assert.equal(asText.verdict, 'warning');
+    assert.deepEqual(
+        asText.findings.map((finding) => finding.code),
+        ['PERMIT_UNLIMITED', 'TOKEN_UNVERIFIED'],
+    );
+    assert.match(asText.summary.text, /^Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account$/);
+    assert.equal(asText.effects[0]?.type, 'delegate');
+    // The site is not sent with it.
+    assert.equal('origin' in sent(0), false);
+    const asObject = rowOf(await explain('eth_signTypedData_v4', [ACCOUNT, PERMIT]), 'explained');
+    assert.equal(asObject.digest, asText.digest);
+});
+
+test('a transaction, a bare hash and old typed data come back explained as blocked', async () => {
+    const transaction = rowOf(
+        await explain('eth_sendTransaction', [{ from: ACCOUNT, to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data: '0x095ea7b3' }]),
+        'explained',
+    );
+    assert.equal(transaction.verdict, 'blocked');
+    assert.deepEqual(
+        transaction.findings.map((finding) => finding.code),
+        ['TRANSACTION_NOT_EXPLAINED'],
+    );
+    // The wallet builds what is signed: there is no digest to rate it by.
+    assert.equal(transaction.digest, null);
+    const hash = rowOf(await explain('eth_sign', [ACCOUNT, `0x${'ab'.repeat(32)}`]), 'explained');
+    assert.deepEqual([hash.verdict, hash.findings[0]?.code], ['blocked', 'RAW_HASH']);
+    const old = rowOf(await explain('eth_signTypedData_v3', [ACCOUNT, '{}']), 'explained');
+    assert.deepEqual([old.verdict, old.findings[0]?.code], ['blocked', 'TYPED_DATA_OLD_FORMAT']);
+});
+
+test('what the API refuses, or does not serve, is a request not explained, never one passed as fine', async () => {
+    const malformed = rowOf(await explain('eth_signTypedData_v4', [ACCOUNT, '{}']), 'failed');
+    assert.equal(malformed.scope, 'transaction');
+    assert.match(malformed.error, /has no `types`/);
+    server.refuseApi(404, '{"schema":"signlens-api-error/1","error":{"code":"path","message":"no such path"}}');
+    const old = rowOf(await explain('personal_sign', ['hi', ACCOUNT]), 'failed');
+    assert.match(old.error, /does not explain Ethereum requests yet/);
+});
+
+test('the methods SignLens stands before are the ones the engine answers', () => {
+    assert.deepEqual([...EVM_SIGNING].sort(), [
+        'eth_sendTransaction',
+        'eth_sign',
+        'eth_signTransaction',
+        'eth_signTypedData',
+        'eth_signTypedData_v1',
+        'eth_signTypedData_v3',
+        'eth_signTypedData_v4',
+        'personal_sign',
+        'wallet_sendCalls',
+    ]);
+});

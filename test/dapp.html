@@ -240,6 +240,55 @@
                     return { error: error.message };
                 }
             };
+
+            // ---- Ethereum: the dapp side of EIP-6963, and a wallet beside SignLens ----
+            const ethereumWallets = new Map();
+            window.addEventListener('eip6963:announceProvider', (event) => {
+                ethereumWallets.set(event.detail.info.name, event.detail.provider);
+            });
+            /** What the fake Ethereum wallet was asked, method and parameters. */
+            window.ethereumCalls = [];
+            const fakeEthereum = {
+                async request({ method, params }) {
+                    window.ethereumCalls.push({ method, params });
+                    if (method === 'eth_chainId') return '0x1';
+                    if (method === 'eth_accounts' || method === 'eth_requestAccounts') {
+                        return ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'];
+                    }
+                    return `signed ${method}`;
+                },
+                on() {},
+                removeListener() {},
+            };
+            const fakeEthereumDetail = Object.freeze({
+                info: Object.freeze({
+                    uuid: '2f1b6c1e-8a2f-4f1c-9a53-0c5a7e1d9b10',
+                    name: 'Fake Ethereum Wallet',
+                    icon: 'data:image/svg+xml;base64,PHN2Zy8+',
+                    rdns: 'example.fake',
+                }),
+                provider: fakeEthereum,
+            });
+            const announceFakeEthereum = () =>
+                window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail: fakeEthereumDetail }));
+            window.addEventListener('eip6963:requestProvider', announceFakeEthereum);
+            announceFakeEthereum();
+
+            /** The Ethereum wallets that announce themselves when a dapp asks, by name. */
+            window.ethereumWalletNames = () => {
+                ethereumWallets.clear();
+                window.dispatchEvent(new Event('eip6963:requestProvider'));
+                return [...ethereumWallets.keys()];
+            };
+
+            /** Asks the Ethereum wallet named for `method` with `params`: what it answered, or the error it threw. */
+            window.ethereumRequest = async (name, method, params) => {
+                try {
+                    return { ok: await ethereumWallets.get(name).request({ method, params }) };
+                } catch (error) {
+                    return { error: error.message, code: error.code };
+                }
+            };
         </script>
     </body>
 </html>

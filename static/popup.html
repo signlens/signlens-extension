@@ -122,6 +122,17 @@
                         <span><strong id="lookup-name" data-l10n-id="popup-tokens-name"></strong><span id="lookup-more" data-l10n-id="popup-tokens-more"></span></span>
                     </label>
 
+                    <label class="choice">
+                        <input type="checkbox" name="evm" aria-labelledby="evm-name" aria-describedby="evm-more" />
+                        <span><strong id="evm-name" data-l10n-id="popup-evm-name"></strong><span id="evm-more" data-l10n-id="popup-evm-more"></span></span>
+                    </label>
+
+                    <div id="evm-upstream-field" class="field">
+                        <label for="evmUpstream" data-l10n-id="popup-evm-upstream-label"></label>
+                        <input id="evmUpstream" type="text" name="evmUpstream" aria-describedby="evmUpstream-note" spellcheck="false" />
+                        <small id="evmUpstream-note" class="note" data-l10n-id="popup-evm-upstream-note"></small>
+                    </div>
+
                     <div id="token-api-field" class="field">
                         <label for="tokenApiUrl" data-l10n-id="popup-token-list-label"></label>
                         <input id="tokenApiUrl" type="text" name="tokenApiUrl" aria-describedby="tokenApiUrl-hint tokenApiUrl-note" spellcheck="false" />

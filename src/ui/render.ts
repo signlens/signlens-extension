@@ -461,7 +461,8 @@ function fieldNodes(field: Field, inClaims: boolean): [HTMLElement, HTMLElement]
 /** The sections of an explanation: the instructions, each with its steps, then the rest under one disclosure. */
 function sectionsNode(row: ExplainedRow): DocumentFragment {
     // A section of claims (the simulated outcome) is shown by the lines on
-    // the simulation instead, where a reader looks for it.
+    // the simulation instead, where a reader looks for it; what is signed
+    // off-chain is shown above the toggle, open (explainedNode).
     const flagged = new Set(row.findings.map((f) => f.instruction).filter((i): i is number => i !== null));
     const steps = new Map<number, Section[]>();
     const instructions: Section[] = [];
@@ -475,7 +476,7 @@ function sectionsNode(row: ExplainedRow): DocumentFragment {
             const list = steps.get(parent) ?? [];
             list.push(section);
             steps.set(parent, list);
-        } else if (kind.type !== 'claims') {
+        } else if (kind.type !== 'claims' && kind.type !== 'message') {
             rest.push(section);
         }
     }
@@ -642,8 +643,11 @@ function explainedNode(body: HTMLDivElement, row: ExplainedRow, options: RenderO
         for (const effect of row.effects) list.append(effectNode(effect));
         body.append(list);
     }
+    // What is signed off-chain (a text, a sign-in, typed data) is the request itself: shown open, not behind the details.
+    const signed = row.sections.filter((s) => s.kind.type === 'message');
+    for (const section of signed) body.append(sectionNode(section, true, []));
     // A row slimmed to fit the history has no instructions left: no toggle with nothing behind it.
-    if (row.sections.length > 0) body.append(instructionsNode(row, options));
+    if (row.sections.length > signed.length) body.append(instructionsNode(row, options));
     body.append(...readNotes(row));
     if (row.simulation !== null) body.append(element('p', 'tables', t('row-simulation', { simulation: row.simulation })));
     if (row.accounts?.length) {

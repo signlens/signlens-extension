@@ -1,0 +1,104 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sign",
+      "params": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "0xabababababababababababababababababababababababababababababababab"
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [
+        {
+          "code": "RAW_HASH",
+          "instruction": null,
+          "message": {
+            "id": "evm-raw-hash",
+            "parts": [
+              {
+                "text": "This request (eth_sign) signs a bare hash with nothing that says what it stands for. It can be the hash of a transaction that sends away everything you hold, which is why wallets have removed the request"
+              }
+            ],
+            "text": "This request (eth_sign) signs a bare hash with nothing that says what it stands for. It can be the hash of a transaction that sends away everything you hold, which is why wallets have removed the request"
+          },
+          "severity": "critical"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": null,
+        "format": "raw-hash"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-data",
+                "parts": [
+                  {
+                    "text": "Data"
+                  }
+                ],
+                "text": "Data"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "abababababababababababababababababababababababababababababababab"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-raw-hash-title",
+            "parts": [
+              {
+                "text": "Hash to sign"
+              }
+            ],
+            "text": "Hash to sign"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-raw-hash-summary",
+        "parts": [
+          {
+            "text": "Sign a bare hash"
+          }
+        ],
+        "text": "Sign a bare hash"
+      },
+      "text": "Sign a bare hash\nBLOCKED BY DEFAULT (1 critical finding)\n\nFindings:\n  [CRITICAL] This request (eth_sign) signs a bare hash with nothing that says what it stands for. It can be the hash of a transaction that sends away everything you hold, which is why wallets have removed the request\n\n== Hash to sign\n  Data: 0xabababababababababababababababababababababababababababababababab\n\nRaw: raw-hash (32 bytes)\n",
+      "verdict": "block"
+    }
+  }
+}

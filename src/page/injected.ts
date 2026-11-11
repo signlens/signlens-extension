@@ -41,6 +41,8 @@
     const fromCharCode = String.fromCharCode;
     const encodeBase64 = btoa;
     const schedule = setTimeout;
+    const toJson = JSON.stringify;
+    const fromJson = JSON.parse;
     // These getters read internal slots, so they answer for a real typed
     // array or message event only, whatever an object claims to be.
     const TYPED_ARRAY = Object.getPrototypeOf(Uint8Array.prototype) as object;
@@ -259,7 +261,7 @@
     // ---- State ----
 
     // What the extension tells every page: never the watched address, which a site gets only once allowed (`askToWatch`).
-    let config: SignLensPage.Config = { mode: 'passthrough', upstream: '' };
+    let config: SignLensPage.Config = { mode: 'passthrough', upstream: '', evm: false, evmUpstream: '' };
     let accounts: readonly WalletAccount[] = Object.freeze([]);
     // null until connected; then the mode, and for pass-through the wallet behind it.
     let session: { mode: 'watch' } | { mode: 'passthrough'; upstream: Wallet; stopWatching: (() => void) | undefined } | null = null;
@@ -350,7 +352,11 @@
     function readConfig(value: unknown): SignLensPage.Config | null {
         const mode = own(value, 'mode');
         const upstream = own(value, 'upstream');
-        return (mode === 'passthrough' || mode === 'watch') && typeof upstream === 'string' ? { mode, upstream } : null;
+        // An extension from before the setting says nothing of it: off.
+        const evm = own(value, 'evm') === true;
+        const named = own(value, 'evmUpstream');
+        const evmUpstream = typeof named === 'string' ? named : '';
+        return (mode === 'passthrough' || mode === 'watch') && typeof upstream === 'string' ? { mode, upstream, evm, evmUpstream } : null;
     }
 
     /** Whether `wallet` is the one the settings name to pass requests to; with none named, any is. */
@@ -365,7 +371,10 @@
     }
 
     function applyConfig(next: SignLensPage.Config): void {
+        const announce = next.evm && !config.evm;
         config = next;
+        // Standing before Ethereum wallets was turned on, or is on as the page loads: say so to the dapp.
+        if (announce) announceEvm();
         // The dapp connected to a different kind of wallet, or to another
         // wallet than the window would name; make it reconnect.
         if (session && (session.mode !== config.mode || (session.mode === 'passthrough' && !chosen(session.upstream)))) endSession();
@@ -509,7 +518,7 @@
      * The answer never says what the explanation found, since that depends
      * on the user's address book; it stays in the extension.
      */
-    async function askExtension(type: 'explain' | 'message', method: string, payload: Record<string, unknown>): Promise<Shown> {
+    async function askExtension(type: 'explain' | 'message' | 'evm', method: string, payload: Record<string, unknown>): Promise<Shown> {
         let answer: unknown;
         try {
             answer = await request(type, { method, ...payload });
@@ -861,6 +870,187 @@
     };
     window.addEventListener('wallet-standard:app-ready', (event) => register((event as Event & { detail?: unknown }).detail));
     window.dispatchEvent(new DetailEvent('wallet-standard:register-wallet', register));
+
+    // ---- Ethereum (early, off unless the settings turn it on) ----
+    //
+    // The same place as for Solana: SignLens is a wallet the dapp lists,
+    // announced as EIP-6963 has every wallet announce itself, and behind it
+    // is a real one, found the same way. A request that signs or sends goes
+    // to the extension first, which explains it and waits for the user;
+    // everything else (reading the chain, the accounts, switching chains)
+    // goes straight to the wallet behind. SignLens changes no other
+    // wallet's provider: a dapp that picks the real wallet from its list
+    // is not seen, as one that picks the real Solana wallet is not.
+    //
+    // What is explained and what the wallet is handed are one text: the
+    // parameters are written as JSON once, when the dapp asks, the
+    // extension gets that text and the wallet a value read back from it.
+
+    /** An EIP-1193 provider, the little of it this file calls. */
+    interface EthereumProvider {
+        request(args: { method: string; params?: unknown }): Promise<unknown>;
+        on?(event: string, listener: (...args: unknown[]) => void): unknown;
+        removeListener?(event: string, listener: (...args: unknown[]) => void): unknown;
+    }
+
+    /** The methods that sign or send, which go to the extension first: as the extension has them (worker/evm.ts). */
+    const EVM_SIGNING: readonly string[] = freeze([
+        'personal_sign',
+        'eth_sign',
+        'eth_signTypedData',
+        'eth_signTypedData_v1',
+        'eth_signTypedData_v3',
+        'eth_signTypedData_v4',
+        'eth_sendTransaction',
+        'eth_signTransaction',
+        'wallet_sendCalls',
+    ]);
+    const EVM_RDNS = 'dev.signlens';
+    // The Ethereum wallets the page announced, by name, the first of a name kept: as the Solana ones are.
+    const evmWallets: { name: string; provider: EthereumProvider }[] = [];
+    // What the dapp subscribed to on SignLens's provider, for the wallet behind it.
+    const evmListeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
+
+    /** An error as EIP-1193 has a provider throw one: a message and a code. */
+    function providerError(code: number, message: string): Error {
+        const error = new Error(`${NAME}: ${message}`);
+        put(error, 'code', code);
+        return error;
+    }
+
+    /**
+     * The Ethereum wallet requests go to: the one the settings name, or,
+     * with none named, the first the page announced; `null` when there is
+     * none. A wallet the settings name and the page does not have is none,
+     * never another: the window says "Continue to" the one named.
+     */
+    function evmBehind(): { name: string; provider: EthereumProvider } | null {
+        const wanted = config.evmUpstream.trim().toLowerCase();
+        if (!wanted) return evmWallets[0] ?? null;
+        for (let i = 0; i < evmWallets.length; i += 1) {
+            const candidate = evmWallets[i];
+            if (candidate && candidate.name.toLowerCase() === wanted) return candidate;
+        }
+        return null;
+    }
+
+    async function evmRequest(args: unknown): Promise<unknown> {
+        const method = own(args, 'method');
+        if (typeof method !== 'string') throw providerError(-32600, 'a request needs a method');
+        if (!config.evm) throw providerError(4100, 'explaining Ethereum requests is off in its settings');
+        const behind = evmBehind();
+        if (!behind) {
+            const wanted = config.evmUpstream.trim();
+            throw providerError(
+                4900,
+                wanted
+                    ? `its settings name ${toJson(wanted)} as the Ethereum wallet to pass requests to, and this page has none by that name`
+                    : 'found no Ethereum wallet on this page to pass requests to',
+            );
+        }
+        const forward = (params: unknown) => {
+            const passed: { method: string; params?: unknown } = { method };
+            if (params !== undefined) put(passed, 'params', params);
+            return apply(behind.provider.request, behind.provider, [passed]) as Promise<unknown>;
+        };
+        let included = false;
+        for (let i = 0; i < EVM_SIGNING.length; i += 1) if (EVM_SIGNING[i] === method) included = true;
+        if (!included) return forward(own(args, 'params'));
+        // The one writing of the parameters: what the extension explains and what the wallet gets are both read from it.
+        let text: unknown;
+        try {
+            text = toJson(own(args, 'params') ?? []);
+        } catch {
+            text = undefined;
+        }
+        if (typeof text !== 'string') throw providerError(-32602, 'the request does not write as JSON');
+        let chainId: unknown = null;
+        try {
+            chainId = await apply(behind.provider.request, behind.provider, [{ method: 'eth_chainId' }]);
+        } catch {
+            // The explanation says what it can without the chain.
+        }
+        const shown = await askExtension('evm', method, {
+            params: text,
+            chainId: typeof chainId === 'string' ? chainId : null,
+            wallet: behind.name,
+        });
+        if (config.mode === 'watch') {
+            const why = shown.passOn ? '' : shown.by === 'signlens' ? ` Refused by SignLens (${shown.why}).` : ` ${shown.why}`;
+            throw providerError(4100, `holds no keys: nothing was signed.${why}`);
+        }
+        if (!shown.passOn) throw shown.by === 'signlens' ? providerError(4100, `refused (${shown.why}).`) : rejection(shown.why);
+        // The settings changed while the window was open: the wallet the window named is not the one behind any more.
+        if (!config.evm || evmBehind() !== behind) {
+            throw providerError(4100, `the request was for ${behind.name}, and the settings changed since; nothing was signed. Ask again.`);
+        }
+        return forward(fromJson(text));
+    }
+
+    const evmProvider: EthereumProvider & { isSignLens: true } = freeze({
+        isSignLens: true as const,
+        request: evmRequest,
+        on(event: string, listener: (...args: unknown[]) => void) {
+            if (typeof event !== 'string' || typeof listener !== 'function') return evmProvider;
+            append(evmListeners, { event, listener });
+            try {
+                evmBehind()?.provider.on?.(event, listener);
+            } catch (error) {
+                console.error(error);
+            }
+            return evmProvider;
+        },
+        removeListener(event: string, listener: (...args: unknown[]) => void) {
+            for (let i = evmListeners.length - 1; i >= 0; i -= 1) {
+                const kept = evmListeners[i];
+                if (kept && kept.event === event && kept.listener === listener) evmListeners.splice(i, 1);
+            }
+            try {
+                evmBehind()?.provider.removeListener?.(event, listener);
+            } catch (error) {
+                console.error(error);
+            }
+            return evmProvider;
+        },
+    });
+    const evmAnnouncement = freeze({
+        info: freeze({ uuid: 'b3b1c7d2-5a0e-4c53-9d1e-51676e4c656e', name: NAME, icon: ICON, rdns: EVM_RDNS }),
+        provider: evmProvider,
+    });
+
+    /** Announces SignLens to the dapp as an Ethereum wallet, when the settings have it stand before one. */
+    function announceEvm(): void {
+        if (!config.evm) return;
+        window.dispatchEvent(new DetailEvent('eip6963:announceProvider', evmAnnouncement));
+    }
+
+    window.addEventListener('eip6963:announceProvider', (event) => {
+        const detail = (event as Event & { detail?: unknown }).detail;
+        const info = own(detail, 'info');
+        const provider = own(detail, 'provider') as EthereumProvider | undefined;
+        const name = own(info, 'name');
+        if (provider === evmProvider || own(info, 'rdns') === EVM_RDNS) return;
+        if (typeof name !== 'string' || name.length === 0 || typeof provider !== 'object' || provider === null) return;
+        if (typeof provider.request !== 'function') return;
+        for (let i = 0; i < evmWallets.length; i += 1) if (evmWallets[i]?.name === name) return;
+        const first = evmBehind();
+        append(evmWallets, { name, provider });
+        // The wallet behind SignLens appeared, or changed to the one the settings name: it gets what the dapp subscribed to.
+        const now = evmBehind();
+        if (now !== null && now !== first) {
+            for (let i = 0; i < evmListeners.length; i += 1) {
+                const kept = evmListeners[i];
+                try {
+                    if (kept) now.provider.on?.(kept.event, kept.listener);
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+        }
+    });
+    window.addEventListener('eip6963:requestProvider', announceEvm);
+    // Has the wallets already in the page announce themselves again, to this listener.
+    window.dispatchEvent(new Event('eip6963:requestProvider'));
 
     // Have the settings by the time a dapp connects.
     request('config').then(

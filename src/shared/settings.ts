@@ -38,6 +38,14 @@ export interface Settings {
     showInstructions: boolean;
     /** The language of the interface and of the explanations, one the interface is worded in; empty for the browser's languages (words.ts). */
     language: string;
+    /**
+     * Stand before an Ethereum wallet too (early): SignLens announces itself
+     * as a wallet to Ethereum dapps, explains what is to be signed, and
+     * passes requests to the wallet named in `evmUpstream`, or the first found.
+     */
+    evm: boolean;
+    /** Name of the Ethereum wallet to pass requests to, as it announces itself (MetaMask, Rabby); empty for the first one found. Apart from `upstream`: the two need not be one wallet. */
+    evmUpstream: string;
 }
 
 export const DEFAULTS: Readonly<Settings> = Object.freeze({
@@ -55,6 +63,8 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
     lookupAccounts: true,
     showInstructions: false,
     language: '',
+    evm: false,
+    evmUpstream: '',
 });
 
 /** The endpoints a user can point the extension at. */
@@ -161,7 +171,12 @@ export function removeAddress(address: string): Promise<void> {
  * and a site sees that address only once the user allows it (sites.ts).
  */
 export function pageConfig(config: Settings): SignLensPage.Config {
-    return { mode: config.mode, upstream: config.upstream };
+    return {
+        mode: config.mode,
+        upstream: config.upstream,
+        evm: config.evm === true,
+        evmUpstream: typeof config.evmUpstream === 'string' ? config.evmUpstream : '',
+    };
 }
 
 /** The address watch mode connects as, with its key as a plain array, or `null` while no valid one is set. */

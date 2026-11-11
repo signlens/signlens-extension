@@ -98,6 +98,8 @@ function feedbackStrip(list: Row[], page: { origin?: string; method?: string }):
     const ratings = [...strip.querySelectorAll<HTMLButtonElement>('button[data-rating]')];
     if (asksBeforeRating()) byId('feedback-what').textContent = t('window-feedback-what-firefox');
     (cover.querySelector('span') as HTMLElement).textContent = t('window-feedback-cover', { count: explained.length });
+    // An Ethereum request is never sent with a rating (worker/evm.ts): no box that would send nothing.
+    cover.hidden = explained.every((row) => row.transaction === '');
     let rating: Rating | null = null;
     let sent = false;
     // Firefox asks once whether a rating may carry the site and the
@@ -285,7 +287,8 @@ async function start(): Promise<void> {
     const method = methodName(entry.method);
     const list = entry.rows;
     const { showInstructions, askFirst } = await settings();
-    const transactions = /transaction/i.test(method);
+    // An Ethereum batch of calls (wallet_sendCalls) is transactions too.
+    const transactions = /transaction|sendCalls/i.test(method);
     const title = transactions ? t('window-heading-transactions', { count: list.length }) : t('window-heading-message');
     byId('title').textContent = title;
     byId('what').textContent = method;
@@ -347,7 +350,8 @@ async function start(): Promise<void> {
         );
         container.append(item);
     }
-    if (transactions) feedbackStrip(list, entry);
+    // A message the engine explained (an Ethereum one) is rated as a transaction is; one only shown as it is has nothing to rate.
+    if (transactions || list.some((row) => row.kind === 'explained')) feedbackStrip(list, entry);
     // Closing the window is a decision too (a refusal): a rating or comment left in it goes, as with Reject.
     window.addEventListener('pagehide', () => sendFeedback());
 

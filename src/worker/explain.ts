@@ -87,7 +87,7 @@ function transactionsOf(payload: ExplainPayload): string[] | Entry {
 }
 
 /** A request explained no further because `reason` stopped it (gate.ts: its page went, or stopped waiting). */
-function stopped(reason: unknown): Entry {
+export function stopped(reason: unknown): Entry {
     if (reason === GONE.refused) return failed('worker-failed-page-gone');
     if (reason === STOPPED_WAITING.refused) return failed('worker-failed-stopped-waiting');
     // Not one of SignLens's: said as it was given.

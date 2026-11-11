@@ -59,6 +59,38 @@ From the popup settings, you can:
 - Configure a custom RPC or API URL (`https://`, or `http://` for `localhost` /
   loopback only)
 
+### Ethereum (early, off by default)
+
+Turn on **"Explain Ethereum requests (early)"** in the settings and SignLens
+appears in an Ethereum dapp's wallet list too (it announces itself as
+EIP-6963 has wallets do). Pick it there, and what the dapp asks to be signed
+is explained before it reaches your wallet, as on Solana:
+
+- **Explained:** a text to sign; a sign-in message, whose site is checked
+  against the page that asks; typed data that is a token permit, a Permit2
+  allowance or transfer, a UniswapX order, a Safe transaction or a Seaport
+  order.
+- **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
+  for now **every transaction** (`eth_sendTransaction`, `wallet_sendCalls`):
+  the window says it is not explained, and passes it on only if you choose
+  "Continue anyway".
+- **Untouched:** everything that does not sign (reading the chain, your
+  accounts, switching chains) goes straight to your wallet.
+
+Requests go to the wallet named under **"Pass Ethereum requests to"**, by the
+name it shows in the dapp's list (MetaMask, Rabby), or to the first one the
+page has when the field is empty. A wallet named there that the page does not
+have gets nothing, and neither does any other: the window always says
+"Continue to" the wallet that will sign. This setting is apart from the
+Solana wallet above.
+
+What it does not do yet: it does not call any Ethereum address "yours" (the
+account a request names is the page's word, and is shown as an address);
+amounts are in a token's raw units, since there is no Ethereum token list
+yet; and a dapp that only looks for `window.ethereum`, without a wallet list,
+does not see SignLens. SignLens changes no other wallet's provider: pick your
+real wallet in the dapp's list and SignLens is not involved.
+
 ### Watch-only mode
 
 In watch-only mode, there is no backing wallet behind SignLens to prompt you
@@ -218,6 +250,13 @@ API up to twice. Similarly, if the transaction involves unlisted tokens (and
 token lookup is enabled), the extension re-queries the API with their resolved
 symbols. These requests happen automatically when a dapp requests a signature,
 even when **"Show the explanation and ask first"** is turned off.
+
+With **"Explain Ethereum requests (early)"** on, an Ethereum request you are
+asked to sign through SignLens is sent to the API as the dapp made it: its
+method and parameters (the text, the typed data or the transaction) and the
+chain your wallet says it is on. The site's origin is sent only with a sign-in
+message, which is checked against it. None of your addresses is sent as yours,
+and no contact. Nothing is read from an RPC for it.
 
 ### IP addresses and Cloudflare
 

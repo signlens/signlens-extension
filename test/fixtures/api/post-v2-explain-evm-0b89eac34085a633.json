@@ -1,0 +1,75 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_signTypedData_v3",
+      "params": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "{}"
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [
+        {
+          "code": "TYPED_DATA_OLD_FORMAT",
+          "instruction": null,
+          "message": {
+            "id": "evm-typed-old",
+            "parts": [
+              {
+                "text": "This is an older format of typed data ("
+              },
+              {
+                "text": "eth_signTypedData_v3",
+                "value": {
+                  "type": "text",
+                  "value": "eth_signTypedData_v3"
+                }
+              },
+              {
+                "text": ") that is not explained here. Apps that are maintained ask with version 4"
+              }
+            ],
+            "text": "This is an older format of typed data (eth_signTypedData_v3) that is not explained here. Apps that are maintained ask with version 4"
+          },
+          "severity": "critical"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [],
+      "summary": {
+        "id": "evm-typed-old-summary",
+        "parts": [
+          {
+            "text": "Sign typed data in an older format"
+          }
+        ],
+        "text": "Sign typed data in an older format"
+      },
+      "text": "Sign typed data in an older format\nBLOCKED BY DEFAULT (1 critical finding)\n\nFindings:\n  [CRITICAL] This is an older format of typed data (eth_signTypedData_v3) that is not explained here. Apps that are maintained ask with version 4\n",
+      "verdict": "block"
+    }
+  }
+}

@@ -11,10 +11,14 @@ declare namespace SignLensPage {
     interface Config {
         mode: 'passthrough' | 'watch';
         upstream: string;
+        /** Whether SignLens stands before an Ethereum wallet too (early): off, the page gets no Ethereum provider of SignLens's. */
+        evm: boolean;
+        /** The Ethereum wallet requests go to, by the name it announces; empty for the first found. */
+        evmUpstream: string;
     }
 
     /** What a page may ask the extension, through the content script. */
-    type Request = 'config' | 'connect' | 'explain' | 'message' | 'wallets' | 'connect-failed' | 'choose';
+    type Request = 'config' | 'connect' | 'explain' | 'message' | 'evm' | 'wallets' | 'connect-failed' | 'choose';
 
     /** The window message the wallet offers its port in: the one message of the two scripts the page could see (it does not: content.ts stops it). */
     interface Offer {

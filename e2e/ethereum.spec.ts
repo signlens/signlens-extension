@@ -1,0 +1,126 @@
+// SignLens before an Ethereum wallet (early, off unless turned on): it
+// announces itself as a wallet, explains what a dapp asks to be signed, and
+// hands the request, unchanged, to the wallet behind it on Continue.
+
+import type { BrowserContext, Page } from '@playwright/test';
+import { clickToClose, expect, liveGate, test } from './support/extension.ts';
+
+const WALLET = 'SignLens';
+const BEHIND = 'Fake Ethereum Wallet';
+const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+// The Solana wallet the settings name is nothing to the Ethereum one.
+const ON = { evm: true, mode: 'passthrough', upstream: 'Fake Wallet', evmUpstream: BEHIND } as const;
+
+const PERMIT = {
+    types: {
+        EIP712Domain: [
+            { name: 'name', type: 'string' },
+            { name: 'version', type: 'string' },
+            { name: 'chainId', type: 'uint256' },
+            { name: 'verifyingContract', type: 'address' },
+        ],
+        Permit: [
+            { name: 'owner', type: 'address' },
+            { name: 'spender', type: 'address' },
+            { name: 'value', type: 'uint256' },
+            { name: 'nonce', type: 'uint256' },
+            { name: 'deadline', type: 'uint256' },
+        ],
+    },
+    primaryType: 'Permit',
+    domain: { name: 'USD Coin', version: '2', chainId: 1, verifyingContract: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' },
+    message: {
+        owner: ACCOUNT,
+        spender: '0x000000000022D473030F116dDEE9F6B43aC78BA3',
+        value: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+        nonce: 0,
+        deadline: '1794268800',
+    },
+};
+
+/** Starts a request to SignLens's Ethereum provider and returns it with the window it opened. */
+async function ask(context: BrowserContext, dapp: Page, method: string, params: unknown[]) {
+    const asking = dapp.evaluate(
+        ({ wallet, method, params }: { wallet: string; method: string; params: unknown[] }) =>
+            window.ethereumRequest(wallet, method, params),
+        { wallet: WALLET, method, params },
+    );
+    const gate = await liveGate(context);
+    return { asking, gate };
+}
+
+/** What the wallet behind was asked to sign or send: its calls, less the ones that only read. */
+function handed(dapp: Page) {
+    return dapp.evaluate(() => window.ethereumCalls.filter((call) => call.method !== 'eth_chainId'));
+}
+
+test('SignLens is an Ethereum wallet only once the settings turn it on', async ({ configure, dapp }) => {
+    const names = () => dapp.evaluate(() => window.ethereumWalletNames().sort());
+    expect(await names()).toEqual([BEHIND]);
+    await configure(ON);
+    await expect.poll(names).toEqual([BEHIND, WALLET]);
+    // What does not sign goes straight to the wallet behind.
+    const accounts = await dapp.evaluate((wallet: string) => window.ethereumRequest(wallet, 'eth_accounts'), WALLET);
+    expect(accounts.ok).toEqual([ACCOUNT]);
+    await configure({ evm: false });
+    await expect.poll(names).toEqual([BEHIND]);
+});
+
+test('a text to sign is shown as it is, and Continue hands the same request to the wallet behind', async ({ configure, context, dapp }) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const params = ['I agree to the terms.\nVersion 3', ACCOUNT];
+    const { asking, gate } = await ask(context, dapp, 'personal_sign', params);
+    await expect(gate.locator('#title')).toHaveText('Sign a message');
+    await expect(gate.locator('#what')).toHaveText('personal_sign');
+    await expect(gate.locator('#band-summary')).toHaveText('Sign a text message');
+    // What is signed is on the page, not behind a toggle.
+    const signed = gate.locator('.section').first();
+    await expect(signed.locator('.section-title')).toHaveText('Text to sign');
+    await expect(signed.locator('dd').first()).toBeVisible();
+    await expect(signed.locator('dd').first()).toContainText('I agree to the terms.');
+    await expect(signed.locator('dd').first()).toContainText('Version 3');
+    // An Ethereum request is never sent with a rating.
+    await expect(gate.locator('#feedback')).toBeVisible();
+    await expect(gate.locator('#feedback-cover')).toBeHidden();
+    expect(await handed(dapp)).toEqual([]);
+    await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await asking).ok).toBe('signed personal_sign');
+    expect(await handed(dapp)).toEqual([{ method: 'personal_sign', params }]);
+});
+
+test('an unlimited permit is explained as the approval it is, with its warning', async ({ configure, context, dapp, popup }) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const { asking, gate } = await ask(context, dapp, 'eth_signTypedData_v4', [ACCOUNT, JSON.stringify(PERMIT)]);
+    await expect(gate.locator('#band-summary')).toHaveText(
+        'Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account',
+    );
+    await expect(gate.locator('.findings li').first()).toContainText('take all of this token from your account');
+    await expect(gate.locator('.severity').first()).toHaveText('High');
+    await expect(gate.locator('.effects li')).toHaveCount(1);
+    await expect(gate.locator('.section-title').first()).toHaveText('Who the signature is for');
+    await clickToClose(gate.getByRole('button', { name: 'Reject' }));
+    const answer = await asking;
+    expect(answer.error).toContain('User rejected the request in SignLens');
+    expect(answer.code).toBe(4001);
+    expect(await handed(dapp)).toEqual([]);
+
+    await popup.reload();
+    const row = popup.locator('#history li').first();
+    await expect(row.locator('.verdict')).toHaveText('warning');
+    await expect(row.locator('.where')).toContainText('eth_signTypedData_v4');
+});
+
+test('a transaction is shown as not explained and is not passed on unless the user insists', async ({ configure, context, dapp }) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const transaction = { from: ACCOUNT, to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data: '0x095ea7b3' };
+    const { asking, gate } = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(gate.locator('#title')).toHaveText('Sign a transaction');
+    await expect(gate.locator('#band-verdict')).toHaveText(/blocked/i);
+    await expect(gate.locator('.findings li').first()).toContainText('Transactions are not explained here yet');
+    await clickToClose(gate.getByRole('button', { name: 'Reject' }));
+    expect((await asking).error).toContain('User rejected the request in SignLens');
+    expect(await handed(dapp)).toEqual([]);
+});

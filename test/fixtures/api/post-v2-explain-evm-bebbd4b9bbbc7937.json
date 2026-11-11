@@ -1,0 +1,104 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "personal_sign",
+      "params": [
+        "I agree to the terms.",
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [
+        {
+          "code": "TEXT_SIGNATURE",
+          "instruction": null,
+          "message": {
+            "id": "evm-personal-text-note",
+            "parts": [
+              {
+                "text": "Signing a text moves nothing by itself, but whoever asks for it can hold you to what the text says"
+              }
+            ],
+            "text": "Signing a text moves nothing by itself, but whoever asks for it can hold you to what the text says"
+          },
+          "severity": "info"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": {
+        "digest": "db912c47f8e0769bba48e3d30a96fa053a4e67007223558d0912ac078c8625f1",
+        "format": "eip-191"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-message",
+                "parts": [
+                  {
+                    "text": "Message"
+                  }
+                ],
+                "text": "Message"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "I agree to the terms."
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-personal-text-title",
+            "parts": [
+              {
+                "text": "Text to sign"
+              }
+            ],
+            "text": "Text to sign"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-personal-text-summary",
+        "parts": [
+          {
+            "text": "Sign a text message"
+          }
+        ],
+        "text": "Sign a text message"
+      },
+      "text": "Sign a text message\nOK\n\nFindings:\n  [INFO] Signing a text moves nothing by itself, but whoever asks for it can hold you to what the text says\n\n== Text to sign\n  Message: I agree to the terms.\n\nRaw: eip-191 (49 bytes)\n  digest: db912c47f8e0769bba48e3d30a96fa053a4e67007223558d0912ac078c8625f1\n",
+      "verdict": "ok"
+    }
+  }
+}

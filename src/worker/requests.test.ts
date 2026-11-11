@@ -473,3 +473,44 @@ test(
         assert.deepEqual(row, { kind: 'failed', scope: 'request', error: failed.error, said: { id: 'worker-failed-not-list' } });
     },
 );
+
+/** Asks to sign a text with an Ethereum wallet from the tab. */
+function signEthereum(payload: Record<string, unknown> = {}) {
+    const params = JSON.stringify(['I agree to the terms.', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
+    return answerRequest(
+        { type: 'evm', payload: { origin: 'https://app.example.org', method: 'personal_sign', params, chainId: '0x1', ...payload } },
+        tab,
+    );
+}
+
+test('an Ethereum request is refused while explaining them is off, and nothing is asked of anyone', BOUNDED, async () => {
+    await configure({});
+    assert.deepEqual(await signEthereum(), {
+        decision: 'reject',
+        refused: "explaining Ethereum requests is off in SignLens's settings",
+    });
+    assert.deepEqual(server.apiCalls, []);
+    assert.equal(fake.opened, 0);
+});
+
+test('an Ethereum request is explained, decided on and kept as any other', BOUNDED, async () => {
+    await configure({ evm: true, askFirst: false, language: 'en', upstream: 'Backpack', evmUpstream: 'MetaMask' });
+    // A text SignLens would not refuse goes on at once with the window off.
+    assert.deepEqual(await signEthereum({ wallet: 'MetaMask' }), { decision: 'continue' });
+    assert.equal(server.apiCalls[0]?.path, '/v2/explain/evm');
+    const [kept] = history();
+    assert.equal(kept?.method, 'personal_sign');
+    assert.equal(kept?.wallet, 'MetaMask');
+    // The wallet the window names is the Ethereum one of the settings, not the Solana one.
+    assert.equal(kept?.upstream, 'MetaMask');
+    assert.equal(kept?.rows[0]?.kind, 'explained');
+    assert.equal(kept?.unasked, true);
+
+    // A transaction, which is not explained yet, waits for the user even so, and their no is theirs.
+    const params = JSON.stringify([{ to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data: '0x095ea7b3' }]);
+    const pending = signEthereum({ method: 'eth_sendTransaction', params });
+    const id = await windowId();
+    gate.decide(id, 'reject');
+    assert.deepEqual(await pending, { decision: 'reject' });
+    assert.equal(history()[0]?.rows[0]?.kind, 'explained');
+});
