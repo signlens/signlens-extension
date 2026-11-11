@@ -51,7 +51,9 @@ async function ask(context: BrowserContext, dapp: Page, method: string, params: 
 
 /** What the wallet behind was asked to sign or send: its calls, less the ones that only read. */
 function handed(dapp: Page) {
-    return dapp.evaluate(() => window.ethereumCalls.filter((call) => call.method !== 'eth_chainId' && call.method !== 'eth_accounts'));
+    return dapp.evaluate(() =>
+        window.ethereumCalls.filter((call) => !['eth_chainId', 'eth_accounts', 'eth_getStorageAt'].includes(call.method)),
+    );
 }
 
 test('SignLens is an Ethereum wallet only once the settings turn it on', async ({ configure, dapp }) => {
@@ -164,6 +166,46 @@ test('an Ethereum address that is not yours yet is asked about first; a yes keep
     await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
     expect((await asking).ok).toBe('signed eth_sendTransaction');
     expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+});
+
+test('a contract behind a proxy is explained for the code SignLens reviewed, and blocked once it points elsewhere', async ({
+    configure,
+    context,
+    dapp,
+}) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    // Aave v3's pool, a proxy; supply(USDT, 1 USDT, the account, no referral code).
+    const pool = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
+    const word = (hex: string) => hex.replace('0x', '').toLowerCase().padStart(64, '0');
+    const data = `0x617ba037${word('0xdAC17F958D2ee523a2206206994597C13D831ec7')}${word('f4240')}${word(ACCOUNT)}${word('0')}`;
+    const transaction = { from: ACCOUNT, to: pool, data };
+    const pointsTo = (implementation: string) =>
+        dapp.evaluate(
+            ({ pool, implementation }: { pool: string; implementation: string }) => {
+                window.ethereumImplementations[pool] = implementation;
+            },
+            { pool, implementation },
+        );
+
+    // Pointing to the implementation the description was reviewed for: explained, and handed on.
+    await pointsTo('0x728a138a4823392c2efa55e028d434f526fe03cf');
+    const first = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(first.gate.locator('#band-summary')).toHaveText('Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
+    await expect(first.gate.locator('#band-verdict')).toHaveText(/ok/i);
+    await expect(first.gate.locator('.section-title').first()).toHaveText('Supply');
+    await expect(first.gate.locator('.effects li')).toHaveCount(2);
+    await clickToClose(first.gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await first.asking).ok).toBe('signed eth_sendTransaction');
+    expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+
+    // Upgraded since: the same call is blocked, and says why.
+    await pointsTo('0x1111111111111111111111111111111111111111');
+    const second = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(second.gate.locator('#band-verdict')).toHaveText(/blocked/i);
+    await expect(second.gate.locator('.findings li').first()).toContainText('The code of Aave v3 Pool was replaced');
+    await clickToClose(second.gate.getByRole('button', { name: 'Reject' }));
+    expect((await second.asking).error).toContain('User rejected the request in SignLens');
 });
 
 test('a transaction that is not explained is shown so and is not passed on unless the user insists', async ({

@@ -14,6 +14,13 @@
         "source": "packs/descriptors"
       },
       "engine": "0.3.0",
+      "evm_descriptor_pack": {
+        "contracts": 1,
+        "created_at": 1794355200,
+        "explained": 3,
+        "functions": 12,
+        "source": "packs/evm"
+      },
       "locales": [
         {
           "direction": "ltr",

@@ -28,6 +28,8 @@ interface Window {
     ethereumRequest(wallet: string, method: string, params?: unknown[]): Promise<{ ok?: unknown; error?: string; code?: number }>;
     /** What the fake Ethereum wallet was asked, and the ones `addEthereumWallet` announced, each under its name. */
     ethereumCalls: { wallet?: string; method: string; params?: unknown }[];
+    /** For a contract a test makes a proxy, the implementation the fake Ethereum wallet says it points to. */
+    ethereumImplementations: Record<string, string>;
     /** Announces another Ethereum wallet under `name`, as a second extension would. */
     addEthereumWallet(name: string): void;
     /** Where the page's code ran on an answer from SignLens, and what `window.event` was there. */

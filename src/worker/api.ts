@@ -113,6 +113,8 @@ export interface EvmRequest {
     account?: string;
     /** Your other Ethereum addresses. */
     own_accounts?: string[];
+    /** For each proxy the request calls, the implementation it points to now. */
+    implementations?: Record<string, string>;
     render?: boolean;
     locale?: string[];
 }

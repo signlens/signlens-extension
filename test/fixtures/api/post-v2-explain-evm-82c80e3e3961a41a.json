@@ -1,0 +1,666 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x617ba037000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec700000000000000000000000000000000000000000000000000000000000f4240000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa960450000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "implementations": {
+        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x728a138a4823392c2efa55e028d434f526fe03cf"
+      },
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "1 USDT",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                      "symbol": "USDT",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1 "
+                        },
+                        {
+                          "text": "USDT",
+                          "value": {
+                            "type": "text",
+                            "value": "USDT"
+                          }
+                        }
+                      ],
+                      "text": "1 USDT"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Aave",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-0-to",
+                      "parts": [
+                        {
+                          "text": "Aave"
+                        }
+                      ],
+                      "text": "Aave"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send 1 USDT from Your account (0xd8dA…6045) to Aave"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "symbol": "USDT",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "1000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "1 "
+                  },
+                  {
+                    "text": "USDT",
+                    "value": {
+                      "type": "text",
+                      "value": "USDT"
+                    }
+                  }
+                ],
+                "text": "1 USDT"
+              }
+            },
+            "from": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            },
+            "to": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-0-to",
+                "parts": [
+                  {
+                    "text": "Aave"
+                  }
+                ],
+                "text": "Aave"
+              },
+              "words": null
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-1",
+            "parts": [
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " is credited with the deposit, and alone can withdraw it"
+              }
+            ],
+            "text": "Your account (0xd8dA…6045) is credited with the deposit, and alone can withdraw it"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-effect-1",
+              "parts": [
+                {
+                  "text": "Your account (0xd8dA…6045)",
+                  "value": {
+                    "type": "address",
+                    "value": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      },
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": {
+                        "id": "address-labelled",
+                        "parts": [
+                          {
+                            "text": "Your account",
+                            "value": {
+                              "type": "words",
+                              "value": {
+                                "id": "evm-your-account",
+                                "parts": [
+                                  {
+                                    "text": "Your account"
+                                  }
+                                ],
+                                "text": "Your account"
+                              }
+                            }
+                          },
+                          {
+                            "text": " ("
+                          },
+                          {
+                            "short": {
+                              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                              "is_self": true,
+                              "label": null,
+                              "label_trust": "verified",
+                              "stand_in": null,
+                              "words": null
+                            },
+                            "text": "0xd8dA…6045"
+                          },
+                          {
+                            "text": ")"
+                          }
+                        ],
+                        "text": "Your account (0xd8dA…6045)"
+                      }
+                    }
+                  }
+                },
+                {
+                  "text": " is credited with the deposit, and alone can withdraw it"
+                }
+              ],
+              "text": "Your account (0xd8dA…6045) is credited with the deposit, and alone can withdraw it"
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount to supply"
+                  }
+                ],
+                "text": "Amount to supply"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "1 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "Collateral recipient"
+                  }
+                ],
+                "text": "Collateral recipient"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xd8dA…6045)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-title",
+            "parts": [
+              {
+                "text": "Supply"
+              }
+            ],
+            "text": "Supply"
+          }
+        }
+      ],
+      "summary": {
+        "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-summary",
+        "parts": [
+          {
+            "text": "Supply "
+          },
+          {
+            "text": "1 USDT",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1 "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "1 USDT"
+                }
+              }
+            }
+          },
+          {
+            "text": " to Aave for "
+          },
+          {
+            "text": "Your account (0xd8dA…6045)",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                "is_self": true,
+                "label": {
+                  "id": "evm-your-account",
+                  "parts": [
+                    {
+                      "text": "Your account"
+                    }
+                  ],
+                  "text": "Your account"
+                },
+                "label_trust": "verified",
+                "stand_in": null,
+                "words": {
+                  "id": "address-labelled",
+                  "parts": [
+                    {
+                      "text": "Your account",
+                      "value": {
+                        "type": "words",
+                        "value": {
+                          "id": "evm-your-account",
+                          "parts": [
+                            {
+                              "text": "Your account"
+                            }
+                          ],
+                          "text": "Your account"
+                        }
+                      }
+                    },
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "short": {
+                        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                        "is_self": true,
+                        "label": null,
+                        "label_trust": "verified",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0xd8dA…6045"
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Your account (0xd8dA…6045)"
+                }
+              }
+            }
+          }
+        ],
+        "text": "Supply 1 USDT to Aave for Your account (0xd8dA…6045)"
+      },
+      "text": "Supply 1 USDT to Aave for Your account (0xd8dA…6045)\nOK\n\n== Supply\n  Amount to supply: 1 USDT\n  Collateral recipient: Your account (0xd8dA…6045)\n\nEffects:\n  - You send 1 USDT from Your account (0xd8dA…6045) to Aave\n  - Your account (0xd8dA…6045) is credited with the deposit, and alone can withdraw it\n",
+      "verdict": "ok"
+    }
+  }
+}

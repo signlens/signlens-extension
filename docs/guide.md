@@ -71,10 +71,13 @@ is explained before it reaches your wallet, as on Solana:
   allowance or transfer, a UniswapX order, a Safe transaction or a Seaport
   order; and some transactions: a send of ETH, a token's or an NFT's
   transfer or approval ("Let 0x38B0…e6AD spend UNLIMITED USDT from your
-  account", with a warning that it has no limit), and a swap through
+  account", with a warning that it has no limit), a swap through
   Uniswap's own router on Ethereum and Base ("Swap 48.494261 USDT for
   ≥ 4,560,778 … through Uniswap"), with a warning when the swap sets no
-  least amount to receive or pays what comes out to another address.
+  least amount to receive or pays what comes out to another address, and
+  the calls of the contracts SignLens has a reviewed description of: so
+  far Aave v3's pool on Ethereum ("Supply 1 USDT to Aave for Your
+  account").
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
   **every other transaction** (a swap anywhere else, a deposit, any call to
   an app's own contract): the window says the call is not explained, and passes it on
@@ -110,6 +113,15 @@ explanation says "Your account", a payment to another of your addresses
 reads as yours, and a swap or a permit that pays or names someone else
 says so plainly. In watch-only mode nothing is asked, since nothing is
 signed: an address that is not in your list is simply not called yours.
+
+**Contracts that can be upgraded.** Many apps' contracts are proxies: the
+address stays, and the code behind it can be replaced. SignLens's
+description of such a contract is for the code that was reviewed, so
+before it explains a call to one it reads from the chain, through your
+wallet, which code the contract points to now. Your wallet asks you
+nothing for that. If the code is not the one reviewed, the call is
+blocked and says the contract was upgraded since; if your wallet would not
+answer, it is blocked as not looked up.
 
 What it does not do yet: a token is named only when it is one of the few dozen on SignLens's list
 for Ethereum and Base, and any other is shown by its contract, its amounts
@@ -285,8 +297,10 @@ message, which is checked against it. Your Ethereum addresses from "Your
 addresses" go with it, at most eight, so that the explanation can say "you";
 the one that signs is in the request already, as the dapp wrote it. Your
 Solana addresses do not go with an Ethereum request, nor your contacts.
-SignLens also reads your wallet's chain and its account from the wallet
-itself, which asks you nothing. Nothing is read from an RPC for it.
+SignLens also reads from the wallet itself, which asks you nothing: its
+chain, its account, and for each contract a transaction calls, the one
+storage slot that says which code a proxy points to; that address goes
+with the request. Nothing is read from an RPC for it.
 
 ### IP addresses and Cloudflare
 

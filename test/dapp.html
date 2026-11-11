@@ -248,12 +248,19 @@
             });
             /** What the fake Ethereum wallet was asked, method and parameters. */
             window.ethereumCalls = [];
+            /** For a contract a test makes a proxy, the implementation the fake wallet's node says it points to. */
+            window.ethereumImplementations = {};
             const fakeEthereum = {
                 async request({ method, params }) {
                     window.ethereumCalls.push({ method, params });
                     if (method === 'eth_chainId') return '0x1';
                     if (method === 'eth_accounts' || method === 'eth_requestAccounts') {
                         return ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'];
+                    }
+                    // What a proxy points to: a test says for which contract, else nothing is one.
+                    if (method === 'eth_getStorageAt') {
+                        const implementation = window.ethereumImplementations[params[0]];
+                        return `0x${(implementation ?? '').replace('0x', '').padStart(64, '0')}`;
                     }
                     return `signed ${method}`;
                 },

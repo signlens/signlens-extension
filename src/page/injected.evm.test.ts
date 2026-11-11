@@ -11,7 +11,15 @@ import { until } from '../../test/chrome.fake.ts';
 
 interface Asked {
     type: string;
-    payload: { method?: string; params?: string; chainId?: string | null; wallet?: string; wallets?: unknown; ethereum?: unknown };
+    payload: {
+        method?: string;
+        params?: string;
+        chainId?: string | null;
+        wallet?: string;
+        wallets?: unknown;
+        ethereum?: unknown;
+        implementations?: unknown;
+    };
     reply(result: unknown): void;
     fail(error: string): void;
 }
@@ -53,12 +61,17 @@ function realWallet(name: string, chain: string) {
     const calls: { method: string; params?: unknown; self: unknown }[] = [];
     const listeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
     /** What the wallet says of its accounts: a test may change it, or make it a refusal. */
-    const says: { accounts: () => unknown } = { accounts: () => ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'] };
+    const says: { accounts: () => unknown; slot: (contract: unknown) => unknown } = {
+        accounts: () => ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'],
+        // No contract is a proxy unless a test says so: an empty slot.
+        slot: () => `0x${'0'.repeat(64)}`,
+    };
     const provider = {
         async request(this: unknown, args: { method: string; params?: unknown }) {
             calls.push({ ...args, self: this });
             if (args.method === 'eth_chainId') return chain;
             if (args.method === 'eth_accounts') return says.accounts();
+            if (args.method === 'eth_getStorageAt') return says.slot((args.params as unknown[])[0]);
             return `${name} signed ${args.method}`;
         },
         on(event: string, listener: (...args: unknown[]) => void) {
@@ -240,6 +253,7 @@ test('a request that signs is explained first, with the chain and the account th
         params: '["0x68656c6c6f","0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]',
         chainId: '0x1',
         account: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
+        implementations: {},
         wallet: 'MetaMask',
     });
     // Nothing but its chain and its account was asked of the wallet while the window is open: both are read, neither prompts.
@@ -403,6 +417,59 @@ test('a wallet that names no account, or will not say, leaves the request with n
         }
     } finally {
         metamask.says.accounts = connected;
+    }
+});
+
+test('for each contract a request calls, the implementation a proxy points to is read from the wallet and told', async () => {
+    const POOL = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
+    const PLAIN = '0x1111111111111111111111111111111111111111';
+    const implementation = '728a138a4823392c2efa55e028d434f526fe03cf';
+    const empty = `0x${'0'.repeat(64)}`;
+    const told = async (request: unknown) => {
+        metamask.calls.length = 0;
+        const pending = ask(request);
+        const asked = await nextAsked();
+        asked.reply({ decision: 'reject' });
+        await pending;
+        return asked.payload.implementations;
+    };
+    const kept = metamask.says.slot;
+    try {
+        // A proxy answers with an address in its slot; a contract that is none, with nothing.
+        metamask.says.slot = (contract) => (contract === POOL ? `0x${'0'.repeat(24)}${implementation}` : empty);
+        const send = { method: 'eth_sendTransaction', params: [{ to: POOL, data: '0x617ba037' }] };
+        assert.deepEqual(await told(send), { [POOL]: `0x${implementation}` });
+        // The slot is the standard one, read at the latest block, and nothing else was asked of the wallet.
+        assert.deepEqual(
+            metamask.calls.map((c) => [c.method, c.params]),
+            [
+                ['eth_chainId', undefined],
+                ['eth_accounts', undefined],
+                ['eth_getStorageAt', [POOL, '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc', 'latest']],
+            ],
+        );
+        assert.deepEqual(await told({ method: 'eth_sendTransaction', params: [{ to: PLAIN, data: '0x' }] }), {});
+        // Every contract of a batch, once each.
+        const batch = { method: 'wallet_sendCalls', params: [{ calls: [{ to: PLAIN }, { to: POOL }, { to: POOL }, { data: '0x00' }] }] };
+        assert.deepEqual(await told(batch), { [POOL]: `0x${implementation}` });
+        assert.equal(metamask.calls.filter((c) => c.method === 'eth_getStorageAt').length, 2);
+        // A message calls no contract: nothing is read.
+        assert.deepEqual(await told({ method: 'personal_sign', params: ['0x68656c6c6f', POOL] }), {});
+        assert.equal(metamask.calls.filter((c) => c.method === 'eth_getStorageAt').length, 0);
+        // A slot that holds more than an address, an answer that is no slot, and a wallet that will not read: told nothing.
+        for (const slot of [
+            () => `0x01${'0'.repeat(22)}${implementation}`,
+            () => `0x${implementation}`,
+            () => 7,
+            () => {
+                throw new Error('method not supported');
+            },
+        ]) {
+            metamask.says.slot = slot;
+            assert.deepEqual(await told(send), {});
+        }
+    } finally {
+        metamask.says.slot = kept;
     }
 });
 

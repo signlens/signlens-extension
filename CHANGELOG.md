@@ -21,8 +21,13 @@ uses [Semantic Versioning](https://semver.org/).
   so are token permits, Permit2 allowances and transfers, UniswapX
   orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend
   UNLIMITED USDC from your account"), and some transactions: a send of
-  ETH, a token's or an NFT's transfer or approval, and a swap through
-  Uniswap's own router on Ethereum and Base. Other typed data, a
+  ETH, a token's or an NFT's transfer or approval, a swap through
+  Uniswap's own router on Ethereum and Base, and the calls of contracts
+  the engine has a reviewed description of (Aave v3's pool on Ethereum
+  first). For a contract a transaction calls, SignLens reads through the
+  wallet which code a proxy points to (the EIP-1967 slot) and sends it
+  with the request: a described contract is explained only for the code
+  reviewed, and blocked as upgraded, or as not looked up, otherwise. Other typed data, a
   bare hash and every other transaction are shown and blocked, with
   "Continue anyway" for whoever insists. What does not
   sign goes straight to the wallet. "Your addresses" takes Ethereum

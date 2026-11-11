@@ -10,7 +10,7 @@ import { startTestServer, type TestServer } from '../../test/server.ts';
 import { MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, type Row, requestError } from '../shared/model.ts';
 import { DEFAULTS, type Settings } from '../shared/settings.ts';
-import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, namedAccount } from './evm.ts';
+import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, implementationsOf, namedAccount } from './evm.ts';
 
 const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
 const PAGE = { origin: 'https://app.example.org' };
@@ -281,4 +281,63 @@ test('the account a request names is read from where each method has it, in lowe
     // A method that does not sign names no one, and text that is not JSON is read as nothing.
     assert.equal(named('eth_call', [{ from: ACCOUNT }]), null);
     assert.equal(namedAccount({ ...PAGE, method: 'eth_sendTransaction', params: '[{' }), null);
+});
+
+// Aave v3's pool, a proxy, and the implementation SignLens's description of it was reviewed for.
+const POOL = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
+const REVIEWED = '0x728a138a4823392c2efa55e028d434f526fe03cf';
+// supply(USDT, 1 USDT, the account, no referral code).
+const SUPPLY = `0x617ba037${'dac17f958d2ee523a2206206994597c13d831ec7'.padStart(64, '0')}${'f4240'.padStart(64, '0')}${ACCOUNT.slice(2).toLowerCase().padStart(64, '0')}${'0'.repeat(64)}`;
+
+test('what a proxy points to is told only for the contracts a request calls, and only as addresses', () => {
+    const of = (method: string, params: unknown, implementations: unknown) =>
+        implementationsOf({ ...PAGE, method, params: JSON.stringify(params), implementations });
+    const pool = POOL.toLowerCase();
+    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL, data: SUPPLY }], { [POOL]: REVIEWED }), { [pool]: REVIEWED });
+    // Written in another case than the request writes it: the same contract.
+    assert.deepEqual(of('eth_sendTransaction', [{ to: pool }], { [POOL.toUpperCase().replace('0X', '0x')]: REVIEWED }), {
+        [pool]: REVIEWED,
+    });
+    // A contract the request does not call, an implementation that is no address, and what is no object.
+    const other = '0x1111111111111111111111111111111111111111';
+    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], { [other]: REVIEWED }), {});
+    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], { [POOL]: 'the reviewed one' }), {});
+    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], [POOL, REVIEWED]), {});
+    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], undefined), {});
+    // Each contract of a batch; a message calls none.
+    assert.deepEqual(of('wallet_sendCalls', [{ calls: [{ to: other }, { to: POOL }] }], { [POOL]: REVIEWED, [other]: REVIEWED }), {
+        [other]: REVIEWED,
+        [pool]: REVIEWED,
+    });
+    assert.deepEqual(of('personal_sign', ['hi', POOL], { [POOL]: REVIEWED }), {});
+});
+
+test('a contract behind a proxy is explained for the code reviewed, and refused for any other or for none told', async () => {
+    const mine = ACCOUNT.toLowerCase();
+    const supply = (implementations: unknown) =>
+        explainEvm(
+            {
+                ...PAGE,
+                method: 'eth_sendTransaction',
+                params: JSON.stringify([{ from: ACCOUNT, to: POOL, data: SUPPLY }]),
+                chainId: '0x1',
+                implementations,
+            },
+            config(),
+            { account: mine, others: [] },
+            undefined,
+            ['en'],
+        );
+    const explained = rowOf(await supply({ [POOL]: REVIEWED }), 'explained');
+    assert.deepEqual(sent(0).implementations, { [POOL.toLowerCase()]: REVIEWED });
+    assert.equal(explained.verdict, 'ok');
+    assert.equal(explained.summary.text, 'Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
+    assert.equal(explained.effects[0]?.type, 'transfer');
+    // Upgraded since the review.
+    const upgraded = rowOf(await supply({ [POOL]: '0x1111111111111111111111111111111111111111' }), 'explained');
+    assert.deepEqual([upgraded.verdict, upgraded.findings[0]?.code], ['blocked', 'CONTRACT_UPGRADED_SINCE_REVIEW']);
+    // Not told: the member is not sent, and the engine refuses.
+    const untold = rowOf(await supply({}), 'explained');
+    assert.equal('implementations' in sent(2), false);
+    assert.deepEqual([untold.verdict, untold.findings[0]?.code], ['blocked', 'CONTRACT_CODE_NOT_KNOWN']);
 });

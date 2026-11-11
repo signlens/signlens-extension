@@ -983,6 +983,84 @@
         return picked;
     }
 
+    /** Where a proxy keeps the address of its implementation (EIP-1967): the Keccak-256 of "eip1967.proxy.implementation", less one. */
+    const IMPLEMENTATION_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+    /** The most contracts of one request whose implementation is read. */
+    const MAX_CALLEES = 8;
+
+    /** `value` if it has the length of an address written in hexadecimal, else nothing: the worker reads it strictly. */
+    function addressLike(value: unknown): string | undefined {
+        return typeof value === 'string' && value.length === 42 ? value : undefined;
+    }
+
+    /** The contracts a request to send calls, as its one writing names them: a transaction's `to`, or each call's of a batch; a few at most. */
+    function evmCallees(method: string, text: string): string[] {
+        const callees: string[] = [];
+        const note = (call: unknown) => {
+            const to = addressLike(own(call, 'to'));
+            if (to === undefined || callees.length >= MAX_CALLEES) return;
+            for (let i = 0; i < callees.length; i += 1) if (callees[i] === to) return;
+            append(callees, to);
+        };
+        let params: unknown;
+        try {
+            params = fromJson(text);
+        } catch {
+            return callees;
+        }
+        const first = own(params, '0');
+        if (method === 'eth_sendTransaction' || method === 'eth_signTransaction') note(first);
+        if (method === 'wallet_sendCalls') {
+            const calls = own(first, 'calls');
+            const count = own(calls, 'length');
+            if (typeof count === 'number') for (let i = 0; i < count && i < 64; i += 1) note(own(calls, String(i)));
+        }
+        return callees;
+    }
+
+    /** The address a storage slot holds, when it holds one and nothing else: `0x`, twenty-four zeros, forty digits that are not all zero. */
+    function slotAddress(word: unknown): string | undefined {
+        if (typeof word !== 'string' || word.length !== 66 || word[0] !== '0' || word[1] !== 'x') return undefined;
+        let address = '0x';
+        let empty = true;
+        for (let i = 2; i < 66; i += 1) {
+            const digit = word[i] as string;
+            if (i < 26) {
+                if (digit !== '0') return undefined;
+            } else {
+                address += digit;
+                if (digit !== '0') empty = false;
+            }
+        }
+        return empty ? undefined : address;
+    }
+
+    /**
+     * For each contract `text` calls that is a proxy of the usual kind
+     * (EIP-1967), the implementation it points to now, as the wallet's node
+     * says. The extension explains a contract behind a proxy only for the
+     * code its description was reviewed against, so it needs to be told.
+     * A contract that is no such proxy has nothing in the slot, and is left
+     * out; so is one the wallet would not read.
+     */
+    async function evmImplementations(behind: EthereumWallet, method: string, text: string): Promise<Record<string, string>> {
+        const found: Record<string, string> = create(null) as Record<string, string>;
+        const callees = evmCallees(method, text);
+        for (let i = 0; i < callees.length; i += 1) {
+            const callee = callees[i] as string;
+            try {
+                const word = await apply(behind.provider.request, behind.provider, [
+                    { method: 'eth_getStorageAt', params: [callee, IMPLEMENTATION_SLOT, 'latest'] },
+                ]);
+                const implementation = slotAddress(word);
+                if (implementation !== undefined) put(found, callee, implementation);
+            } catch {
+                // Not read: the extension is told nothing of this contract, and refuses a description that depends on it.
+            }
+        }
+        return found;
+    }
+
     async function evmRequest(args: unknown): Promise<unknown> {
         const method = own(args, 'method');
         if (typeof method !== 'string') throw providerError(-32600, 'a request needs a method');
@@ -1034,10 +1112,13 @@
         } catch {
             // The explanation calls no address yours without one.
         }
+        // For each contract the request calls, the implementation it points to if it is a proxy: read from the chain through the wallet, which asks the user nothing.
+        const implementations = await evmImplementations(behind, method, text);
         const shown = await askExtension('evm', method, {
             params: text,
             chainId: typeof chainId === 'string' ? chainId : null,
             account: typeof account === 'string' ? account : null,
+            implementations,
             wallet: behind.name,
         });
         if (config.mode === 'watch') {
