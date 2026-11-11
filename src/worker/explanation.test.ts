@@ -267,10 +267,34 @@ test("a message's parts come through, words and the values or the short addresse
     // A descriptor's words are named by the program's address and the identifier of their place.
     const described = { ...sent, id: 'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/route_v2-fields-args_in_amount.help' };
     assert.deepEqual(parseExplanation(document({ summary: described })).summary, described);
+    // An Ethereum contract's, by its chain and its address in lowercase.
+    const contract = { ...sent, id: '1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-on_behalf_of' };
+    assert.deepEqual(parseExplanation(document({ summary: contract })).summary, contract);
     const cases: [unknown, string, RegExp][] = [
         [{ ...sent, id: 'Effect Send' }, 'explanation.summary.id', /not a message identifier/],
         [{ ...sent, id: 'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/Route' }, 'explanation.summary.id', /not a message identifier/],
         [{ ...sent, id: 'route/route_v2-intent' }, 'explanation.summary.id', /not a message identifier/],
+        // An address with capitals, no chain, a chain that is no number, and a place that starts with a digit.
+        [
+            { ...sent, id: '1:0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2/f617ba037-summary' },
+            'explanation.summary.id',
+            /not a message identifier/,
+        ],
+        [
+            { ...sent, id: '0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-summary' },
+            'explanation.summary.id',
+            /not a message identifier/,
+        ],
+        [
+            { ...sent, id: '01:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-summary' },
+            'explanation.summary.id',
+            /not a message identifier/,
+        ],
+        [
+            { ...sent, id: '1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/617ba037-summary' },
+            'explanation.summary.id',
+            /not a message identifier/,
+        ],
         [{ ...sent, parts: [{ text: 'x', value: { type: 'text', value: 'x' }, short: SELF }] }, 'explanation.summary.parts[0]', /both/],
         [{ ...sent, parts: [{ value: { type: 'text', value: 'x' } }] }, 'explanation.summary.parts[0].text', /not a string/],
         [{ id: null, text: 'x' }, 'explanation.summary.parts', /not a list/],

@@ -47,9 +47,11 @@ const MAX_DEPTH = 16;
 const MAX_PARTS = 200;
 /**
  * A message's identifier: the engine's, as its Fluent files name it (`effect-send`, `label-total.help`), or a
- * descriptor's, its program's address and the identifier of its place there (`JUP6…TaV4/route_v2-summary-absent`).
+ * descriptor's, its program's address and the identifier of its place there (`JUP6…TaV4/route_v2-summary-absent`),
+ * or for an Ethereum contract's its chain and address (`1:0x8787…a4e2/f617ba037-summary`).
  */
-const MESSAGE_ID = /^(?:[1-9A-HJ-NP-Za-km-z]{32,44}\/[a-z][a-z0-9_.-]*|[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)?)$/;
+const MESSAGE_ID =
+    /^(?:[1-9A-HJ-NP-Za-km-z]{32,44}\/[a-z][a-z0-9_.-]*|[1-9][0-9]{0,19}:0x[0-9a-f]{40}\/[a-z][a-z0-9_.-]*|[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)?)$/;
 /** The longest identifier: a program's address and the engine's longest identifier of a place, 160 bytes. */
 const MAX_ID = 205;
 /** How many items a list of findings, sections, fields or effects may hold. */
