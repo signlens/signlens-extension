@@ -8,8 +8,8 @@ import { clickToClose, expect, liveGate, test } from './support/extension.ts';
 const WALLET = 'SignLens';
 const BEHIND = 'Fake Ethereum Wallet';
 const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
-// The Solana wallet the settings name is nothing to the Ethereum one.
-const ON = { evm: true, mode: 'passthrough', upstream: 'Fake Wallet', evmUpstream: BEHIND } as const;
+// The Solana wallet the settings name is nothing to the Ethereum one. The fake wallet's account is one of yours.
+const ON = { evm: true, mode: 'passthrough', upstream: 'Fake Wallet', evmUpstream: BEHIND, myAddresses: ACCOUNT } as const;
 
 const PERMIT = {
     types: {
@@ -51,7 +51,7 @@ async function ask(context: BrowserContext, dapp: Page, method: string, params: 
 
 /** What the wallet behind was asked to sign or send: its calls, less the ones that only read. */
 function handed(dapp: Page) {
-    return dapp.evaluate(() => window.ethereumCalls.filter((call) => call.method !== 'eth_chainId'));
+    return dapp.evaluate(() => window.ethereumCalls.filter((call) => call.method !== 'eth_chainId' && call.method !== 'eth_accounts'));
 }
 
 test('SignLens is an Ethereum wallet only once the settings turn it on', async ({ configure, dapp }) => {
@@ -123,6 +123,43 @@ test('a token approval sent as a transaction is explained, and Continue hands it
     await expect(gate.locator('.severity').first()).toHaveText('High');
     await expect(gate.locator('.section-title').first()).toHaveText('Token approval');
     await expect(gate.locator('.effects li')).toHaveCount(1);
+    await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await asking).ok).toBe('signed eth_sendTransaction');
+    expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+});
+
+test('an Ethereum address that is not yours yet is asked about first; a yes keeps it, and the explanation says "you"', async ({
+    configure,
+    context,
+    dapp,
+    worker,
+    server,
+}) => {
+    const solana = '7s3sVUDhvCy63hrSduWXzgG7aBg2MsjXVaZNqQwqL7Qp';
+    await configure({ ...ON, myAddresses: solana });
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    // A send that names no sender: the account is the one the wallet says it has.
+    const transaction = { to: '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB', value: '0xde0b6b3a7640000' };
+    const asking = dapp.evaluate(
+        ({ wallet, params }: { wallet: string; params: unknown[] }) => window.ethereumRequest(wallet, 'eth_sendTransaction', params),
+        { wallet: WALLET, params: [transaction] },
+    );
+    const ask = await liveGate(context, 'address.html');
+    await expect(ask).toHaveTitle(/^Is this address yours\?/);
+    await expect(ask.locator('#claimed')).toHaveText(ACCOUNT);
+    // What a wallet shows of it is in bold: the four characters after 0x, and the last four.
+    await expect(ask.locator('#claimed b')).toHaveText(['0xd8dA', '6045']);
+    // Your Solana address is none of an Ethereum request's.
+    await expect(ask.locator('#mine-empty')).toBeVisible();
+    await expect(ask.getByRole('button', { name: 'Reject' })).toBeFocused();
+    expect(server.apiCalls).toEqual([]);
+    await clickToClose(ask.getByRole('button', { name: "It's mine, add it" }));
+    await expect
+        .poll(() => worker.evaluate(() => chrome.storage.local.get('myAddresses')))
+        .toEqual({ myAddresses: `${solana}\n${ACCOUNT}` });
+    const gate = await liveGate(context);
+    await expect(gate.locator('#band-summary')).toHaveText('Send 1 ETH to 0xbBbB…BBbB');
+    await expect(gate.locator('.effects li')).toContainText('You send 1 ETH from Your account (0xd8dA…6045)');
     await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
     expect((await asking).ok).toBe('signed eth_sendTransaction');
     expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);

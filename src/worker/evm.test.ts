@@ -10,7 +10,7 @@ import { startTestServer, type TestServer } from '../../test/server.ts';
 import { MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, type Row, requestError } from '../shared/model.ts';
 import { DEFAULTS, type Settings } from '../shared/settings.ts';
-import { asksToSignIn, EVM_SIGNING, explainEvm } from './evm.ts';
+import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, namedAccount } from './evm.ts';
 
 const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
 const PAGE = { origin: 'https://app.example.org' };
@@ -66,8 +66,8 @@ function sent(index: number): Record<string, unknown> {
 }
 
 /** Explains `method` with `params`, in English, as the page at PAGE asked it on mainnet. */
-function explain(method: string, params: unknown, page = PAGE): Promise<Entry> {
-    return explainEvm({ ...page, method, params: JSON.stringify(params), chainId: '0x1' }, config(), undefined, ['en']);
+function explain(method: string, params: unknown, page = PAGE, own: EvmOwn = { account: null, others: [] }): Promise<Entry> {
+    return explainEvm({ ...page, method, params: JSON.stringify(params), chainId: '0x1' }, config(), own, undefined, ['en']);
 }
 
 test('a request that is not a method that signs with a JSON list within bounds is refused before anyone is asked', async () => {
@@ -245,4 +245,39 @@ test('the methods SignLens stands before are the ones the engine answers', () =>
         'personal_sign',
         'wallet_sendCalls',
     ]);
+});
+
+test('your Ethereum addresses go with the request, and the explanation says "you" for them', async () => {
+    const other = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+    const send = [{ from: ACCOUNT, to: other, value: '0xde0b6b3a7640000' }];
+    const mine = rowOf(await explain('eth_sendTransaction', send, PAGE, { account: ACCOUNT, others: [other] }), 'explained');
+    assert.deepEqual([sent(0).account, sent(0).own_accounts], [ACCOUNT, [other]]);
+    assert.match(mine.text, /Transfer 1 ETH from Your account \(0xd8dA…6045\) to Your other account \(0xbBbB…BBbB\)/);
+    // With none of yours, neither member is sent, and no address is called yours.
+    const unknown = rowOf(await explain('eth_sendTransaction', send), 'explained');
+    assert.equal('account' in sent(1) || 'own_accounts' in sent(1), false);
+    assert.doesNotMatch(unknown.text, /Your (other )?account/);
+});
+
+test('the account a request names is read from where each method has it', () => {
+    const other = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+    const named = (method: string, params: unknown, account?: unknown) =>
+        namedAccount({ ...PAGE, method, params: JSON.stringify(params), ...(account === undefined ? {} : { account }) });
+    assert.equal(named('eth_sendTransaction', [{ from: ACCOUNT.toLowerCase(), to: other }]), ACCOUNT);
+    assert.equal(named('eth_signTransaction', [{ from: ACCOUNT }]), ACCOUNT);
+    assert.equal(named('wallet_sendCalls', [{ from: ACCOUNT, calls: [] }]), ACCOUNT);
+    assert.equal(named('personal_sign', ['0x68656c6c6f', ACCOUNT]), ACCOUNT);
+    assert.equal(named('personal_sign', [ACCOUNT, 'hello']), ACCOUNT);
+    // Two addresses: the first is the message, as the engine reads it.
+    assert.equal(named('personal_sign', [other, ACCOUNT]), ACCOUNT);
+    assert.equal(named('eth_signTypedData_v4', [ACCOUNT, '{}']), ACCOUNT);
+    assert.equal(named('eth_sign', [ACCOUNT, `0x${'ab'.repeat(32)}`]), ACCOUNT);
+    // None named, or one that is no address: the wallet's own word for its account, if it gave one.
+    assert.equal(named('eth_sendTransaction', [{ to: other }]), null);
+    assert.equal(named('eth_sendTransaction', [{ to: other }], ACCOUNT.toLowerCase()), ACCOUNT);
+    assert.equal(named('eth_sendTransaction', [{ from: '0x1234', to: other }], other), other);
+    assert.equal(named('eth_sendTransaction', ['not an object'], 7), null);
+    // A method that does not sign names no one, and text that is not JSON is read as nothing.
+    assert.equal(named('eth_call', [{ from: ACCOUNT }]), null);
+    assert.equal(namedAccount({ ...PAGE, method: 'eth_sendTransaction', params: '[{' }), null);
 });

@@ -35,9 +35,14 @@ test('a new install opens the setup page; an address added there is yours, so a 
     // Only an address gets in: what is not one stays in the field, said so.
     await add.fill('nope');
     await add.press('Enter');
-    await expect(status).toHaveText('Not a Solana address: nope.');
+    await expect(status).toHaveText('Not a Solana or an Ethereum address: nope.');
     await expect(add).toHaveAttribute('aria-invalid', 'true');
     await expect(add).toHaveValue('nope');
+    // An Ethereum address with a letter in the wrong case is a slip, and said to be one.
+    await add.fill('0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAeD');
+    await add.press('Enter');
+    await expect(status).toContainText('The capital letters of an Ethereum address are a checksum');
+    await expect(add).toHaveAttribute('aria-invalid', 'true');
     await expect(mine.getByRole('listitem')).toHaveCount(0);
 
     // Added by the button or by Enter, one row each, in full; several pasted at once are each added.

@@ -25,9 +25,15 @@ uses [Semantic Versioning](https://semver.org/).
   Uniswap's own router on Ethereum and Base. Other typed data, a
   bare hash and every other transaction are shown and blocked, with
   "Continue anyway" for whoever insists. What does not
-  sign goes straight to the wallet. The request is sent to the SignLens
-  API with the chain, the site only with a sign-in, and no address as
-  yours; an Ethereum request is never sent with a rating. Needs an API
+  sign goes straight to the wallet. "Your addresses" takes Ethereum
+  addresses beside Solana ones, kept with their checksum, and an
+  Ethereum request works as a Solana one does: an address it is to be
+  signed with that is not in your list is asked about first, in a window
+  of its own ("Is this address yours?"), and a yes adds it; with asking
+  first off the request is refused. The explanation then says "Your
+  account" and "Your other account". The request is sent to the SignLens
+  API with the chain and your Ethereum addresses, the site only with a
+  sign-in; an Ethereum request is never sent with a rating. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

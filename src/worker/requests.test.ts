@@ -474,9 +474,18 @@ test(
     },
 );
 
-/** Asks to sign a text with an Ethereum wallet from the tab. */
+const ETH_MINE = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+const ETH_OTHER = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+
+/** What the engine was told "you" are in an Ethereum request, on the first API call. */
+function ownAccounts(): { account?: unknown; own_accounts?: unknown } {
+    const { account, own_accounts } = (server.apiCalls[0]?.body ?? {}) as { account?: unknown; own_accounts?: unknown };
+    return { account, own_accounts };
+}
+
+/** Asks to sign a text with an Ethereum wallet from the tab, as the account ETH_MINE. */
 function signEthereum(payload: Record<string, unknown> = {}) {
-    const params = JSON.stringify(['I agree to the terms.', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
+    const params = JSON.stringify(['I agree to the terms.', ETH_MINE]);
     return answerRequest(
         { type: 'evm', payload: { origin: 'https://app.example.org', method: 'personal_sign', params, chainId: '0x1', ...payload } },
         tab,
@@ -494,7 +503,7 @@ test('an Ethereum request is refused while explaining them is off, and nothing i
 });
 
 test('an Ethereum request is explained, decided on and kept as any other', BOUNDED, async () => {
-    await configure({ evm: true, askFirst: false, language: 'en', upstream: 'Backpack', evmUpstream: 'MetaMask' });
+    await configure({ evm: true, askFirst: false, language: 'en', upstream: 'Backpack', evmUpstream: 'MetaMask', myAddresses: ETH_MINE });
     // A text SignLens would not refuse goes on at once with the window off.
     assert.deepEqual(await signEthereum({ wallet: 'MetaMask' }), { decision: 'continue' });
     assert.equal(server.apiCalls[0]?.path, '/v2/explain/evm');
@@ -528,3 +537,99 @@ test('which Ethereum wallet signs is kept apart from the Solana one, and answere
     assert.deepEqual(await choosing, { wallet: 'Rabby' });
     assert.deepEqual(await chrome.storage.local.get('upstream'), { upstream: 'Backpack' });
 });
+
+test('an Ethereum address your settings have is "you", beside your others of that chain, and nothing is asked', BOUNDED, async () => {
+    // Written in lowercase in the settings, as a wallet may copy it, and with a Solana address, which is none of an Ethereum request's.
+    await configure({ evm: true, askFirst: false, language: 'en', myAddresses: `${MINE}\n${ETH_OTHER.toLowerCase()}\n${ETH_MINE}` });
+    assert.deepEqual(await signEthereum(), { decision: 'continue' });
+    assert.equal(fake.opened, 0);
+    assert.deepEqual(ownAccounts(), { account: ETH_MINE, own_accounts: [ETH_OTHER] });
+});
+
+test(
+    "the account an Ethereum request is asked about is the one it names: a sender, a signer, or else the wallet's own",
+    BOUNDED,
+    async () => {
+        await configure({ evm: true, askFirst: true, myAddresses: ETH_MINE });
+        const asked = async (payload: Record<string, unknown>) => {
+            const asking = signEthereum(payload);
+            const id = await windowId('address.html');
+            const pending = fake.session[pendingKey('address.html', id)];
+            gate.decide(id, 'reject');
+            assert.deepEqual(await asking, { decision: 'reject' });
+            tab += 1;
+            return pending;
+        };
+        const about = { origin: 'https://app.example.org', address: ETH_OTHER, mine: [ETH_MINE] };
+        // A transaction's sender, in lowercase as dapps write it: shown with its checksum.
+        const transaction = JSON.stringify([{ from: ETH_OTHER.toLowerCase(), to: ETH_MINE, value: '0x1' }]);
+        assert.deepEqual(await asked({ method: 'eth_sendTransaction', params: transaction }), about);
+        // Typed data's signer, and a batch's sender.
+        assert.deepEqual(await asked({ method: 'eth_signTypedData_v4', params: JSON.stringify([ETH_OTHER, '{}']) }), about);
+        assert.deepEqual(await asked({ method: 'wallet_sendCalls', params: JSON.stringify([{ from: ETH_OTHER, calls: [] }]) }), about);
+        // A text whose account comes first, as some apps send it.
+        assert.deepEqual(await asked({ params: JSON.stringify([ETH_OTHER, 'I agree to the terms.']) }), about);
+        // A request that names none: the account the wallet said it has.
+        const unnamed = JSON.stringify([{ to: ETH_MINE, value: '0x1' }]);
+        assert.deepEqual(await asked({ method: 'eth_sendTransaction', params: unnamed, account: ETH_OTHER }), about);
+        // Nothing went anywhere, nothing was added, and the history says what was asked.
+        assert.equal(server.apiCalls.length, 0);
+        assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: ETH_MINE });
+        assert.deepEqual(history()[0]?.rows, [{ kind: 'address', claimed: [ETH_OTHER] }]);
+        assert.equal(history()[0]?.upstream, '');
+    },
+);
+
+test('a yes adds the Ethereum address to yours, and only then is the request explained, with it as "you"', BOUNDED, async () => {
+    await configure({ evm: true, askFirst: true, language: 'en', myAddresses: MINE });
+    const asking = signEthereum();
+    const id = await windowId('address.html');
+    // Your addresses shown beside it are those of its chain: none yet.
+    assert.deepEqual(fake.session[pendingKey('address.html', id)], { origin: 'https://app.example.org', address: ETH_MINE, mine: [] });
+    gate.decide(id, 'continue');
+    await until(() => fake.windows.size === 1 && [...fake.windows.values()].some((url) => url.includes('confirm.html')));
+    gate.decide(await windowId(), 'continue');
+    assert.deepEqual(await asking, { decision: 'continue' });
+    assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: `${MINE}\n${ETH_MINE}` });
+    assert.deepEqual(ownAccounts(), { account: ETH_MINE, own_accounts: undefined });
+});
+
+test('with asking first off, an Ethereum address not yours is refused, not asked about', BOUNDED, async () => {
+    await configure({ evm: true, askFirst: false, myAddresses: ETH_OTHER });
+    assert.deepEqual(await signEthereum(), {
+        decision: 'reject',
+        refused:
+            'the page named an address that is not yours in SignLens, and with “Show the explanation and ask first” off SignLens does not ask; add it in the settings if it is yours',
+    });
+    assert.equal(fake.opened, 0);
+    assert.equal(server.apiCalls.length, 0);
+    assert.deepEqual(history()[0]?.rows, [{ kind: 'address', claimed: [ETH_MINE] }]);
+});
+
+test(
+    'an Ethereum request that names no account, from a wallet that named none, is explained with no address called yours',
+    BOUNDED,
+    async () => {
+        await configure({ evm: true, askFirst: false, language: 'en', myAddresses: ETH_OTHER });
+        // A send to someone, with no `from`: nothing to ask about.
+        const params = JSON.stringify([{ to: '0x1111111111111111111111111111111111111111', value: '0xde0b6b3a7640000' }]);
+        assert.deepEqual(await signEthereum({ method: 'eth_sendTransaction', params }), { decision: 'continue' });
+        assert.equal(fake.opened, 0);
+        // Your addresses still go, so that a payment to one of them reads as yours.
+        assert.deepEqual(ownAccounts(), { account: undefined, own_accounts: [ETH_OTHER] });
+    },
+);
+
+test(
+    'in watch mode an Ethereum address not yours is not asked about, and not called yours: nothing is signed either way',
+    BOUNDED,
+    async () => {
+        await configure({ evm: true, mode: 'watch', askFirst: true, language: 'en', myAddresses: ETH_OTHER });
+        const asking = signEthereum();
+        // The one window is the explanation's.
+        gate.decide(await windowId(), 'reject');
+        assert.deepEqual(await asking, { decision: 'reject' });
+        assert.deepEqual(ownAccounts(), { account: undefined, own_accounts: [ETH_OTHER] });
+        assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: ETH_OTHER });
+    },
+);

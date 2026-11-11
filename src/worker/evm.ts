@@ -4,12 +4,15 @@
 // kept as a row for the window and the popup. Needs `fetch` and nothing of
 // the browser's, so it runs in Node under test as it does in the worker.
 //
-// What leaves the browser is the request itself and the chain. The page's
+// What leaves the browser is the request itself, the chain, and your
+// Ethereum addresses, so that the explanation can say "you". The page's
 // origin goes only with a sign-in message, whose whole point is the site
-// it names, which the engine checks against it. No address is sent as
-// "yours": the account a request names is the page's word (requests.ts
-// says why that matters), and SignLens holds no Ethereum address of yours.
+// it names, which the engine checks against it. An address is yours when
+// your settings have it, never because a request names it: that is the
+// page's word (requests.ts says why that matters).
 
+import { evmAddress } from '../shared/evm-address.ts';
+import { objectFields } from '../shared/json.ts';
 import { type EvmPayload, MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, failed } from '../shared/model.ts';
 import type { Settings } from '../shared/settings.ts';
@@ -59,8 +62,51 @@ export function asksToSignIn(method: string, params: readonly unknown[]): boolea
     return (text.split('\n', 1)[0] ?? '').endsWith(SIGN_IN);
 }
 
+/** The request's parameters as a list, or `null` when its text is not one within bounds. */
+function parameters(payload: EvmPayload): unknown[] | null {
+    if (typeof payload.params !== 'string' || payload.params.length > MAX_EVM_REQUEST) return null;
+    try {
+        const params: unknown = JSON.parse(payload.params);
+        return Array.isArray(params) ? params : null;
+    } catch {
+        return null;
+    }
+}
+
 /**
- * Explains an `evm` request through the API, as one row. Refused before
+ * The account an `evm` request names as the one that signs it, as EIP-55
+ * writes it, or `null` when it names none that is an address: a
+ * transaction's or a batch's `from`, the address a message or typed data
+ * is to be signed with (read as the engine reads a `personal_sign`: the
+ * address second, unless it is first and none is second). The wallet's own
+ * word for its account stands in for a request that names none. Either is
+ * the page's word.
+ */
+export function namedAccount(payload: EvmPayload): string | null {
+    const params = parameters(payload);
+    const { method } = payload;
+    let named: unknown;
+    if (params !== null && typeof method === 'string') {
+        const [first, second] = params;
+        if (method === 'eth_sendTransaction' || method === 'eth_signTransaction' || method === 'wallet_sendCalls') {
+            named = objectFields(first)?.from;
+        } else if (method === 'personal_sign') {
+            named = evmAddress(first) !== null && evmAddress(second) === null ? first : second;
+        } else if (EVM_SIGNING.includes(method)) {
+            named = first;
+        }
+    }
+    return evmAddress(named) ?? evmAddress(payload.account);
+}
+
+/** Who "you" are in an `evm` request: the address that signs, when it is yours, and your other Ethereum addresses. */
+export interface EvmOwn {
+    account: string | null;
+    others: readonly string[];
+}
+
+/**
+ * Explains an `evm` request through the API, as one row, for `own`. Refused before
  * anyone is asked when it is not a method that signs, or its parameters
  * are not a JSON list within bounds. Once `stop` aborts, the page went or
  * stopped waiting and nothing more is asked. The explanation is asked for
@@ -69,6 +115,7 @@ export function asksToSignIn(method: string, params: readonly unknown[]): boolea
 export async function explainEvm(
     payload: EvmPayload,
     config: Settings,
+    own: EvmOwn = { account: null, others: [] },
     stop?: AbortSignal,
     locale: string[] = readerLocales(),
 ): Promise<Entry> {
@@ -76,13 +123,8 @@ export async function explainEvm(
     if (typeof method !== 'string' || !EVM_SIGNING.includes(method)) return failed('worker-failed-evm-method');
     if (typeof payload.params !== 'string') return failed('worker-failed-evm-request');
     if (payload.params.length > MAX_EVM_REQUEST) return failed('worker-failed-evm-too-long', { max: String(MAX_EVM_REQUEST) });
-    let params: unknown;
-    try {
-        params = JSON.parse(payload.params);
-    } catch {
-        return failed('worker-failed-evm-request');
-    }
-    if (!Array.isArray(params)) return failed('worker-failed-evm-request');
+    const params = parameters(payload);
+    if (params === null) return failed('worker-failed-evm-request');
     const chain = typeof payload.chainId === 'string' && /^0x[0-9a-fA-F]{1,16}$/.test(payload.chainId) ? payload.chainId : null;
     const site = /^https?:\/\/[^/]+$/.test(payload.origin) ? payload.origin : null;
     const request: EvmRequest = {
@@ -90,6 +132,8 @@ export async function explainEvm(
         params,
         ...(chain ? { chain_id: chain } : {}),
         ...(site && asksToSignIn(method, params) ? { origin: site } : {}),
+        ...(own.account ? { account: own.account } : {}),
+        ...(own.others.length > 0 ? { own_accounts: [...own.others] } : {}),
         render: true,
         locale,
     };

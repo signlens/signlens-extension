@@ -11,6 +11,9 @@
         }
       ],
       "chain_id": "0x1",
+      "own_accounts": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+      ],
       "render": true,
       "locale": [
         "en-US"
@@ -31,10 +34,10 @@
             "id": "evm-transaction-not-explained",
             "parts": [
               {
-                "text": "Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them"
+                "text": "This call is not one that is explained here yet. What it does once the contract runs it is not known: it can move your tokens or approve someone to take them"
               }
             ],
-            "text": "Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them"
+            "text": "This call is not one that is explained here yet. What it does once the contract runs it is not known: it can move your tokens or approve someone to take them"
           },
           "severity": "critical"
         }
@@ -207,7 +210,7 @@
         ],
         "text": "Send a transaction to 0xA0b8…eB48"
       },
-      "text": "Send a transaction to 0xA0b8…eB48\nBLOCKED BY DEFAULT (1 critical finding)\n\nFindings:\n  [CRITICAL] Transactions are not explained here yet. What this one does once the contract runs it is not known: it can move your tokens or approve someone to take them (instruction 1)\n\n== Call to 0xA0b8…eB48\n  To: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Value sent: 0 ETH\n  Function selector: 0x095ea7b3\n  Data: 0x095ea7b3\n",
+      "text": "Send a transaction to 0xA0b8…eB48\nBLOCKED BY DEFAULT (1 critical finding)\n\nFindings:\n  [CRITICAL] This call is not one that is explained here yet. What it does once the contract runs it is not known: it can move your tokens or approve someone to take them (instruction 1)\n\n== Call to 0xA0b8…eB48\n  To: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Value sent: 0 ETH\n  Function selector: 0x095ea7b3\n  Data: 0x095ea7b3\n",
       "verdict": "block"
     }
   }

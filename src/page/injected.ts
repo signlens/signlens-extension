@@ -1026,9 +1026,18 @@
         } catch {
             // The explanation says what it can without the chain.
         }
+        // The account the wallet would sign with, for a request that names none: read, never asked for, so a wallet that is not connected says it has none.
+        let account: unknown = null;
+        try {
+            const accounts = await apply(behind.provider.request, behind.provider, [{ method: 'eth_accounts' }]);
+            if (Array.isArray(accounts) && accounts.length > 0) account = accounts[0];
+        } catch {
+            // The explanation calls no address yours without one.
+        }
         const shown = await askExtension('evm', method, {
             params: text,
             chainId: typeof chainId === 'string' ? chainId : null,
+            account: typeof account === 'string' ? account : null,
             wallet: behind.name,
         });
         if (config.mode === 'watch') {

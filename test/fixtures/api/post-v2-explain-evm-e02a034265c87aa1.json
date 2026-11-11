@@ -12,6 +12,7 @@
         }
       ],
       "chain_id": "0x1",
+      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
       "render": true,
       "locale": [
         "en-US"

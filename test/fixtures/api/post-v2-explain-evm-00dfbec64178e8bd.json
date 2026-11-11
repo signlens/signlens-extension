@@ -1,0 +1,340 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "to": "0x1111111111111111111111111111111111111111",
+          "value": "0xde0b6b3a7640000"
+        }
+      ],
+      "chain_id": "0x1",
+      "own_accounts": [
+        "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB"
+      ],
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "1 ETH",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 18,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "ETH",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1000000000000000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1 "
+                        },
+                        {
+                          "text": "ETH",
+                          "value": {
+                            "type": "text",
+                            "value": "ETH"
+                          }
+                        }
+                      ],
+                      "text": "1 ETH"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "the account that sends",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-sending-account",
+                      "parts": [
+                        {
+                          "text": "the account that sends"
+                        }
+                      ],
+                      "text": "the account that sends"
+                    },
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "0x1111111111111111111111111111111111111111",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x1111111111111111111111111111111111111111",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send 1 ETH from the account that sends to 0x1111111111111111111111111111111111111111"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "1000000000000000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "1 "
+                  },
+                  {
+                    "text": "ETH",
+                    "value": {
+                      "type": "text",
+                      "value": "ETH"
+                    }
+                  }
+                ],
+                "text": "1 ETH"
+              }
+            },
+            "from": {
+              "address": null,
+              "is_self": true,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-sending-account",
+                "parts": [
+                  {
+                    "text": "the account that sends"
+                  }
+                ],
+                "text": "the account that sends"
+              },
+              "words": null
+            },
+            "to": {
+              "address": "0x1111111111111111111111111111111111111111",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x1111111111111111111111111111111111111111",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1000000000000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "1 ETH"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-send-title",
+            "parts": [
+              {
+                "text": "Transfer"
+              }
+            ],
+            "text": "Transfer"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-send-summary",
+        "parts": [
+          {
+            "text": "Send "
+          },
+          {
+            "text": "1 ETH",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 18,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "ETH",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1000000000000000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1 "
+                    },
+                    {
+                      "text": "ETH",
+                      "value": {
+                        "type": "text",
+                        "value": "ETH"
+                      }
+                    }
+                  ],
+                  "text": "1 ETH"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
+          },
+          {
+            "short": {
+              "address": "0x1111111111111111111111111111111111111111",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0x1111…1111"
+          }
+        ],
+        "text": "Send 1 ETH to 0x1111…1111"
+      },
+      "text": "Send 1 ETH to 0x1111…1111\nOK\n\n== Transfer\n  To: 0x1111111111111111111111111111111111111111\n  Amount: 1 ETH\n\nEffects:\n  - You send 1 ETH from the account that sends to 0x1111111111111111111111111111111111111111\n",
+      "verdict": "ok"
+    }
+  }
+}

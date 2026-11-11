@@ -1,11 +1,11 @@
 // Your addresses, as the popup's settings and the setup page edit them: one
 // row each, in full, to hold against your wallet's, with Remove; and a
 // field that adds one, or several pasted at once, and takes nothing that
-// is not a Solana address. Kept in the settings as they change
+// is not a Solana or an Ethereum address. Kept in the settings as they change
 // (`myAddresses`, one per line, as the worker reads them), in turn with the
 // address window, which adds one too; a change made elsewhere shows at once.
 
-import { addAddresses, MAX_OWN_KEYS, parseAddresses, removeAddress, settings } from '../shared/settings.ts';
+import { addAddresses, MAX_OWN_KEYS, parseAddresses, removeAddress, settings, type YourAddresses } from '../shared/settings.ts';
 import { onChange } from '../shared/store.ts';
 import { describe, short } from '../shared/text.ts';
 import { t } from '../shared/words.ts';
@@ -57,8 +57,9 @@ export function yourAddresses(
     };
 
     let shown: string[] = [];
-    /** The rows for `addresses`, made anew only when they changed, so a focus in them stays. */
-    const show = (addresses: string[]) => {
+    /** The rows for the addresses of `yours`, made anew only when they changed, so a focus in them stays. */
+    const show = (yours: YourAddresses) => {
+        const { addresses } = yours;
         if (!list || addresses.join('\n') === shown.join('\n')) return;
         shown = addresses;
         rows.replaceChildren(
@@ -74,7 +75,9 @@ export function yourAddresses(
         );
         none.hidden = addresses.length > 0;
         rows.hidden = addresses.length === 0;
-        limit.textContent = addresses.length > MAX_OWN_KEYS ? t('yours-limit', { max: MAX_OWN_KEYS }) : '';
+        // A request carries the addresses of its own chain.
+        const over = yours.solana.length > MAX_OWN_KEYS || yours.ethereum.length > MAX_OWN_KEYS;
+        limit.textContent = over ? t('yours-limit', { max: MAX_OWN_KEYS }) : '';
     };
 
     /** Takes `address` out, and gives the focus to the row after it, or to the field. */
@@ -86,7 +89,7 @@ export function yourAddresses(
             say(t('yours-not-removed', { error: describe(error) }), true);
             return;
         }
-        show(parseAddresses((await settings()).myAddresses).addresses);
+        show(parseAddresses((await settings()).myAddresses));
         say(t('yours-removed', { address: short(address) }));
         (rows.querySelectorAll('button')[Math.min(at, shown.length - 1)] ?? input).focus();
     };
@@ -99,8 +102,10 @@ export function yourAddresses(
             input.focus();
             return;
         }
-        const { addresses, bad } = parseAddresses(words.join('\n'));
+        const { addresses, bad, mistyped } = parseAddresses(words.join('\n'));
         const notAddresses = bad.map((line) => words[line - 1] ?? '');
+        // An Ethereum address in mixed case that is not its checksum: said apart, as a slip of the hand is likelier than a word that is no address.
+        const slips = mistyped.map((line) => words[line - 1] ?? '');
         const before = parseAddresses((await settings()).myAddresses).addresses;
         const fresh = addresses.filter((address) => !before.includes(address));
         try {
@@ -111,10 +116,11 @@ export function yourAddresses(
         }
         input.value = notAddresses.join(' ');
         input.setAttribute('aria-invalid', String(notAddresses.length > 0));
-        if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
+        if (slips.length > 0 && slips.length === notAddresses.length) say(t('yours-mistyped', { words: listed(slips.map(quoted)) }), true);
+        else if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
         else if (fresh.length > 0) say(t('yours-added', { addresses: listed(fresh.map(short)) }));
         else say(t('yours-already'));
-        show(parseAddresses((await settings()).myAddresses).addresses);
+        show(parseAddresses((await settings()).myAddresses));
         input.focus();
         if (fresh.length > 0) onAdded?.(fresh);
     };
@@ -135,10 +141,10 @@ export function yourAddresses(
     input.setAttribute('aria-invalid', 'false');
 
     onChange('local', (changes) => {
-        if (changes.myAddresses !== undefined) show(parseAddresses(changes.myAddresses).addresses);
+        if (changes.myAddresses !== undefined) show(parseAddresses(changes.myAddresses));
     });
     void settings().then(({ myAddresses }) => {
-        show(parseAddresses(myAddresses).addresses);
+        show(parseAddresses(myAddresses));
         if (!list) none.hidden = true;
         // For the tests: the list holds what storage did.
         host.dataset.ready = 'true';

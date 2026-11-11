@@ -52,11 +52,13 @@ const heard = new Set<string>();
 function realWallet(name: string, chain: string) {
     const calls: { method: string; params?: unknown; self: unknown }[] = [];
     const listeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
+    /** What the wallet says of its accounts: a test may change it, or make it a refusal. */
+    const says: { accounts: () => unknown } = { accounts: () => ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'] };
     const provider = {
         async request(this: unknown, args: { method: string; params?: unknown }) {
             calls.push({ ...args, self: this });
             if (args.method === 'eth_chainId') return chain;
-            if (args.method === 'eth_accounts') return ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'];
+            if (args.method === 'eth_accounts') return says.accounts();
             return `${name} signed ${args.method}`;
         },
         on(event: string, listener: (...args: unknown[]) => void) {
@@ -77,7 +79,7 @@ function realWallet(name: string, chain: string) {
             }),
         );
     };
-    return { name, provider, calls, listeners, announce };
+    return { name, provider, calls, listeners, announce, says };
 }
 
 const metamask = realWallet('MetaMask', '0x1');
@@ -229,7 +231,7 @@ test('what does not sign goes straight to the wallet behind, as a method of it, 
     assert.equal('params' in (metamask.calls[0] ?? {}), false);
 });
 
-test('a request that signs is explained first, with the chain the wallet says, and passed on only on a decision to continue', async () => {
+test('a request that signs is explained first, with the chain and the account the wallet says, and passed on only on a decision to continue', async () => {
     const pending = ask({ method: 'personal_sign', params: ['0x68656c6c6f', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'] });
     const request = await nextAsked();
     assert.equal(request.type, 'evm');
@@ -237,16 +239,17 @@ test('a request that signs is explained first, with the chain the wallet says, a
         method: 'personal_sign',
         params: '["0x68656c6c6f","0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]',
         chainId: '0x1',
+        account: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
         wallet: 'MetaMask',
     });
-    // Nothing but the chain was asked of the wallet while the window is open.
+    // Nothing but its chain and its account was asked of the wallet while the window is open: both are read, neither prompts.
     assert.deepEqual(
         metamask.calls.map((c) => c.method),
-        ['eth_chainId'],
+        ['eth_chainId', 'eth_accounts'],
     );
     request.reply({ decision: 'continue' });
     assert.equal((await pending).ok, 'MetaMask signed personal_sign');
-    assert.deepEqual(metamask.calls[1]?.params, ['0x68656c6c6f', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
+    assert.deepEqual(metamask.calls[2]?.params, ['0x68656c6c6f', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045']);
 
     for (const [answer, said, code] of [
         [{ decision: 'reject' }, /User rejected the request in SignLens/, 4001],
@@ -261,7 +264,7 @@ test('a request that signs is explained first, with the chain the wallet says, a
         assert.equal(outcome.code, code);
         assert.deepEqual(
             metamask.calls.map((c) => c.method),
-            ['eth_chainId'],
+            ['eth_chainId', 'eth_accounts'],
         );
     }
     // An error in place of an answer is a refusal too.
@@ -380,6 +383,29 @@ test("with several wallets and none named, the one of the Solana wallet's name i
     assert.equal(metamask.calls.length, 0);
 });
 
+test('a wallet that names no account, or will not say, leaves the request with none: it is explained all the same', async () => {
+    const connected = metamask.says.accounts;
+    try {
+        for (const accounts of [
+            () => [],
+            () => [7, '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'],
+            () => 'not a list',
+            () => {
+                throw new Error('locked');
+            },
+        ]) {
+            metamask.says.accounts = accounts;
+            const pending = ask({ method: 'personal_sign', params: ['0x68656c6c6f', '0x00'] });
+            const request = await nextAsked();
+            assert.equal((request.payload as { account?: unknown }).account, null);
+            request.reply({ decision: 'reject' });
+            await pending;
+        }
+    } finally {
+        metamask.says.accounts = connected;
+    }
+});
+
 test('watching, a request is explained and never passed on', async () => {
     await settings({ mode: 'watch', upstream: '', evm: true, evmUpstream: 'MetaMask' });
     const pending = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
@@ -388,7 +414,7 @@ test('watching, a request is explained and never passed on', async () => {
     assert.match(outcome.error ?? '', /holds no keys: nothing was signed/);
     assert.deepEqual(
         metamask.calls.map((c) => c.method),
-        ['eth_chainId'],
+        ['eth_chainId', 'eth_accounts'],
     );
 });
 

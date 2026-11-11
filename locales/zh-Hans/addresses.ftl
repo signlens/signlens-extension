@@ -15,7 +15,6 @@ yours-not-removed = 未移除：{ $error }
 yours-removed = 已移除 { $address }。
 yours-empty = 请先粘贴一个地址。
 yours-not-added = 未添加：{ $error }
-yours-not-address = 不是 Solana 地址：{ $words }。
 yours-added = 已添加 { $addresses }。
 yours-already = 已在您的列表中。
 yours-list-separator = { "、" }
@@ -24,3 +23,8 @@ yours-list-separator = { "、" }
 
 access-allow = 允许 https 访问
 access-allow-local = 允许 https 和本地访问
+
+## Ethereum addresses: drafted 2026-11-11, awaiting review
+
+yours-not-address = 不是 Solana 或以太坊地址：{ $words }。
+yours-mistyped = 未添加：{ $words }。以太坊地址中的大写字母是校验和，而这些大写字母与校验和不符，就像输错了某个字符一样。请从钱包中重新复制。

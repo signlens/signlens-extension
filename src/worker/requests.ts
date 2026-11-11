@@ -21,7 +21,7 @@ import { session } from '../shared/store.ts';
 import { describe, logged, printable } from '../shared/text.ts';
 import { worstVerdict } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
-import { explainEvm } from './evm.ts';
+import { type EvmOwn, explainEvm, namedAccount } from './evm.ts';
 import { explainTransactions, showMessage } from './explain.ts';
 import * as gate from './gate.ts';
 import { remember, showBadge } from './history.ts';
@@ -73,16 +73,7 @@ async function yours(
     flight: gate.InFlight,
 ): Promise<{ ownKeys: string[] } | { reply: Reply }> {
     const claimed = named(payload);
-    // Kept with what became of it, the reason as the interface words it too; the page is told the decision and the English.
-    const refuse = async (decision: Outcome, others: string[]) => {
-        const reply: Reply = decision.refused ? { decision: 'reject', refused: decision.refused } : { decision: 'reject' };
-        if (gate.withdrawn(flight)) return { reply };
-        await showBadge('warning').catch(logged('show the badge'));
-        await remember({ ...about(payload, config), rows: [{ kind: 'address', claimed: others }], ...decision }).catch(
-            logged('keep the request'),
-        );
-        return { reply };
-    };
+    const refuse = (decision: Outcome, others: string[]) => notYours(payload, config, flight, decision, others, false);
     if (config.mode === 'watch') {
         const address = watched(config)?.address;
         const others = claimed.filter((account) => account !== address);
@@ -90,30 +81,101 @@ async function yours(
         // Watch mode connects as one address only: another can only be the page's doing.
         return refuse(refusal('worker-refused-not-watched'), others);
     }
-    const mine = parseAddresses(config.myAddresses).addresses;
+    const mine = parseAddresses(config.myAddresses).solana;
     const others = claimed.filter((account) => !mine.includes(account));
     const [other] = others;
     if (other === undefined) return { ownKeys: ownKeysFor(claimed, mine) };
     // One yes is one address: a page that puts your own address beside its
     // own would otherwise have both made yours by the same click.
     if (others.length > 1) return refuse(refusal('worker-refused-several-not-yours'), others);
+    const kept = await madeYours(payload, config, flight, other, mine, false);
+    if (kept !== true) return kept;
+    return { ownKeys: ownKeysFor(claimed, [...mine, other]) };
+}
+
+/**
+ * A request refused for the addresses `others` it names, which are not
+ * yours: kept for the popup with what became of it, the reason as the
+ * interface words it too; the page is told the decision and the English.
+ */
+async function notYours(
+    payload: ExplainPayload & MessagePayload,
+    config: Settings,
+    flight: gate.InFlight,
+    decision: Outcome,
+    others: string[],
+    ethereum: boolean,
+): Promise<{ reply: Reply }> {
+    const reply: Reply = decision.refused ? { decision: 'reject', refused: decision.refused } : { decision: 'reject' };
+    if (gate.withdrawn(flight)) return { reply };
+    await showBadge('warning').catch(logged('show the badge'));
+    await remember({ ...about(payload, config, ethereum), rows: [{ kind: 'address', claimed: others }], ...decision }).catch(
+        logged('keep the request'),
+    );
+    return { reply };
+}
+
+/**
+ * Asks whether `other`, which a page names as signing and your settings do
+ * not have, is yours, showing `mine`, your addresses of its chain; a yes
+ * adds it to your addresses. `true` once it is yours, else the answer to
+ * the request, refused.
+ */
+async function madeYours(
+    payload: ExplainPayload & MessagePayload,
+    config: Settings,
+    flight: gate.InFlight,
+    other: string,
+    mine: string[],
+    ethereum: boolean,
+): Promise<true | { reply: Reply }> {
+    const refuse = (decision: Outcome) => notYours(payload, config, flight, decision, [other], ethereum);
     // With asking first off, no window opens unless SignLens would refuse: a
     // page is not to summon one by naming a fresh address, where a careless
     // click costs the most. Yours go in the settings first.
-    if (!config.askFirst) return refuse(refusal('worker-refused-not-yours-ask-off'), others);
+    if (!config.askFirst) return refuse(refusal('worker-refused-not-yours-ask-off'));
     let outcome: Outcome;
     try {
         outcome = await gate.ask('address.html', { origin: payload.origin, address: other, mine }, flight);
     } catch (error) {
         outcome = refusal('worker-refused-window-failed', { error: describe(error) });
     }
-    if (outcome.decision !== 'continue') return refuse(outcome, others);
+    if (outcome.decision !== 'continue') return refuse(outcome);
     try {
         await addAddresses([other]);
     } catch (error) {
-        return refuse(refusal('worker-refused-address-not-kept', { error: describe(error) }), others);
+        return refuse(refusal('worker-refused-address-not-kept', { error: describe(error) }));
     }
-    return { ownKeys: ownKeysFor(claimed, [...mine, other]) };
+    return true;
+}
+
+/**
+ * Who "you" are in the explanation of an Ethereum request, or the answer
+ * to one refused before anything is explained: as `yours` for a Solana
+ * one, and for the same reason. The address the request names as signing
+ * it (evm.ts) is yours only when your settings have it; one they do not
+ * have is asked about first, and a yes adds it. A request that names
+ * none, and for which the wallet named none either, is explained with no
+ * address called yours. In watch mode nothing is signed whatever is
+ * answered, so nothing is asked: an address that is not yours is not
+ * called yours, and the request is explained all the same.
+ */
+async function yoursEvm(
+    payload: ExplainPayload & MessagePayload & EvmPayload,
+    config: Settings,
+    flight: gate.InFlight,
+): Promise<EvmOwn | { reply: Reply }> {
+    const claimed = namedAccount(payload);
+    let mine = parseAddresses(config.myAddresses).ethereum;
+    if (claimed !== null && !mine.includes(claimed)) {
+        if (config.mode === 'watch') return { account: null, others: ownKeysFor([], mine) };
+        const kept = await madeYours(payload, config, flight, claimed, mine, true);
+        if (kept !== true) return kept;
+        mine = [...mine, claimed];
+    }
+    if (claimed === null) return { account: null, others: ownKeysFor([], mine) };
+    // The one that signs, then your others, as many as a request carries.
+    return { account: claimed, others: ownKeysFor([claimed], mine).filter((address) => address !== claimed) };
 }
 
 /**
@@ -139,14 +201,19 @@ async function answer(
     // An Ethereum request from a page that kept its provider after the setting went off: refused, not explained.
     if (type === 'evm' && !config.evm) return refusal('worker-refused-evm-off');
     let ownKeys: string[] = [];
+    let ownEvm: EvmOwn = { account: null, others: [] };
     if (type === 'explain') {
         const who = await yours(payload, config, flight);
         if ('reply' in who) return who.reply;
         ownKeys = who.ownKeys;
+    } else if (type === 'evm') {
+        const who = await yoursEvm(payload, config, flight);
+        if ('reply' in who) return who.reply;
+        ownEvm = who;
     }
     const explain = async (using: Settings, english = false): Promise<Entry> => {
         try {
-            if (type === 'evm') return await explainEvm(payload, using, flight.signal, english ? ['en'] : undefined);
+            if (type === 'evm') return await explainEvm(payload, using, ownEvm, flight.signal, english ? ['en'] : undefined);
             return type === 'message'
                 ? showMessage(payload)
                 : await explainTransactions(

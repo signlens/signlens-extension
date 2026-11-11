@@ -299,8 +299,8 @@ For a full breakdown of every network request and payload, see
 <https://signlens.dev/privacy>.
 
 With the early Ethereum setting on (it is off by default), an Ethereum request
-you sign through SignLens goes to the API as the dapp made it, with the chain,
-and the site only for a sign-in message; see
+you sign through SignLens goes to the API as the dapp made it, with the chain
+and your Ethereum addresses, and the site only for a sign-in message; see
 [Ethereum](docs/guide.md#ethereum-early-off-by-default).
 
 ## Verifying a package

@@ -109,6 +109,10 @@ export interface EvmRequest {
     chain_id?: string;
     /** The page's origin, sent only for a sign-in message, whose site is checked against it. */
     origin?: string;
+    /** The address that signs, when it is one of yours. */
+    account?: string;
+    /** Your other Ethereum addresses. */
+    own_accounts?: string[];
     render?: boolean;
     locale?: string[];
 }

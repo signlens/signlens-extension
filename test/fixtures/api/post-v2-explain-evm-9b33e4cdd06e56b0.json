@@ -12,6 +12,7 @@
         }
       ],
       "chain_id": "0x1",
+      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
       "render": true,
       "locale": [
         "en-US"
@@ -91,29 +92,66 @@
                 "text": " from "
               },
               {
-                "text": "the account that sends",
+                "text": "Your account (0xd8dA…6045)",
                 "value": {
                   "type": "address",
                   "value": {
-                    "address": null,
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
                     "is_self": true,
-                    "label": null,
-                    "label_trust": "fact",
-                    "stand_in": {
-                      "id": "evm-sending-account",
+                    "label": {
+                      "id": "evm-your-account",
                       "parts": [
                         {
-                          "text": "the account that sends"
+                          "text": "Your account"
                         }
                       ],
-                      "text": "the account that sends"
+                      "text": "Your account"
                     },
-                    "words": null
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
                   }
                 }
               }
             ],
-            "text": "Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from the account that sends"
+            "text": "Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from Your account (0xd8dA…6045)"
           },
           "type": "delegate",
           "value": {
@@ -159,20 +197,57 @@
               "words": null
             },
             "subject": {
-              "address": null,
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
               "is_self": true,
-              "label": null,
-              "label_trust": "fact",
-              "stand_in": {
-                "id": "evm-sending-account",
+              "label": {
+                "id": "evm-your-account",
                 "parts": [
                   {
-                    "text": "the account that sends"
+                    "text": "Your account"
                   }
                 ],
-                "text": "the account that sends"
+                "text": "Your account"
               },
-              "words": null
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
             }
           }
         }
@@ -403,7 +478,7 @@
         ],
         "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account"
       },
-      "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n\n== Token approval\n  Token contract: 0xdAC17F958D2ee523a2206206994597C13D831ec7\n  Spender: 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD\n  Amount: UNLIMITED USDT\n\nEffects:\n  - Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from the account that sends\n",
+      "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n\n== Token approval\n  Token contract: 0xdAC17F958D2ee523a2206206994597C13D831ec7\n  Spender: 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD\n  Amount: UNLIMITED USDT\n\nEffects:\n  - Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from Your account (0xd8dA…6045)\n",
       "verdict": "warn"
     }
   }

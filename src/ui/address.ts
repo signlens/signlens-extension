@@ -14,10 +14,11 @@ import { localize, nodes } from './localize.ts';
 import { element, originNode } from './render.ts';
 import { goneAtOpen, requestId, sendDecision } from './windows.ts';
 
-/** An address in full, its first and last four characters in bold: what a wallet shows of it, to compare with. */
+/** An address in full, its first and last four characters in bold, an Ethereum one's four after its `0x`: what a wallet shows of it, to compare with. */
 function addressCode(address: string): HTMLElement {
     const code = element('code', 'watched');
-    code.append(element('b', '', address.slice(0, 4)), address.slice(4, -4), element('b', '', address.slice(-4)));
+    const head = address.startsWith('0x') ? 6 : 4;
+    code.append(element('b', '', address.slice(0, head)), address.slice(head, -4), element('b', '', address.slice(-4)));
     return code;
 }
 

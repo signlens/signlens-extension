@@ -1,0 +1,596 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+          "value": "0xde0b6b3a7640000"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "own_accounts": [
+        "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB"
+      ],
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-transfer",
+            "parts": [
+              {
+                "text": "Transfer "
+              },
+              {
+                "text": "1 ETH",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 18,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "ETH",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1000000000000000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1 "
+                        },
+                        {
+                          "text": "ETH",
+                          "value": {
+                            "type": "text",
+                            "value": "ETH"
+                          }
+                        }
+                      ],
+                      "text": "1 ETH"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Your other account (0xbBbB…BBbB)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-other-account",
+                      "parts": [
+                        {
+                          "text": "Your other account"
+                        }
+                      ],
+                      "text": "Your other account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your other account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-other-account",
+                              "parts": [
+                                {
+                                  "text": "Your other account"
+                                }
+                              ],
+                              "text": "Your other account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xbBbB…BBbB"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your other account (0xbBbB…BBbB)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "Transfer 1 ETH from Your account (0xd8dA…6045) to Your other account (0xbBbB…BBbB)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "1000000000000000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "1 "
+                  },
+                  {
+                    "text": "ETH",
+                    "value": {
+                      "type": "text",
+                      "value": "ETH"
+                    }
+                  }
+                ],
+                "text": "1 ETH"
+              }
+            },
+            "from": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            },
+            "to": {
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-other-account",
+                "parts": [
+                  {
+                    "text": "Your other account"
+                  }
+                ],
+                "text": "Your other account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your other account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-other-account",
+                        "parts": [
+                          {
+                            "text": "Your other account"
+                          }
+                        ],
+                        "text": "Your other account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xbBbB…BBbB"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your other account (0xbBbB…BBbB)"
+              }
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-other-account",
+                    "parts": [
+                      {
+                        "text": "Your other account"
+                      }
+                    ],
+                    "text": "Your other account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your other account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-other-account",
+                            "parts": [
+                              {
+                                "text": "Your other account"
+                              }
+                            ],
+                            "text": "Your other account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xbBbB…BBbB"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your other account (0xbBbB…BBbB)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1000000000000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "1 ETH"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-send-title",
+            "parts": [
+              {
+                "text": "Transfer"
+              }
+            ],
+            "text": "Transfer"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-send-summary",
+        "parts": [
+          {
+            "text": "Send "
+          },
+          {
+            "text": "1 ETH",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 18,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "ETH",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1000000000000000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1 "
+                    },
+                    {
+                      "text": "ETH",
+                      "value": {
+                        "type": "text",
+                        "value": "ETH"
+                      }
+                    }
+                  ],
+                  "text": "1 ETH"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
+          },
+          {
+            "short": {
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-other-account",
+                "parts": [
+                  {
+                    "text": "Your other account"
+                  }
+                ],
+                "text": "Your other account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your other account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-other-account",
+                        "parts": [
+                          {
+                            "text": "Your other account"
+                          }
+                        ],
+                        "text": "Your other account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xbBbB…BBbB"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your other account (0xbBbB…BBbB)"
+              }
+            },
+            "text": "0xbBbB…BBbB"
+          }
+        ],
+        "text": "Send 1 ETH to 0xbBbB…BBbB"
+      },
+      "text": "Send 1 ETH to 0xbBbB…BBbB\nOK\n\n== Transfer\n  To: Your other account (0xbBbB…BBbB)\n  Amount: 1 ETH\n\nEffects:\n  - Transfer 1 ETH from Your account (0xd8dA…6045) to Your other account (0xbBbB…BBbB)\n",
+      "verdict": "ok"
+    }
+  }
+}

@@ -95,9 +95,21 @@ connect asks you which in a window of its own and keeps the answer. It never
 takes "the first one found": wallets announce themselves in an order that
 changes from one load of a page to the next.
 
-What it does not do yet: it does not call any Ethereum address "yours" (the
-account a request names is the page's word, and is shown as an address);
-a token is named only when it is one of the few dozen on SignLens's list
+**Your addresses.** As on Solana, SignLens calls an Ethereum address
+"yours" only when it is in **"Your addresses"** in the settings, which
+takes Ethereum addresses beside Solana ones (an Ethereum address is kept
+with its checksum, and one whose capital letters do not match it is
+refused as mistyped). When a request is to be signed with an address that
+is not there, SignLens asks first, in a window of its own, whether it is
+yours, before anything is explained or sent; a yes adds it. With "Show the
+explanation and ask first" off it does not ask, and refuses the request:
+add the address in the settings. Once it knows your addresses, the
+explanation says "Your account", a payment to another of your addresses
+reads as yours, and a swap or a permit that pays or names someone else
+says so plainly. In watch-only mode nothing is asked, since nothing is
+signed: an address that is not in your list is simply not called yours.
+
+What it does not do yet: a token is named only when it is one of the few dozen on SignLens's list
 for Ethereum and Base, and any other is shown by its contract, its amounts
 in raw units; and a dapp that only looks for `window.ethereum`, without a wallet list,
 does not see SignLens. SignLens changes no other wallet's provider: pick your
@@ -267,8 +279,12 @@ With **"Explain Ethereum requests (early)"** on, an Ethereum request you are
 asked to sign through SignLens is sent to the API as the dapp made it: its
 method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in
-message, which is checked against it. None of your addresses is sent as yours,
-and no contact. Nothing is read from an RPC for it.
+message, which is checked against it. Your Ethereum addresses from "Your
+addresses" go with it, at most eight, so that the explanation can say "you";
+the one that signs is in the request already, as the dapp wrote it. Your
+Solana addresses do not go with an Ethereum request, nor your contacts.
+SignLens also reads your wallet's chain and its account from the wallet
+itself, which asks you nothing. Nothing is read from an RPC for it.
 
 ### IP addresses and Cloudflare
 

@@ -102,7 +102,7 @@ test('the setup page', async ({ context, extensionId }) => {
     await add.press('Enter');
     await add.fill('nope');
     await add.press('Enter');
-    await expect(setup.locator('#my-addresses .yours-status')).toHaveText('Not a Solana address: nope.');
+    await expect(setup.locator('#my-addresses .yours-status')).toHaveText('Not a Solana or an Ethereum address: nope.');
     expect(await violations(setup)).toEqual([]);
 });
 

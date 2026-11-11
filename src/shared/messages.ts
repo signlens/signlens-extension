@@ -67,6 +67,8 @@ export interface EvmPayload extends FromPage {
     params?: unknown;
     /** The chain the wallet said it is on (`eth_chainId`), hexadecimal, or null when it did not say. */
     chainId?: unknown;
+    /** The account the wallet said it would sign with (the first of `eth_accounts`), or null: the page's word, as the account its request names is. */
+    account?: unknown;
     wallet?: unknown;
 }
 

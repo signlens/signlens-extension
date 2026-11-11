@@ -3,6 +3,7 @@
 // needs.
 
 import { base58Decode as decodeAddress } from './base58.ts';
+import { evmAddress, looksLikeEvmAddress } from './evm-address.ts';
 import type { Mode } from './model.ts';
 import { inTurn, local } from './store.ts';
 import type { Contact } from './types.ts';
@@ -22,9 +23,10 @@ export interface Settings {
     /** The address book, one `Name = address` per line. */
     contacts: string;
     /**
-     * Your own addresses, one per line: in pass-through mode the only ones
-     * SignLens calls "you". An address a page names as yours that is not
-     * here is asked about first (requests.ts).
+     * Your own addresses, one per line, Solana's and Ethereum's alike: in
+     * pass-through mode the only ones SignLens calls "you". An address a
+     * page names as yours that is not here is asked about first
+     * (requests.ts).
      */
     myAddresses: string;
     /** Look up tokens the snapshot does not list: decimals from the RPC's mint accounts, symbols from the token list, passed to the engine as claims. */
@@ -93,7 +95,7 @@ export function addressBytes(text: unknown): number[] | null {
 
 /** The most contacts the API takes with a request: each costs it work. */
 export const MAX_CONTACTS = 64;
-/** The most of your addresses the API takes with a request. */
+/** The most of your addresses the API takes with a request, of the request's chain. */
 export const MAX_OWN_KEYS = 8;
 
 /**
@@ -133,35 +135,63 @@ export function ownKeysFor(claimed: string[], mine: string[]): string[] {
     return [...new Set([...named, ...keys])].slice(0, MAX_OWN_KEYS);
 }
 
-/** Your addresses as the settings hold them: the valid lines of `text`, once each, and the line numbers of the others. */
-export function parseAddresses(text: string): { addresses: string[]; bad: number[] } {
-    const addresses: string[] = [];
-    const bad: number[] = [];
+/** Your addresses as the settings hold them, read. */
+export interface YourAddresses {
+    /** Every valid one, in the list's order, once each; an Ethereum one as EIP-55 writes it. */
+    addresses: string[];
+    /** The Solana ones among them. */
+    solana: string[];
+    /** The Ethereum ones among them. */
+    ethereum: string[];
+    /** The line numbers of the lines that are no address. */
+    bad: number[];
+    /** Those of them that have an Ethereum address's shape and not its checksum: mistyped, most likely. */
+    mistyped: number[];
+}
+
+/** The address a line of your addresses holds, as it is kept: a Solana one as it is, an Ethereum one with its checksum; `null` for anything else. */
+function kept(line: string): { address: string; ethereum: boolean } | null {
+    const text = line.trim();
+    if (addressBytes(text)) return { address: text, ethereum: false };
+    const ethereum = evmAddress(text);
+    return ethereum ? { address: ethereum, ethereum: true } : null;
+}
+
+/** Your addresses as the settings hold them: the valid lines of `text`, once each, by chain, and the line numbers of the others. */
+export function parseAddresses(text: string): YourAddresses {
+    const read: YourAddresses = { addresses: [], solana: [], ethereum: [], bad: [], mistyped: [] };
     text.split('\n').forEach((line, i) => {
-        const address = line.trim();
-        if (address === '') return;
-        if (!addressBytes(address)) bad.push(i + 1);
-        else if (!addresses.includes(address)) addresses.push(address);
+        if (line.trim() === '') return;
+        const found = kept(line);
+        if (!found) {
+            read.bad.push(i + 1);
+            if (looksLikeEvmAddress(line.trim())) read.mistyped.push(i + 1);
+        } else if (!read.addresses.includes(found.address)) {
+            read.addresses.push(found.address);
+            (found.ethereum ? read.ethereum : read.solana).push(found.address);
+        }
     });
-    return { addresses, bad };
+    return read;
 }
 
 /** Adds `more` to your addresses in the settings, in turn with any other write that reads first. */
 export function addAddresses(more: string[]): Promise<void> {
     return inTurn(async () => {
         const { myAddresses = '' } = await local.get('myAddresses');
-        const kept = parseAddresses(myAddresses).addresses;
-        const added = more.filter((address) => !kept.includes(address));
+        const held = parseAddresses(myAddresses).addresses;
+        const added = parseAddresses(more.join('\n')).addresses.filter((address) => !held.includes(address));
         if (added.length > 0) await local.set({ myAddresses: [myAddresses.trimEnd(), ...added].filter(Boolean).join('\n') });
     });
 }
 
-/** Takes `address` out of your addresses in the settings, in turn with any other write that reads first; the other lines stay as they are. */
+/** Takes `address` out of your addresses in the settings, however its line writes it, in turn with any other write that reads first; the other lines stay as they are. */
 export function removeAddress(address: string): Promise<void> {
     return inTurn(async () => {
         const { myAddresses = '' } = await local.get('myAddresses');
-        const kept = myAddresses.split('\n').filter((line) => line.trim() !== address);
-        if (kept.length < myAddresses.split('\n').length) await local.set({ myAddresses: kept.join('\n') });
+        const gone = kept(address)?.address ?? address;
+        const lines = myAddresses.split('\n');
+        const left = lines.filter((line) => (kept(line)?.address ?? line.trim()) !== gone);
+        if (left.length < lines.length) await local.set({ myAddresses: left.join('\n') });
     });
 }
 

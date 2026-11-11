@@ -122,7 +122,7 @@ popup-setup-again = 打开初始设置页面
 
 popup-evm = { $name } { $more }
 popup-evm-name = 解释以太坊请求（早期功能）
-popup-evm-more = SignLens 也会在以太坊 DApp 中显示为钱包，并将请求转交给您的钱包。消息、登录、代币授权和订单会得到解释；交易暂不解释，会显示为未解释。每个请求都会发送到 SignLens API，网站仅在登录时一并发送
+popup-evm-more = SignLens 也会在以太坊 DApp 中显示为钱包，并将请求转交给您的钱包。消息、登录、代币授权和订单会得到解释，转账、代币转账和授权以及通过 Uniswap 自有路由合约进行的兑换也会得到解释；其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送
 popup-evm-upstream-label = 以太坊请求转交给
 popup-evm-upstream-ask = 页面有多个钱包时询问我
 popup-evm-upstream-found = 此页面上的以太坊钱包：{ $wallets }。
