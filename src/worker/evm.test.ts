@@ -285,7 +285,7 @@ test('the account a request names is read from where each method has it, in lowe
 
 // Aave v3's pool, a proxy, and the implementation SignLens's description of it was reviewed for.
 const POOL = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
-const REVIEWED = '0x728a138a4823392c2efa55e028d434f526fe03cf';
+const REVIEWED = '0x4295fe69b3e978eb511e4558b4407ad871612fcb';
 // supply(USDT, 1 USDT, the account, no referral code).
 const SUPPLY = `0x617ba037${'dac17f958d2ee523a2206206994597c13d831ec7'.padStart(64, '0')}${'f4240'.padStart(64, '0')}${ACCOUNT.slice(2).toLowerCase().padStart(64, '0')}${'0'.repeat(64)}`;
 

@@ -189,7 +189,7 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
         );
 
     // Pointing to the implementation the description was reviewed for: explained, and handed on.
-    await pointsTo('0x728a138a4823392c2efa55e028d434f526fe03cf');
+    await pointsTo('0x4295fe69b3e978eb511e4558b4407ad871612fcb');
     const first = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
     await expect(first.gate.locator('#band-summary')).toHaveText('Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
     await expect(first.gate.locator('#band-verdict')).toHaveText(/ok/i);

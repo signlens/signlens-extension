@@ -14,11 +14,11 @@
       "chain_id": "0x1",
       "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
       "implementations": {
-        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x728a138a4823392c2efa55e028d434f526fe03cf"
+        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x4295fe69b3e978eb511e4558b4407ad871612fcb"
       },
       "render": true,
       "locale": [
-        "en-US"
+        "en"
       ]
     }
   },
@@ -407,7 +407,7 @@
       "findings": [],
       "locale": {
         "asked": [
-          "en-US"
+          "en"
         ],
         "direction": "ltr",
         "fallbacks": 0,
