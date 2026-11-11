@@ -1,0 +1,410 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "data": "0x095ea7b300000000000000000000000038b0c12ab81976e9417d4ebfe2a34db6df22e6adffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-delegate",
+            "parts": [
+              {
+                "text": "Allow "
+              },
+              {
+                "text": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " to spend "
+              },
+              {
+                "text": "UNLIMITED USDT",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                      "symbol": "USDT",
+                      "trust": "verified"
+                    },
+                    "bound": "unlimited",
+                    "note": null,
+                    "note_words": null,
+                    "units": "340282366920938463463374607431768211455",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "emphasis": true,
+                          "text": "UNLIMITED"
+                        },
+                        {
+                          "text": " "
+                        },
+                        {
+                          "text": "USDT",
+                          "value": {
+                            "type": "text",
+                            "value": "USDT"
+                          }
+                        }
+                      ],
+                      "text": "UNLIMITED USDT"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "the account that sends",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-sending-account",
+                      "parts": [
+                        {
+                          "text": "the account that sends"
+                        }
+                      ],
+                      "text": "the account that sends"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from the account that sends"
+          },
+          "type": "delegate",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "symbol": "USDT",
+                "trust": "verified"
+              },
+              "bound": "unlimited",
+              "note": null,
+              "note_words": null,
+              "units": "340282366920938463463374607431768211455",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "emphasis": true,
+                    "text": "UNLIMITED"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "USDT",
+                    "value": {
+                      "type": "text",
+                      "value": "USDT"
+                    }
+                  }
+                ],
+                "text": "UNLIMITED USDT"
+              }
+            },
+            "delegate": {
+              "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "subject": {
+              "address": null,
+              "is_self": true,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-sending-account",
+                "parts": [
+                  {
+                    "text": "the account that sends"
+                  }
+                ],
+                "text": "the account that sends"
+              },
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "APPROVAL_UNLIMITED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit-unlimited",
+            "parts": [
+              {
+                "text": "This lets "
+              },
+              {
+                "short": {
+                  "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x38B0…e6AD"
+              },
+              {
+                "text": " take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
+              }
+            ],
+            "text": "This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
+          },
+          "severity": "high"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-token",
+                "parts": [
+                  {
+                    "text": "Token contract"
+                  }
+                ],
+                "text": "Token contract"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-spender",
+                "parts": [
+                  {
+                    "text": "Spender"
+                  }
+                ],
+                "text": "Spender"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "unlimited",
+                  "note": null,
+                  "note_words": null,
+                  "units": "340282366920938463463374607431768211455",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "emphasis": true,
+                        "text": "UNLIMITED"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "UNLIMITED USDT"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-token-approve-title",
+            "parts": [
+              {
+                "text": "Token approval"
+              }
+            ],
+            "text": "Token approval"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-permit-summary",
+        "parts": [
+          {
+            "text": "Let "
+          },
+          {
+            "short": {
+              "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0x38B0…e6AD"
+          },
+          {
+            "text": " spend "
+          },
+          {
+            "text": "UNLIMITED USDT",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "unlimited",
+                "note": null,
+                "note_words": null,
+                "units": "340282366920938463463374607431768211455",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "emphasis": true,
+                      "text": "UNLIMITED"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "UNLIMITED USDT"
+                }
+              }
+            }
+          },
+          {
+            "text": " from your account"
+          }
+        ],
+        "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account"
+      },
+      "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n\n== Token approval\n  Token contract: 0xdAC17F958D2ee523a2206206994597C13D831ec7\n  Spender: 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD\n  Amount: UNLIMITED USDT\n\nEffects:\n  - Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from the account that sends\n",
+      "verdict": "warn"
+    }
+  }
+}

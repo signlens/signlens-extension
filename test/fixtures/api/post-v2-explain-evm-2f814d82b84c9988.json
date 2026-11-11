@@ -46,47 +46,40 @@
                 "text": " to spend "
               },
               {
-                "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48",
+                "text": "UNLIMITED USDC",
                 "value": {
                   "type": "amount",
                   "value": {
                     "asset": {
-                      "decimals": null,
+                      "decimals": 6,
                       "description": null,
                       "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                      "symbol": null,
-                      "trust": "fact"
+                      "symbol": "USDC",
+                      "trust": "verified"
                     },
                     "bound": "unlimited",
                     "note": null,
                     "note_words": null,
                     "units": "340282366920938463463374607431768211455",
                     "words": {
-                      "id": "amount-unverified",
+                      "id": "amount",
                       "parts": [
-                        {
-                          "text": "an "
-                        },
                         {
                           "emphasis": true,
                           "text": "UNLIMITED"
                         },
                         {
-                          "text": " amount of unverified token "
+                          "text": " "
                         },
                         {
-                          "short": {
-                            "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                            "is_self": false,
-                            "label": null,
-                            "label_trust": "fact",
-                            "stand_in": null,
-                            "words": null
-                          },
-                          "text": "0xA0b8…eB48"
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
                         }
                       ],
-                      "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                      "text": "UNLIMITED USDC"
                     }
                   }
                 }
@@ -109,48 +102,41 @@
                 }
               }
             ],
-            "text": "Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            "text": "Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend UNLIMITED USDC from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
           },
           "type": "delegate",
           "value": {
             "amount": {
               "asset": {
-                "decimals": null,
+                "decimals": 6,
                 "description": null,
                 "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                "symbol": null,
-                "trust": "fact"
+                "symbol": "USDC",
+                "trust": "verified"
               },
               "bound": "unlimited",
               "note": null,
               "note_words": null,
               "units": "340282366920938463463374607431768211455",
               "words": {
-                "id": "amount-unverified",
+                "id": "amount",
                 "parts": [
-                  {
-                    "text": "an "
-                  },
                   {
                     "emphasis": true,
                     "text": "UNLIMITED"
                   },
                   {
-                    "text": " amount of unverified token "
+                    "text": " "
                   },
                   {
-                    "short": {
-                      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                      "is_self": false,
-                      "label": null,
-                      "label_trust": "fact",
-                      "stand_in": null,
-                      "words": null
-                    },
-                    "text": "0xA0b8…eB48"
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
                   }
                 ],
-                "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                "text": "UNLIMITED USDC"
               }
             },
             "delegate": {
@@ -200,34 +186,6 @@
             "text": "This lets 0x0000…8BA3 take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
           },
           "severity": "high"
-        },
-        {
-          "code": "TOKEN_UNVERIFIED",
-          "instruction": null,
-          "message": {
-            "id": "evm-permit-token-unverified",
-            "parts": [
-              {
-                "text": "The contract "
-              },
-              {
-                "short": {
-                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                  "is_self": false,
-                  "label": null,
-                  "label_trust": "fact",
-                  "stand_in": null,
-                  "words": null
-                },
-                "text": "0xA0b8…eB48"
-              },
-              {
-                "text": " is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does"
-              }
-            ],
-            "text": "The contract 0xA0b8…eB48 is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does"
-          },
-          "severity": "warning"
         }
       ],
       "locale": {
@@ -454,42 +412,35 @@
                 "type": "amount",
                 "value": {
                   "asset": {
-                    "decimals": null,
+                    "decimals": 6,
                     "description": null,
                     "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                    "symbol": null,
-                    "trust": "fact"
+                    "symbol": "USDC",
+                    "trust": "verified"
                   },
                   "bound": "unlimited",
                   "note": null,
                   "note_words": null,
                   "units": "340282366920938463463374607431768211455",
                   "words": {
-                    "id": "amount-unverified",
+                    "id": "amount",
                     "parts": [
-                      {
-                        "text": "an "
-                      },
                       {
                         "emphasis": true,
                         "text": "UNLIMITED"
                       },
                       {
-                        "text": " amount of unverified token "
+                        "text": " "
                       },
                       {
-                        "short": {
-                          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                          "is_self": false,
-                          "label": null,
-                          "label_trust": "fact",
-                          "stand_in": null,
-                          "words": null
-                        },
-                        "text": "0xA0b8…eB48"
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
                       }
                     ],
-                    "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                    "text": "UNLIMITED USDC"
                   }
                 }
               }
@@ -617,47 +568,40 @@
             "text": " spend "
           },
           {
-            "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48",
+            "text": "UNLIMITED USDC",
             "value": {
               "type": "amount",
               "value": {
                 "asset": {
-                  "decimals": null,
+                  "decimals": 6,
                   "description": null,
                   "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                  "symbol": null,
-                  "trust": "fact"
+                  "symbol": "USDC",
+                  "trust": "verified"
                 },
                 "bound": "unlimited",
                 "note": null,
                 "note_words": null,
                 "units": "340282366920938463463374607431768211455",
                 "words": {
-                  "id": "amount-unverified",
+                  "id": "amount",
                   "parts": [
-                    {
-                      "text": "an "
-                    },
                     {
                       "emphasis": true,
                       "text": "UNLIMITED"
                     },
                     {
-                      "text": " amount of unverified token "
+                      "text": " "
                     },
                     {
-                      "short": {
-                        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-                        "is_self": false,
-                        "label": null,
-                        "label_trust": "fact",
-                        "stand_in": null,
-                        "words": null
-                      },
-                      "text": "0xA0b8…eB48"
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
                     }
                   ],
-                  "text": "an UNLIMITED amount of unverified token 0xA0b8…eB48"
+                  "text": "UNLIMITED USDC"
                 }
               }
             }
@@ -666,9 +610,9 @@
             "text": " from your account"
           }
         ],
-        "text": "Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account"
+        "text": "Let 0x0000…8BA3 spend UNLIMITED USDC from your account"
       },
-      "text": "Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x0000…8BA3 take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n  [WARNING] The contract 0xA0b8…eB48 is not a token known here. The amount is in raw units, and this reading assumes the contract treats a permit as the token standard does\n\n== Who the signature is for\n  Contract that checks the signature: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Chain: Ethereum (chain 1)\n  Name it gives itself: USD Coin\n  Version: 2\n\n== Token permit\n  Token contract: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Owner: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Spender: 0x000000000022D473030F116dDEE9F6B43aC78BA3\n  Amount: an UNLIMITED amount of unverified token 0xA0b8…eB48\n  Usable until: 2026-11-10 00:00:00 UTC\n  Nonce: 0\n\n== Hashes a hardware wallet shows [collapsed]\n  Domain hash: 0x06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335\n  Message hash: 0x1a00c07dfa9af97ca341c85b886923eb52e68a717186ee351ab017191c69c63a\n\nEffects:\n  - Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n\nRaw: eip-712 (66 bytes)\n  digest: 35edad0a2744aa7b217364035207d764e9d5193653105110610956f320b21b69\n",
+      "text": "Let 0x0000…8BA3 spend UNLIMITED USDC from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x0000…8BA3 take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n\n== Who the signature is for\n  Contract that checks the signature: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Chain: Ethereum (chain 1)\n  Name it gives itself: USD Coin\n  Version: 2\n\n== Token permit\n  Token contract: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  Owner: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Spender: 0x000000000022D473030F116dDEE9F6B43aC78BA3\n  Amount: UNLIMITED USDC\n  Usable until: 2026-11-10 00:00:00 UTC\n  Nonce: 0\n\n== Hashes a hardware wallet shows [collapsed]\n  Domain hash: 0x06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335\n  Message hash: 0x1a00c07dfa9af97ca341c85b886923eb52e68a717186ee351ab017191c69c63a\n\nEffects:\n  - Allow 0x000000000022D473030F116dDEE9F6B43aC78BA3 to spend UNLIMITED USDC from 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n\nRaw: eip-712 (66 bytes)\n  digest: 35edad0a2744aa7b217364035207d764e9d5193653105110610956f320b21b69\n",
       "verdict": "warn"
     }
   }

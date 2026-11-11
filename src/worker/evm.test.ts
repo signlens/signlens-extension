@@ -152,9 +152,9 @@ test('a permit is explained as the approval it is, typed data given as text or a
     assert.equal(asText.verdict, 'warning');
     assert.deepEqual(
         asText.findings.map((finding) => finding.code),
-        ['PERMIT_UNLIMITED', 'TOKEN_UNVERIFIED'],
+        ['PERMIT_UNLIMITED'],
     );
-    assert.match(asText.summary.text, /^Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account$/);
+    assert.match(asText.summary.text, /^Let 0x0000…8BA3 spend UNLIMITED USDC from your account$/);
     assert.equal(asText.effects[0]?.type, 'delegate');
     // The site is not sent with it.
     assert.equal('origin' in sent(0), false);
@@ -162,7 +162,34 @@ test('a permit is explained as the approval it is, typed data given as text or a
     assert.equal(asObject.digest, asText.digest);
 });
 
-test('a transaction, a bare hash and old typed data come back explained as blocked', async () => {
+// What Morpho asks for before a deposit of USDT: approve(spender, the largest number).
+const APPROVE_ALL = `0x095ea7b3${'38b0c12ab81976e9417d4ebfe2a34db6df22e6ad'.padStart(64, '0')}${'f'.repeat(64)}`;
+const USDT = '0xdAC17F958D2ee523a2206206994597C13D831ec7';
+
+test('a transaction that is a token approval or a send comes back explained', async () => {
+    const approval = rowOf(await explain('eth_sendTransaction', [{ from: ACCOUNT, to: USDT, data: APPROVE_ALL }]), 'explained');
+    assert.equal(approval.verdict, 'warning');
+    assert.deepEqual(
+        approval.findings.map((finding) => finding.code),
+        ['APPROVAL_UNLIMITED'],
+    );
+    assert.equal(approval.summary.text, 'Let 0x38B0…e6AD spend UNLIMITED USDT from your account');
+    assert.equal(approval.effects[0]?.type, 'delegate');
+    assert.equal(approval.digest, null);
+    // The account the page names is not sent as the user's own.
+    assert.equal('account' in sent(0), false);
+    const send = rowOf(
+        await explain('eth_sendTransaction', [
+            { from: ACCOUNT, to: '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB', value: '0xde0b6b3a7640000' },
+        ]),
+        'explained',
+    );
+    assert.equal(send.verdict, 'ok');
+    assert.equal(send.summary.text, 'Send 1 ETH to 0xbBbB…BBbB');
+    assert.equal(send.effects[0]?.type, 'transfer');
+});
+
+test('any other transaction, a bare hash and old typed data come back explained as blocked', async () => {
     const transaction = rowOf(
         await explain('eth_sendTransaction', [{ from: ACCOUNT, to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data: '0x095ea7b3' }]),
         'explained',

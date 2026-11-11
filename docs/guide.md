@@ -69,11 +69,15 @@ is explained before it reaches your wallet, as on Solana:
 - **Explained:** a text to sign; a sign-in message, whose site is checked
   against the page that asks; typed data that is a token permit, a Permit2
   allowance or transfer, a UniswapX order, a Safe transaction or a Seaport
-  order.
+  order; and the simplest transactions: a send of ETH, and a token's
+  transfer or approval ("Let 0x38B0…e6AD spend UNLIMITED USDT from your
+  account", with a warning that it has no limit).
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
-  for now **every transaction** (`eth_sendTransaction`, `wallet_sendCalls`):
-  the window says it is not explained, and passes it on only if you choose
-  "Continue anyway".
+  **every other transaction** (a swap, a deposit, any call to an app's own
+  contract): the window says the call is not explained, and passes it on
+  only if you choose "Continue anyway". Several calls in one request
+  (`wallet_sendCalls`) are explained one by one, and blocked when any of
+  them is not.
 - **Untouched:** everything that does not sign (reading the chain, your
   accounts, switching chains) goes straight to your wallet.
 
@@ -90,8 +94,9 @@ changes from one load of a page to the next.
 
 What it does not do yet: it does not call any Ethereum address "yours" (the
 account a request names is the page's word, and is shown as an address);
-amounts are in a token's raw units, since there is no Ethereum token list
-yet; and a dapp that only looks for `window.ethereum`, without a wallet list,
+a token is named only when it is one of the few dozen on SignLens's list
+for Ethereum and Base, and any other is shown by its contract, its amounts
+in raw units; and a dapp that only looks for `window.ethereum`, without a wallet list,
 does not see SignLens. SignLens changes no other wallet's provider: pick your
 real wallet in the dapp's list and SignLens is not involved.
 

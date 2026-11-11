@@ -93,9 +93,7 @@ test('an unlimited permit is explained as the approval it is, with its warning',
     await configure(ON);
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
     const { asking, gate } = await ask(context, dapp, 'eth_signTypedData_v4', [ACCOUNT, JSON.stringify(PERMIT)]);
-    await expect(gate.locator('#band-summary')).toHaveText(
-        'Let 0x0000…8BA3 spend an UNLIMITED amount of unverified token 0xA0b8…eB48 from your account',
-    );
+    await expect(gate.locator('#band-summary')).toHaveText('Let 0x0000…8BA3 spend UNLIMITED USDC from your account');
     await expect(gate.locator('.findings li').first()).toContainText('take all of this token from your account');
     await expect(gate.locator('.severity').first()).toHaveText('High');
     await expect(gate.locator('.effects li')).toHaveCount(1);
@@ -112,14 +110,36 @@ test('an unlimited permit is explained as the approval it is, with its warning',
     await expect(row.locator('.where')).toContainText('eth_signTypedData_v4');
 });
 
-test('a transaction is shown as not explained and is not passed on unless the user insists', async ({ configure, context, dapp }) => {
+test('a token approval sent as a transaction is explained, and Continue hands it on unchanged', async ({ configure, context, dapp }) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    // approve(spender, the largest number) on USDT.
+    const data = `0x095ea7b3${'38b0c12ab81976e9417d4ebfe2a34db6df22e6ad'.padStart(64, '0')}${'f'.repeat(64)}`;
+    const transaction = { from: ACCOUNT, to: '0xdAC17F958D2ee523a2206206994597C13D831ec7', data };
+    const { asking, gate } = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(gate.locator('#title')).toHaveText('Sign a transaction');
+    await expect(gate.locator('#band-summary')).toHaveText('Let 0x38B0…e6AD spend UNLIMITED USDT from your account');
+    await expect(gate.locator('#band-verdict')).toHaveText(/warning/i);
+    await expect(gate.locator('.severity').first()).toHaveText('High');
+    await expect(gate.locator('.section-title').first()).toHaveText('Token approval');
+    await expect(gate.locator('.effects li')).toHaveCount(1);
+    await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await asking).ok).toBe('signed eth_sendTransaction');
+    expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+});
+
+test('a transaction that is not explained is shown so and is not passed on unless the user insists', async ({
+    configure,
+    context,
+    dapp,
+}) => {
     await configure(ON);
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
     const transaction = { from: ACCOUNT, to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', data: '0x095ea7b3' };
     const { asking, gate } = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
     await expect(gate.locator('#title')).toHaveText('Sign a transaction');
     await expect(gate.locator('#band-verdict')).toHaveText(/blocked/i);
-    await expect(gate.locator('.findings li').first()).toContainText('Transactions are not explained here yet');
+    await expect(gate.locator('.findings li').first()).toContainText('This call is not one that is explained here yet');
     await clickToClose(gate.getByRole('button', { name: 'Reject' }));
     expect((await asking).error).toContain('User rejected the request in SignLens');
     expect(await handed(dapp)).toEqual([]);
