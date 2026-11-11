@@ -198,7 +198,7 @@ test("a trade through Uniswap's router comes back as what is given for at least 
     assert.equal(trade.summary.text, 'Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap');
     assert.deepEqual(
         trade.findings.map((finding) => finding.code),
-        ['TOKEN_UNVERIFIED'],
+        ['OUTPUT_BEFORE_TOKEN_FEES', 'TOKEN_UNVERIFIED'],
     );
     assert.deepEqual(
         trade.effects.map((effect) => effect.type),

@@ -356,6 +356,34 @@
       ],
       "findings": [
         {
+          "code": "OUTPUT_BEFORE_TOKEN_FEES",
+          "instruction": null,
+          "message": {
+            "id": "evm-router-before-token-fees",
+            "parts": [
+              {
+                "text": "The least amount of "
+              },
+              {
+                "short": {
+                  "address": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x349f…7898"
+              },
+              {
+                "text": " is what the router pays out, not what arrives. This token is not one SignLens knows: if it takes a fee on its own transfers, less arrives"
+              }
+            ],
+            "text": "The least amount of 0x349f…7898 is what the router pays out, not what arrives. This token is not one SignLens knows: if it takes a fee on its own transfers, less arrives"
+          },
+          "severity": "warning"
+        },
+        {
           "code": "TOKEN_UNVERIFIED",
           "instruction": null,
           "message": {
@@ -628,7 +656,7 @@
         ],
         "text": "Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap"
       },
-      "text": "Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] Not every token here is known. An amount of one that is not is in raw units of its contract\n\n== Trade through Uniswap\n  Router: 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af\n  You give: 48.494261 USDT\n  You receive: ≥ 4,560,778 raw units of unverified token 0x349f…7898\n  Usable until: 2026-11-10 04:53:24 UTC\n\nEffects:\n  - You send 48.494261 USDT from the account that sends to Uniswap's pools\n  - You receive ≥ 4,560,778 raw units of unverified token 0x349f…7898 into the account that sends from Uniswap's pools\n",
+      "text": "Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] The least amount of 0x349f…7898 is what the router pays out, not what arrives. This token is not one SignLens knows: if it takes a fee on its own transfers, less arrives\n  [WARNING] Not every token here is known. An amount of one that is not is in raw units of its contract\n\n== Trade through Uniswap\n  Router: 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af\n  You give: 48.494261 USDT\n  You receive: ≥ 4,560,778 raw units of unverified token 0x349f…7898\n  Usable until: 2026-11-10 04:53:24 UTC\n\nEffects:\n  - You send 48.494261 USDT from the account that sends to Uniswap's pools\n  - You receive ≥ 4,560,778 raw units of unverified token 0x349f…7898 into the account that sends from Uniswap's pools\n",
       "verdict": "warn"
     }
   }
