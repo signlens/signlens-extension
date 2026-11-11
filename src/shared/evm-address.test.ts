@@ -14,6 +14,8 @@ test('Keccak-256 is the hash Ethereum uses, over one block and several', () => {
     assert.equal(hex(keccak256(new Uint8Array(135).fill(0x61))), '34367dc248bbd832f4e3e69dfaac2f92638bd0bbd18f2912ba4ef454919cf446');
     assert.equal(hex(keccak256(new Uint8Array(136).fill(0x61))), 'a6c4d403279fe3e0af03729caada8374b5ca54d8065329a3ebcaeb4b60aa386e');
     assert.equal(hex(keccak256(new Uint8Array(137).fill(0x61))), 'd869f639c7046b4929fc92a4d988a8b22c55fbadb802c0c66ebcd484f1915f39');
+    // Several blocks. These four are what the engine's Keccak-256 (the `sha3` crate) gives for the same bytes.
+    assert.equal(hex(keccak256(new Uint8Array(1000).fill(0x61))), 'b6a4ac1f51884d71f30fa397a5e155de3099e11fc0edef5d08b646e621e19de9');
 });
 
 test('an Ethereum address is read with the checksum of EIP-55', () => {
