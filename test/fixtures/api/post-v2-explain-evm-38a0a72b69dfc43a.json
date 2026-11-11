@@ -1,0 +1,635 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0x8284fa9a8af960c0e9e768c0f1945dc663e74665",
+          "to": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+          "value": "0x0",
+          "data": "0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006af2a34400000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000340000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000003060c0f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000024000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000349fba1e47ae5a4ba4d949d752de0502737a7898000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7000000000000000000000000000000000000000000000000000000000000004b0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e3f6b5000000000000000000000000000000000000000000000000000000000045978a000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec70000000000000000000000000000000000000000000000000000000002e3f6b50000000000000000000000000000000000000000000000000000000000000040000000000000000000000000349fba1e47ae5a4ba4d949d752de0502737a7898000000000000000000000000000000000000000000000000000000000045978a"
+        }
+      ],
+      "chain_id": "0x1",
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "48.494261 USDT",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                      "symbol": "USDT",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "48494261",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "48.494261 "
+                        },
+                        {
+                          "text": "USDT",
+                          "value": {
+                            "type": "text",
+                            "value": "USDT"
+                          }
+                        }
+                      ],
+                      "text": "48.494261 USDT"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "the account that sends",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-sending-account",
+                      "parts": [
+                        {
+                          "text": "the account that sends"
+                        }
+                      ],
+                      "text": "the account that sends"
+                    },
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Uniswap's pools",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-router-pools",
+                      "parts": [
+                        {
+                          "text": "Uniswap's pools"
+                        }
+                      ],
+                      "text": "Uniswap's pools"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send 48.494261 USDT from the account that sends to Uniswap's pools"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "symbol": "USDT",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "48494261",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "48.494261 "
+                  },
+                  {
+                    "text": "USDT",
+                    "value": {
+                      "type": "text",
+                      "value": "USDT"
+                    }
+                  }
+                ],
+                "text": "48.494261 USDT"
+              }
+            },
+            "from": {
+              "address": null,
+              "is_self": true,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-sending-account",
+                "parts": [
+                  {
+                    "text": "the account that sends"
+                  }
+                ],
+                "text": "the account that sends"
+              },
+              "words": null
+            },
+            "to": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-router-pools",
+                "parts": [
+                  {
+                    "text": "Uniswap's pools"
+                  }
+                ],
+                "text": "Uniswap's pools"
+              },
+              "words": null
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-receive",
+            "parts": [
+              {
+                "text": "You receive "
+              },
+              {
+                "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": null,
+                      "description": null,
+                      "id": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                      "symbol": null,
+                      "trust": "fact"
+                    },
+                    "bound": "at_least",
+                    "note": null,
+                    "note_words": null,
+                    "units": "4560778",
+                    "words": {
+                      "id": "amount-unverified",
+                      "parts": [
+                        {
+                          "text": "≥ 4,560,778 raw units of unverified token "
+                        },
+                        {
+                          "short": {
+                            "address": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "fact",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0x349f…7898"
+                        }
+                      ],
+                      "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " into "
+              },
+              {
+                "text": "the account that sends",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": true,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-sending-account",
+                      "parts": [
+                        {
+                          "text": "the account that sends"
+                        }
+                      ],
+                      "text": "the account that sends"
+                    },
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Uniswap's pools",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-router-pools",
+                      "parts": [
+                        {
+                          "text": "Uniswap's pools"
+                        }
+                      ],
+                      "text": "Uniswap's pools"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You receive ≥ 4,560,778 raw units of unverified token 0x349f…7898 into the account that sends from Uniswap's pools"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": null,
+                "description": null,
+                "id": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                "symbol": null,
+                "trust": "fact"
+              },
+              "bound": "at_least",
+              "note": null,
+              "note_words": null,
+              "units": "4560778",
+              "words": {
+                "id": "amount-unverified",
+                "parts": [
+                  {
+                    "text": "≥ 4,560,778 raw units of unverified token "
+                  },
+                  {
+                    "short": {
+                      "address": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x349f…7898"
+                  }
+                ],
+                "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898"
+              }
+            },
+            "from": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-router-pools",
+                "parts": [
+                  {
+                    "text": "Uniswap's pools"
+                  }
+                ],
+                "text": "Uniswap's pools"
+              },
+              "words": null
+            },
+            "to": {
+              "address": null,
+              "is_self": true,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-sending-account",
+                "parts": [
+                  {
+                    "text": "the account that sends"
+                  }
+                ],
+                "text": "the account that sends"
+              },
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "TOKEN_UNVERIFIED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit2-tokens-unverified",
+            "parts": [
+              {
+                "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+              }
+            ],
+            "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+          },
+          "severity": "warning"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-router",
+                "parts": [
+                  {
+                    "text": "Router"
+                  }
+                ],
+                "text": "Router"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-give",
+                "parts": [
+                  {
+                    "text": "You give"
+                  }
+                ],
+                "text": "You give"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "48494261",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "48.494261 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "48.494261 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-receive",
+                "parts": [
+                  {
+                    "text": "You receive"
+                  }
+                ],
+                "text": "You receive"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": null,
+                    "description": null,
+                    "id": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                    "symbol": null,
+                    "trust": "fact"
+                  },
+                  "bound": "at_least",
+                  "note": null,
+                  "note_words": null,
+                  "units": "4560778",
+                  "words": {
+                    "id": "amount-unverified",
+                    "parts": [
+                      {
+                        "text": "≥ 4,560,778 raw units of unverified token "
+                      },
+                      {
+                        "short": {
+                          "address": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "fact",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x349f…7898"
+                      }
+                    ],
+                    "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-deadline",
+                "parts": [
+                  {
+                    "text": "Usable until"
+                  }
+                ],
+                "text": "Usable until"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "timestamp",
+                "value": 1794286404
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-router-title",
+            "parts": [
+              {
+                "text": "Trade through Uniswap"
+              }
+            ],
+            "text": "Trade through Uniswap"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-router-swap-summary",
+        "parts": [
+          {
+            "text": "Swap "
+          },
+          {
+            "text": "48.494261 USDT",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                  "symbol": "USDT",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "48494261",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "48.494261 "
+                    },
+                    {
+                      "text": "USDT",
+                      "value": {
+                        "type": "text",
+                        "value": "USDT"
+                      }
+                    }
+                  ],
+                  "text": "48.494261 USDT"
+                }
+              }
+            }
+          },
+          {
+            "text": " for "
+          },
+          {
+            "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": null,
+                  "id": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "at_least",
+                "note": null,
+                "note_words": null,
+                "units": "4560778",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "≥ 4,560,778 raw units of unverified token "
+                    },
+                    {
+                      "short": {
+                        "address": "0x349fBA1E47aE5a4ba4D949D752DE0502737A7898",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x349f…7898"
+                    }
+                  ],
+                  "text": "≥ 4,560,778 raw units of unverified token 0x349f…7898"
+                }
+              }
+            }
+          },
+          {
+            "text": " through Uniswap"
+          }
+        ],
+        "text": "Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap"
+      },
+      "text": "Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] Not every token here is known. An amount of one that is not is in raw units of its contract\n\n== Trade through Uniswap\n  Router: 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af\n  You give: 48.494261 USDT\n  You receive: ≥ 4,560,778 raw units of unverified token 0x349f…7898\n  Usable until: 2026-11-10 04:53:24 UTC\n\nEffects:\n  - You send 48.494261 USDT from the account that sends to Uniswap's pools\n  - You receive ≥ 4,560,778 raw units of unverified token 0x349f…7898 into the account that sends from Uniswap's pools\n",
+      "verdict": "warn"
+    }
+  }
+}

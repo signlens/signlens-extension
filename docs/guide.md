@@ -69,12 +69,15 @@ is explained before it reaches your wallet, as on Solana:
 - **Explained:** a text to sign; a sign-in message, whose site is checked
   against the page that asks; typed data that is a token permit, a Permit2
   allowance or transfer, a UniswapX order, a Safe transaction or a Seaport
-  order; and the simplest transactions: a send of ETH, and a token's
+  order; and some transactions: a send of ETH, a token's or an NFT's
   transfer or approval ("Let 0x38B0…e6AD spend UNLIMITED USDT from your
-  account", with a warning that it has no limit).
+  account", with a warning that it has no limit), and a swap through
+  Uniswap's own router on Ethereum and Base ("Swap 48.494261 USDT for
+  ≥ 4,560,778 … through Uniswap"), with a warning when the swap sets no
+  least amount to receive or pays what comes out to another address.
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
-  **every other transaction** (a swap, a deposit, any call to an app's own
-  contract): the window says the call is not explained, and passes it on
+  **every other transaction** (a swap anywhere else, a deposit, any call to
+  an app's own contract): the window says the call is not explained, and passes it on
   only if you choose "Continue anyway". Several calls in one request
   (`wallet_sendCalls`) are explained one by one, and blocked when any of
   them is not.

@@ -4,6 +4,7 @@
 // window gets.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 import { startTestServer, type TestServer } from '../../test/server.ts';
 import { MAX_EVM_REQUEST } from '../shared/messages.ts';
@@ -187,6 +188,22 @@ test('a transaction that is a token approval or a send comes back explained', as
     assert.equal(send.verdict, 'ok');
     assert.equal(send.summary.text, 'Send 1 ETH to 0xbBbB…BBbB');
     assert.equal(send.effects[0]?.type, 'transfer');
+});
+
+test("a trade through Uniswap's router comes back as what is given for at least what", async () => {
+    // A swap that went through on mainnet (0x711e2ad3…), as the dapp asked for it.
+    const swap = JSON.parse(readFileSync(new URL('../../test/fixtures/uniswap_usdt_for_token.transaction.json', import.meta.url), 'utf8'));
+    const trade = rowOf(await explain('eth_sendTransaction', [swap]), 'explained');
+    assert.equal(trade.verdict, 'warning');
+    assert.equal(trade.summary.text, 'Swap 48.494261 USDT for ≥ 4,560,778 raw units of unverified token 0x349f…7898 through Uniswap');
+    assert.deepEqual(
+        trade.findings.map((finding) => finding.code),
+        ['TOKEN_UNVERIFIED'],
+    );
+    assert.deepEqual(
+        trade.effects.map((effect) => effect.type),
+        ['transfer', 'transfer'],
+    );
 });
 
 test('any other transaction, a bare hash and old typed data come back explained as blocked', async () => {
