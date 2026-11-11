@@ -161,6 +161,8 @@ export interface WalletChoice {
 export interface WalletRequest {
     origin: string;
     wallets: WalletChoice[];
+    /** The wallets are the page's Ethereum wallets: the choice is kept as the Ethereum wallet of the settings, not the Solana one. */
+    ethereum?: true;
 }
 
 /** An answer that is a failure of the request as a whole: `error` the English its page is told, `said` the same for the interface. */

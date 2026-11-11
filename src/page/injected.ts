@@ -269,6 +269,26 @@
     // Every other Wallet Standard wallet in the page.
     const otherWallets = new Set<Wallet>();
 
+    /** An EIP-1193 provider, the little of it this file calls. */
+    interface EthereumProvider {
+        request(args: { method: string; params?: unknown }): Promise<unknown>;
+        on?(event: string, listener: (...args: unknown[]) => void): unknown;
+        removeListener?(event: string, listener: (...args: unknown[]) => void): unknown;
+    }
+
+    /** An Ethereum wallet the page announced: its name, its icon if it gave one, and its provider. */
+    interface EthereumWallet {
+        name: string;
+        icon: string;
+        provider: EthereumProvider;
+    }
+
+    // The Ethereum wallets the page announced, by name, the first of a name kept: as the Solana ones are.
+    const evmWallets: EthereumWallet[] = [];
+    // What the dapp subscribed to on SignLens's provider, for the wallet behind it.
+    const evmListeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
+    // (Declared here, with the rest of the state: a wallet that registers while this script starts is told of both kinds.)
+
     // The transaction versions a dapp is told each way to sign takes. It
     // builds for them (jup.ag builds v1 only for a wallet that lists it),
     // and the bytes go on unchanged, so SignLens lists only what the
@@ -828,7 +848,9 @@
     /** The wallets requests could be passed to, by name, for the popup's list. */
     function announceWallets(): void {
         const names = [...otherWallets].filter((w) => typeof w.name === 'string' && w.features?.[CONNECT]).map((w) => w.name);
-        notify('wallets', { wallets: names });
+        const ethereum: string[] = [];
+        for (let i = 0; i < evmWallets.length; i += 1) append(ethereum, (evmWallets[i] as { name: string }).name);
+        notify('wallets', { wallets: names, ethereum });
     }
 
     // As an app: learn of the other wallets, to pass requests to.
@@ -886,13 +908,6 @@
     // parameters are written as JSON once, when the dapp asks, the
     // extension gets that text and the wallet a value read back from it.
 
-    /** An EIP-1193 provider, the little of it this file calls. */
-    interface EthereumProvider {
-        request(args: { method: string; params?: unknown }): Promise<unknown>;
-        on?(event: string, listener: (...args: unknown[]) => void): unknown;
-        removeListener?(event: string, listener: (...args: unknown[]) => void): unknown;
-    }
-
     /** The methods that sign or send, which go to the extension first: as the extension has them (worker/evm.ts). */
     const EVM_SIGNING: readonly string[] = freeze([
         'personal_sign',
@@ -906,10 +921,6 @@
         'wallet_sendCalls',
     ]);
     const EVM_RDNS = 'dev.signlens';
-    // The Ethereum wallets the page announced, by name, the first of a name kept: as the Solana ones are.
-    const evmWallets: { name: string; provider: EthereumProvider }[] = [];
-    // What the dapp subscribed to on SignLens's provider, for the wallet behind it.
-    const evmListeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
 
     /** An error as EIP-1193 has a provider throw one: a message and a code. */
     function providerError(code: number, message: string): Error {
@@ -918,28 +929,72 @@
         return error;
     }
 
-    /**
-     * The Ethereum wallet requests go to: the one the settings name, or,
-     * with none named, the first the page announced; `null` when there is
-     * none. A wallet the settings name and the page does not have is none,
-     * never another: the window says "Continue to" the one named.
-     */
-    function evmBehind(): { name: string; provider: EthereumProvider } | null {
-        const wanted = config.evmUpstream.trim().toLowerCase();
-        if (!wanted) return evmWallets[0] ?? null;
-        for (let i = 0; i < evmWallets.length; i += 1) {
+    /** The Ethereum wallet the page announced under `name`, whatever its case; `null` for none, or for no name. */
+    function evmNamed(name: string): EthereumWallet | null {
+        const wanted = name.trim().toLowerCase();
+        for (let i = 0; wanted && i < evmWallets.length; i += 1) {
             const candidate = evmWallets[i];
             if (candidate && candidate.name.toLowerCase() === wanted) return candidate;
         }
         return null;
     }
 
+    /**
+     * The Ethereum wallet requests go to, or `null` when that is not
+     * settled. The one the settings name for Ethereum, and never another: a
+     * wallet named there that the page does not have is none, since the
+     * window says "Continue to" the one named. With none named: the one of
+     * the same name as the Solana wallet of the settings, if the page has
+     * it; else the only one the page announced. Several and none of these:
+     * not settled until the user says which (`evmChosen`). Never "the first
+     * found": wallets announce themselves in an order that changes from
+     * one load of a page to the next.
+     */
+    function evmBehind(): EthereumWallet | null {
+        if (config.evmUpstream.trim()) return evmNamed(config.evmUpstream);
+        return evmNamed(config.upstream) ?? (evmWallets.length === 1 ? (evmWallets[0] ?? null) : null);
+    }
+
+    /** Whether the page has several Ethereum wallets and nothing says which one requests go to. */
+    function evmUnsettled(): boolean {
+        return !config.evmUpstream.trim() && evmWallets.length > 1 && evmBehind() === null;
+    }
+
+    /**
+     * Asks the user which of the page's Ethereum wallets SignLens passes
+     * requests to, in a window of the extension's, as a Solana connect
+     * does; the choice is kept in the settings. Only on a connect the user
+     * makes: a page reading its accounts as it loads asks nothing.
+     */
+    async function evmChosen(): Promise<EthereumWallet> {
+        const wallets: { name: string; icon: string }[] = [];
+        for (let i = 0; i < evmWallets.length; i += 1) {
+            const candidate = evmWallets[i] as EthereumWallet;
+            append(wallets, { name: candidate.name, icon: candidate.icon });
+        }
+        const answer = await request('choose', { wallets, ethereum: true });
+        const name = own(answer, 'wallet');
+        const error = own(answer, 'error');
+        // The first of that name: a page cannot put its own ahead of the wallet it imitates.
+        const picked = typeof name === 'string' ? evmNamed(name) : null;
+        if (!picked) throw providerError(4001, typeof error === 'string' ? error : 'no wallet was chosen');
+        // The settings now name it; the notice that says so may come after the next request.
+        config = { mode: config.mode, upstream: config.upstream, evm: config.evm, evmUpstream: picked.name };
+        return picked;
+    }
+
     async function evmRequest(args: unknown): Promise<unknown> {
         const method = own(args, 'method');
         if (typeof method !== 'string') throw providerError(-32600, 'a request needs a method');
         if (!config.evm) throw providerError(4100, 'explaining Ethereum requests is off in its settings');
-        const behind = evmBehind();
-        if (!behind) {
+        let found = evmBehind();
+        if (!found && evmUnsettled()) {
+            // Several wallets and none chosen: a connect asks which; a page reading its accounts is told it has none yet.
+            if (method === 'eth_requestAccounts' || method === 'wallet_requestPermissions') found = await evmChosen();
+            else if (method === 'eth_accounts') return [];
+            else throw providerError(4100, 'this page has several Ethereum wallets: connect, and it asks which one to pass requests to');
+        }
+        if (!found) {
             const wanted = config.evmUpstream.trim();
             throw providerError(
                 4900,
@@ -948,6 +1003,7 @@
                     : 'found no Ethereum wallet on this page to pass requests to',
             );
         }
+        const behind = found;
         const forward = (params: unknown) => {
             const passed: { method: string; params?: unknown } = { method };
             if (params !== undefined) put(passed, 'params', params);
@@ -1034,7 +1090,10 @@
         if (typeof provider.request !== 'function') return;
         for (let i = 0; i < evmWallets.length; i += 1) if (evmWallets[i]?.name === name) return;
         const first = evmBehind();
-        append(evmWallets, { name, provider });
+        const icon = own(info, 'icon');
+        append(evmWallets, { name, icon: typeof icon === 'string' ? icon : '', provider });
+        // For the popup's list of this page's wallets.
+        announceWallets();
         // The wallet behind SignLens appeared, or changed to the one the settings name: it gets what the dapp subscribed to.
         const now = evmBehind();
         if (now !== null && now !== first) {

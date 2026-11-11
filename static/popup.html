@@ -129,8 +129,10 @@
 
                     <div id="evm-upstream-field" class="field">
                         <label for="evmUpstream" data-l10n-id="popup-evm-upstream-label"></label>
-                        <input id="evmUpstream" type="text" name="evmUpstream" aria-describedby="evmUpstream-note" spellcheck="false" />
-                        <small id="evmUpstream-note" class="note" data-l10n-id="popup-evm-upstream-note"></small>
+                        <select id="evmUpstream" name="evmUpstream" aria-describedby="evmUpstream-note">
+                            <option value="" data-l10n-id="popup-evm-upstream-ask"></option>
+                        </select>
+                        <small id="evmUpstream-note" class="note"></small>
                     </div>
 
                     <div id="token-api-field" class="field">

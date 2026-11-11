@@ -31,8 +31,8 @@ import { opensSetup } from './welcome.ts';
 
 // ---- The page's wallets ----
 
-function walletNames(payload: WalletsPayload): string[] {
-    return (Array.isArray(payload.wallets) ? payload.wallets : [])
+function walletNames(given: unknown): string[] {
+    return (Array.isArray(given) ? given : [])
         .filter((name): name is string => typeof name === 'string')
         .map((name) => withoutControls(name).slice(0, 60))
         .slice(0, 32);
@@ -40,8 +40,8 @@ function walletNames(payload: WalletsPayload): string[] {
 
 /** The wallets the page in `tabId` has, for the popup's list; the latest page's list stands in when the popup cannot tell the tab. */
 async function rememberWallets(tabId: number | undefined, payload: WalletsPayload): Promise<void> {
-    const wallets = walletNames(payload);
-    const entry: WalletList = { wallets, origin: payload.origin, at: Date.now() };
+    const wallets = walletNames(payload.wallets);
+    const entry: WalletList = { wallets, ethereum: walletNames(payload.ethereum), origin: payload.origin, at: Date.now() };
     const items: Partial<SessionItems> = { latestWallets: entry };
     if (tabId !== undefined) items[walletsKey(tabId)] = entry;
     // A list of wallets is a convenience for the popup: not worth failing a page over.
@@ -138,7 +138,7 @@ const ANSWERS: { [T in Answered]: Answer<T> } = {
     },
     'connect-failed': {
         reply: async (message) => {
-            await connectFailed(message.payload.origin, walletNames(message.payload));
+            await connectFailed(message.payload.origin, walletNames(message.payload.wallets));
             return true;
         },
         failed: () => false,

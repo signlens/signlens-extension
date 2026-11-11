@@ -274,6 +274,25 @@
             window.addEventListener('eip6963:requestProvider', announceFakeEthereum);
             announceFakeEthereum();
 
+            /** Announces another Ethereum wallet under `name`, as a second extension would; it answers as the fake one does, under its own name. */
+            window.addEthereumWallet = (name) => {
+                const provider = {
+                    ...fakeEthereum,
+                    async request({ method, params }) {
+                        window.ethereumCalls.push({ wallet: name, method, params });
+                        if (method === 'eth_chainId') return '0x1';
+                        return `${name} answered ${method}`;
+                    },
+                };
+                const detail = Object.freeze({
+                    info: Object.freeze({ ...fakeEthereumDetail.info, uuid: crypto.randomUUID(), name, rdns: `example.${name}` }),
+                    provider,
+                });
+                const announce = () => window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail }));
+                window.addEventListener('eip6963:requestProvider', announce);
+                announce();
+            };
+
             /** The Ethereum wallets that announce themselves when a dapp asks, by name. */
             window.ethereumWalletNames = () => {
                 ethereumWallets.clear();

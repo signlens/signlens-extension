@@ -124,3 +124,35 @@ test('a transaction is shown as not explained and is not passed on unless the us
     expect((await asking).error).toContain('User rejected the request in SignLens');
     expect(await handed(dapp)).toEqual([]);
 });
+
+test('with several Ethereum wallets and none chosen, a connect asks which, keeps the choice, and the popup lists them', async ({
+    configure,
+    context,
+    dapp,
+    popup,
+    worker,
+}) => {
+    await configure({ evm: true, mode: 'passthrough', upstream: '', evmUpstream: '' });
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    await dapp.evaluate(() => window.addEthereumWallet('Other Ethereum Wallet'));
+    // A page reading its accounts as it loads is not asked anything, and has none yet.
+    expect((await dapp.evaluate((wallet: string) => window.ethereumRequest(wallet, 'eth_accounts'), WALLET)).ok).toEqual([]);
+
+    const connecting = dapp.evaluate((wallet: string) => window.ethereumRequest(wallet, 'eth_requestAccounts'), WALLET);
+    const chooser = await liveGate(context, 'wallet.html');
+    await expect(chooser.locator('.wallet-name')).toHaveText([BEHIND, 'Other Ethereum Wallet']);
+    await clickToClose(chooser.getByRole('button', { name: 'Other Ethereum Wallet' }));
+    expect((await connecting).ok).toBe('Other Ethereum Wallet answered eth_requestAccounts');
+    // Kept as the Ethereum wallet of the settings; the Solana one is as it was.
+    await expect
+        .poll(() => worker.evaluate(() => chrome.storage.local.get(['upstream', 'evmUpstream'])))
+        .toEqual({ upstream: '', evmUpstream: 'Other Ethereum Wallet' });
+    const next = await dapp.evaluate((wallet: string) => window.ethereumRequest(wallet, 'eth_call', []), WALLET);
+    expect(next.ok).toBe('Other Ethereum Wallet answered eth_call');
+
+    await dapp.bringToFront();
+    await popup.reload();
+    const select = popup.getByLabel('Pass Ethereum requests to');
+    await expect(select.locator('option')).toHaveText(['Ask me when a page has several', BEHIND, 'Other Ethereum Wallet']);
+    await expect(select).toHaveValue('Other Ethereum Wallet');
+});

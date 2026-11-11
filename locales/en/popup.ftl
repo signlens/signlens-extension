@@ -125,9 +125,13 @@ popup-simulate-more = and hold the balance changes against the explanation, as a
 popup-evm = { $name } { $more }
 popup-evm-name = Explain Ethereum requests (early)
 popup-evm-more = SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained; transactions are not yet, and are shown as not explained. Sends each request to the SignLens API, and the site only with a sign-in
-# The label of a text field: the name of the Ethereum wallet SignLens passes requests to. MetaMask and Rabby are wallets' names.
+# The label of a choice: the Ethereum wallet SignLens passes requests to.
 popup-evm-upstream-label = Pass Ethereum requests to
-popup-evm-upstream-note = Its name as it shows in a dapp's wallet list, such as MetaMask or Rabby. Empty: the first one the page has.
+# The first choice of the Ethereum wallet to pass requests to: none named. SignLens then uses the wallet named above if the page has it as an Ethereum wallet too, else the only one the page has, else asks.
+popup-evm-upstream-ask = Ask me when a page has several
+# Under the choice of the Ethereum wallet. $wallets: the names of the Ethereum wallets the page in the current tab has, joined by popup-list-separator.
+popup-evm-upstream-found = Ethereum wallets on this page: { $wallets }.
+popup-evm-upstream-none = No Ethereum wallet found on this page. Open a dapp, then come back here.
 # A choice's line: $name, its name in bold (popup-accounts-name), then $more, what it does (popup-accounts-more).
 popup-accounts = { $name } { $more }
 popup-accounts-name = Read the accounts an explanation needs

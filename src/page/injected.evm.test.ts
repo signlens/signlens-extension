@@ -11,7 +11,7 @@ import { until } from '../../test/chrome.fake.ts';
 
 interface Asked {
     type: string;
-    payload: { method?: string; params?: string; chainId?: string | null; wallet?: string };
+    payload: { method?: string; params?: string; chainId?: string | null; wallet?: string; wallets?: unknown; ethereum?: unknown };
     reply(result: unknown): void;
     fail(error: string): void;
 }
@@ -60,7 +60,12 @@ function realWallet(name: string, chain: string) {
         },
     };
     const announce = () =>
-        page.dispatchEvent(detailEvent('eip6963:announceProvider', { info: { name, rdns: `example.${name}` }, provider }));
+        page.dispatchEvent(
+            detailEvent('eip6963:announceProvider', {
+                info: { name, rdns: `example.${name}`, icon: `data:image/png;base64,${name}` },
+                provider,
+            }),
+        );
     return { name, provider, calls, listeners, announce };
 }
 
@@ -135,7 +140,8 @@ beforeEach(async () => {
     asked.length = 0;
     metamask.calls.length = 0;
     rabby.calls.length = 0;
-    await settings({ mode: 'passthrough', upstream: '', evm: true });
+    // Named, so that a test holds whichever wallets the tests before it announced.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'MetaMask' });
 });
 
 test('SignLens is no Ethereum wallet until the settings turn it on, and refuses what reaches it while off', async () => {
@@ -271,11 +277,11 @@ test('what the wallet is handed is what was explained, whatever the page does to
     assert.equal(asked.length, 0);
 });
 
-test('requests go to the Ethereum wallet the settings name, or with none named the first announced; never to another than the one named', async () => {
+test('requests go to the Ethereum wallet the settings name, and never to another than the one named', async () => {
     rabby.announce();
     rabby.announce();
-    // The Solana wallet the settings name is nothing to the Ethereum one.
-    await settings({ mode: 'passthrough', upstream: 'Phantom', evm: true, evmUpstream: 'rabby' });
+    // The Solana wallet the settings name is nothing to an Ethereum one that is named.
+    await settings({ mode: 'passthrough', upstream: 'MetaMask', evm: true, evmUpstream: 'rabby' });
     const named = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
     const request = await nextAsked();
     assert.equal(request.payload.wallet, 'Rabby');
@@ -291,21 +297,59 @@ test('requests go to the Ethereum wallet the settings name, or with none named t
     assert.equal((await ask({ method: 'eth_accounts' })).code, 4900);
     assert.equal(asked.length, 0);
 
-    // The settings name Rabby while the window says MetaMask: nothing is signed by either.
-    await settings({ mode: 'passthrough', upstream: '', evm: true });
+    // The settings come to name Rabby while the window says MetaMask: nothing is signed by either.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'MetaMask' });
     const first = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
-    const unnamed = await nextAsked();
-    assert.equal(unnamed.payload.wallet, 'MetaMask');
+    const waiting = await nextAsked();
+    assert.equal(waiting.payload.wallet, 'MetaMask');
     await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Rabby' });
     metamask.calls.length = 0;
     rabby.calls.length = 0;
-    unnamed.reply({ decision: 'continue' });
+    waiting.reply({ decision: 'continue' });
     assert.match((await first).error ?? '', /the settings changed since; nothing was signed/);
     assert.equal(metamask.calls.length + rabby.calls.length, 0);
 });
 
+test("with several wallets and none named, the one of the Solana wallet's name is taken, else a connect asks which: never the first found", async () => {
+    rabby.announce();
+    // The wallet named for Solana is an Ethereum wallet of this page too.
+    await settings({ mode: 'passthrough', upstream: 'Rabby', evm: true });
+    assert.equal((await ask({ method: 'eth_call', params: [] })).ok, 'Rabby signed eth_call');
+
+    // Nothing says which: a page reading its accounts as it loads has none, and anything else is refused, unasked.
+    await settings({ mode: 'passthrough', upstream: 'Backpack', evm: true });
+    metamask.calls.length = 0;
+    rabby.calls.length = 0;
+    assert.deepEqual((await ask({ method: 'eth_accounts' })).ok, []);
+    const unsettled = await ask({ method: 'personal_sign', params: ['hi', '0x00'] });
+    assert.match(unsettled.error ?? '', /several Ethereum wallets: connect, and it asks which one/);
+    assert.equal(asked.length + metamask.calls.length + rabby.calls.length, 0);
+
+    // A connect the user makes asks, with the wallets as the page announced them; no choice is a refusal as a wallet makes one.
+    const refused = ask({ method: 'eth_requestAccounts' });
+    const choice = await nextAsked();
+    assert.equal(choice.type, 'choose');
+    assert.equal(choice.payload.ethereum, true);
+    assert.deepEqual(choice.payload.wallets, [
+        { name: 'MetaMask', icon: 'data:image/png;base64,MetaMask' },
+        { name: 'Rabby', icon: 'data:image/png;base64,Rabby' },
+    ]);
+    choice.reply({ error: 'no wallet was chosen' });
+    const outcome = await refused;
+    assert.match(outcome.error ?? '', /no wallet was chosen/);
+    assert.equal(outcome.code, 4001);
+    assert.equal(metamask.calls.length + rabby.calls.length, 0);
+
+    // The one chosen gets the connect, and what follows, before the settings' notice arrives.
+    const connecting = ask({ method: 'eth_requestAccounts' });
+    (await nextAsked()).reply({ wallet: 'Rabby' });
+    assert.deepEqual((await connecting).ok, 'Rabby signed eth_requestAccounts');
+    assert.equal((await ask({ method: 'eth_call', params: [] })).ok, 'Rabby signed eth_call');
+    assert.equal(metamask.calls.length, 0);
+});
+
 test('watching, a request is explained and never passed on', async () => {
-    await settings({ mode: 'watch', upstream: '', evm: true });
+    await settings({ mode: 'watch', upstream: '', evm: true, evmUpstream: 'MetaMask' });
     const pending = ask({ method: 'personal_sign', params: ['hi', '0x00'] });
     (await nextAsked()).reply({ decision: 'continue' });
     const outcome = await pending;

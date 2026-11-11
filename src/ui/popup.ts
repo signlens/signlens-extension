@@ -49,13 +49,19 @@ function listed(items: readonly (string | number)[]): string {
  * of the pass-through wallet. The saved choice stays listed even when the
  * tab does not have it, so it is not lost by opening the popup elsewhere.
  */
-async function showWallets(saved: string): Promise<void> {
+async function showWallets(saved: string, savedEthereum: string): Promise<void> {
     const select = form.elements.namedItem('upstream') as HTMLSelectElement;
     const hint = byId('upstream-hint');
     // The saved choice is in place before anything is awaited, so a save
     // meanwhile (any input in the form) keeps it rather than clearing it.
     select.replaceChildren(new Option(t('popup-upstream-first'), ''), ...(saved ? [new Option(saved, saved)] : []));
     select.value = saved;
+    const ethereum = form.elements.namedItem('evmUpstream') as HTMLSelectElement;
+    ethereum.replaceChildren(
+        new Option(t('popup-evm-upstream-ask'), ''),
+        ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []),
+    );
+    ethereum.value = savedEthereum;
     let tabId: number | undefined;
     let url: string | undefined;
     try {
@@ -85,6 +91,22 @@ async function showWallets(saved: string): Promise<void> {
             running = false;
         }
     }
+    // The page's Ethereum wallets, the saved one kept listed as the Solana one is.
+    const foundEthereum = list?.ethereum ?? [];
+    const namesEthereum = [
+        ...new Set([...foundEthereum, ...(savedEthereum && !foundEthereum.includes(savedEthereum) ? [savedEthereum] : [])]),
+    ];
+    ethereum.replaceChildren(
+        new Option(t('popup-evm-upstream-ask'), ''),
+        ...namesEthereum.map(
+            (name) => new Option(foundEthereum.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name),
+        ),
+    );
+    ethereum.value = savedEthereum;
+    if (ethereum.value !== savedEthereum) ethereum.value = '';
+    byId('evmUpstream-note').textContent = foundEthereum.length
+        ? t('popup-evm-upstream-found', { wallets: listed(foundEthereum) })
+        : t('popup-evm-upstream-none');
     const names = [...new Set([...found, ...(saved && !found.includes(saved) ? [saved] : [])])];
     select.replaceChildren(
         new Option(t('popup-upstream-first'), ''),
@@ -213,7 +235,7 @@ function save(): void {
         simulate: field('simulate').checked,
         lookupAccounts: field('lookupAccounts').checked,
         evm: field('evm').checked,
-        evmUpstream: field('evmUpstream').value.trim().slice(0, 60),
+        evmUpstream: (form.elements.namedItem('evmUpstream') as HTMLSelectElement).value.trim(),
     };
     // The wallet's name is asked for only while SignLens stands before one.
     byId('evm-upstream-field').hidden = !field('evm').checked;
@@ -548,7 +570,7 @@ async function start(): Promise<void> {
     field('mode').value = config.mode;
     field('address').value = config.address;
     // The list may wait on a tab that never answers: nothing else waits on it.
-    void showWallets(config.upstream);
+    void showWallets(config.upstream, config.evmUpstream);
     field('askFirst').checked = config.askFirst;
     field('contacts').value = config.contacts;
     field('apiUrl').value = config.apiUrl;
@@ -557,7 +579,6 @@ async function start(): Promise<void> {
     field('simulate').checked = config.simulate;
     field('lookupAccounts').checked = config.lookupAccounts;
     field('evm').checked = config.evm;
-    field('evmUpstream').value = config.evmUpstream;
     byId('evm-upstream-field').hidden = !config.evm;
     field('tokenApiUrl').value = config.tokenApiUrl;
     // An address kept from before that is no longer taken (plain http to a

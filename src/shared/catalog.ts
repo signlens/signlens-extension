@@ -69,8 +69,10 @@ export interface Args {
     readonly 'popup-evm': { readonly more: Value; readonly name: Value };
     readonly 'popup-evm-more': undefined;
     readonly 'popup-evm-name': undefined;
+    readonly 'popup-evm-upstream-ask': undefined;
+    readonly 'popup-evm-upstream-found': { readonly wallets: Value };
     readonly 'popup-evm-upstream-label': undefined;
-    readonly 'popup-evm-upstream-note': undefined;
+    readonly 'popup-evm-upstream-none': undefined;
     readonly 'popup-language': { readonly language: Value; readonly on: Value; readonly review: Value };
     readonly 'popup-language-named': { readonly name: Value; readonly tag: Value };
     readonly 'popup-languages': { readonly count: number; readonly languages: Value };
@@ -480,10 +482,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
+        'popup-evm-upstream-ask': { value: ['Ask me when a page has several'] },
+        'popup-evm-upstream-found': { value: ['Ethereum wallets on this page: ', { arg: 'wallets' }, '.'] },
         'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
-        'popup-evm-upstream-note': {
-            value: ["Its name as it shows in a dapp's wallet list, such as MetaMask or Rabby. Empty: the first one the page has."],
-        },
+        'popup-evm-upstream-none': { value: ['No Ethereum wallet found on this page. Open a dapp, then come back here.'] },
         'popup-language': {
             value: [
                 {
@@ -1293,11 +1295,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },
+        'popup-evm-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
+        'popup-evm-upstream-found': { value: ['[Éthéréúm wálléts óñ thís págé: ', { arg: 'wallets' }, '.·············]'] },
         'popup-evm-upstream-label': { value: ['[Páss Éthéréúm réqúésts tó··········]'] },
-        'popup-evm-upstream-note': {
-            value: [
-                "[Íts ñámé ás ít shóws íñ á dápp's wállét líst, súçh ás MétáMásk ór Rábbý. Émptý: thé fírst óñé thé págé hás.···········································]",
-            ],
+        'popup-evm-upstream-none': {
+            value: ['[Ñó Éthéréúm wállét fóúñd óñ thís págé. Ópéñ á dápp, théñ çómé báçk héré.·····························]'],
         },
         'popup-language': {
             value: [

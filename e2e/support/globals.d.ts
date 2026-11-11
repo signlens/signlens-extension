@@ -26,8 +26,10 @@ interface Window {
     ethereumWalletNames(): string[];
     /** Asks the Ethereum wallet named for `method` with `params`: what it answered, or the error it threw. */
     ethereumRequest(wallet: string, method: string, params?: unknown[]): Promise<{ ok?: unknown; error?: string; code?: number }>;
-    /** What the fake Ethereum wallet was asked. */
-    ethereumCalls: { method: string; params?: unknown }[];
+    /** What the fake Ethereum wallet was asked, and the ones `addEthereumWallet` announced, each under its name. */
+    ethereumCalls: { wallet?: string; method: string; params?: unknown }[];
+    /** Announces another Ethereum wallet under `name`, as a second extension would. */
+    addEthereumWallet(name: string): void;
     /** Where the page's code ran on an answer from SignLens, and what `window.event` was there. */
     eventsSeen: string[];
 }

@@ -236,10 +236,13 @@ async function chooseWallet(payload: WalletsPayload, tabId: number): Promise<Cho
     const flight = gate.begin(tabId);
     if (!flight) return { error: gate.BUSY };
     try {
-        const outcome = await gate.ask('wallet.html', { origin: payload.origin, wallets }, flight);
+        // The page's Ethereum wallets are chosen among for the Ethereum wallet of the settings, apart from the Solana one.
+        const ethereum = payload.ethereum === true;
+        const outcome = await gate.ask('wallet.html', { origin: payload.origin, wallets, ...(ethereum ? { ethereum } : {}) }, flight);
         if (outcome.decision !== 'continue') return { error: 'no wallet was chosen' };
-        const { upstream } = await settings();
-        return wallets.some((wallet) => wallet.name === upstream) ? { wallet: upstream } : { error: 'no wallet was chosen' };
+        const kept = await settings();
+        const name = ethereum ? kept.evmUpstream : kept.upstream;
+        return wallets.some((wallet) => wallet.name === name) ? { wallet: name } : { error: 'no wallet was chosen' };
     } catch (error) {
         return { error: `the SignLens window failed: ${describe(error)}` };
     } finally {

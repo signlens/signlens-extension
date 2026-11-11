@@ -11,8 +11,12 @@ uses [Semantic Versioning](https://semver.org/).
 - **Ethereum, early and off by default.** With "Explain Ethereum requests
   (early)" on in the settings, SignLens appears in an Ethereum dapp's
   wallet list (EIP-6963) and explains what the dapp asks to be signed
-  before handing it, unchanged, to the wallet named under "Pass Ethereum
-  requests to", or the first the page has. A text and a sign-in message
+  before handing it, unchanged, to the wallet chosen under "Pass Ethereum
+  requests to": one of the page's Ethereum wallets, apart from the
+  Solana wallet. With none chosen it takes the Solana wallet's namesake,
+  else the only one the page has, else asks which at the first connect,
+  and it never passes a request to another wallet than the one its
+  window names. A text and a sign-in message
   are explained, the sign-in's site checked against the page that asks;
   so are token permits, Permit2 allowances and transfers, UniswapX
   orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend an

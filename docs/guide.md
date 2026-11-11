@@ -77,12 +77,16 @@ is explained before it reaches your wallet, as on Solana:
 - **Untouched:** everything that does not sign (reading the chain, your
   accounts, switching chains) goes straight to your wallet.
 
-Requests go to the wallet named under **"Pass Ethereum requests to"**, by the
-name it shows in the dapp's list (MetaMask, Rabby), or to the first one the
-page has when the field is empty. A wallet named there that the page does not
-have gets nothing, and neither does any other: the window always says
-"Continue to" the wallet that will sign. This setting is apart from the
-Solana wallet above.
+Requests go to the wallet chosen under **"Pass Ethereum requests to"**, which
+lists the Ethereum wallets of the page in the current tab. A wallet chosen
+there that the page does not have gets nothing, and neither does any other:
+the window always says "Continue to" the wallet that will sign. With none
+chosen, SignLens takes the wallet chosen for Solana above if the page has it
+as an Ethereum wallet too (Backpack and Phantom are both), else the only
+Ethereum wallet the page has; with several and nothing to go by, the first
+connect asks you which in a window of its own and keeps the answer. It never
+takes "the first one found": wallets announce themselves in an order that
+changes from one load of a page to the next.
 
 What it does not do yet: it does not call any Ethereum address "yours" (the
 account a request names is the page's word, and is shown as an address);

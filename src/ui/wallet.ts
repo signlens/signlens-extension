@@ -39,11 +39,11 @@ function icon(wallet: WalletChoice): HTMLElement {
 let chosen = false;
 
 /** Keeps `name` as the wallet to pass requests to, then lets the connect go on to it; once, however often it is pressed. */
-async function choose(name: string): Promise<void> {
+async function choose(name: string, ethereum: boolean): Promise<void> {
     if (chosen) return;
     chosen = true;
     try {
-        await local.set({ upstream: name });
+        await local.set(ethereum ? { evmUpstream: name } : { upstream: name });
     } catch (error) {
         chosen = false;
         byId('note').textContent = t('wallet-not-kept', { error: describe(error) });
@@ -72,7 +72,7 @@ async function start(): Promise<void> {
             const button = element('button', 'wallet-choice');
             button.type = 'button';
             button.append(icon(wallet), element('span', 'wallet-name', wallet.name));
-            button.addEventListener('click', () => void choose(wallet.name));
+            button.addEventListener('click', () => void choose(wallet.name, request.ethereum === true));
             item.append(button);
             return item;
         }),

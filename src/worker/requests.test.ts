@@ -514,3 +514,17 @@ test('an Ethereum request is explained, decided on and kept as any other', BOUND
     assert.deepEqual(await pending, { decision: 'reject' });
     assert.equal(history()[0]?.rows[0]?.kind, 'explained');
 });
+
+test('which Ethereum wallet signs is kept apart from the Solana one, and answered by its own setting', BOUNDED, async () => {
+    await configure({ upstream: 'Backpack', evm: true });
+    const wallets = [{ name: 'MetaMask' }, { name: 'Rabby' }];
+    const choosing = answerRequest({ type: 'choose', payload: { origin: 'https://app.example.org', wallets, ethereum: true } }, tab);
+    const id = await windowId('wallet.html');
+    // The window is told the choice is the Ethereum wallet's, and keeps it there, as it does here.
+    const pending = fake.session[pendingKey('wallet.html', id)] as { ethereum?: boolean } | undefined;
+    assert.equal(pending?.ethereum, true);
+    await chrome.storage.local.set({ evmUpstream: 'Rabby' });
+    gate.decide(id, 'continue');
+    assert.deepEqual(await choosing, { wallet: 'Rabby' });
+    assert.deepEqual(await chrome.storage.local.get('upstream'), { upstream: 'Backpack' });
+});

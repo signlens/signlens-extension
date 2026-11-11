@@ -81,6 +81,8 @@ export type ConnectReply = { approved: true; address: string; publicKey: number[
 /** The wallets a page has, or the connect that found none to pass to, or, with several and none chosen, the ones to choose from. */
 export interface WalletsPayload extends FromPage {
     wallets?: unknown;
+    /** With the page's wallets: the names of its Ethereum wallets. With a choice to make: `true` when the wallets to choose from are those. */
+    ethereum?: unknown;
 }
 
 /** Which wallet SignLens passes requests to, as the user chose it in the wallet window, or why none was. */
@@ -89,6 +91,8 @@ export type ChooseReply = { wallet: string } | { error: string };
 /** The wallets a page announced, as the popup asks for them. */
 export interface WalletList {
     wallets: string[];
+    /** The Ethereum wallets the page announced (absent in a list kept before there were any). */
+    ethereum?: string[];
     origin: string;
     at: number;
 }
