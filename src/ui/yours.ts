@@ -102,10 +102,8 @@ export function yourAddresses(
             input.focus();
             return;
         }
-        const { addresses, bad, mistyped } = parseAddresses(words.join('\n'));
+        const { addresses, bad } = parseAddresses(words.join('\n'));
         const notAddresses = bad.map((line) => words[line - 1] ?? '');
-        // An Ethereum address in mixed case that is not its checksum: said apart, as a slip of the hand is likelier than a word that is no address.
-        const slips = mistyped.map((line) => words[line - 1] ?? '');
         const before = parseAddresses((await settings()).myAddresses).addresses;
         const fresh = addresses.filter((address) => !before.includes(address));
         try {
@@ -116,8 +114,7 @@ export function yourAddresses(
         }
         input.value = notAddresses.join(' ');
         input.setAttribute('aria-invalid', String(notAddresses.length > 0));
-        if (slips.length > 0 && slips.length === notAddresses.length) say(t('yours-mistyped', { words: listed(slips.map(quoted)) }), true);
-        else if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
+        if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
         else if (fresh.length > 0) say(t('yours-added', { addresses: listed(fresh.map(short)) }));
         else say(t('yours-already'));
         show(parseAddresses((await settings()).myAddresses));

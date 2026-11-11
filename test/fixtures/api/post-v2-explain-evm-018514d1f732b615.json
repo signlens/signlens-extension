@@ -6,13 +6,12 @@
       "method": "eth_sendTransaction",
       "params": [
         {
-          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-          "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-          "data": "0x095ea7b300000000000000000000000038b0c12ab81976e9417d4ebfe2a34db6df22e6adffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          "to": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+          "value": "0xde0b6b3a7640000"
         }
       ],
       "chain_id": "0x1",
-      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
       "render": true,
       "locale": [
         "en-US"
@@ -27,63 +26,42 @@
       "effects": [
         {
           "message": {
-            "id": "effect-delegate",
+            "id": "effect-send",
             "parts": [
               {
-                "text": "Allow "
+                "text": "You send "
               },
               {
-                "text": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
-                "value": {
-                  "type": "address",
-                  "value": {
-                    "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
-                    "is_self": false,
-                    "label": null,
-                    "label_trust": "fact",
-                    "stand_in": null,
-                    "words": null
-                  }
-                }
-              },
-              {
-                "text": " to spend "
-              },
-              {
-                "text": "UNLIMITED USDT",
+                "text": "1 ETH",
                 "value": {
                   "type": "amount",
                   "value": {
                     "asset": {
-                      "decimals": 6,
+                      "decimals": 18,
                       "description": null,
-                      "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-                      "symbol": "USDT",
-                      "trust": "verified"
+                      "id": "native",
+                      "symbol": "ETH",
+                      "trust": "fact"
                     },
-                    "bound": "unlimited",
+                    "bound": "exact",
                     "note": null,
                     "note_words": null,
-                    "units": "340282366920938463463374607431768211455",
+                    "units": "1000000000000000000",
                     "words": {
                       "id": "amount",
                       "parts": [
                         {
-                          "emphasis": true,
-                          "text": "UNLIMITED"
+                          "text": "1 "
                         },
                         {
-                          "text": " "
-                        },
-                        {
-                          "text": "USDT",
+                          "text": "ETH",
                           "value": {
                             "type": "text",
-                            "value": "USDT"
+                            "value": "ETH"
                           }
                         }
                       ],
-                      "text": "UNLIMITED USDT"
+                      "text": "1 ETH"
                     }
                   }
                 }
@@ -149,54 +127,59 @@
                     }
                   }
                 }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
               }
             ],
-            "text": "Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from Your account (0xd8dA…6045)"
+            "text": "You send 1 ETH from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB"
           },
-          "type": "delegate",
+          "type": "transfer",
           "value": {
             "amount": {
               "asset": {
-                "decimals": 6,
+                "decimals": 18,
                 "description": null,
-                "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-                "symbol": "USDT",
-                "trust": "verified"
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
               },
-              "bound": "unlimited",
+              "bound": "exact",
               "note": null,
               "note_words": null,
-              "units": "340282366920938463463374607431768211455",
+              "units": "1000000000000000000",
               "words": {
                 "id": "amount",
                 "parts": [
                   {
-                    "emphasis": true,
-                    "text": "UNLIMITED"
+                    "text": "1 "
                   },
                   {
-                    "text": " "
-                  },
-                  {
-                    "text": "USDT",
+                    "text": "ETH",
                     "value": {
                       "type": "text",
-                      "value": "USDT"
+                      "value": "ETH"
                     }
                   }
                 ],
-                "text": "UNLIMITED USDT"
+                "text": "1 ETH"
               }
             },
-            "delegate": {
-              "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
-              "is_self": false,
-              "label": null,
-              "label_trust": "fact",
-              "stand_in": null,
-              "words": null
-            },
-            "subject": {
+            "from": {
               "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
               "is_self": true,
               "label": {
@@ -248,40 +231,19 @@
                 ],
                 "text": "Your account (0xd8dA…6045)"
               }
+            },
+            "to": {
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
             }
           }
         }
       ],
-      "findings": [
-        {
-          "code": "APPROVAL_UNLIMITED",
-          "instruction": null,
-          "message": {
-            "id": "evm-permit-unlimited",
-            "parts": [
-              {
-                "text": "This lets "
-              },
-              {
-                "short": {
-                  "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
-                  "is_self": false,
-                  "label": null,
-                  "label_trust": "fact",
-                  "stand_in": null,
-                  "words": null
-                },
-                "text": "0x38B0…e6AD"
-              },
-              {
-                "text": " take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
-              }
-            ],
-            "text": "This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction"
-          },
-          "severity": "high"
-        }
-      ],
+      "findings": [],
       "locale": {
         "asked": [
           "en-US"
@@ -300,43 +262,19 @@
             {
               "help": null,
               "label": {
-                "id": "evm-label-token",
+                "id": "evm-label-to",
                 "parts": [
                   {
-                    "text": "Token contract"
+                    "text": "To"
                   }
                 ],
-                "text": "Token contract"
+                "text": "To"
               },
               "trust": "fact",
               "value": {
                 "type": "address",
                 "value": {
-                  "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-                  "is_self": false,
-                  "label": null,
-                  "label_trust": "fact",
-                  "stand_in": null,
-                  "words": null
-                }
-              }
-            },
-            {
-              "help": null,
-              "label": {
-                "id": "evm-label-spender",
-                "parts": [
-                  {
-                    "text": "Spender"
-                  }
-                ],
-                "text": "Spender"
-              },
-              "trust": "fact",
-              "value": {
-                "type": "address",
-                "value": {
-                  "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+                  "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
                   "is_self": false,
                   "label": null,
                   "label_trust": "fact",
@@ -361,35 +299,31 @@
                 "type": "amount",
                 "value": {
                   "asset": {
-                    "decimals": 6,
+                    "decimals": 18,
                     "description": null,
-                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-                    "symbol": "USDT",
-                    "trust": "verified"
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
                   },
-                  "bound": "unlimited",
+                  "bound": "exact",
                   "note": null,
                   "note_words": null,
-                  "units": "340282366920938463463374607431768211455",
+                  "units": "1000000000000000000",
                   "words": {
                     "id": "amount",
                     "parts": [
                       {
-                        "emphasis": true,
-                        "text": "UNLIMITED"
+                        "text": "1 "
                       },
                       {
-                        "text": " "
-                      },
-                      {
-                        "text": "USDT",
+                        "text": "ETH",
                         "value": {
                           "type": "text",
-                          "value": "USDT"
+                          "value": "ETH"
                         }
                       }
                     ],
-                    "text": "UNLIMITED USDT"
+                    "text": "1 ETH"
                   }
                 }
               }
@@ -403,83 +337,76 @@
           },
           "subtitle": null,
           "title": {
-            "id": "evm-token-approve-title",
+            "id": "evm-send-title",
             "parts": [
               {
-                "text": "Token approval"
+                "text": "Transfer"
               }
             ],
-            "text": "Token approval"
+            "text": "Transfer"
           }
         }
       ],
       "summary": {
-        "id": "evm-permit-summary",
+        "id": "evm-send-summary",
         "parts": [
           {
-            "text": "Let "
+            "text": "Send "
+          },
+          {
+            "text": "1 ETH",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 18,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "ETH",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1000000000000000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "1 "
+                    },
+                    {
+                      "text": "ETH",
+                      "value": {
+                        "type": "text",
+                        "value": "ETH"
+                      }
+                    }
+                  ],
+                  "text": "1 ETH"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
           },
           {
             "short": {
-              "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
               "is_self": false,
               "label": null,
               "label_trust": "fact",
               "stand_in": null,
               "words": null
             },
-            "text": "0x38B0…e6AD"
-          },
-          {
-            "text": " spend "
-          },
-          {
-            "text": "UNLIMITED USDT",
-            "value": {
-              "type": "amount",
-              "value": {
-                "asset": {
-                  "decimals": 6,
-                  "description": null,
-                  "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-                  "symbol": "USDT",
-                  "trust": "verified"
-                },
-                "bound": "unlimited",
-                "note": null,
-                "note_words": null,
-                "units": "340282366920938463463374607431768211455",
-                "words": {
-                  "id": "amount",
-                  "parts": [
-                    {
-                      "emphasis": true,
-                      "text": "UNLIMITED"
-                    },
-                    {
-                      "text": " "
-                    },
-                    {
-                      "text": "USDT",
-                      "value": {
-                        "type": "text",
-                        "value": "USDT"
-                      }
-                    }
-                  ],
-                  "text": "UNLIMITED USDT"
-                }
-              }
-            }
-          },
-          {
-            "text": " from your account"
+            "text": "0xbBbB…BBbB"
           }
         ],
-        "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account"
+        "text": "Send 1 ETH to 0xbBbB…BBbB"
       },
-      "text": "Let 0x38B0…e6AD spend UNLIMITED USDT from your account\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] This lets 0x38B0…e6AD take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction\n\n== Token approval\n  Token contract: 0xdAC17F958D2ee523a2206206994597C13D831ec7\n  Spender: 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD\n  Amount: UNLIMITED USDT\n\nEffects:\n  - Allow 0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD to spend UNLIMITED USDT from Your account (0xd8dA…6045)\n",
-      "verdict": "warn"
+      "text": "Send 1 ETH to 0xbBbB…BBbB\nOK\n\n== Transfer\n  To: 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n  Amount: 1 ETH\n\nEffects:\n  - You send 1 ETH from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n",
+      "verdict": "ok"
     }
   }
 }

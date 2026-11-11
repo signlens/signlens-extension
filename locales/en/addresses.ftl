@@ -32,8 +32,6 @@ yours-empty = Paste an address first.
 yours-not-added = Not added: { $error }
 # $words: what the field held that is not an address, each cut short, separated by yours-list-separator.
 yours-not-address = Not a Solana or an Ethereum address: { $words }.
-# $words: what the field held that has the shape of an Ethereum address, but capital letters that are not its checksum.
-yours-mistyped = Not added: { $words }. The capital letters of an Ethereum address are a checksum, and these do not match it, as when a character is mistyped. Copy it from your wallet again.
 # $addresses: the addresses added, shortened (7s3s…L7Qp), separated by yours-list-separator.
 yours-added = Added { $addresses }.
 yours-already = Already in your list.

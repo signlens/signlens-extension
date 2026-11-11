@@ -64,21 +64,20 @@ test('an address taken out of yours goes alone: the others stay, in their order'
     assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: `${a}\n${c}` });
 });
 
-test("your addresses are Solana's and Ethereum's, each kind apart, an Ethereum one kept with its checksum", async () => {
+test("your addresses are Solana's and Ethereum's, each kind apart, an Ethereum one kept in lowercase", async () => {
     installFakeChrome();
     const solana = base58Encode(new Uint8Array(32).fill(7));
-    const ethereum = '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed';
-    const read = parseAddresses(
-        [solana, ethereum.toLowerCase(), '', ethereum, 'not an address', '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAeD', '0x1234'].join('\n'),
-    );
-    // The same address written twice is one; the line with a letter in the wrong case is a slip, and said to be.
-    assert.deepEqual(read, { addresses: [solana, ethereum], solana: [solana], ethereum: [ethereum], bad: [5, 6, 7], mistyped: [6] });
-    // Added in any case, kept as EIP-55 writes it, once.
-    await addAddresses([ethereum.toLowerCase(), solana, 'not an address']);
+    const shown = '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed';
+    const ethereum = shown.toLowerCase();
+    const read = parseAddresses([solana, ethereum, '', shown, 'not an address', '0x1234'].join('\n'));
+    // The same address written twice, in two cases, is one.
+    assert.deepEqual(read, { addresses: [solana, ethereum], solana: [solana], ethereum: [ethereum], bad: [5, 6] });
+    // Added in any case, kept in lowercase, once.
+    await addAddresses([shown, solana, 'not an address']);
     await addAddresses([ethereum]);
     assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: `${ethereum}\n${solana}` });
     // Taken out however the line writes it, and however it is asked for.
-    await chrome.storage.local.set({ myAddresses: `${solana}\n${ethereum.toLowerCase()}` });
+    await chrome.storage.local.set({ myAddresses: `${solana}\n${shown}` });
     await removeAddress(ethereum);
     assert.deepEqual(await chrome.storage.local.get('myAddresses'), { myAddresses: solana });
 });

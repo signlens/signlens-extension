@@ -3,7 +3,7 @@
 // needs.
 
 import { base58Decode as decodeAddress } from './base58.ts';
-import { evmAddress, looksLikeEvmAddress } from './evm-address.ts';
+import { evmAddress } from './evm-address.ts';
 import type { Mode } from './model.ts';
 import { inTurn, local } from './store.ts';
 import type { Contact } from './types.ts';
@@ -137,7 +137,7 @@ export function ownKeysFor(claimed: string[], mine: string[]): string[] {
 
 /** Your addresses as the settings hold them, read. */
 export interface YourAddresses {
-    /** Every valid one, in the list's order, once each; an Ethereum one as EIP-55 writes it. */
+    /** Every valid one, in the list's order, once each; an Ethereum one in lowercase. */
     addresses: string[];
     /** The Solana ones among them. */
     solana: string[];
@@ -145,11 +145,9 @@ export interface YourAddresses {
     ethereum: string[];
     /** The line numbers of the lines that are no address. */
     bad: number[];
-    /** Those of them that have an Ethereum address's shape and not its checksum: mistyped, most likely. */
-    mistyped: number[];
 }
 
-/** The address a line of your addresses holds, as it is kept: a Solana one as it is, an Ethereum one with its checksum; `null` for anything else. */
+/** The address a line of your addresses holds, as it is kept: a Solana one as it is, an Ethereum one in lowercase; `null` for anything else. */
 function kept(line: string): { address: string; ethereum: boolean } | null {
     const text = line.trim();
     if (addressBytes(text)) return { address: text, ethereum: false };
@@ -159,13 +157,12 @@ function kept(line: string): { address: string; ethereum: boolean } | null {
 
 /** Your addresses as the settings hold them: the valid lines of `text`, once each, by chain, and the line numbers of the others. */
 export function parseAddresses(text: string): YourAddresses {
-    const read: YourAddresses = { addresses: [], solana: [], ethereum: [], bad: [], mistyped: [] };
+    const read: YourAddresses = { addresses: [], solana: [], ethereum: [], bad: [] };
     text.split('\n').forEach((line, i) => {
         if (line.trim() === '') return;
         const found = kept(line);
         if (!found) {
             read.bad.push(i + 1);
-            if (looksLikeEvmAddress(line.trim())) read.mistyped.push(i + 1);
         } else if (!read.addresses.includes(found.address)) {
             read.addresses.push(found.address);
             (found.ethereum ? read.ethereum : read.solana).push(found.address);

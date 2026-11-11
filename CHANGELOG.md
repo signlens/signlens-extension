@@ -26,7 +26,7 @@ uses [Semantic Versioning](https://semver.org/).
   bare hash and every other transaction are shown and blocked, with
   "Continue anyway" for whoever insists. What does not
   sign goes straight to the wallet. "Your addresses" takes Ethereum
-  addresses beside Solana ones, kept with their checksum, and an
+  addresses beside Solana ones, kept in lowercase, and an
   Ethereum request works as a Solana one does: an address it is to be
   signed with that is not in your list is asked about first, in a window
   of its own ("Is this address yours?"), and a yes adds it; with asking

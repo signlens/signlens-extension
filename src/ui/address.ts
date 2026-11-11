@@ -14,7 +14,7 @@ import { localize, nodes } from './localize.ts';
 import { element, originNode } from './render.ts';
 import { goneAtOpen, requestId, sendDecision } from './windows.ts';
 
-/** An address in full, its first and last four characters in bold, an Ethereum one's four after its `0x`: what a wallet shows of it, to compare with. */
+/** An address in full, its first and last four characters in bold, an Ethereum one's four after its `0x`: what a wallet shows of it, to compare with (a wallet may write an Ethereum address's letters in capitals; they are the same letters). */
 function addressCode(address: string): HTMLElement {
     const code = element('code', 'watched');
     const head = address.startsWith('0x') ? 6 : 4;

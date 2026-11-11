@@ -74,8 +74,8 @@ function parameters(payload: EvmPayload): unknown[] | null {
 }
 
 /**
- * The account an `evm` request names as the one that signs it, as EIP-55
- * writes it, or `null` when it names none that is an address: a
+ * The account an `evm` request names as the one that signs it, in
+ * lowercase, or `null` when it names none that is an address: a
  * transaction's or a batch's `from`, the address a message or typed data
  * is to be signed with (read as the engine reads a `personal_sign`: the
  * address second, unless it is first and none is second). The wallet's own

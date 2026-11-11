@@ -6,12 +6,14 @@
       "method": "eth_sendTransaction",
       "params": [
         {
-          "to": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+          "to": "0x1111111111111111111111111111111111111111",
           "value": "0xde0b6b3a7640000"
         }
       ],
       "chain_id": "0x1",
-      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "own_accounts": [
+        "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
       "render": true,
       "locale": [
         "en-US"
@@ -70,61 +72,24 @@
                 "text": " from "
               },
               {
-                "text": "Your account (0xd8dA…6045)",
+                "text": "the account that sends",
                 "value": {
                   "type": "address",
                   "value": {
-                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "address": null,
                     "is_self": true,
-                    "label": {
-                      "id": "evm-your-account",
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-sending-account",
                       "parts": [
                         {
-                          "text": "Your account"
+                          "text": "the account that sends"
                         }
                       ],
-                      "text": "Your account"
+                      "text": "the account that sends"
                     },
-                    "label_trust": "verified",
-                    "stand_in": null,
-                    "words": {
-                      "id": "address-labelled",
-                      "parts": [
-                        {
-                          "text": "Your account",
-                          "value": {
-                            "type": "words",
-                            "value": {
-                              "id": "evm-your-account",
-                              "parts": [
-                                {
-                                  "text": "Your account"
-                                }
-                              ],
-                              "text": "Your account"
-                            }
-                          }
-                        },
-                        {
-                          "text": " ("
-                        },
-                        {
-                          "short": {
-                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-                            "is_self": true,
-                            "label": null,
-                            "label_trust": "verified",
-                            "stand_in": null,
-                            "words": null
-                          },
-                          "text": "0xd8dA…6045"
-                        },
-                        {
-                          "text": ")"
-                        }
-                      ],
-                      "text": "Your account (0xd8dA…6045)"
-                    }
+                    "words": null
                   }
                 }
               },
@@ -132,11 +97,11 @@
                 "text": " to "
               },
               {
-                "text": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                "text": "0x1111111111111111111111111111111111111111",
                 "value": {
                   "type": "address",
                   "value": {
-                    "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                    "address": "0x1111111111111111111111111111111111111111",
                     "is_self": false,
                     "label": null,
                     "label_trust": "fact",
@@ -146,7 +111,7 @@
                 }
               }
             ],
-            "text": "You send 1 ETH from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB"
+            "text": "You send 1 ETH from the account that sends to 0x1111111111111111111111111111111111111111"
           },
           "type": "transfer",
           "value": {
@@ -180,60 +145,23 @@
               }
             },
             "from": {
-              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "address": null,
               "is_self": true,
-              "label": {
-                "id": "evm-your-account",
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-sending-account",
                 "parts": [
                   {
-                    "text": "Your account"
+                    "text": "the account that sends"
                   }
                 ],
-                "text": "Your account"
+                "text": "the account that sends"
               },
-              "label_trust": "verified",
-              "stand_in": null,
-              "words": {
-                "id": "address-labelled",
-                "parts": [
-                  {
-                    "text": "Your account",
-                    "value": {
-                      "type": "words",
-                      "value": {
-                        "id": "evm-your-account",
-                        "parts": [
-                          {
-                            "text": "Your account"
-                          }
-                        ],
-                        "text": "Your account"
-                      }
-                    }
-                  },
-                  {
-                    "text": " ("
-                  },
-                  {
-                    "short": {
-                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
-                      "is_self": true,
-                      "label": null,
-                      "label_trust": "verified",
-                      "stand_in": null,
-                      "words": null
-                    },
-                    "text": "0xd8dA…6045"
-                  },
-                  {
-                    "text": ")"
-                  }
-                ],
-                "text": "Your account (0xd8dA…6045)"
-              }
+              "words": null
             },
             "to": {
-              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "address": "0x1111111111111111111111111111111111111111",
               "is_self": false,
               "label": null,
               "label_trust": "fact",
@@ -274,7 +202,7 @@
               "value": {
                 "type": "address",
                 "value": {
-                  "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                  "address": "0x1111111111111111111111111111111111111111",
                   "is_self": false,
                   "label": null,
                   "label_trust": "fact",
@@ -393,19 +321,19 @@
           },
           {
             "short": {
-              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "address": "0x1111111111111111111111111111111111111111",
               "is_self": false,
               "label": null,
               "label_trust": "fact",
               "stand_in": null,
               "words": null
             },
-            "text": "0xbBbB…BBbB"
+            "text": "0x1111…1111"
           }
         ],
-        "text": "Send 1 ETH to 0xbBbB…BBbB"
+        "text": "Send 1 ETH to 0x1111…1111"
       },
-      "text": "Send 1 ETH to 0xbBbB…BBbB\nOK\n\n== Transfer\n  To: 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n  Amount: 1 ETH\n\nEffects:\n  - You send 1 ETH from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n",
+      "text": "Send 1 ETH to 0x1111…1111\nOK\n\n== Transfer\n  To: 0x1111111111111111111111111111111111111111\n  Amount: 1 ETH\n\nEffects:\n  - You send 1 ETH from the account that sends to 0x1111111111111111111111111111111111111111\n",
       "verdict": "ok"
     }
   }

@@ -97,9 +97,11 @@ changes from one load of a page to the next.
 
 **Your addresses.** As on Solana, SignLens calls an Ethereum address
 "yours" only when it is in **"Your addresses"** in the settings, which
-takes Ethereum addresses beside Solana ones (an Ethereum address is kept
-with its checksum, and one whose capital letters do not match it is
-refused as mistyped). When a request is to be signed with an address that
+takes Ethereum addresses beside Solana ones. An Ethereum address is kept
+and shown there in lowercase: its letters are the same ones your wallet
+shows, where some are capitals, and SignLens does not check those capitals
+(they are a checksum). The explanation itself writes addresses as your
+wallet does. When a request is to be signed with an address that
 is not there, SignLens asks first, in a window of its own, whether it is
 yours, before anything is explained or sent; a yes adds it. With "Show the
 explanation and ask first" off it does not ask, and refuses the request:

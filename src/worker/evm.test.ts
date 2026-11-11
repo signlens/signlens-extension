@@ -248,33 +248,34 @@ test('the methods SignLens stands before are the ones the engine answers', () =>
 });
 
 test('your Ethereum addresses go with the request, and the explanation says "you" for them', async () => {
-    const other = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+    const [mine, other] = [ACCOUNT.toLowerCase(), '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'];
     const send = [{ from: ACCOUNT, to: other, value: '0xde0b6b3a7640000' }];
-    const mine = rowOf(await explain('eth_sendTransaction', send, PAGE, { account: ACCOUNT, others: [other] }), 'explained');
-    assert.deepEqual([sent(0).account, sent(0).own_accounts], [ACCOUNT, [other]]);
-    assert.match(mine.text, /Transfer 1 ETH from Your account \(0xd8dA…6045\) to Your other account \(0xbBbB…BBbB\)/);
+    const yours = rowOf(await explain('eth_sendTransaction', send, PAGE, { account: mine, others: [other] }), 'explained');
+    assert.deepEqual([sent(0).account, sent(0).own_accounts], [mine, [other]]);
+    // The engine writes them with their checksum, whatever case they were sent in.
+    assert.match(yours.text, /Transfer 1 ETH from Your account \(0xd8dA…6045\) to Your other account \(0xbBbB…BBbB\)/);
     // With none of yours, neither member is sent, and no address is called yours.
     const unknown = rowOf(await explain('eth_sendTransaction', send), 'explained');
     assert.equal('account' in sent(1) || 'own_accounts' in sent(1), false);
     assert.doesNotMatch(unknown.text, /Your (other )?account/);
 });
 
-test('the account a request names is read from where each method has it', () => {
-    const other = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+test('the account a request names is read from where each method has it, in lowercase', () => {
+    const [mine, other] = [ACCOUNT.toLowerCase(), '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'];
     const named = (method: string, params: unknown, account?: unknown) =>
         namedAccount({ ...PAGE, method, params: JSON.stringify(params), ...(account === undefined ? {} : { account }) });
-    assert.equal(named('eth_sendTransaction', [{ from: ACCOUNT.toLowerCase(), to: other }]), ACCOUNT);
-    assert.equal(named('eth_signTransaction', [{ from: ACCOUNT }]), ACCOUNT);
-    assert.equal(named('wallet_sendCalls', [{ from: ACCOUNT, calls: [] }]), ACCOUNT);
-    assert.equal(named('personal_sign', ['0x68656c6c6f', ACCOUNT]), ACCOUNT);
-    assert.equal(named('personal_sign', [ACCOUNT, 'hello']), ACCOUNT);
+    assert.equal(named('eth_sendTransaction', [{ from: ACCOUNT, to: other }]), mine);
+    assert.equal(named('eth_signTransaction', [{ from: mine }]), mine);
+    assert.equal(named('wallet_sendCalls', [{ from: ACCOUNT, calls: [] }]), mine);
+    assert.equal(named('personal_sign', ['0x68656c6c6f', ACCOUNT]), mine);
+    assert.equal(named('personal_sign', [ACCOUNT, 'hello']), mine);
     // Two addresses: the first is the message, as the engine reads it.
-    assert.equal(named('personal_sign', [other, ACCOUNT]), ACCOUNT);
-    assert.equal(named('eth_signTypedData_v4', [ACCOUNT, '{}']), ACCOUNT);
-    assert.equal(named('eth_sign', [ACCOUNT, `0x${'ab'.repeat(32)}`]), ACCOUNT);
+    assert.equal(named('personal_sign', [other, ACCOUNT]), mine);
+    assert.equal(named('eth_signTypedData_v4', [ACCOUNT, '{}']), mine);
+    assert.equal(named('eth_sign', [ACCOUNT, `0x${'ab'.repeat(32)}`]), mine);
     // None named, or one that is no address: the wallet's own word for its account, if it gave one.
     assert.equal(named('eth_sendTransaction', [{ to: other }]), null);
-    assert.equal(named('eth_sendTransaction', [{ to: other }], ACCOUNT.toLowerCase()), ACCOUNT);
+    assert.equal(named('eth_sendTransaction', [{ to: other }], ACCOUNT), mine);
     assert.equal(named('eth_sendTransaction', [{ from: '0x1234', to: other }], other), other);
     assert.equal(named('eth_sendTransaction', ['not an object'], 7), null);
     // A method that does not sign names no one, and text that is not JSON is read as nothing.

@@ -146,9 +146,10 @@ test('an Ethereum address that is not yours yet is asked about first; a yes keep
     );
     const ask = await liveGate(context, 'address.html');
     await expect(ask).toHaveTitle(/^Is this address yours\?/);
-    await expect(ask.locator('#claimed')).toHaveText(ACCOUNT);
+    // In lowercase, as SignLens keeps it: the same letters a wallet shows, some of them in capitals there.
+    await expect(ask.locator('#claimed')).toHaveText(ACCOUNT.toLowerCase());
     // What a wallet shows of it is in bold: the four characters after 0x, and the last four.
-    await expect(ask.locator('#claimed b')).toHaveText(['0xd8dA', '6045']);
+    await expect(ask.locator('#claimed b')).toHaveText(['0xd8da', '6045']);
     // Your Solana address is none of an Ethereum request's.
     await expect(ask.locator('#mine-empty')).toBeVisible();
     await expect(ask.getByRole('button', { name: 'Reject' })).toBeFocused();
@@ -156,7 +157,7 @@ test('an Ethereum address that is not yours yet is asked about first; a yes keep
     await clickToClose(ask.getByRole('button', { name: "It's mine, add it" }));
     await expect
         .poll(() => worker.evaluate(() => chrome.storage.local.get('myAddresses')))
-        .toEqual({ myAddresses: `${solana}\n${ACCOUNT}` });
+        .toEqual({ myAddresses: `${solana}\n${ACCOUNT.toLowerCase()}` });
     const gate = await liveGate(context);
     await expect(gate.locator('#band-summary')).toHaveText('Send 1 ETH to 0xbBbB…BBbB');
     await expect(gate.locator('.effects li')).toContainText('You send 1 ETH from Your account (0xd8dA…6045)');

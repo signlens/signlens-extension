@@ -5,11 +5,11 @@
     "body": {
       "method": "personal_sign",
       "params": [
-        "I agree to the terms.",
+        "I agree to the terms.\nVersion 3",
         "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
       ],
       "chain_id": "0x1",
-      "account": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
       "render": true,
       "locale": [
         "en-US"
@@ -48,7 +48,7 @@
         "used": "en"
       },
       "raw": {
-        "digest": "db912c47f8e0769bba48e3d30a96fa053a4e67007223558d0912ac078c8625f1",
+        "digest": "fa2ca8e01505b7dff4810c734e6fef0e9028d0401dac0b8d32d9b4e1b37a16e1",
         "format": "eip-191"
       },
       "schema": "signlens-explanation/2",
@@ -69,8 +69,17 @@
               },
               "trust": "fact",
               "value": {
-                "type": "text",
-                "value": "I agree to the terms."
+                "type": "list",
+                "value": [
+                  {
+                    "type": "text",
+                    "value": "I agree to the terms."
+                  },
+                  {
+                    "type": "text",
+                    "value": "Version 3"
+                  }
+                ]
               }
             }
           ],
@@ -98,7 +107,7 @@
         ],
         "text": "Sign a text message"
       },
-      "text": "Sign a text message\nOK\n\nFindings:\n  [INFO] Signing a text moves nothing by itself, but whoever asks for it can hold you to what the text says\n\n== Text to sign\n  Message: I agree to the terms.\n\nRaw: eip-191 (49 bytes)\n  digest: db912c47f8e0769bba48e3d30a96fa053a4e67007223558d0912ac078c8625f1\n",
+      "text": "Sign a text message\nOK\n\nFindings:\n  [INFO] Signing a text moves nothing by itself, but whoever asks for it can hold you to what the text says\n\n== Text to sign\n  Message:\n    - I agree to the terms.\n    - Version 3\n\nRaw: eip-191 (59 bytes)\n  digest: fa2ca8e01505b7dff4810c734e6fef0e9028d0401dac0b8d32d9b4e1b37a16e1\n",
       "verdict": "ok"
     }
   }

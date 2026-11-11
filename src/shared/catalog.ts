@@ -329,7 +329,6 @@ export interface Args {
     readonly 'yours-limit': { readonly max: Value };
     readonly 'yours-list-label': undefined;
     readonly 'yours-list-separator': undefined;
-    readonly 'yours-mistyped': { readonly words: Value };
     readonly 'yours-none': undefined;
     readonly 'yours-not-added': { readonly error: Value };
     readonly 'yours-not-address': { readonly words: Value };
@@ -1127,13 +1126,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'yours-limit': { value: ['A request carries ', { arg: 'max' }, ' of these: those the site names, then the first in the list.'] },
         'yours-list-label': { value: ['Your addresses'] },
         'yours-list-separator': { value: [', '] },
-        'yours-mistyped': {
-            value: [
-                'Not added: ',
-                { arg: 'words' },
-                '. The capital letters of an Ethereum address are a checksum, and these do not match it, as when a character is mistyped. Copy it from your wallet again.',
-            ],
-        },
         'yours-none': { value: ['None yet.'] },
         'yours-not-added': { value: ['Not added: ', { arg: 'error' }] },
         'yours-not-address': { value: ['Not a Solana or an Ethereum address: ', { arg: 'words' }, '.'] },
@@ -2112,13 +2104,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'yours-list-label': { value: ['[Ýóúr áddréssés······]'] },
         'yours-list-separator': { value: ['[, ·]'] },
-        'yours-mistyped': {
-            value: [
-                '[Ñót áddéd: ',
-                { arg: 'words' },
-                '. Thé çápítál léttérs óf áñ Éthéréúm áddréss áré á çhéçksúm, áñd thésé dó ñót mátçh ít, ás whéñ á çháráçtér ís místýpéd. Çópý ít fróm ýóúr wállét ágáíñ.·································································]',
-            ],
-        },
         'yours-none': { value: ['[Ñóñé ýét.····]'] },
         'yours-not-added': { value: ['[Ñót áddéd: ', { arg: 'error' }, '····]'] },
         'yours-not-address': { value: ['[Ñót á Sóláñá ór áñ Éthéréúm áddréss: ', { arg: 'words' }, '.···············]'] },

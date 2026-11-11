@@ -27,4 +27,3 @@ access-allow-local = 允许 https 和本地访问
 ## Ethereum addresses: drafted 2026-11-11, awaiting review
 
 yours-not-address = 不是 Solana 或以太坊地址：{ $words }。
-yours-mistyped = 未添加：{ $words }。以太坊地址中的大写字母是校验和，而这些大写字母与校验和不符，就像输错了某个字符一样。请从钱包中重新复制。

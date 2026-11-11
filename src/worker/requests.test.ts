@@ -474,8 +474,11 @@ test(
     },
 );
 
-const ETH_MINE = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
-const ETH_OTHER = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+// As a wallet shows them, with capitals; SignLens keeps and sends them in lowercase.
+const ETH_MINE_SHOWN = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+const ETH_MINE = ETH_MINE_SHOWN.toLowerCase();
+const ETH_OTHER_SHOWN = '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB';
+const ETH_OTHER = ETH_OTHER_SHOWN.toLowerCase();
 
 /** What the engine was told "you" are in an Ethereum request, on the first API call. */
 function ownAccounts(): { account?: unknown; own_accounts?: unknown } {
@@ -485,7 +488,7 @@ function ownAccounts(): { account?: unknown; own_accounts?: unknown } {
 
 /** Asks to sign a text with an Ethereum wallet from the tab, as the account ETH_MINE. */
 function signEthereum(payload: Record<string, unknown> = {}) {
-    const params = JSON.stringify(['I agree to the terms.', ETH_MINE]);
+    const params = JSON.stringify(['I agree to the terms.', ETH_MINE_SHOWN]);
     return answerRequest(
         { type: 'evm', payload: { origin: 'https://app.example.org', method: 'personal_sign', params, chainId: '0x1', ...payload } },
         tab,
@@ -539,8 +542,8 @@ test('which Ethereum wallet signs is kept apart from the Solana one, and answere
 });
 
 test('an Ethereum address your settings have is "you", beside your others of that chain, and nothing is asked', BOUNDED, async () => {
-    // Written in lowercase in the settings, as a wallet may copy it, and with a Solana address, which is none of an Ethereum request's.
-    await configure({ evm: true, askFirst: false, language: 'en', myAddresses: `${MINE}\n${ETH_OTHER.toLowerCase()}\n${ETH_MINE}` });
+    // Written with capitals in the settings, as a wallet shows them, and with a Solana address, which is none of an Ethereum request's.
+    await configure({ evm: true, askFirst: false, language: 'en', myAddresses: `${MINE}\n${ETH_OTHER_SHOWN}\n${ETH_MINE_SHOWN}` });
     assert.deepEqual(await signEthereum(), { decision: 'continue' });
     assert.equal(fake.opened, 0);
     assert.deepEqual(ownAccounts(), { account: ETH_MINE, own_accounts: [ETH_OTHER] });
@@ -561,8 +564,8 @@ test(
             return pending;
         };
         const about = { origin: 'https://app.example.org', address: ETH_OTHER, mine: [ETH_MINE] };
-        // A transaction's sender, in lowercase as dapps write it: shown with its checksum.
-        const transaction = JSON.stringify([{ from: ETH_OTHER.toLowerCase(), to: ETH_MINE, value: '0x1' }]);
+        // A transaction's sender, with capitals: asked about in lowercase, as it is kept.
+        const transaction = JSON.stringify([{ from: ETH_OTHER_SHOWN, to: ETH_MINE, value: '0x1' }]);
         assert.deepEqual(await asked({ method: 'eth_sendTransaction', params: transaction }), about);
         // Typed data's signer, and a batch's sender.
         assert.deepEqual(await asked({ method: 'eth_signTypedData_v4', params: JSON.stringify([ETH_OTHER, '{}']) }), about);
