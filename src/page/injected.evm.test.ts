@@ -40,6 +40,14 @@ function detailEvent(type: string, detail: unknown): Event {
     return event;
 }
 
+/** How many times the page has told the extension its wallets, and how many times it is due to. */
+let walletsTold = 0;
+let walletsDue = 0;
+/** How many of those tellings had MetaMask among the Ethereum wallets. */
+let withMetaMask = 0;
+/** The wallets the page has heard announced: one that is new to it is told to the extension. */
+const heard = new Set<string>();
+
 /** A real wallet: keeps every request it was handed, and what a dapp subscribed to. */
 function realWallet(name: string, chain: string) {
     const calls: { method: string; params?: unknown; self: unknown }[] = [];
@@ -59,13 +67,16 @@ function realWallet(name: string, chain: string) {
             if (at >= 0) listeners.splice(at, 1);
         },
     };
-    const announce = () =>
+    const announce = () => {
+        if (!heard.has(name)) walletsDue += 1;
+        heard.add(name);
         page.dispatchEvent(
             detailEvent('eip6963:announceProvider', {
                 info: { name, rdns: `example.${name}`, icon: `data:image/png;base64,${name}` },
                 provider,
             }),
         );
+    };
     return { name, provider, calls, listeners, announce };
 }
 
@@ -92,14 +103,20 @@ interface Provider {
 }
 let signlens: Provider;
 
-/** Tells the page the settings, as the worker does when they change. */
+/** Tells the page the settings, as the worker does when they change, and waits until it has them. */
 async function settings(next: typeof pageConfig): Promise<void> {
     pageConfig = next;
     realPost.call(port, { type: 'config-changed', config: pageConfig });
-    // The notice crosses the port and is handled in a task of its own: wait
-    // for what shows it arrived, then for the task to end.
+    // The page handles its notices in the order they were sent, each in a
+    // task of its own, and tells the extension its wallets once for each
+    // `connected` and once for each wallet that is new to it. A
+    // `connected` sent after the settings is therefore answered last, and
+    // once every telling that is due has come the settings are in: no
+    // waiting on a clock, which a busy machine outruns.
+    walletsDue += 1;
+    realPost.call(port, { type: 'connected' });
+    await until(() => walletsTold === walletsDue);
     await until(() => (announced() !== null) === (next.evm === true));
-    await new Promise((resolve) => setTimeout(resolve, 10));
 }
 
 /** A request, as `{ok}` or `{error, code}` once it settled. */
@@ -121,17 +138,32 @@ before(async () => {
     port = offered;
     port.onmessage = (event: MessageEvent) => {
         const data = realData.call(event) as { id?: number; type: string; payload: Asked['payload'] };
-        if (data.id === undefined) return;
+        if (data.id === undefined) {
+            if (data.type !== 'wallets') return;
+            walletsTold += 1;
+            const { ethereum } = data.payload;
+            if (Array.isArray(ethereum) && ethereum.includes('MetaMask')) withMetaMask += 1;
+            return;
+        }
         const reply = (result: unknown) => realPost.call(port, { id: data.id, result });
         const fail = (error: string) => realPost.call(port, { id: data.id, error });
         if (data.type === 'config') reply(pageConfig);
         else asked.push({ type: data.type, payload: data.payload, reply, fail });
     };
+    // The settings, then a `connected`, then the wallet behind, MetaMask,
+    // announced first. What the page told of its wallets as it loaded is
+    // not known here, so the count starts where it is known: the page
+    // tells its wallets with MetaMask among them twice, for the wallet
+    // that is new to it and then for the `connected`, which it handles
+    // after the settings.
+    pageConfig = { mode: 'passthrough', upstream: '', evm: true };
+    realPost.call(port, { type: 'config-changed', config: pageConfig });
     realPost.call(port, { type: 'connected' });
-    // The provider a dapp would keep, and the wallet behind it: MetaMask, announced first.
-    await settings({ mode: 'passthrough', upstream: '', evm: true });
-    signlens = (announced() as { provider: Provider }).provider;
     metamask.announce();
+    await until(() => withMetaMask === 2);
+    walletsDue = walletsTold;
+    await until(() => announced() !== null);
+    signlens = (announced() as { provider: Provider }).provider;
 });
 
 after(() => port.close());
