@@ -357,7 +357,9 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
 For an Ethereum request, the RPC set for its chain (by default
 `ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`) is asked one
 thing: the tokens of each liquidity position a call to one of Uniswap's
-position managers (v3 or v4) names by number, eight at most. The RPC sees the
+position managers (v3 or v4) names by number, eight at most, and for a
+v3 position who holds it, since anyone can add liquidity to a v3 position
+and a page could have you pay into one that is not yours. The RPC sees the
 position's number and your IP address; nothing else of the request is sent
 to it. With no answer, the call is explained without the tokens' names, or
 refused.

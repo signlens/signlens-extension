@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { positionNumbers, positionsOf, tokensOf, v3PositionNumbers } from './positions.ts';
+import { addressOf, positionNumbers, positionsOf, tokensOf, v3PositionNumbers } from './positions.ts';
 
 const MANAGER = '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e';
 const word = (value: bigint | number) => BigInt(value).toString(16).padStart(64, '0');
@@ -189,14 +189,32 @@ test("the v3 manager's positions are the numbers of its collects, increases and 
     const asked: { to: string; data: string }[] = [];
     const usdc = 'a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
     const weth = 'c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
+    const holder = '83b4cff72fbfd50d115c3ed253675de014cc398d';
+    let holderAnswers = true;
     globalThis.fetch = (async (_url: string, init: { body: string }) => {
-        asked.push(JSON.parse(init.body).params[0]);
-        const result = `0x${word(0)}${word(0)}${usdc.padStart(64, '0')}${weth.padStart(64, '0')}${word(500)}`;
+        const call = JSON.parse(init.body).params[0] as { to: string; data: string };
+        asked.push(call);
+        // `ownerOf` answers one word; `positions`, the pool's tokens third and fourth.
+        const owner = call.data.startsWith('0x6352211e');
+        if (owner && !holderAnswers) return new Response('no', { status: 500 });
+        const result = owner
+            ? `0x${holder.padStart(64, '0')}`
+            : `0x${word(0)}${word(0)}${usdc.padStart(64, '0')}${weth.padStart(64, '0')}${word(500)}`;
         return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result }), { status: 200 });
     }) as typeof fetch;
     const manager = '0xc36442b4a4522e871399cd717abdd847ab11fe88';
     const config = { ethereumRpcUrl: 'https://ethereum.example', baseRpcUrl: 'https://base.example' };
     const positions = await positionsOf('eth_sendTransaction', [{ to: manager, data: multicall }], '0x1', config);
-    assert.deepEqual(positions, { [manager]: { '1386770': [`0x${usdc}`, `0x${weth}`] } });
-    assert.deepEqual(asked, [{ to: manager, data: `0x99fbab88${word(1386770)}` }]);
+    // The v3 manager lets anyone add to any position: who holds it is asked too, and goes third.
+    assert.deepEqual(positions, { [manager]: { '1386770': [`0x${usdc}`, `0x${weth}`, `0x${holder}`] } });
+    assert.deepEqual(asked.map((call) => call.data).sort(), [`0x6352211e${word(1386770)}`, `0x99fbab88${word(1386770)}`]);
+    // A holder the RPC does not answer for leaves the tokens, which need none to name what is collected.
+    holderAnswers = false;
+    const unheld = await positionsOf('eth_sendTransaction', [{ to: manager, data: multicall }], '0x1', config);
+    assert.deepEqual(unheld, { [manager]: { '1386770': [`0x${usdc}`, `0x${weth}`] } });
+});
+
+test('an address is one clean word, or nothing', () => {
+    assert.equal(addressOf(`0x${'ab'.repeat(20).padStart(64, '0')}`), `0x${'ab'.repeat(20)}`);
+    for (const bad of ['0x', `0x${'ab'.repeat(32)}`, `0x${'0'.repeat(64)}00`, 7, null]) assert.equal(addressOf(bad), null);
 });

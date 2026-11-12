@@ -62,8 +62,9 @@ uses [Semantic Versioning](https://semver.org/).
   the two tokens as what your RPC reports. The v3 position manager is
   read the same way: collecting what a position is owed, the batches
   that take liquidity out and pay it out as ETH and tokens, and adding
-  to a position, which always warns that what is added belongs to
-  whoever holds the position. Needs an API
+  to a position: SignLens also asks who holds a v3 position, names
+  the holder, and warns when it is not you, since anyone can add to a
+  v3 position. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 
