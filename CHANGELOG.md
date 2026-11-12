@@ -47,7 +47,8 @@ uses [Semantic Versioning](https://semver.org/).
   ("Manage collateral with Aave v3 Pool, as its app describes it"):
   "The app's own description" is open under it, the app's names over
   the request's values, marked as the app's claim; a reviewed call has
-  the same section folded. Needs an API
+  the same section folded. Relay, SWFT, OpenSea's SeaDrop, THORChain
+  and Paraswap on Ethereum are shown this way too. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 
