@@ -80,7 +80,8 @@ is explained before it reaches your wallet, as on Solana:
   itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's
   three older routers; on Base, Uniswap's SwapRouter02 and V2 router;
   on both, wrapping ETH into WETH and back ("Wrap 0.0127 ETH into
-  WETH") and a deposit with Relay.
+  WETH"), a deposit with Relay, and opening a Uniswap v3 liquidity
+  position.
 - **Shown in the app's own words, with a warning:** a call SignLens has
   not reviewed yet, when the app has published its own description of
   it: the other functions of the contracts above (Aave's switch of a
