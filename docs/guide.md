@@ -76,8 +76,9 @@ is explained before it reaches your wallet, as on Solana:
   ≥ 4,560,778 … through Uniswap"), with a warning when the swap sets no
   least amount to receive or pays what comes out to another address, and
   the calls of the contracts SignLens has a reviewed description of: so
-  far Aave v3's pool on Ethereum ("Supply 1 USDT to Aave for Your
-  account").
+  far, on Ethereum, Aave v3's pool and the gateway its app uses for ETH
+  itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's
+  three older routers.
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
   **every other transaction** (a swap anywhere else, a deposit, any call to
   an app's own contract): the window says the call is not explained, and passes it on

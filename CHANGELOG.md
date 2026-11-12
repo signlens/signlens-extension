@@ -23,8 +23,8 @@ uses [Semantic Versioning](https://semver.org/).
   UNLIMITED USDC from your account"), and some transactions: a send of
   ETH, a token's or an NFT's transfer or approval, a swap through
   Uniswap's own router on Ethereum and Base, and the calls of contracts
-  the engine has a reviewed description of (Aave v3's pool on Ethereum
-  first). For a contract a transaction calls, SignLens reads through the
+  the engine has a reviewed description of (on Ethereum, Aave v3's pool and its
+  gateway for ETH, and Uniswap's three older routers). For a contract a transaction calls, SignLens reads through the
   wallet which code a proxy points to (the EIP-1967 slot) and sends it
   with the request: a described contract is explained only for the code
   reviewed, and blocked as upgraded, or as not looked up, otherwise. Other typed data, a
