@@ -331,8 +331,8 @@ with the request.
 
 One thing an explanation rests on is read from an RPC instead, by
 SignLens itself and never through the page, which could answer in the
-wallet's place: the two tokens of a Uniswap v4 liquidity position, when a
-request names the position only by its number. They go with the request,
+wallet's place: the two tokens of a Uniswap liquidity position (v3 or
+v4), when a request names the position only by its number. They go with the request,
 and the explanation shows them as what your RPC reports. See "What is
 sent to your RPC" below.
 
@@ -356,8 +356,8 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
 
 For an Ethereum request, the RPC set for its chain (by default
 `ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`) is asked one
-thing: the tokens of each liquidity position a call to Uniswap's v4
-position manager names by number, eight at most. The RPC sees the
+thing: the tokens of each liquidity position a call to one of Uniswap's
+position managers (v3 or v4) names by number, eight at most. The RPC sees the
 position's number and your IP address; nothing else of the request is sent
 to it. With no answer, the call is explained without the tokens' names, or
 refused.

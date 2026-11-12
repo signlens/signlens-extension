@@ -1,7 +1,7 @@
 // The liquidity positions an Ethereum request names by their number, and
 // their tokens, read from the chain (engine ADR-0023).
 //
-// A call to one of Uniswap's v4 position managers says "position
+// A call to one of Uniswap's position managers says "position
 // #1373654" and not which two tokens it holds: those are in the
 // manager's storage. The engine explains such a call fully only with
 // them. They are read here, in the worker, from the RPC the settings
@@ -14,22 +14,25 @@ import { rpcCall } from './solana.ts';
 /** The most positions read for one request, as the engine takes them. */
 export const MAX_POSITIONS = 8;
 
-/** Uniswap's v4 position manager and the RPC setting of its chain, by the chain's number as `eth_chainId` says it. */
-const MANAGERS: Readonly<Record<string, { manager: string; rpc: 'ethereumRpcUrl' | 'baseRpcUrl' }>> = {
-    '0x1': {
-        manager: '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e',
-        rpc: 'ethereumRpcUrl',
-    },
-    '0x2105': {
-        manager: '0x7c5f5a4bbd8fd63184577525326123b519429bdc',
-        rpc: 'baseRpcUrl',
-    },
-};
+type Rpc = 'ethereumRpcUrl' | 'baseRpcUrl';
 
-/** `modifyLiquidities(bytes unlockData, uint256 deadline)`. */
+/** A position manager: where it is, how its calls name positions, and how it is asked for one's tokens. */
+interface Manager {
+    address: string;
+    /** The numbers of the positions a call names. */
+    numbers: (data: unknown) => string[];
+    /** The selector of the read that answers a position's number with its pool. */
+    read: string;
+    /** The word of that answer where the pool's lower token is; the higher follows it. */
+    at: number;
+}
+
+/** `modifyLiquidities(bytes unlockData, uint256 deadline)`, of the v4 manager. */
 const MODIFY_LIQUIDITIES = 'dd46508f';
-/** `getPoolAndPositionInfo(uint256 tokenId)`. */
-const POOL_AND_POSITION = '0x7ba03aad';
+/** `multicall(bytes[] data)`, of the v3 manager. */
+const MULTICALL = 'ac9650d8';
+/** The v3 manager's calls whose first argument is a position's number: collect, increaseLiquidity, decreaseLiquidity. */
+const V3_NUMBERED = new Set(['fc6f7865', '219f5d17', '0c49ccbe']);
 /** The actions whose first parameter is a position's number: increase, decrease, burn. */
 const NUMBERED = new Set([0x00, 0x01, 0x03]);
 /** The longest calldata looked into: a plan is a few kilobytes. */
@@ -91,11 +94,71 @@ export function positionNumbers(data: unknown): string[] {
     return found.slice(0, MAX_POSITIONS);
 }
 
-/** The pool's two tokens out of the manager's answer: the first two words, addresses in order. Null for any other answer. */
-export function tokensOf(result: unknown): [string, string] | null {
-    if (typeof result !== 'string' || !/^0x[0-9a-fA-F]{128,}$/.test(result)) return null;
+/**
+ * The numbers of the positions a call to the v3 manager names, in decimal,
+ * each once and eight at most: the first argument of a collect, an
+ * increase or a decrease, sent by itself or as one of the calls a
+ * `multicall` carries.
+ */
+export function v3PositionNumbers(data: unknown): string[] {
+    if (typeof data !== 'string' || data.length > MAX_HEX) return [];
+    const hex = data.toLowerCase();
+    if (!/^0x[0-9a-f]{8,}$/.test(hex)) return [];
+    let calls = [hex.slice(2)];
+    if (hex.startsWith(`0x${MULTICALL}`)) {
+        const body = hex.slice(10);
+        const offset = small(word(body, 0));
+        if (offset === null || offset % 32 !== 0) return [];
+        const list = body.slice((offset / 32) * 64);
+        const count = small(word(list, 0));
+        if (count === null || count > 16) return [];
+        const items = list.slice(64);
+        calls = [];
+        for (let index = 0; index < count; index += 1) {
+            const call = bytesAt(items, index);
+            if (call === null) return [];
+            calls.push(call);
+        }
+    }
+    const found: string[] = [];
+    for (const call of calls) {
+        if (!V3_NUMBERED.has(call.slice(0, 8))) continue;
+        const number = word(call.slice(8), 0);
+        if (number === null) return [];
+        const decimal = BigInt(`0x${number}`).toString(10);
+        if (!found.includes(decimal)) found.push(decimal);
+    }
+    return found.slice(0, MAX_POSITIONS);
+}
+
+/**
+ * Uniswap's position managers and the RPC setting of their chain, by the
+ * chain's number as `eth_chainId` says it. The v4 manager answers
+ * `getPoolAndPositionInfo(uint256)` with the pool's key first; the v3 one
+ * answers `positions(uint256)` with the two tokens third and fourth.
+ */
+const MANAGERS: Readonly<Record<string, { rpc: Rpc; managers: readonly Manager[] }>> = {
+    '0x1': {
+        rpc: 'ethereumRpcUrl',
+        managers: [
+            { address: '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e', numbers: positionNumbers, read: '0x7ba03aad', at: 0 },
+            { address: '0xc36442b4a4522e871399cd717abdd847ab11fe88', numbers: v3PositionNumbers, read: '0x99fbab88', at: 2 },
+        ],
+    },
+    '0x2105': {
+        rpc: 'baseRpcUrl',
+        managers: [
+            { address: '0x7c5f5a4bbd8fd63184577525326123b519429bdc', numbers: positionNumbers, read: '0x7ba03aad', at: 0 },
+            { address: '0x03a520b32c04bf3beef7beb72e919cf822ed34f1', numbers: v3PositionNumbers, read: '0x99fbab88', at: 2 },
+        ],
+    },
+};
+
+/** The pool's two tokens out of a manager's answer: two words from `at`, addresses in order. Null for any other answer. */
+export function tokensOf(result: unknown, at = 0): [string, string] | null {
+    if (typeof result !== 'string' || !/^0x[0-9a-fA-F]*$/.test(result) || result.length < 2 + (at + 2) * 64) return null;
     const hex = result.slice(2).toLowerCase();
-    const [lower, higher] = [hex.slice(0, 64), hex.slice(64, 128)];
+    const [lower, higher] = [hex.slice(at * 64, (at + 1) * 64), hex.slice((at + 1) * 64, (at + 2) * 64)];
     if (!lower.startsWith('0'.repeat(24)) || !higher.startsWith('0'.repeat(24))) return null;
     // A pool's tokens are in order; a position that does not exist answers with none.
     if (lower.slice(24) >= higher.slice(24)) return null;
@@ -116,23 +179,26 @@ export async function positionsOf(
     config: Pick<Settings, 'ethereumRpcUrl' | 'baseRpcUrl'>,
     stop?: AbortSignal,
 ): Promise<Record<string, Record<string, [string, string]>>> {
-    const known = chain === null ? undefined : MANAGERS[`0x${BigInt(chain).toString(16)}`];
-    if (known === undefined || (method !== 'eth_sendTransaction' && method !== 'eth_signTransaction')) return {};
+    const here = chain === null ? undefined : MANAGERS[`0x${BigInt(chain).toString(16)}`];
+    if (here === undefined || (method !== 'eth_sendTransaction' && method !== 'eth_signTransaction')) return {};
     const call = objectFields(params[0]);
-    if (typeof call?.to !== 'string' || call.to.toLowerCase() !== known.manager) return {};
-    const numbers = positionNumbers(call.data ?? call.input);
-    const rpc = config[known.rpc];
+    const to = typeof call?.to === 'string' ? call.to.toLowerCase() : null;
+    const known = here.managers.find((manager) => manager.address === to);
+    if (call === null || known === undefined) return {};
+    const numbers = known.numbers(call.data ?? call.input);
+    const rpc = config[here.rpc];
     if (numbers.length === 0 || rpc === '') return {};
     const read = await Promise.all(
         numbers.map(async (number): Promise<[string, [string, string]] | null> => {
-            const data = POOL_AND_POSITION + BigInt(number).toString(16).padStart(64, '0');
+            const data = known.read + BigInt(number).toString(16).padStart(64, '0');
+            const read = (result: unknown) => tokensOf(result, known.at);
             try {
-                return [number, await rpcCall(rpc, 'eth_call', [{ to: known.manager, data }, 'latest'], tokensOf, 8_000, stop)];
+                return [number, await rpcCall(rpc, 'eth_call', [{ to: known.address, data }, 'latest'], read, 8_000, stop)];
             } catch {
                 return null;
             }
         }),
     );
     const tokens = Object.fromEntries(read.filter((one): one is [string, [string, string]] => one !== null));
-    return Object.keys(tokens).length > 0 ? { [known.manager]: tokens } : {};
+    return Object.keys(tokens).length > 0 ? { [known.address]: tokens } : {};
 }

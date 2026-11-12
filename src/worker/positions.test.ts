@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { positionNumbers, positionsOf, tokensOf } from './positions.ts';
+import { positionNumbers, positionsOf, tokensOf, v3PositionNumbers } from './positions.ts';
 
 const MANAGER = '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e';
 const word = (value: bigint | number) => BigInt(value).toString(16).padStart(64, '0');
@@ -162,4 +162,41 @@ test('an RPC that fails or answers otherwise leaves the position out', async () 
         globalThis.fetch = (async () => answer()) as typeof fetch;
         assert.deepEqual(await positionsOf('eth_sendTransaction', [call], '0x1', config), {});
     }
+});
+
+test("the v3 manager's positions are the numbers of its collects, increases and decreases, alone or in a multicall", async () => {
+    const most = 'f'.repeat(32).padStart(64, '0');
+    const collect = (number: number) => `fc6f7865${word(number)}${word(0)}${most}${most}`;
+    const lessen = `0c49ccbe${word(1386770)}${word(5)}${word(0)}${word(0)}${word(1_800_000_000)}`;
+    const unwrap = `49404b7c${word(0)}${word(1)}`;
+    assert.deepEqual(v3PositionNumbers(`0x${collect(7)}`), ['7']);
+    const calls = [lessen, collect(1386770), unwrap];
+    let at = calls.length * 32;
+    const heads = calls.map((call) => {
+        const head = word(at);
+        at += bytes(call).length / 2;
+        return head;
+    });
+    const multicall = `0xac9650d8${word(32)}${word(calls.length)}${heads.join('')}${calls.map(bytes).join('')}`;
+    assert.deepEqual(v3PositionNumbers(multicall), ['1386770']);
+    // A mint and a burn name no position to read; nor does calldata cut short.
+    assert.deepEqual(v3PositionNumbers(`0x88316456${word(0)}`), []);
+    assert.deepEqual(v3PositionNumbers(`0x42966c68${word(9)}`), []);
+    assert.deepEqual(v3PositionNumbers(multicall.slice(0, multicall.length - 200)), []);
+    assert.deepEqual(v3PositionNumbers('0xfc6f7865'), []);
+
+    // Read with `positions(uint256)`, whose third and fourth words are the tokens.
+    const asked: { to: string; data: string }[] = [];
+    const usdc = 'a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    const weth = 'c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2';
+    globalThis.fetch = (async (_url: string, init: { body: string }) => {
+        asked.push(JSON.parse(init.body).params[0]);
+        const result = `0x${word(0)}${word(0)}${usdc.padStart(64, '0')}${weth.padStart(64, '0')}${word(500)}`;
+        return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result }), { status: 200 });
+    }) as typeof fetch;
+    const manager = '0xc36442b4a4522e871399cd717abdd847ab11fe88';
+    const config = { ethereumRpcUrl: 'https://ethereum.example', baseRpcUrl: 'https://base.example' };
+    const positions = await positionsOf('eth_sendTransaction', [{ to: manager, data: multicall }], '0x1', config);
+    assert.deepEqual(positions, { [manager]: { '1386770': [`0x${usdc}`, `0x${weth}`] } });
+    assert.deepEqual(asked, [{ to: manager, data: `0x99fbab88${word(1386770)}` }]);
 });

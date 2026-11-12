@@ -59,7 +59,11 @@ uses [Semantic Versioning](https://semver.org/).
   which could answer in the wallet's place, and sends them with the
   request. With them, liquidity added to a position is explained, and
   what is taken out has its least amounts named; the explanation shows
-  the two tokens as what your RPC reports. Needs an API
+  the two tokens as what your RPC reports. The v3 position manager is
+  read the same way: collecting what a position is owed, the batches
+  that take liquidity out and pay it out as ETH and tokens, and adding
+  to a position, which always warns that what is added belongs to
+  whoever holds the position. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

@@ -17,7 +17,7 @@
       "evm_descriptor_pack": {
         "contracts": 17,
         "created_at": 1794441600,
-        "explained": 58,
+        "explained": 67,
         "functions": 153,
         "source": "packs/evm"
       },
