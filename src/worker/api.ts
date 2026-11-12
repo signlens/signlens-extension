@@ -115,6 +115,8 @@ export interface EvmRequest {
     own_accounts?: string[];
     /** For each proxy the request calls, the implementation it points to now. */
     implementations?: Record<string, string>;
+    /** For each liquidity position the request names, read from your RPC: its manager, its number, its two tokens in order. */
+    positions?: Record<string, Record<string, [string, string]>>;
     render?: boolean;
     locale?: string[];
 }

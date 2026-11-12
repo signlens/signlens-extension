@@ -51,7 +51,15 @@ uses [Semantic Versioning](https://semver.org/).
   "The app's own description" is open under it, the app's names over
   the request's values, marked as the app's claim; a reviewed call has
   the same section folded. SWFT, OpenSea's SeaDrop, THORChain
-  and Paraswap on Ethereum are shown this way too. Needs an API
+  and Paraswap on Ethereum are shown this way too. A call to Uniswap's
+  v4 position manager names a liquidity position by its number and not
+  its two tokens: SignLens reads them itself from the RPC the settings
+  name for the chain (new: "RPC for Ethereum", "RPC for Base", public
+  nodes by default), from its own worker and never through the page,
+  which could answer in the wallet's place, and sends them with the
+  request. With them, liquidity added to a position is explained, and
+  what is taken out has its least amounts named; the explanation shows
+  the two tokens as what your RPC reports. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

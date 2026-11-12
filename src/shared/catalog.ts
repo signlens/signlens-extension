@@ -45,6 +45,7 @@ export interface Args {
     readonly 'popup-ask-first': { readonly more: Value; readonly name: Value };
     readonly 'popup-ask-first-more': undefined;
     readonly 'popup-ask-first-name': undefined;
+    readonly 'popup-base-rpc-label': undefined;
     readonly 'popup-checking': undefined;
     readonly 'popup-clear': undefined;
     readonly 'popup-clear-failed': undefined;
@@ -66,9 +67,11 @@ export interface Args {
     readonly 'popup-engine-down': { readonly error: Value };
     readonly 'popup-engine-ready': { readonly engine: Value; readonly languages: Value; readonly programs: Value; readonly tokens: Value };
     readonly 'popup-engine-unsafe': undefined;
+    readonly 'popup-ethereum-rpc-label': undefined;
     readonly 'popup-evm': { readonly more: Value; readonly name: Value };
     readonly 'popup-evm-more': undefined;
     readonly 'popup-evm-name': undefined;
+    readonly 'popup-evm-rpc-note': undefined;
     readonly 'popup-evm-upstream-ask': undefined;
     readonly 'popup-evm-upstream-found': { readonly wallets: Value };
     readonly 'popup-evm-upstream-label': undefined;
@@ -412,6 +415,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-ask-first-name': { value: ['Show the explanation and ask first'] },
+        'popup-base-rpc-label': { value: ['RPC for Base'] },
         'popup-checking': { value: ['Checking the SignLens API…'] },
         'popup-clear': { value: ['Clear'], attributes: { 'aria-label': ['Clear requests'] } },
         'popup-clear-failed': { value: ['The requests could not be cleared; try again.'] },
@@ -478,6 +482,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-engine-unsafe': { value: ['SignLens API not used: its address in the settings is not one SignLens may call.'] },
+        'popup-ethereum-rpc-label': { value: ['RPC for Ethereum'] },
         'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
         'popup-evm-more': {
             value: [
@@ -485,6 +490,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
+        'popup-evm-rpc-note': {
+            value: [
+                'Asked for the two tokens of a Uniswap liquidity position, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
+            ],
+        },
         'popup-evm-upstream-ask': { value: ['Ask me when a page has several'] },
         'popup-evm-upstream-found': { value: ['Ethereum wallets on this page: ', { arg: 'wallets' }, '.'] },
         'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
@@ -1221,6 +1231,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-ask-first-name': { value: ['[Shów thé éxpláñátíóñ áñd ásk fírst··············]'] },
+        'popup-base-rpc-label': { value: ['[RPÇ fór Básé·····]'] },
         'popup-checking': { value: ['[Çhéçkíñg thé SígñLéñs ÁPÍ…··········]'] },
         'popup-clear': { value: ['[Çléár··]'], attributes: { 'aria-label': ['[Çléár réqúésts······]'] } },
         'popup-clear-failed': { value: ['[Thé réqúésts çóúld ñót bé çléáréd; trý ágáíñ.··················]'] },
@@ -1298,6 +1309,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-engine-unsafe': {
             value: ['[SígñLéñs ÁPÍ ñót úséd: íts áddréss íñ thé séttíñgs ís ñót óñé SígñLéñs máý çáll.································]'],
         },
+        'popup-ethereum-rpc-label': { value: ['[RPÇ fór Éthéréúm······]'] },
         'popup-evm': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
         'popup-evm-more': {
             value: [
@@ -1305,6 +1317,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },
+        'popup-evm-rpc-note': {
+            value: [
+                '[Áskéd fór thé twó tókéñs óf á Úñíswáp líqúídítý pósítíóñ, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.··································································]',
+            ],
+        },
         'popup-evm-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
         'popup-evm-upstream-found': { value: ['[Éthéréúm wálléts óñ thís págé: ', { arg: 'wallets' }, '.·············]'] },
         'popup-evm-upstream-label': { value: ['[Páss Éthéréúm réqúésts tó··········]'] },

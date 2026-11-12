@@ -57,7 +57,7 @@ From the popup settings, you can:
   error)
 - Manage **Your addresses** and your **Address book**
 - Configure a custom RPC or API URL (`https://`, or `http://` for `localhost` /
-  loopback only)
+  loopback only), and with Ethereum on, an RPC each for Ethereum and Base
 
 ### Ethereum (early, off by default)
 
@@ -327,7 +327,14 @@ Solana addresses do not go with an Ethereum request, nor your contacts.
 SignLens also reads from the wallet itself, which asks you nothing: its
 chain, its account, and for each contract a transaction calls, the one
 storage slot that says which code a proxy points to; that address goes
-with the request. Nothing is read from an RPC for it.
+with the request.
+
+One thing an explanation rests on is read from an RPC instead, by
+SignLens itself and never through the page, which could answer in the
+wallet's place: the two tokens of a Uniswap v4 liquidity position, when a
+request names the position only by its number. They go with the request,
+and the explanation shows them as what your RPC reports. See "What is
+sent to your RPC" below.
 
 ### IP addresses and Cloudflare
 
@@ -346,6 +353,14 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
 - Mint accounts of unlisted tokens when **Token lookup** is enabled (these mint
   addresses are also queried against your configured token list, by default
   Jupiter's `lite-api.jup.ag`)
+
+For an Ethereum request, the RPC set for its chain (by default
+`ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`) is asked one
+thing: the tokens of each liquidity position a call to Uniswap's v4
+position manager names by number, eight at most. The RPC sees the
+position's number and your IP address; nothing else of the request is sent
+to it. With no answer, the call is explained without the tokens' names, or
+refused.
 
 Simulation, account lookup, and token lookup are enabled by default and can
 each be turned off in settings. Even if a dapp labels a request as targeting a

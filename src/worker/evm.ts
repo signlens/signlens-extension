@@ -25,6 +25,7 @@ import { t } from '../shared/words.ts';
 import { type EvmRequest, explainEvmRemotely } from './api.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
+import { positionsOf } from './positions.ts';
 
 /** The wallet methods that sign or send, which SignLens stands before: as the engine has them (`signlens-evm-decode`), and as injected.ts does. */
 export const EVM_SIGNING: readonly string[] = [
@@ -183,6 +184,9 @@ export async function explainEvm(
     const implementations = implementationsOf(payload);
     const chain = typeof payload.chainId === 'string' && /^0x[0-9a-fA-F]{1,16}$/.test(payload.chainId) ? payload.chainId : null;
     const site = /^https?:\/\/[^/]+$/.test(payload.origin) ? payload.origin : null;
+    // What the call names by number and does not say: read from the RPC, here and not in the page.
+    const positions = await positionsOf(method, params, chain, config, stop);
+    if (stop?.aborted) return stopped(stop.reason);
     const request: EvmRequest = {
         method,
         params,
@@ -191,6 +195,7 @@ export async function explainEvm(
         ...(own.account ? { account: own.account } : {}),
         ...(own.others.length > 0 ? { own_accounts: [...own.others] } : {}),
         ...(Object.keys(implementations).length > 0 ? { implementations } : {}),
+        ...(Object.keys(positions).length > 0 ? { positions } : {}),
         render: true,
         locale,
     };
@@ -209,7 +214,7 @@ export async function explainEvm(
                 kind: 'explained',
                 verdict: verdictOf(document),
                 text: withoutControls(document.text),
-                // Nothing is read for it besides the request: no lookup tables, no simulation, no token names.
+                // Nothing is shown as read for it: no lookup tables, no simulation, no token names. A position's tokens, when read, are in the explanation as a claim.
                 tables: null,
                 simulation: null,
                 hints: [],

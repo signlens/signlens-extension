@@ -281,6 +281,8 @@ export interface TestServer {
     wallet(address: string, before: number, after: number): void;
     tokenAccount(address: string, owner: string, mint: string, before: number | bigint, after: number | bigint): void;
     failSimulation(error: unknown, logs?: string[]): void;
+    /** Makes the RPC answer an EVM `eth_call` of `data` to `to` with `result`. */
+    ethCall(to: string, data: string, result: string): void;
     refuse(method: string, status: number, body: string): void;
     stopRefusing(): void;
     refuseApi(status: number, body?: string): void;
@@ -305,7 +307,19 @@ export async function startTestServer(): Promise<TestServer> {
         refused: { method: string; status: number; body: string } | null;
         /** The slot `getMultipleAccounts` says it read at: the latest of the fixtures' accounts, or 1. */
         slot: number;
-    } = { before: new Map(), after: new Map(), failure: null, logs: [], units: 4200, blockhashExpired: false, refused: null, slot: 1 };
+        /** What an EVM `eth_call` is answered, by the contract and the calldata, in lowercase. */
+        ethCalls: Map<string, string>;
+    } = {
+        before: new Map(),
+        after: new Map(),
+        failure: null,
+        logs: [],
+        units: 4200,
+        blockhashExpired: false,
+        refused: null,
+        slot: 1,
+        ethCalls: new Map(),
+    };
     const calls: RpcCall[] = [];
     // Answers the relay gives instead of the API's, in turn, the last repeated.
     const api: {
@@ -458,6 +472,20 @@ export async function startTestServer(): Promise<TestServer> {
                     return;
                 }
                 let result: unknown;
+                if (call.method === 'eth_call') {
+                    // An EVM node: what `ethCall` set for this contract and calldata, else a revert.
+                    const [asked] = call.params as unknown as [{ to?: string; data?: string }];
+                    const answer = state.ethCalls.get(`${asked.to} ${asked.data}`.toLowerCase());
+                    response.writeHead(200, { 'content-type': 'application/json' });
+                    response.end(
+                        JSON.stringify(
+                            answer === undefined
+                                ? { jsonrpc: '2.0', id: call.id, error: { code: 3, message: 'execution reverted' } }
+                                : { jsonrpc: '2.0', id: call.id, result: answer },
+                        ),
+                    );
+                    return;
+                }
                 if (call.method === 'getMultipleAccounts') {
                     result = {
                         context: { slot: state.slot },
@@ -553,6 +581,10 @@ export async function startTestServer(): Promise<TestServer> {
         failSimulation(error: unknown, logs: string[] = []) {
             state.failure = error;
             state.logs = logs;
+        },
+        /** Makes the RPC answer an EVM `eth_call` of `data` to `to` with `result`. */
+        ethCall(to: string, data: string, result: string) {
+            state.ethCalls.set(`${to} ${data}`.toLowerCase(), result);
         },
         /** Makes the RPC answer `method` (or the token list, as `tokens`) with an HTTP refusal instead of JSON. */
         refuse(method: string, status: number, body: string) {

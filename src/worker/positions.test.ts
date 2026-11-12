@@ -1,0 +1,165 @@
+import assert from 'node:assert/strict';
+import { afterEach, test } from 'node:test';
+import { positionNumbers, positionsOf, tokensOf } from './positions.ts';
+
+const MANAGER = '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e';
+const word = (value: bigint | number) => BigInt(value).toString(16).padStart(64, '0');
+const padded = (hex: string) => hex.padEnd(Math.ceil(hex.length / 64) * 64, '0');
+/** `abi.encode(bytes)`'s tail: a length and the bytes. */
+const bytes = (hex: string) => word(hex.length / 2) + padded(hex);
+
+/** A `modifyLiquidities` whose plan is `actions`, each with the parameters given. */
+function plan(actions: number[], parameters: string[]): string {
+    const listed = actions.map((action) => action.toString(16).padStart(2, '0')).join('');
+    const tails = parameters.map(bytes);
+    let at = parameters.length * 32;
+    const heads = tails.map((tail) => {
+        const head = word(at);
+        at += tail.length / 2;
+        return head;
+    });
+    const list = word(parameters.length) + heads.join('') + tails.join('');
+    const actionsTail = bytes(listed);
+    const unlock = word(64) + word(64 + actionsTail.length / 2) + actionsTail + list;
+    return `0xdd46508f${word(64)}${word(1_800_000_000)}${bytes(unlock)}`;
+}
+
+const decrease = (number: number) => word(number) + word(5) + word(1) + word(1) + word(160) + word(0);
+const takePair = word(0) + word(1) + word(1);
+
+afterEach(() => {
+    delete (globalThis as { fetch?: unknown }).fetch;
+});
+
+test('the positions of a plan are the numbers its actions on positions name, each once', () => {
+    assert.deepEqual(positionNumbers(plan([0x01, 0x11], [decrease(494201), takePair])), ['494201']);
+    // An increase, a decrease and a burn name one; a mint, a settlement and a sweep none.
+    const several = plan([0x00, 0x01, 0x03, 0x02, 0x0d], [decrease(7), decrease(8), decrease(7), word(0), word(0)]);
+    assert.deepEqual(positionNumbers(several), ['7', '8']);
+    assert.deepEqual(positionNumbers(plan([0x02, 0x0d], [word(0), word(0)])), []);
+    // Eight at most.
+    const many = Array.from({ length: 12 }, (_, index) => decrease(index + 1));
+    assert.equal(
+        positionNumbers(
+            plan(
+                many.map(() => 0x01),
+                many,
+            ),
+        ).length,
+        8,
+    );
+});
+
+test('calldata that is not such a plan names no position', () => {
+    const good = plan([0x01, 0x11], [decrease(1), takePair]);
+    for (const bad of [
+        undefined,
+        '',
+        '0x',
+        '0xa9059cbb',
+        good.replace('0xdd46508f', '0xdd46508e'),
+        good.slice(0, good.length - 300),
+        `${good.slice(0, 20)}zz${good.slice(22)}`,
+        // More actions than parameters.
+        good.replace(word(2) + word(64), word(3) + word(64)),
+    ]) {
+        assert.deepEqual(positionNumbers(bad), [], String(bad).slice(0, 40));
+    }
+});
+
+test("a manager's answer is two tokens in order, or nothing", () => {
+    const eth = '0'.repeat(40);
+    const usdc = 'a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    const answer = (lower: string, higher: string) => `0x${lower.padStart(64, '0')}${higher.padStart(64, '0')}${word(3000)}`;
+    assert.deepEqual(tokensOf(answer(eth, usdc)), [`0x${eth}`, `0x${usdc}`]);
+    // Out of order, the same twice (a position that is not there answers with zeros), short, dirty, not text.
+    for (const bad of [answer(usdc, eth), answer(eth, eth), '0x', `0x${word(1)}`, answer(`ff${usdc}`, usdc), 7, null]) {
+        assert.equal(tokensOf(bad), null);
+    }
+});
+
+test('the tokens are asked of the RPC of the chain, for a call to its manager alone', async () => {
+    const asked: {
+        url: string;
+        body: {
+            method: string;
+            params: [{ to: string; data: string }, string];
+        };
+    }[] = [];
+    const usdc = 'a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    globalThis.fetch = (async (url: string, init: { body: string }) => {
+        asked.push({ url, body: JSON.parse(init.body) });
+        const result = `0x${word(0)}${usdc.padStart(64, '0')}${word(3000)}`;
+        return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result }), {
+            status: 200,
+        });
+    }) as typeof fetch;
+    const config = {
+        ethereumRpcUrl: 'https://ethereum.example',
+        baseRpcUrl: 'https://base.example',
+    };
+    const data = plan([0x01, 0x11], [decrease(494201), takePair]);
+    const call = {
+        from: '0x1111111111111111111111111111111111111111',
+        to: MANAGER.toUpperCase().replace('0X', '0x'),
+        data,
+    };
+    const positions = await positionsOf('eth_sendTransaction', [call], '0x1', config);
+    assert.deepEqual(positions, {
+        [MANAGER]: { '494201': [`0x${'0'.repeat(40)}`, `0x${usdc}`] },
+    });
+    assert.equal(asked.length, 1);
+    assert.equal(asked[0]?.url, 'https://ethereum.example');
+    assert.equal(asked[0]?.body.method, 'eth_call');
+    assert.deepEqual(asked[0]?.body.params, [{ to: MANAGER, data: `0x7ba03aad${word(494201)}` }, 'latest']);
+    // Another chain, another contract, another method, no chain: no one is asked.
+    asked.length = 0;
+    assert.deepEqual(await positionsOf('eth_sendTransaction', [call], '0x2105', config), {});
+    assert.deepEqual(await positionsOf('eth_sendTransaction', [{ ...call, to: `0x${usdc}` }], '0x1', config), {});
+    assert.deepEqual(await positionsOf('personal_sign', [call], '0x1', config), {});
+    assert.deepEqual(await positionsOf('eth_sendTransaction', [call], null, config), {});
+    assert.deepEqual(
+        await positionsOf('eth_sendTransaction', [call], '0x1', {
+            ...config,
+            ethereumRpcUrl: '',
+        }),
+        {},
+    );
+    assert.equal(asked.length, 0);
+});
+
+test('an RPC that fails or answers otherwise leaves the position out', async () => {
+    const config = {
+        ethereumRpcUrl: 'https://ethereum.example',
+        baseRpcUrl: 'https://base.example',
+    };
+    const call = {
+        to: MANAGER,
+        data: plan([0x01, 0x11], [decrease(1), takePair]),
+    };
+    for (const answer of [
+        () => new Response('no', { status: 500 }),
+        () =>
+            new Response(
+                JSON.stringify({
+                    jsonrpc: '2.0',
+                    id: 1,
+                    error: { message: 'execution reverted' },
+                }),
+            ),
+        () =>
+            new Response(
+                JSON.stringify({
+                    jsonrpc: '2.0',
+                    id: 1,
+                    result: `0x${word(0)}${word(0)}`,
+                }),
+            ),
+        () => {
+            throw new TypeError('network');
+        },
+    ]) {
+        globalThis.fetch = (async () => answer()) as typeof fetch;
+        assert.deepEqual(await positionsOf('eth_sendTransaction', [call], '0x1', config), {});
+    }
+});

@@ -1,0 +1,892 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e",
+          "data": "0xdd46508f0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000006af4cabe00000000000000000000000000000000000000000000000000000000000002600000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000030012120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000061426000000000000000000000000000000000000000000003afa665fcfa04e01a05d0000000000000000000000000000000000000000000000452cc5fbaf8b9b1bc1000000000000000000000000000000000000000000338ec17a31ee520f35ecc600000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000058d7fa7356d68c494c2de09f95d55c2ff2d38bd3000000000000000000000000000000000000000000000000000000000000002000000000000000000000000096a5399d07896f757bd4c6ef56461f58db951862"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "positions": {
+        "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e": {
+          "398374": [
+            "0x58d7fa7356d68c494c2de09f95d55c2ff2d38bd3",
+            "0x96a5399d07896f757bd4c6ef56461f58db951862"
+          ]
+        }
+      },
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": null,
+                      "description": null,
+                      "id": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                      "symbol": null,
+                      "trust": "fact"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "1276051602525419936705",
+                    "words": {
+                      "id": "amount-unverified",
+                      "parts": [
+                        {
+                          "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token "
+                        },
+                        {
+                          "short": {
+                            "address": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "fact",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0x58d7…8BD3"
+                        }
+                      ],
+                      "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Uniswap's pools",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-router-pools",
+                      "parts": [
+                        {
+                          "text": "Uniswap's pools"
+                        }
+                      ],
+                      "text": "Uniswap's pools"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send ≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3 from Your account (0xd8dA…6045) to Uniswap's pools"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": null,
+                "description": null,
+                "id": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                "symbol": null,
+                "trust": "fact"
+              },
+              "bound": "at_most",
+              "note": null,
+              "note_words": null,
+              "units": "1276051602525419936705",
+              "words": {
+                "id": "amount-unverified",
+                "parts": [
+                  {
+                    "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token "
+                  },
+                  {
+                    "short": {
+                      "address": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x58d7…8BD3"
+                  }
+                ],
+                "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3"
+              }
+            },
+            "from": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            },
+            "to": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-router-pools",
+                "parts": [
+                  {
+                    "text": "Uniswap's pools"
+                  }
+                ],
+                "text": "Uniswap's pools"
+              },
+              "words": null
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": null,
+                      "description": null,
+                      "id": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                      "symbol": null,
+                      "trust": "fact"
+                    },
+                    "bound": "at_most",
+                    "note": null,
+                    "note_words": null,
+                    "units": "62329361867600586169773254",
+                    "words": {
+                      "id": "amount-unverified",
+                      "parts": [
+                        {
+                          "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token "
+                        },
+                        {
+                          "short": {
+                            "address": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "fact",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0x96a5…1862"
+                        }
+                      ],
+                      "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "Uniswap's pools",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "evm-router-pools",
+                      "parts": [
+                        {
+                          "text": "Uniswap's pools"
+                        }
+                      ],
+                      "text": "Uniswap's pools"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send ≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862 from Your account (0xd8dA…6045) to Uniswap's pools"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": null,
+                "description": null,
+                "id": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                "symbol": null,
+                "trust": "fact"
+              },
+              "bound": "at_most",
+              "note": null,
+              "note_words": null,
+              "units": "62329361867600586169773254",
+              "words": {
+                "id": "amount-unverified",
+                "parts": [
+                  {
+                    "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token "
+                  },
+                  {
+                    "short": {
+                      "address": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "fact",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x96a5…1862"
+                  }
+                ],
+                "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862"
+              }
+            },
+            "from": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            },
+            "to": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "evm-router-pools",
+                "parts": [
+                  {
+                    "text": "Uniswap's pools"
+                  }
+                ],
+                "text": "Uniswap's pools"
+              },
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "TOKEN_UNVERIFIED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit2-tokens-unverified",
+            "parts": [
+              {
+                "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+              }
+            ],
+            "text": "Not every token here is known. An amount of one that is not is in raw units of its contract"
+          },
+          "severity": "warning"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-position-manager",
+                "parts": [
+                  {
+                    "text": "Position manager"
+                  }
+                ],
+                "text": "Position manager"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-give-numbered",
+                "parts": [
+                  {
+                    "text": "You give "
+                  },
+                  {
+                    "text": "1",
+                    "value": {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "text": "You give 1"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": null,
+                    "description": null,
+                    "id": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                    "symbol": null,
+                    "trust": "fact"
+                  },
+                  "bound": "at_most",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1276051602525419936705",
+                  "words": {
+                    "id": "amount-unverified",
+                    "parts": [
+                      {
+                        "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token "
+                      },
+                      {
+                        "short": {
+                          "address": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "fact",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x58d7…8BD3"
+                      }
+                    ],
+                    "text": "≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-give-numbered",
+                "parts": [
+                  {
+                    "text": "You give "
+                  },
+                  {
+                    "text": "2",
+                    "value": {
+                      "type": "integer",
+                      "value": "2"
+                    }
+                  }
+                ],
+                "text": "You give 2"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": null,
+                    "description": null,
+                    "id": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                    "symbol": null,
+                    "trust": "fact"
+                  },
+                  "bound": "at_most",
+                  "note": null,
+                  "note_words": null,
+                  "units": "62329361867600586169773254",
+                  "words": {
+                    "id": "amount-unverified",
+                    "parts": [
+                      {
+                        "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token "
+                      },
+                      {
+                        "short": {
+                          "address": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                          "is_self": false,
+                          "label": null,
+                          "label_trust": "fact",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0x96a5…1862"
+                      }
+                    ],
+                    "text": "≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-position",
+                "parts": [
+                  {
+                    "text": "Position"
+                  }
+                ],
+                "text": "Position"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "#398374"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-position-tokens",
+                "parts": [
+                  {
+                    "text": "Position's tokens, as your RPC reports them"
+                  }
+                ],
+                "text": "Position's tokens, as your RPC reports them"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-position-pair",
+                  "parts": [
+                    {
+                      "short": {
+                        "address": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x58d7…8BD3"
+                    },
+                    {
+                      "text": " and "
+                    },
+                    {
+                      "short": {
+                        "address": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x96a5…1862"
+                    }
+                  ],
+                  "text": "0x58d7…8BD3 and 0x96a5…1862"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-deadline",
+                "parts": [
+                  {
+                    "text": "Usable until"
+                  }
+                ],
+                "text": "Usable until"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "timestamp",
+                "value": 1794427582
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-position-title",
+            "parts": [
+              {
+                "text": "Uniswap v4 liquidity position"
+              }
+            ],
+            "text": "Uniswap v4 liquidity position"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-position-add-summary",
+        "parts": [
+          {
+            "text": "Add liquidity to the Uniswap v4 position #"
+          },
+          {
+            "text": "398374",
+            "value": {
+              "type": "text",
+              "value": "398374"
+            }
+          },
+          {
+            "text": " with up to "
+          },
+          {
+            "text": "1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": null,
+                  "id": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "1276051602525419936705",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "1,276,051,602,525,419,936,705 raw units of unverified token "
+                    },
+                    {
+                      "short": {
+                        "address": "0x58d7Fa7356D68C494c2De09f95d55C2Ff2D38BD3",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x58d7…8BD3"
+                    }
+                  ],
+                  "text": "1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3"
+                }
+              }
+            }
+          },
+          {
+            "text": " and up to "
+          },
+          {
+            "text": "62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": null,
+                  "description": null,
+                  "id": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                  "symbol": null,
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "62329361867600586169773254",
+                "words": {
+                  "id": "amount-unverified",
+                  "parts": [
+                    {
+                      "text": "62,329,361,867,600,586,169,773,254 raw units of unverified token "
+                    },
+                    {
+                      "short": {
+                        "address": "0x96a5399D07896f757Bd4c6eF56461F58DB951862",
+                        "is_self": false,
+                        "label": null,
+                        "label_trust": "fact",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0x96a5…1862"
+                    }
+                  ],
+                  "text": "62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862"
+                }
+              }
+            }
+          }
+        ],
+        "text": "Add liquidity to the Uniswap v4 position #398374 with up to 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3 and up to 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862"
+      },
+      "text": "Add liquidity to the Uniswap v4 position #398374 with up to 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3 and up to 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] Not every token here is known. An amount of one that is not is in raw units of its contract\n\n== Uniswap v4 liquidity position\n  Position manager: 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e\n  You give 1: ≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3\n  You give 2: ≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862\n  Position: #398374\n  Position's tokens, as your RPC reports them: 0x58d7…8BD3 and 0x96a5…1862 (claimed, unverified)\n  Usable until: 2026-11-11 20:06:22 UTC\n\nEffects:\n  - You send ≤ 1,276,051,602,525,419,936,705 raw units of unverified token 0x58d7…8BD3 from Your account (0xd8dA…6045) to Uniswap's pools\n  - You send ≤ 62,329,361,867,600,586,169,773,254 raw units of unverified token 0x96a5…1862 from Your account (0xd8dA…6045) to Uniswap's pools\n",
+      "verdict": "warn"
+    }
+  }
+}

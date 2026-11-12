@@ -231,6 +231,47 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     expect((await second.asking).error).toContain('User rejected the request in SignLens');
 });
 
+test("a liquidity position's tokens are read from the RPC of the settings, not through the page, and name what is paid", async ({
+    configure,
+    context,
+    dapp,
+    server,
+}) => {
+    // Liquidity added to position #398374 of Uniswap's v4 position manager: the call
+    // bounds what is paid in two tokens it does not name (mainnet transaction
+    // 0x3278e2bcb1ce86cb9aa39108eaf01804218775e895e8dc5ca5f2f8dfe103b3d3).
+    const manager = '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e';
+    const data =
+        '0xdd46508f0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000006af4cabe00000000000000000000000000000000000000000000000000000000000002600000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000030012120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000061426000000000000000000000000000000000000000000003afa665fcfa04e01a05d0000000000000000000000000000000000000000000000452cc5fbaf8b9b1bc1000000000000000000000000000000000000000000338ec17a31ee520f35ecc600000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000058d7fa7356d68c494c2de09f95d55c2ff2d38bd3000000000000000000000000000000000000000000000000000000000000002000000000000000000000000096a5399d07896f757bd4c6ef56461f58db951862';
+    const transaction = { from: ACCOUNT, to: manager, data };
+    const word = (hex: string) => hex.padStart(64, '0');
+    const asked = `0x7ba03aad${word((398374).toString(16))}`;
+    await configure({ ...ON, ethereumRpcUrl: server.rpc });
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+
+    // With no answer from the RPC the call is not explained.
+    const unread = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(unread.gate.locator('#band-summary')).toHaveText(/^Send a transaction to/);
+    await expect(unread.gate.locator('#band-verdict')).toHaveText(/blocked/i);
+    await clickToClose(unread.gate.getByRole('button', { name: 'Reject' }));
+    await unread.asking;
+
+    // The manager's answer: the pool's two tokens, then the rest of its key.
+    const tokens = ['58d7fa7356d68c494c2de09f95d55c2ff2d38bd3', '96a5399d07896f757bd4c6ef56461f58db951862'];
+    server.ethCall(manager, asked, `0x${[...tokens, 'bb8', '3c', '0', '0'].map(word).join('')}`);
+    const { asking, gate } = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(gate.locator('#band-summary')).toHaveText(/^Add liquidity to the Uniswap v4 position #398374 with up to /);
+    await expect(gate.locator('.effects li')).toHaveCount(2);
+    await expect(gate.getByText("Position's tokens, as your RPC reports them").first()).toBeAttached();
+    // Asked of the RPC, from the worker; the wallet in the page was asked no such thing.
+    const read = server.calls.filter((call) => call.method === 'eth_call').map((call) => call.params?.[0]);
+    expect(read).toContainEqual({ to: manager, data: asked });
+    expect(await dapp.evaluate(() => window.ethereumCalls.some((call) => call.method === 'eth_call'))).toBe(false);
+    await clickToClose(gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await asking).ok).toBe('signed eth_sendTransaction');
+    expect(await handed(dapp)).toContainEqual({ method: 'eth_sendTransaction', params: [transaction] });
+});
+
 test('a transaction that is not explained is shown so and is not passed on unless the user insists', async ({
     configure,
     context,

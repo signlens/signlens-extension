@@ -239,6 +239,7 @@ function save(): void {
     };
     // The wallet's name is asked for only while SignLens stands before one.
     byId('evm-upstream-field').hidden = !field('evm').checked;
+    byId('evm-rpc-fields').hidden = !field('evm').checked;
     void saved(local.set(update));
 }
 
@@ -269,7 +270,12 @@ function flagEndpoint(name: (typeof ENDPOINTS)[number], problem: string | null, 
     const hint = byId(`${name}-hint`);
     if (!problem) hint.textContent = '';
     else if (kept !== undefined && !endpointProblem(kept)) hint.textContent = t('popup-endpoint-kept', { problem, kept });
-    else hint.textContent = t('popup-endpoint-none', { problem, endpoint: name });
+    // An RPC is an RPC, whichever chain's: one sentence for the three.
+    else
+        hint.textContent = t('popup-endpoint-none', {
+            problem,
+            endpoint: name === 'ethereumRpcUrl' || name === 'baseRpcUrl' ? 'rpcUrl' : name,
+        });
     field(name).setAttribute('aria-invalid', String(problem !== null));
 }
 
@@ -581,6 +587,9 @@ async function start(): Promise<void> {
     field('evm').checked = config.evm;
     byId('evm-upstream-field').hidden = !config.evm;
     field('tokenApiUrl').value = config.tokenApiUrl;
+    field('ethereumRpcUrl').value = config.ethereumRpcUrl;
+    field('baseRpcUrl').value = config.baseRpcUrl;
+    byId('evm-rpc-fields').hidden = !config.evm;
     // An address kept from before that is no longer taken (plain http to a
     // LAN host, say) is not used: say so, rather than leave every request
     // to fail with no word here.

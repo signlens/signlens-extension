@@ -48,6 +48,10 @@ export interface Settings {
     evm: boolean;
     /** Name of the Ethereum wallet to pass requests to, as it announces itself (MetaMask, Rabby); empty for the first one found. Apart from `upstream`: the two need not be one wallet. */
     evmUpstream: string;
+    /** The RPC asked what an Ethereum request does not say and an explanation needs: the tokens of a liquidity position it names by number. Asked from the worker, never through the page. */
+    ethereumRpcUrl: string;
+    /** The same, for Base. */
+    baseRpcUrl: string;
 }
 
 export const DEFAULTS: Readonly<Settings> = Object.freeze({
@@ -67,10 +71,12 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
     language: '',
     evm: false,
     evmUpstream: '',
+    ethereumRpcUrl: 'https://ethereum-rpc.publicnode.com',
+    baseRpcUrl: 'https://base-rpc.publicnode.com',
 });
 
 /** The endpoints a user can point the extension at. */
-export const ENDPOINTS = ['apiUrl', 'rpcUrl', 'tokenApiUrl'] as const;
+export const ENDPOINTS = ['apiUrl', 'rpcUrl', 'tokenApiUrl', 'ethereumRpcUrl', 'baseRpcUrl'] as const;
 
 /** The settings as stored, with the defaults where nothing is stored. */
 export async function settings(): Promise<Settings> {
