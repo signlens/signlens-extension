@@ -1,0 +1,275 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0x5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "implementations": {
+        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x4295fe69b3e978eb511e4558b4407ad871612fcb"
+      },
+      "render": true,
+      "locale": [
+        "en"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [],
+      "findings": [
+        {
+          "code": "APP_DESCRIPTION_NOT_CHECKED",
+          "instruction": 0,
+          "message": {
+            "id": "evm-described-not-checked",
+            "parts": [
+              {
+                "text": "SignLens has not checked what this call does. What is shown is the app's own published description of it: it names the values, and does not say what moves, to whom, or what anyone is allowed to do afterwards"
+              }
+            ],
+            "text": "SignLens has not checked what this call does. What is shown is the app's own published description of it: it names the values, and does not say what moves, to whom, or what anyone is allowed to do afterwards"
+          },
+          "severity": "high"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-value",
+                "parts": [
+                  {
+                    "text": "Value sent"
+                  }
+                ],
+                "text": "Value sent"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "0",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-selector",
+                "parts": [
+                  {
+                    "text": "Function selector"
+                  }
+                ],
+                "text": "Function selector"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "5a3b74b9"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-data",
+                "parts": [
+                  {
+                    "text": "Data"
+                  }
+                ],
+                "text": "Data"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001"
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-call-title",
+            "parts": [
+              {
+                "text": "Call to "
+              },
+              {
+                "short": {
+                  "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x8787…A4E2"
+              }
+            ],
+            "text": "Call to 0x8787…A4E2"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-label-asset",
+                "parts": [
+                  {
+                    "text": "For asset"
+                  }
+                ],
+                "text": "For asset"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-label-use_as_collateral",
+                "parts": [
+                  {
+                    "text": "Use as collateral"
+                  }
+                ],
+                "text": "Use as collateral"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "bool",
+                "value": true
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-title",
+            "parts": [
+              {
+                "text": "Manage collateral"
+              }
+            ],
+            "text": "Manage collateral"
+          },
+          "title": {
+            "id": "evm-described-title",
+            "parts": [
+              {
+                "text": "The app's own description"
+              }
+            ],
+            "text": "The app's own description"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-described-summary",
+        "parts": [
+          {
+            "text": "Manage collateral with Aave v3 Pool, as its app describes it"
+          }
+        ],
+        "text": "Manage collateral with Aave v3 Pool, as its app describes it"
+      },
+      "text": "Manage collateral with Aave v3 Pool, as its app describes it\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] SignLens has not checked what this call does. What is shown is the app's own published description of it: it names the values, and does not say what moves, to whom, or what anyone is allowed to do afterwards (instruction 1)\n\n== Call to 0x8787…A4E2\n  To: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\n  Value sent: 0 ETH\n  Function selector: 0x5a3b74b9\n  Data: 0x5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001\n\n== The app's own description | Manage collateral (claimed, unverified)\n  For asset: 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599\n  Use as collateral: yes\n",
+      "verdict": "warn"
+    }
+  }
+}

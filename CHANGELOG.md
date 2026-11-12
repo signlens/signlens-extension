@@ -41,7 +41,13 @@ uses [Semantic Versioning](https://semver.org/).
   sign-in; an Ethereum request is never sent with a rating. "Save the
   request" under an explanation, or under a request that was not
   explained, writes it to a `.json` file as `signlens explain-evm` reads
-  it, as "Save the transaction" does for Solana. Needs an API
+  it, as "Save the transaction" does for Solana. A call to a described
+  contract that SignLens has not reviewed, and that its app has
+  published a description of, is shown with a warning and not blocked
+  ("Manage collateral with Aave v3 Pool, as its app describes it"):
+  "The app's own description" is open under it, the app's names over
+  the request's values, marked as the app's claim; a reviewed call has
+  the same section folded. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

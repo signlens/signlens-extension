@@ -551,6 +551,163 @@
             ],
             "text": "Supply"
           }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount to supply"
+                  }
+                ],
+                "text": "Amount to supply"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                    "symbol": "USDT",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "1000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "1 "
+                      },
+                      {
+                        "text": "USDT",
+                        "value": {
+                          "type": "text",
+                          "value": "USDT"
+                        }
+                      }
+                    ],
+                    "text": "1 USDT"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "Collateral recipient"
+                  }
+                ],
+                "text": "Collateral recipient"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xd8dA…6045)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-label-referral_code",
+                "parts": [
+                  {
+                    "text": "Referral Code"
+                  }
+                ],
+                "text": "Referral Code"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "integer",
+                "value": "0"
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f617ba037-title",
+            "parts": [
+              {
+                "text": "Supply"
+              }
+            ],
+            "text": "Supply"
+          },
+          "title": {
+            "id": "evm-described-title",
+            "parts": [
+              {
+                "text": "The app's own description"
+              }
+            ],
+            "text": "The app's own description"
+          }
         }
       ],
       "summary": {
@@ -659,7 +816,7 @@
         ],
         "text": "Supply 1 USDT to Aave for Your account (0xd8dA…6045)"
       },
-      "text": "Supply 1 USDT to Aave for Your account (0xd8dA…6045)\nOK\n\n== Supply\n  Amount to supply: 1 USDT\n  Collateral recipient: Your account (0xd8dA…6045)\n\nEffects:\n  - You send 1 USDT from Your account (0xd8dA…6045) to Aave\n  - Your account (0xd8dA…6045) is credited with the deposit, and alone can withdraw it\n",
+      "text": "Supply 1 USDT to Aave for Your account (0xd8dA…6045)\nOK\n\n== Supply\n  Amount to supply: 1 USDT\n  Collateral recipient: Your account (0xd8dA…6045)\n\n== The app's own description | Supply (claimed, unverified) [collapsed]\n  Amount to supply: 1 USDT\n  Collateral recipient: Your account (0xd8dA…6045)\n  Referral Code: 0\n\nEffects:\n  - You send 1 USDT from Your account (0xd8dA…6045) to Aave\n  - Your account (0xd8dA…6045) is credited with the deposit, and alone can withdraw it\n",
       "verdict": "ok"
     }
   }

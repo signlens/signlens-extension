@@ -79,6 +79,17 @@ is explained before it reaches your wallet, as on Solana:
   far, on Ethereum, Aave v3's pool and the gateway its app uses for ETH
   itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's
   three older routers.
+- **Shown in the app's own words, with a warning:** a call to one of
+  those contracts that SignLens has not reviewed yet, when the app has
+  published its own description of it (Aave's switch of a deposit's use
+  as collateral, for one). The window says "… as its app describes it",
+  warns that SignLens has not checked what the call does, and shows
+  **"The app's own description"** open: the app's names over the values
+  of the request, every one, marked as the app's claim. Nothing is said
+  of what moves. It also says when such a call names an account that is
+  not yours, has an amount with no limit, or sends ETH along. It is
+  not blocked: Continue passes it on. A call SignLens has reviewed has
+  the same section too, folded, to compare with what was checked.
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
   **every other transaction** (a swap anywhere else, a deposit, any call to
   an app's own contract): the window says the call is not explained, and passes it on

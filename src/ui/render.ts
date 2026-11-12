@@ -425,6 +425,9 @@ function sectionIndex(section: Section): number | null {
 }
 
 /** A section as a disclosure: its title, its subtitle, and its fields as a definition list. */
+/** The engine's message that heads the section of an app's own description of a call (the engine's `evm-described-title`). */
+const APP_DESCRIPTION = 'evm-described-title';
+
 function sectionNode(section: Section, open: boolean, nested: HTMLElement[]): HTMLDivElement {
     const label = element('span', 'section-head');
     const index = sectionIndex(section);
@@ -442,8 +445,10 @@ function sectionNode(section: Section, open: boolean, nested: HTMLElement[]): HT
     for (const field of section.fields) fields.append(...fieldNodes(field, claims));
     body.append(fields);
     for (const child of nested) body.append(child);
-    // A section of claims says so once, beside its toggle; its rows are not marked again.
-    const marker = claims ? (head: HTMLElement) => mark(element('span', 'section-mark'), 'claimed', t('row-help-claims'), head) : undefined;
+    // A section of claims says so once, beside its toggle; its rows are not marked again. Whose claims they are
+    // is in its help: the RPC's (a simulation), or the app's own description of an Ethereum contract's function.
+    const help = section.title.id === APP_DESCRIPTION ? t('row-help-app-description') : t('row-help-claims');
+    const marker = claims ? (head: HTMLElement) => mark(element('span', 'section-mark'), 'claimed', help, head) : undefined;
     return disclosure('section', label, body, open, undefined, marker);
 }
 

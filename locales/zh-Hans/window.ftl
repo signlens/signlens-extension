@@ -194,3 +194,4 @@ row-save-title = 交易及其查找表，采用 SignLens 引擎读取的格式
 
 row-save-request = 保存请求
 row-save-request-title = 请求内容，采用 SignLens 引擎读取的格式
+row-help-app-description = 此部分中的名称出自应用自身：这是它为说明其合约的这一函数而发布的内容。各项数值读取自请求本身。SignLens 未将这些名称与合约的实际行为进行核对，因此它们说明的是应用的说法，而不是实际会发生什么。

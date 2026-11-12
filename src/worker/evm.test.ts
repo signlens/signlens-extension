@@ -341,6 +341,9 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
     assert.equal(explained.verdict, 'ok');
     assert.equal(explained.summary.text, 'Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
     assert.equal(explained.effects[0]?.type, 'transfer');
+    // What the app's own file says of the call comes with it, folded: its claims, apart from what was checked.
+    const folded = explained.sections.find((section) => section.kind.type === 'claims');
+    assert.deepEqual([folded?.title.text, folded?.subtitle?.text, folded?.collapsed], ["The app's own description", 'Supply', true]);
     // Upgraded since the review.
     const upgraded = rowOf(await supply({ [POOL]: '0x1111111111111111111111111111111111111111' }), 'explained');
     assert.deepEqual([upgraded.verdict, upgraded.findings[0]?.code], ['blocked', 'CONTRACT_UPGRADED_SINCE_REVIEW']);
@@ -348,4 +351,41 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
     const untold = rowOf(await supply({}), 'explained');
     assert.equal('implementations' in sent(2), false);
     assert.deepEqual([untold.verdict, untold.findings[0]?.code], ['blocked', 'CONTRACT_CODE_NOT_KNOWN']);
+});
+
+test("a function its app describes and no one reviewed is shown in the app's words, warned of and not blocked", async () => {
+    const mine = ACCOUNT.toLowerCase();
+    // setUserUseReserveAsCollateral(WBTC, true) on Aave v3's pool: described by Aave's file, not reviewed.
+    const data = `0x5a3b74b9${'2260fac5e5542a773aa44fbcfedf7c193bc2c599'.padStart(64, '0')}${'1'.padStart(64, '0')}`;
+    const entry = await explainEvm(
+        {
+            ...PAGE,
+            method: 'eth_sendTransaction',
+            params: JSON.stringify([{ from: ACCOUNT, to: POOL, data }]),
+            chainId: '0x1',
+            implementations: { [POOL]: REVIEWED },
+        },
+        config(),
+        { account: mine, others: [] },
+        undefined,
+        ['en'],
+    );
+    const row = rowOf(entry, 'explained');
+    assert.equal(row.verdict, 'warning');
+    assert.equal(row.summary.text, 'Manage collateral with Aave v3 Pool, as its app describes it');
+    assert.deepEqual(
+        row.findings.map((finding) => finding.code),
+        ['APP_DESCRIPTION_NOT_CHECKED'],
+    );
+    // Nothing is said of what it does; the app's description is open, every value it names marked as its claim.
+    assert.deepEqual(row.effects, []);
+    const claims = row.sections.find((section) => section.kind.type === 'claims');
+    assert.deepEqual([claims?.title.id, claims?.subtitle?.text, claims?.collapsed], ['evm-described-title', 'Manage collateral', false]);
+    assert.deepEqual(
+        claims?.fields.map((field) => [field.label.text, field.trust]),
+        [
+            ['For asset', 'claimed'],
+            ['Use as collateral', 'claimed'],
+        ],
+    );
 });

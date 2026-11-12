@@ -190,6 +190,8 @@ row-help-verified = This name comes from SignLens or from you: its reviewed desc
 row-help-claimed = This came from the site or from the RPC the extension asked, not from the transaction itself. SignLens could not check it, so do not rely on it.
 # The help the marker on a whole section of claims (the simulated outcome) opens.
 row-help-claims = Everything in this section came from the RPC the extension asked, not from the transaction itself. SignLens could not check it, so treat it as a hint, not a fact.
+# The same marker's help on "The app's own description": the labels an Ethereum app published for a function of its contract (an ERC-7730 file), over the values of the request.
+row-help-app-description = The names in this section are the app's own: what it published to describe this function of its contract. The values are read from the request itself. SignLens has not checked these names against what the contract does, so they tell you what the app says, not what will happen.
 
 ## Values: where the engine sends no words for them, the extension's
 

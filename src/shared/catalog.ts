@@ -139,6 +139,7 @@ export interface Args {
     readonly 'row-effects-title': undefined;
     readonly 'row-findings-title': undefined;
     readonly 'row-full-text': undefined;
+    readonly 'row-help-app-description': undefined;
     readonly 'row-help-claimed': undefined;
     readonly 'row-help-claims': undefined;
     readonly 'row-help-verified': undefined;
@@ -673,6 +674,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'row-effects-title': { value: ['What this does'] },
         'row-findings-title': { value: ['What SignLens found'] },
         'row-full-text': { value: ['Full text, as the engine prints it'] },
+        'row-help-app-description': {
+            value: [
+                "The names in this section are the app's own: what it published to describe this function of its contract. The values are read from the request itself. SignLens has not checked these names against what the contract does, so they tell you what the app says, not what will happen.",
+            ],
+        },
         'row-help-claimed': {
             value: [
                 'This came from the site or from the RPC the extension asked, not from the transaction itself. SignLens could not check it, so do not rely on it.',
@@ -1540,6 +1546,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'row-effects-title': { value: ['[Whát thís dóés······]'] },
         'row-findings-title': { value: ['[Whát SígñLéñs fóúñd········]'] },
         'row-full-text': { value: ['[Fúll téxt, ás thé éñgíñé príñts ít··············]'] },
+        'row-help-app-description': {
+            value: [
+                "[Thé ñámés íñ thís séçtíóñ áré thé ápp's ówñ: whát ít públíshéd tó désçríbé thís fúñçtíóñ óf íts çóñtráçt. Thé válúés áré réád fróm thé réqúést ítsélf. SígñLéñs hás ñót çhéçkéd thésé ñámés ágáíñst whát thé çóñtráçt dóés, só théý téll ýóú whát thé ápp sáýs, ñót whát wíll háppéñ.···············································································································]",
+            ],
+        },
         'row-help-claimed': {
             value: [
                 '[Thís çámé fróm thé síté ór fróm thé RPÇ thé éxtéñsíóñ áskéd, ñót fróm thé tráñsáçtíóñ ítsélf. SígñLéñs çóúld ñót çhéçk ít, só dó ñót rélý óñ ít.··························································]',

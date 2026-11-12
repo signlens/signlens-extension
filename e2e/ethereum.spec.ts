@@ -195,9 +195,32 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     await expect(first.gate.locator('#band-verdict')).toHaveText(/ok/i);
     await expect(first.gate.locator('.section-title').first()).toHaveText('Supply');
     await expect(first.gate.locator('.effects li')).toHaveCount(2);
+    // What Aave's own file says of the call is there to compare, folded and marked as the app's.
+    const folded = first.gate.getByRole('button', { name: "The app's own description Supply" });
+    await expect(folded).toHaveAttribute('aria-expanded', 'false');
+    await folded.click();
+    await expect(first.gate.locator('.disclosure.section', { has: folded }).locator('dt')).toHaveText([
+        'Amount to supply',
+        'Collateral recipient',
+        'Referral Code',
+    ]);
     await clickToClose(first.gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
     expect((await first.asking).ok).toBe('signed eth_sendTransaction');
     expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+
+    // A function of the pool that Aave's file describes and SignLens has not reviewed: shown in the app's words,
+    // its description open, warned of and not blocked.
+    const collateral = { from: ACCOUNT, to: pool, data: `0x5a3b74b9${word('0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599')}${word('1')}` };
+    const described = await ask(context, dapp, 'eth_sendTransaction', [collateral]);
+    await expect(described.gate.locator('#band-summary')).toHaveText('Manage collateral with Aave v3 Pool, as its app describes it');
+    await expect(described.gate.locator('#band-verdict')).toHaveText(/warning/i);
+    await expect(described.gate.locator('.findings li').first()).toContainText('SignLens has not checked what this call does');
+    await expect(described.gate.locator('.effects li')).toHaveCount(0);
+    const open = described.gate.getByRole('button', { name: "The app's own description Manage collateral" });
+    await expect(open).toHaveAttribute('aria-expanded', 'true');
+    await expect(described.gate.locator('.disclosure.section', { has: open }).locator('dt')).toHaveText(['For asset', 'Use as collateral']);
+    await clickToClose(described.gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await described.asking).ok).toBe('signed eth_sendTransaction');
 
     // Upgraded since: the same call is blocked, and says why.
     await pointsTo('0x1111111111111111111111111111111111111111');

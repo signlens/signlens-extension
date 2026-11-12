@@ -15,10 +15,10 @@
       },
       "engine": "0.3.0",
       "evm_descriptor_pack": {
-        "contracts": 1,
-        "created_at": 1794355200,
-        "explained": 3,
-        "functions": 12,
+        "contracts": 5,
+        "created_at": 1794441600,
+        "explained": 29,
+        "functions": 51,
         "source": "packs/evm"
       },
       "locales": [
