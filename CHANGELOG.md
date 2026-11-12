@@ -26,7 +26,7 @@ uses [Semantic Versioning](https://semver.org/).
   the engine has a reviewed description of (on Ethereum, Aave v3's pool and its
   gateway for ETH, and Uniswap's three older routers; on Base,
   Uniswap's SwapRouter02 and V2 router; on both, wrapping ETH into WETH
-  and back). For a contract a transaction calls, SignLens reads through the
+  and back, and a deposit with Relay). For a contract a transaction calls, SignLens reads through the
   wallet which code a proxy points to (the EIP-1967 slot) and sends it
   with the request: a described contract is explained only for the code
   reviewed, and blocked as upgraded, or as not looked up, otherwise. Other typed data, a
@@ -49,7 +49,7 @@ uses [Semantic Versioning](https://semver.org/).
   ("Manage collateral with Aave v3 Pool, as its app describes it"):
   "The app's own description" is open under it, the app's names over
   the request's values, marked as the app's claim; a reviewed call has
-  the same section folded. Relay, SWFT, OpenSea's SeaDrop, THORChain
+  the same section folded. SWFT, OpenSea's SeaDrop, THORChain
   and Paraswap on Ethereum are shown this way too. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
