@@ -298,3 +298,7 @@ row-save = Save the transaction
 row-save-numbered = Save transaction { $part }
 # The save link's tooltip.
 row-save-title = The transaction with its lookup tables, as the SignLens engine reads it
+# As row-save, for an Ethereum request: a transaction, a batch of calls or a message to sign.
+row-save-request = Save the request
+# Its tooltip.
+row-save-request-title = The request, as the SignLens engine reads it

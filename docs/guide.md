@@ -123,6 +123,16 @@ nothing for that. If the code is not the one reviewed, the call is
 blocked and says the contract was upgraded since; if your wallet would not
 answer, it is blocked as not looked up.
 
+**Saving a request.** Under an Ethereum request's explanation, in the
+window and in the popup's history, "Save the request" writes it to a file
+on your computer as it was sent to the API: the method, the parameters,
+the chain, your addresses and what a proxy pointed to, with the site and
+the time. `signlens explain-evm` reads the file, so a request that was
+explained wrongly, or not at all, can be looked at again or reported.
+Nothing is sent anywhere by saving; the request is kept in the history on
+your computer, like the rest of the explanation, until the history is
+cleared.
+
 What it does not do yet: a token is named only when it is one of the few dozen on SignLens's list
 for Ethereum and Base, and any other is shown by its contract, its amounts
 in raw units; and a dapp that only looks for `window.ethereum`, without a wallet list,

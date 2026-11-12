@@ -50,4 +50,6 @@ test('a transaction is saved under its time and the site, with no character a fi
     assert.equal(captureName(undefined, 0), '19700101T000000-capture.b64');
     // One of several is numbered, so that none is saved over another.
     assert.equal(captureName('jup.ag', 0, 2), '19700101T000000-jup.ag-2.b64');
+    // An Ethereum request is the JSON it is.
+    assert.equal(captureName('app.aave.com', 0, undefined, 'json'), '19700101T000000-app.aave.com.json');
 });

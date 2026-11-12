@@ -587,19 +587,30 @@ function readNotes(row: { chain?: string | undefined; tables?: string | null | u
     return notes;
 }
 
-/** A link that saves `capture`, the transaction as the engine reads it; one of several is numbered, so none is saved over another. */
+/**
+ * A link that saves `capture`, the transaction or the Ethereum request as
+ * the engine reads it; one of several is numbered, so none is saved over
+ * another.
+ */
 function saveLink(capture: string, options: RenderOptions): HTMLAnchorElement {
-    const save = element('a', 'save', options.part ? t('row-save-numbered', { part: options.part }) : t('row-save'));
-    save.download = captureName(options.site, options.capturedAt ?? Date.now(), options.part);
-    save.href = `data:text/plain;charset=utf-8,${encodeURIComponent(capture)}`;
-    save.title = t('row-save-title');
+    // An Ethereum request is saved as the JSON it is; a Solana transaction as its bytes under comment lines.
+    const request = capture.startsWith('{');
+    const label = request ? t('row-save-request') : options.part ? t('row-save-numbered', { part: options.part }) : t('row-save');
+    const save = element('a', 'save', label);
+    save.download = captureName(options.site, options.capturedAt ?? Date.now(), options.part, request ? 'json' : 'b64');
+    save.href = `data:${request ? 'application/json' : 'text/plain'};charset=utf-8,${encodeURIComponent(capture)}`;
+    save.title = request ? t('row-save-request-title') : t('row-save-title');
     return save;
 }
 
-/** The file a transaction is saved to: its time, the site in letters, digits, dots and hyphens only, and which `part` of a request it is. */
-export function captureName(site: string | undefined, at: number, part?: number): string {
+/**
+ * The file a transaction or a request is saved to: its time, the site in
+ * letters, digits, dots and hyphens only, which `part` of a request it
+ * is, and what it holds.
+ */
+export function captureName(site: string | undefined, at: number, part?: number, kind: 'b64' | 'json' = 'b64'): string {
     const stamp = new Date(at).toISOString().replace(/[-:]/g, '').replace(/\..*/, '');
-    return `${stamp}-${(site ?? 'capture').replace(/[^a-zA-Z0-9.-]/g, '_')}${part ? `-${part}` : ''}.b64`;
+    return `${stamp}-${(site ?? 'capture').replace(/[^a-zA-Z0-9.-]/g, '_')}${part ? `-${part}` : ''}.${kind}`;
 }
 
 function explainedNode(body: HTMLDivElement, row: ExplainedRow, options: RenderOptions): HTMLDivElement {

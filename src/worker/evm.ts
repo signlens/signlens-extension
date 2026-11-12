@@ -150,6 +150,17 @@ export interface EvmOwn {
 }
 
 /**
+ * A request as `signlens explain-evm` reads it, to save: what the API was
+ * asked, without the wording it was asked in, and under `captured`, which
+ * the engine does not read, when and from which site.
+ */
+function captureOf(request: EvmRequest, site: string | null): string {
+    const { render: _render, locale: _locale, ...asked } = request;
+    const captured = { by: 'the SignLens extension, before signing', at: new Date().toISOString(), ...(site ? { site } : {}) };
+    return `${JSON.stringify({ captured, ...asked }, null, 2)}\n`;
+}
+
+/**
  * Explains an `evm` request through the API, as one row, for `own`. Refused before
  * anyone is asked when it is not a method that signs, or its parameters
  * are not a JSON list within bounds. Once `stop` aborts, the page went or
@@ -183,12 +194,14 @@ export async function explainEvm(
         render: true,
         locale,
     };
+    const capture = captureOf(request, site);
     const document = await explainEvmRemotely(config.apiUrl, request, stop);
     // A call given up because the page went is not the API's failure.
     if (stop?.aborted) return stopped(stop.reason);
     if (isError(document)) {
         const error = withoutControls(document.error.message) || t('worker-api-error-unsaid');
-        return { rows: [{ kind: 'failed', scope: 'transaction', error }] };
+        // Not explained, and still there to save.
+        return { rows: [{ kind: 'failed', scope: 'transaction', error, capture }] };
     }
     return {
         rows: [
@@ -200,7 +213,7 @@ export async function explainEvm(
                 tables: null,
                 simulation: null,
                 hints: [],
-                capture: '',
+                capture,
                 summary: document.summary,
                 actions: document.actions,
                 findings: document.findings,

@@ -153,6 +153,8 @@ export interface Args {
     readonly 'row-raw-units': { readonly count: number; readonly units: Value };
     readonly 'row-save': undefined;
     readonly 'row-save-numbered': { readonly part: Value };
+    readonly 'row-save-request': undefined;
+    readonly 'row-save-request-title': undefined;
     readonly 'row-save-title': undefined;
     readonly 'row-severity-critical': undefined;
     readonly 'row-severity-high': undefined;
@@ -723,6 +725,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'row-save': { value: ['Save the transaction'] },
         'row-save-numbered': { value: ['Save transaction ', { arg: 'part' }] },
+        'row-save-request': { value: ['Save the request'] },
+        'row-save-request-title': { value: ['The request, as the SignLens engine reads it'] },
         'row-save-title': { value: ['The transaction with its lookup tables, as the SignLens engine reads it'] },
         'row-severity-critical': { value: ['Critical'] },
         'row-severity-high': { value: ['High'] },
@@ -1602,6 +1606,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'row-save': { value: ['[Sávé thé tráñsáçtíóñ········]'] },
         'row-save-numbered': { value: ['[Sávé tráñsáçtíóñ ', { arg: 'part' }, '·······]'] },
+        'row-save-request': { value: ['[Sávé thé réqúést······]'] },
+        'row-save-request-title': { value: ['[Thé réqúést, ás thé SígñLéñs éñgíñé réáds ít··················]'] },
         'row-save-title': {
             value: ['[Thé tráñsáçtíóñ wíth íts lóókúp táblés, ás thé SígñLéñs éñgíñé réáds ít····························]'],
         },

@@ -103,7 +103,12 @@ test('a text to sign goes to the API as the page asked it, with the chain and wi
     // What a rating names it by: the digest that is signed, as the API's feedback takes one; never the message.
     assert.match(row.digest ?? '', /^[0-9a-f]{64}$/);
     assert.equal(row.transaction, '');
-    assert.equal(row.capture, '');
+    // To save: the request as it was asked, with where and when; never the wording it was asked in.
+    const { captured, ...asked } = JSON.parse(row.capture);
+    assert.deepEqual(asked, { method: 'personal_sign', params: ['I agree to the terms.', ACCOUNT], chain_id: '0x1' });
+    assert.deepEqual(Object.keys(captured), ['by', 'at', 'site']);
+    assert.equal(captured.site, PAGE.origin);
+    assert.match(captured.at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
     assert.deepEqual(server.apiCalls, [
         {
             method: 'POST',
@@ -179,6 +184,7 @@ test('a transaction that is a token approval or a send comes back explained', as
     assert.equal(approval.digest, null);
     // The account the page names is not sent as the user's own.
     assert.equal('account' in sent(0), false);
+    assert.deepEqual(JSON.parse(approval.capture).params, [{ from: ACCOUNT, to: USDT, data: APPROVE_ALL }]);
     const send = rowOf(
         await explain('eth_sendTransaction', [
             { from: ACCOUNT, to: '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB', value: '0xde0b6b3a7640000' },
@@ -228,6 +234,8 @@ test('what the API refuses, or does not serve, is a request not explained, never
     const malformed = rowOf(await explain('eth_signTypedData_v4', [ACCOUNT, '{}']), 'failed');
     assert.equal(malformed.scope, 'transaction');
     assert.match(malformed.error, /has no `types`/);
+    // Not explained, and still there to save, as it was asked.
+    assert.deepEqual(JSON.parse(malformed.capture ?? '').params, [ACCOUNT, '{}']);
     server.refuseApi(404, '{"schema":"signlens-api-error/1","error":{"code":"path","message":"no such path"}}');
     const old = rowOf(await explain('personal_sign', ['hi', ACCOUNT]), 'failed');
     assert.match(old.error, /does not explain Ethereum requests yet/);

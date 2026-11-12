@@ -189,3 +189,8 @@ row-hints = 根据 RPC 和代币列表命名的未收录代币（未验证）：
 row-save = 保存交易
 row-save-numbered = 保存第 { $part } 笔交易
 row-save-title = 交易及其查找表，采用 SignLens 引擎读取的格式
+
+## Ethereum (early): drafted 2026-11-12, awaiting review
+
+row-save-request = 保存请求
+row-save-request-title = 请求内容，采用 SignLens 引擎读取的格式

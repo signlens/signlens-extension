@@ -220,6 +220,16 @@ test('a transaction that is not explained is shown so and is not passed on unles
     await expect(gate.locator('#title')).toHaveText('Sign a transaction');
     await expect(gate.locator('#band-verdict')).toHaveText(/blocked/i);
     await expect(gate.locator('.findings li').first()).toContainText('This call is not one that is explained here yet');
+    // What was not explained can be saved, as the engine reads it.
+    const save = gate.locator('a.save');
+    await expect(save).toHaveText('Save the request');
+    await expect(save).toHaveAttribute('download', /^\d{8}T\d{6}-localhost(_\d+)?\.json$/);
+    const saved = JSON.parse(
+        decodeURIComponent(((await save.getAttribute('href')) ?? '').replace(/^data:application\/json;charset=utf-8,/, '')),
+    );
+    expect(saved.method).toBe('eth_sendTransaction');
+    expect(saved.params).toEqual([transaction]);
+    expect(saved.chain_id).toBe('0x1');
     await clickToClose(gate.getByRole('button', { name: 'Reject' }));
     expect((await asking).error).toContain('User rejected the request in SignLens');
     expect(await handed(dapp)).toEqual([]);

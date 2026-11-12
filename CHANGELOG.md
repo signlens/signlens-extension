@@ -38,7 +38,10 @@ uses [Semantic Versioning](https://semver.org/).
   first off the request is refused. The explanation then says "Your
   account" and "Your other account". The request is sent to the SignLens
   API with the chain and your Ethereum addresses, the site only with a
-  sign-in; an Ethereum request is never sent with a rating. Needs an API
+  sign-in; an Ethereum request is never sent with a rating. "Save the
+  request" under an explanation, or under a request that was not
+  explained, writes it to a `.json` file as `signlens explain-evm` reads
+  it, as "Save the transaction" does for Solana. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 
