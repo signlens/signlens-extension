@@ -315,6 +315,13 @@ async function start(): Promise<void> {
     const lead = list[at];
     const summary = lead ? bandLine(lead) : '';
     byId('band-summary').replaceChildren(many ? nodes('window-band-of-several', { summary, index: at + 1, count: list.length }) : summary);
+    // Which chain a transaction was explained for is the page's word: said under the verdict, to be held against the wallet's own window.
+    const network = lead?.kind === 'explained' ? lead.network : undefined;
+    if (network) {
+        const line = byId('network');
+        line.textContent = t('window-network', { network: t('network-name', { id: Number(network) }) });
+        line.hidden = false;
+    }
 
     const choice = languageChoice(list, readerLanguages());
     if (choice) band.after(languageSwitch(choice, proceed, reject));

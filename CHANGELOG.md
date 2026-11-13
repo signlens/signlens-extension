@@ -67,7 +67,11 @@ uses [Semantic Versioning](https://semver.org/).
   v3 position. Which code a proxy points to is read the same way, from
   the RPC and by the worker, where it was read through the wallet in
   the page; on a chain the settings name no RPC for it is not read, and
-  a contract behind a proxy is not explained there. Needs an API
+  a contract behind a proxy is not explained there. Under the verdict of an
+  Ethereum transaction the window says which chain it was explained for
+  ("Explained for Ethereum. Check that your wallet shows the same
+  network…"): the chain is the page's word, and a transaction is what
+  it is on one chain only. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

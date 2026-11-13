@@ -810,6 +810,11 @@ body.confirm .status {
     font-weight: 600;
 }
 
+.network {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
 .band.ok {
     border-top-color: var(--ok);
 }

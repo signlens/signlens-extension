@@ -325,7 +325,11 @@ addresses" go with it, at most eight, so that the explanation can say "you";
 the one that signs is in the request already, as the dapp wrote it. Your
 Solana addresses do not go with an Ethereum request, nor your contacts.
 SignLens also reads from the wallet itself, which asks you nothing: its
-chain and its account.
+chain and its account. The chain is therefore the page's word. The
+window says which chain a transaction was explained for, under its
+verdict: check that your wallet shows the same network before you approve
+there. A transaction that names another chain than the wallet's is
+blocked.
 
 What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the

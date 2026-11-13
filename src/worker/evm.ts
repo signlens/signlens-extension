@@ -169,6 +169,9 @@ export async function explainEvm(
         // Not explained, and still there to save.
         return { rows: [{ kind: 'failed', scope: 'transaction', error, capture }] };
     }
+    // A transaction is what it is on one chain only: the window says which it was explained for.
+    const sends = method === 'eth_sendTransaction' || method === 'eth_signTransaction' || method === 'wallet_sendCalls';
+    const network = sends ? /^eip155:([0-9]{1,20})$/.exec(document.chain)?.[1] : undefined;
     return {
         rows: [
             {
@@ -191,6 +194,7 @@ export async function explainEvm(
                 // Never sent with a rating: a message can hold what its signer would not send anyone.
                 transaction: '',
                 ...(document.locale ? { locale: document.locale } : {}),
+                ...(network ? { network } : {}),
             },
         ],
     };

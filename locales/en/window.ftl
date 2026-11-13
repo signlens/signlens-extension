@@ -25,6 +25,14 @@ window-heading-transactions = { $count ->
 window-heading-message = Sign a message
 # The line under the heading, before the method the site called. $origin: the site's origin (https://jup.ag), its host in bold; or window-unknown-page.
 window-where = { $origin } asks you to sign
+# Under the verdict of an Ethereum transaction. $network: the chain's name (network-name). Which chain the wallet is on is the page's word, so the reader is asked to compare.
+window-network = Explained for { $network }. Check that your wallet shows the same network before you approve there.
+# A chain by its number: its name for the two SignLens explains transactions on, which are names; "chain" is the word for any other.
+network-name = { $id ->
+    [1] Ethereum
+    [8453] Base
+   *[other] chain { $id }
+}
 # Stands in for the site when the page has no origin: in window-where and window-page-title, and in the other windows' lines naming the site.
 window-unknown-page = an unknown page
 

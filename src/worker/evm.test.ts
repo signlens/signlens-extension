@@ -323,6 +323,8 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
         );
     };
     const explained = rowOf(await supply(REVIEWED), 'explained');
+    // A transaction is what it is on one chain: the row says which it was explained for.
+    assert.equal(explained.network, '1');
     // Read from the RPC of the settings, by the worker: the standard slot, at the latest block.
     assert.deepEqual(
         server.calls.filter((call) => call.method === 'eth_getStorageAt').map((call) => call.params),

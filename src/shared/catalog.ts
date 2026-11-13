@@ -34,6 +34,7 @@ export interface Args {
     readonly 'language-note': undefined;
     readonly 'manifest-description': undefined;
     readonly 'manifest-name': undefined;
+    readonly 'network-name': { readonly id: number };
     readonly 'popup-accounts': { readonly more: Value; readonly name: Value };
     readonly 'popup-accounts-more': undefined;
     readonly 'popup-accounts-name': undefined;
@@ -234,6 +235,7 @@ export interface Args {
     readonly 'window-gone-text': undefined;
     readonly 'window-heading-message': undefined;
     readonly 'window-heading-transactions': { readonly count: number };
+    readonly 'window-network': { readonly network: Value };
     readonly 'window-no-answer': undefined;
     readonly 'window-not-explained-again': undefined;
     readonly 'window-not-passed-on': undefined;
@@ -392,6 +394,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'manifest-name': { value: ['SignLens (beta)'] },
+        'network-name': {
+            value: [{ select: 'id', cases: { '1': ['Ethereum'], '8453': ['Base'], other: ['chain ', { arg: 'id' }] }, other: 'other' }],
+        },
         'popup-accounts': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
         'popup-accounts-more': {
             value: [
@@ -903,6 +908,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 },
             ],
         },
+        'window-network': {
+            value: ['Explained for ', { arg: 'network' }, '. Check that your wallet shows the same network before you approve there.'],
+        },
         'window-no-answer': {
             value: ["SignLens did not answer, so it is not known whether this went through: the popup's requests say what came of it."],
         },
@@ -1208,6 +1216,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'manifest-name': { value: ['[SígñLéñs (bétá)······]'] },
+        'network-name': {
+            value: [
+                '[',
+                { select: 'id', cases: { '1': ['Éthéréúm'], '8453': ['Básé'], other: ['çháíñ ', { arg: 'id' }] }, other: 'other' },
+                '··]',
+            ],
+        },
         'popup-accounts': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
         'popup-accounts-more': {
             value: [
@@ -1827,6 +1842,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                     other: 'other',
                 },
                 '·······]',
+            ],
+        },
+        'window-network': {
+            value: [
+                '[Éxpláíñéd fór ',
+                { arg: 'network' },
+                '. Çhéçk thát ýóúr wállét shóws thé sámé ñétwórk béfóré ýóú áppróvé théré.···································]',
             ],
         },
         'window-no-answer': {

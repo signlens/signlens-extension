@@ -12,6 +12,12 @@ window-heading-transactions = { $count ->
 }
 window-heading-message = 签名消息
 window-where = { $origin } 请求您签名
+window-network = 按 { $network } 解释。在钱包中批准之前，请确认钱包显示的是同一网络。
+network-name = { $id ->
+    [1] 以太坊
+    [8453] Base
+   *[other] 链 { $id }
+}
 window-unknown-page = 未知页面
 
 ## The band under them: the verdict, and the one-line summary

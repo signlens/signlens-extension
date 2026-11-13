@@ -45,6 +45,8 @@ export interface ExplainedRow {
     tables: string | null;
     /** The chain the page named, when not mainnet: its word, read and simulated against the RPC in the settings all the same. */
     chain?: string;
+    /** For an Ethereum transaction, the number of the chain it was explained for: the one the page says the wallet is on, or the one the transaction names. The window says it, to be held against what the wallet shows. */
+    network?: string;
     /** The simulation, not run and why, or what it found; null when it is off in the settings. */
     simulation: string | null;
     /** The symbols of unlisted tokens named from the RPC and the token list. */

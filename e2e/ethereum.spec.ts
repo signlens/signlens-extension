@@ -76,6 +76,8 @@ test('a text to sign is shown as it is, and Continue hands the same request to t
     await expect(gate.locator('#title')).toHaveText('Sign a message');
     await expect(gate.locator('#what')).toHaveText('personal_sign');
     await expect(gate.locator('#band-summary')).toHaveText('Sign a text message');
+    // A text is signed for no chain: none is named.
+    await expect(gate.locator('#network')).toBeHidden();
     // What is signed is on the page, not behind a toggle.
     const signed = gate.locator('.section').first();
     await expect(signed.locator('.section-title')).toHaveText('Text to sign');
@@ -122,6 +124,10 @@ test('a token approval sent as a transaction is explained, and Continue hands it
     await expect(gate.locator('#title')).toHaveText('Sign a transaction');
     await expect(gate.locator('#band-summary')).toHaveText('Let 0x38B0…e6AD spend UNLIMITED USDT from your account');
     await expect(gate.locator('#band-verdict')).toHaveText(/warning/i);
+    // Which chain it was explained for is the page's word: said, to hold against the wallet's own window.
+    await expect(gate.locator('#network')).toHaveText(
+        'Explained for Ethereum. Check that your wallet shows the same network before you approve there.',
+    );
     await expect(gate.locator('.severity').first()).toHaveText('High');
     await expect(gate.locator('.section-title').first()).toHaveText('Token approval');
     await expect(gate.locator('.effects li')).toHaveCount(1);
