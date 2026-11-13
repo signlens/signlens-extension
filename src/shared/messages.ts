@@ -69,8 +69,6 @@ export interface EvmPayload extends FromPage {
     chainId?: unknown;
     /** The account the wallet said it would sign with (the first of `eth_accounts`), or null: the page's word, as the account its request names is. */
     account?: unknown;
-    /** For each contract the request calls that is a proxy, the implementation the wallet's node says it points to: the page's word, as the chain is. */
-    implementations?: unknown;
     wallet?: unknown;
 }
 

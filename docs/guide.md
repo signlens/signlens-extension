@@ -325,15 +325,15 @@ addresses" go with it, at most eight, so that the explanation can say "you";
 the one that signs is in the request already, as the dapp wrote it. Your
 Solana addresses do not go with an Ethereum request, nor your contacts.
 SignLens also reads from the wallet itself, which asks you nothing: its
-chain, its account, and for each contract a transaction calls, the one
-storage slot that says which code a proxy points to; that address goes
-with the request.
+chain and its account.
 
-One thing an explanation rests on is read from an RPC instead, by
+What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
-wallet's place: the two tokens of a Uniswap liquidity position (v3 or
-v4), when a request names the position only by its number. They go with the request,
-and the explanation shows them as what your RPC reports. See "What is
+wallet's place: for each contract a transaction calls, the one storage
+slot that says which code a proxy points to; and the two tokens of a
+Uniswap liquidity position (v3 or v4), when a request names the position
+only by its number. Both go with the request, and the explanation shows
+the tokens as what your RPC reports. See "What is
 sent to your RPC" below.
 
 ### IP addresses and Cloudflare
@@ -354,9 +354,11 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
   addresses are also queried against your configured token list, by default
   Jupiter's `lite-api.jup.ag`)
 
-For an Ethereum request, the RPC set for its chain (by default
-`ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`) is asked one
-thing: the tokens of each liquidity position a call to one of Uniswap's
+For an Ethereum request to send a transaction, the RPC set for its chain
+(by default `ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`)
+is asked which code each contract the transaction calls points to, if it
+is a proxy: the RPC sees those contracts' addresses. It is also asked one
+more thing: the tokens of each liquidity position a call to one of Uniswap's
 position managers (v3 or v4) names by number, eight at most, and for a
 v3 position who holds it, since anyone can add liquidity to a v3 position
 and a page could have you pay into one that is not yours. The RPC sees the

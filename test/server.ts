@@ -283,6 +283,8 @@ export interface TestServer {
     failSimulation(error: unknown, logs?: string[]): void;
     /** Makes the RPC answer an EVM `eth_call` of `data` to `to` with `result`. */
     ethCall(to: string, data: string, result: string): void;
+    /** Makes the RPC answer that `slot` of the EVM contract `contract` holds `word`. */
+    ethStorage(contract: string, slot: string, word: string): void;
     refuse(method: string, status: number, body: string): void;
     stopRefusing(): void;
     refuseApi(status: number, body?: string): void;
@@ -309,6 +311,8 @@ export async function startTestServer(): Promise<TestServer> {
         slot: number;
         /** What an EVM `eth_call` is answered, by the contract and the calldata, in lowercase. */
         ethCalls: Map<string, string>;
+        /** What an EVM contract's storage slot holds, by the contract and the slot, in lowercase; any other is empty. */
+        ethStorage: Map<string, string>;
     } = {
         before: new Map(),
         after: new Map(),
@@ -319,6 +323,7 @@ export async function startTestServer(): Promise<TestServer> {
         refused: null,
         slot: 1,
         ethCalls: new Map(),
+        ethStorage: new Map(),
     };
     const calls: RpcCall[] = [];
     // Answers the relay gives instead of the API's, in turn, the last repeated.
@@ -486,6 +491,13 @@ export async function startTestServer(): Promise<TestServer> {
                     );
                     return;
                 }
+                if (call.method === 'eth_getStorageAt') {
+                    const [contract, slot] = call.params as unknown as [string, string];
+                    result = state.ethStorage.get(`${contract} ${slot}`.toLowerCase()) ?? `0x${'0'.repeat(64)}`;
+                    response.writeHead(200, { 'content-type': 'application/json' });
+                    response.end(JSON.stringify({ jsonrpc: '2.0', id: call.id, result }));
+                    return;
+                }
                 if (call.method === 'getMultipleAccounts') {
                     result = {
                         context: { slot: state.slot },
@@ -581,6 +593,10 @@ export async function startTestServer(): Promise<TestServer> {
         failSimulation(error: unknown, logs: string[] = []) {
             state.failure = error;
             state.logs = logs;
+        },
+        /** Makes the RPC answer that `slot` of the EVM contract `contract` holds `word`. */
+        ethStorage(contract: string, slot: string, word: string) {
+            state.ethStorage.set(`${contract} ${slot}`.toLowerCase(), word);
         },
         /** Makes the RPC answer an EVM `eth_call` of `data` to `to` with `result`. */
         ethCall(to: string, data: string, result: string) {

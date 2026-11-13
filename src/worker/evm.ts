@@ -26,6 +26,7 @@ import { type EvmRequest, explainEvmRemotely } from './api.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
+import { implementationsOf } from './proxies.ts';
 
 /** The wallet methods that sign or send, which SignLens stands before: as the engine has them (`signlens-evm-decode`), and as injected.ts does. */
 export const EVM_SIGNING: readonly string[] = [
@@ -102,48 +103,6 @@ export function namedAccount(payload: EvmPayload): string | null {
     return evmAddress(named) ?? evmAddress(payload.account);
 }
 
-/** The most proxies a request says the implementation of, as the engine takes them. */
-const MAX_IMPLEMENTATIONS = 8;
-
-/**
- * The contracts a request to send calls, in lowercase: a transaction's
- * `to`, or each call's of a batch.
- */
-function callees(method: string, params: readonly unknown[]): string[] {
-    const [first] = params;
-    const calls =
-        method === 'wallet_sendCalls'
-            ? objectFields(first)?.calls
-            : method === 'eth_sendTransaction' || method === 'eth_signTransaction'
-              ? [first]
-              : [];
-    if (!Array.isArray(calls)) return [];
-    const found = calls.map((call) => evmAddress(objectFields(call)?.to)).filter((to): to is string => to !== null);
-    return [...new Set(found)];
-}
-
-/**
- * What the page said each proxy the request calls points to, kept only
- * for the contracts the request does call and when both are addresses: a
- * few at most. The page read it from the wallet's node, so it is the
- * page's word, as the chain is; the engine explains a contract behind a
- * proxy only when this names the code its description was reviewed for,
- * and refuses it otherwise.
- */
-export function implementationsOf(payload: EvmPayload): Record<string, string> {
-    const params = parameters(payload);
-    const said = objectFields(payload.implementations);
-    if (params === null || said === null || typeof payload.method !== 'string') return {};
-    const kept: Record<string, string> = {};
-    for (const callee of callees(payload.method, params).slice(0, MAX_IMPLEMENTATIONS)) {
-        // As the page wrote the contract's address, in whatever case.
-        const [, implementation] = Object.entries(said).find(([proxy]) => evmAddress(proxy) === callee) ?? [];
-        const address = evmAddress(implementation);
-        if (address !== null) kept[callee] = address;
-    }
-    return kept;
-}
-
 /** Who "you" are in an `evm` request: the address that signs, when it is yours, and your other Ethereum addresses. */
 export interface EvmOwn {
     account: string | null;
@@ -181,11 +140,13 @@ export async function explainEvm(
     if (payload.params.length > MAX_EVM_REQUEST) return failed('worker-failed-evm-too-long', { max: String(MAX_EVM_REQUEST) });
     const params = parameters(payload);
     if (params === null) return failed('worker-failed-evm-request');
-    const implementations = implementationsOf(payload);
     const chain = typeof payload.chainId === 'string' && /^0x[0-9a-fA-F]{1,16}$/.test(payload.chainId) ? payload.chainId : null;
     const site = /^https?:\/\/[^/]+$/.test(payload.origin) ? payload.origin : null;
     // What the call names by number and does not say: read from the RPC, here and not in the page.
-    const positions = await positionsOf(method, params, chain, config, stop);
+    const [positions, implementations] = await Promise.all([
+        positionsOf(method, params, chain, config, stop),
+        implementationsOf(method, params, chain, config, stop),
+    ]);
     if (stop?.aborted) return stopped(stop.reason);
     const request: EvmRequest = {
         method,

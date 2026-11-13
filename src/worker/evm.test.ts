@@ -10,7 +10,8 @@ import { startTestServer, type TestServer } from '../../test/server.ts';
 import { MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, type Row, requestError } from '../shared/model.ts';
 import { DEFAULTS, type Settings } from '../shared/settings.ts';
-import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, implementationsOf, namedAccount } from './evm.ts';
+import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, namedAccount } from './evm.ts';
+import { IMPLEMENTATION_SLOT } from './proxies.ts';
 
 const ACCOUNT = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
 const PAGE = { origin: 'https://app.example.org' };
@@ -49,7 +50,8 @@ beforeEach(async () => {
 afterEach(() => server.close());
 
 function config(): Settings {
-    return { ...DEFAULTS, apiUrl: server.api, evm: true };
+    // The RPCs are the test's own: nothing here reaches a public node.
+    return { ...DEFAULTS, apiUrl: server.api, evm: true, ethereumRpcUrl: server.rpc, baseRpcUrl: server.rpc };
 }
 
 function rowOf<K extends Row['kind']>(entry: Entry, kind: K): Extract<Row, { kind: K }> {
@@ -297,46 +299,35 @@ const REVIEWED = '0x4295fe69b3e978eb511e4558b4407ad871612fcb';
 // supply(USDT, 1 USDT, the account, no referral code).
 const SUPPLY = `0x617ba037${'dac17f958d2ee523a2206206994597c13d831ec7'.padStart(64, '0')}${'f4240'.padStart(64, '0')}${ACCOUNT.slice(2).toLowerCase().padStart(64, '0')}${'0'.repeat(64)}`;
 
-test('what a proxy points to is told only for the contracts a request calls, and only as addresses', () => {
-    const of = (method: string, params: unknown, implementations: unknown) =>
-        implementationsOf({ ...PAGE, method, params: JSON.stringify(params), implementations });
-    const pool = POOL.toLowerCase();
-    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL, data: SUPPLY }], { [POOL]: REVIEWED }), { [pool]: REVIEWED });
-    // Written in another case than the request writes it: the same contract.
-    assert.deepEqual(of('eth_sendTransaction', [{ to: pool }], { [POOL.toUpperCase().replace('0X', '0x')]: REVIEWED }), {
-        [pool]: REVIEWED,
-    });
-    // A contract the request does not call, an implementation that is no address, and what is no object.
-    const other = '0x1111111111111111111111111111111111111111';
-    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], { [other]: REVIEWED }), {});
-    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], { [POOL]: 'the reviewed one' }), {});
-    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], [POOL, REVIEWED]), {});
-    assert.deepEqual(of('eth_sendTransaction', [{ to: POOL }], undefined), {});
-    // Each contract of a batch; a message calls none.
-    assert.deepEqual(of('wallet_sendCalls', [{ calls: [{ to: other }, { to: POOL }] }], { [POOL]: REVIEWED, [other]: REVIEWED }), {
-        [other]: REVIEWED,
-        [pool]: REVIEWED,
-    });
-    assert.deepEqual(of('personal_sign', ['hi', POOL], { [POOL]: REVIEWED }), {});
-});
+/** Makes the test's RPC say the pool points to `implementation`, or to nothing. */
+function pointsTo(implementation: string | null): void {
+    const word = implementation === null ? `0x${'0'.repeat(64)}` : `0x${'0'.repeat(24)}${implementation.slice(2)}`;
+    server.ethStorage(POOL, IMPLEMENTATION_SLOT, word);
+}
 
 test('a contract behind a proxy is explained for the code reviewed, and refused for any other or for none told', async () => {
     const mine = ACCOUNT.toLowerCase();
-    const supply = (implementations: unknown) =>
-        explainEvm(
+    const supply = (implementation: string | null) => {
+        pointsTo(implementation);
+        return explainEvm(
             {
                 ...PAGE,
                 method: 'eth_sendTransaction',
                 params: JSON.stringify([{ from: ACCOUNT, to: POOL, data: SUPPLY }]),
                 chainId: '0x1',
-                implementations,
             },
             config(),
             { account: mine, others: [] },
             undefined,
             ['en'],
         );
-    const explained = rowOf(await supply({ [POOL]: REVIEWED }), 'explained');
+    };
+    const explained = rowOf(await supply(REVIEWED), 'explained');
+    // Read from the RPC of the settings, by the worker: the standard slot, at the latest block.
+    assert.deepEqual(
+        server.calls.filter((call) => call.method === 'eth_getStorageAt').map((call) => call.params),
+        [[POOL.toLowerCase(), IMPLEMENTATION_SLOT, 'latest']],
+    );
     assert.deepEqual(sent(0).implementations, { [POOL.toLowerCase()]: REVIEWED });
     assert.equal(explained.verdict, 'ok');
     assert.equal(explained.summary.text, 'Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
@@ -345,10 +336,10 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
     const folded = explained.sections.find((section) => section.kind.type === 'claims');
     assert.deepEqual([folded?.title.text, folded?.subtitle?.text, folded?.collapsed], ["The app's own description", 'Supply', true]);
     // Upgraded since the review.
-    const upgraded = rowOf(await supply({ [POOL]: '0x1111111111111111111111111111111111111111' }), 'explained');
+    const upgraded = rowOf(await supply('0x1111111111111111111111111111111111111111'), 'explained');
     assert.deepEqual([upgraded.verdict, upgraded.findings[0]?.code], ['blocked', 'CONTRACT_UPGRADED_SINCE_REVIEW']);
-    // Not told: the member is not sent, and the engine refuses.
-    const untold = rowOf(await supply({}), 'explained');
+    // Nothing in the slot: the member is not sent, and the engine refuses.
+    const untold = rowOf(await supply(null), 'explained');
     assert.equal('implementations' in sent(2), false);
     assert.deepEqual([untold.verdict, untold.findings[0]?.code], ['blocked', 'CONTRACT_CODE_NOT_KNOWN']);
 });
@@ -357,13 +348,13 @@ test("a function its app describes and no one reviewed is shown in the app's wor
     const mine = ACCOUNT.toLowerCase();
     // setUserUseReserveAsCollateral(WBTC, true) on Aave v3's pool: described by Aave's file, not reviewed.
     const data = `0x5a3b74b9${'2260fac5e5542a773aa44fbcfedf7c193bc2c599'.padStart(64, '0')}${'1'.padStart(64, '0')}`;
+    pointsTo(REVIEWED);
     const entry = await explainEvm(
         {
             ...PAGE,
             method: 'eth_sendTransaction',
             params: JSON.stringify([{ from: ACCOUNT, to: POOL, data }]),
             chainId: '0x1',
-            implementations: { [POOL]: REVIEWED },
         },
         config(),
         { account: mine, others: [] },

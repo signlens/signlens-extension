@@ -64,7 +64,10 @@ uses [Semantic Versioning](https://semver.org/).
   that take liquidity out and pay it out as ETH and tokens, and adding
   to a position: SignLens also asks who holds a v3 position, names
   the holder, and warns when it is not you, since anyone can add to a
-  v3 position. Needs an API
+  v3 position. Which code a proxy points to is read the same way, from
+  the RPC and by the worker, where it was read through the wallet in
+  the page; on a chain the settings name no RPC for it is not read, and
+  a contract behind a proxy is not explained there. Needs an API
   that serves `/v2/explain/evm`. The new words are in English until
   their Chinese is reviewed.
 

@@ -172,24 +172,21 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     configure,
     context,
     dapp,
+    server,
 }) => {
-    await configure(ON);
+    // What the proxy points to is read from the RPC of the settings, by the extension itself.
+    await configure({ ...ON, ethereumRpcUrl: server.rpc });
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
     // Aave v3's pool, a proxy; supply(USDT, 1 USDT, the account, no referral code).
     const pool = '0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2';
     const word = (hex: string) => hex.replace('0x', '').toLowerCase().padStart(64, '0');
     const data = `0x617ba037${word('0xdAC17F958D2ee523a2206206994597C13D831ec7')}${word('f4240')}${word(ACCOUNT)}${word('0')}`;
     const transaction = { from: ACCOUNT, to: pool, data };
-    const pointsTo = (implementation: string) =>
-        dapp.evaluate(
-            ({ pool, implementation }: { pool: string; implementation: string }) => {
-                window.ethereumImplementations[pool] = implementation;
-            },
-            { pool, implementation },
-        );
+    const slot = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+    const pointsTo = (implementation: string) => server.ethStorage(pool, slot, `0x${word(implementation)}`);
 
     // Pointing to the implementation the description was reviewed for: explained, and handed on.
-    await pointsTo('0x4295fe69b3e978eb511e4558b4407ad871612fcb');
+    pointsTo('0x4295fe69b3e978eb511e4558b4407ad871612fcb');
     const first = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
     await expect(first.gate.locator('#band-summary')).toHaveText('Supply 1 USDT to Aave for Your account (0xd8dA…6045)');
     await expect(first.gate.locator('#band-verdict')).toHaveText(/ok/i);
@@ -223,12 +220,14 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     expect((await described.asking).ok).toBe('signed eth_sendTransaction');
 
     // Upgraded since: the same call is blocked, and says why.
-    await pointsTo('0x1111111111111111111111111111111111111111');
+    pointsTo('0x1111111111111111111111111111111111111111');
     const second = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
     await expect(second.gate.locator('#band-verdict')).toHaveText(/blocked/i);
     await expect(second.gate.locator('.findings li').first()).toContainText('The code of Aave v3 Pool was replaced');
     await clickToClose(second.gate.getByRole('button', { name: 'Reject' }));
     expect((await second.asking).error).toContain('User rejected the request in SignLens');
+    // The wallet in the page was asked nothing of the chain's storage: a page could answer in its place.
+    expect(await dapp.evaluate(() => window.ethereumCalls.some((call) => call.method === 'eth_getStorageAt'))).toBe(false);
 });
 
 test("a liquidity position's tokens are read from the RPC of the settings, not through the page, and name what is paid", async ({
