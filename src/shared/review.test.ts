@@ -80,6 +80,28 @@ test('a correction that is a choice, or attributes alone, reads back as the revi
     }
 });
 
+test('a pass of a review records its rows and keeps what the lock held of the rest', () => {
+    const root = tree();
+    try {
+        writeFileSync(
+            join(root, 'xx.review.json'),
+            JSON.stringify({ by: ['a native speaker'], on: '2026-11-01', digests: { 'window-reject': 'kept' } }),
+        );
+        const review = JSON.parse(record('xx', ['a native speaker'], '2026-11-24', root, new Set(['window-also-reject'])));
+        assert.deepEqual(review, {
+            by: ['a native speaker'],
+            on: '2026-11-24',
+            digests: { 'window-also-reject': digest('Reject'), 'window-reject': 'kept' },
+        });
+        assert.throws(
+            () => record('xx', ['a native speaker'], '2026-11-24', root, new Set(['popup-title'])),
+            /popup-title: in the rows reviewed/,
+        );
+    } finally {
+        rmSync(root, { recursive: true });
+    }
+});
+
 test('a review binds each translated message to its English, by role and day', () => {
     const root = tree();
     try {

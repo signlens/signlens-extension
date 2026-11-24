@@ -2,7 +2,7 @@
 //
 //   node scripts/review.ts sheet <locale> --pass critical|rest [--extra <tsv>] [--out <csv>]
 //   node scripts/review.ts apply <locale> <csv>
-//   node scripts/review.ts record <locale> --by <who>… --on <yyyy-mm-dd>
+//   node scripts/review.ts record <locale> --by <who>… --on <yyyy-mm-dd> [--rows <csv>]
 //
 // `sheet` writes the reviewer's spreadsheet, one row per distinct English
 // and translation, with the identifiers that share them: `critical` is
@@ -15,6 +15,9 @@
 // locales/<locale>.review.json: who reviewed it, when (a role, never a
 // name), and a digest of each message's English as it was reviewed, which
 // the catalog holds each translation to (scripts/messages.ts).
+// `--rows` records one pass of a review: the messages of a reviewed
+// sheet's rows, keeping what the lock holds of every other, so that the
+// drafts a later pass reads stay unreviewed.
 
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -156,14 +159,25 @@ export function apply(tag: string, csv: string, locales = LOCALES): number {
 }
 
 /** The review record of `tag`: who reviewed it and when, and the digest of each translated message's English. */
-export function record(tag: string, by: string[], on: string, locales = LOCALES): string {
+export function record(tag: string, by: string[], on: string, locales = LOCALES, rows?: Set<string>): string {
     const english = messagesOf('en', locales);
+    const translated = messagesOf(tag, locales);
+    // One pass of a review records the rows it read, and keeps what the
+    // lock held of every other message.
     const digests: Record<string, string> = {};
-    for (const id of [...messagesOf(tag, locales).keys()].sort()) {
-        const source = english.get(id);
-        if (source) digests[id] = digest(source.text);
+    if (rows) {
+        const missing = [...rows].find((id) => !translated.has(id) || !english.has(id));
+        if (missing) throw new Error(`${tag}: ${missing}: in the rows reviewed, but not a translated message`);
+        const lock = join(locales, `${tag}.review.json`);
+        if (existsSync(lock))
+            Object.assign(digests, (JSON.parse(readFileSync(lock, 'utf8')) as { digests?: Record<string, string> }).digests);
     }
-    return `${JSON.stringify({ by, on, digests }, null, 2)}\n`;
+    for (const id of [...translated.keys()].sort()) {
+        const source = english.get(id);
+        if (source && (!rows || rows.has(id))) digests[id] = digest(source.text);
+    }
+    const sorted = Object.fromEntries(Object.entries(digests).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    return `${JSON.stringify({ by, on, digests: sorted }, null, 2)}\n`;
 }
 
 /** The value after `flag`, and every value after it up to the next flag. */
@@ -195,8 +209,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     } else if (command === 'record') {
         const by = values(args, '--by');
         const on = values(args, '--on')[0] ?? '';
-        if (by.length === 0 || !/^\d{4}-\d{2}-\d{2}$/.test(on)) throw new Error('--by <who>… --on <yyyy-mm-dd>');
-        writeFileSync(join(LOCALES, `${tag}.review.json`), record(tag, by, on));
+        if (by.length === 0 || !/^\d{4}-\d{2}-\d{2}$/.test(on)) throw new Error('--by <who>… --on <yyyy-mm-dd> [--rows <csv>]');
+        // A pass of the review: the identifiers of a reviewed sheet's rows.
+        const sheetFile = values(args, '--rows')[0];
+        const rows = sheetFile
+            ? new Set(
+                  readCsv(readFileSync(sheetFile, 'utf8'))
+                      .slice(1)
+                      .flatMap((row) => (row[0] ?? '').split(/\s+/).filter(Boolean)),
+              )
+            : undefined;
+        writeFileSync(join(LOCALES, `${tag}.review.json`), record(tag, by, on, LOCALES, rows));
         console.error(`locales/${tag}.review.json: written`);
     } else throw new Error('sheet, apply or record');
 }

@@ -173,7 +173,12 @@ node scripts/review.ts sheet zh-Hans --pass critical [--extra back.tsv]   # wind
 node scripts/review.ts sheet zh-Hans --pass rest
 node scripts/review.ts apply zh-Hans zh-Hans-critical.csv                  # the reviewer's corrections, into locales/zh-Hans/
 node scripts/review.ts record zh-Hans --by "a native speaker" --on 2026-11-01
+node scripts/review.ts record zh-Hans --by "a native speaker" --on 2026-11-24 --rows zh-Hans-critical.csv   # one pass
 ```
+
+A review read in passes records each pass as it comes back: `--rows` records
+the messages of the sheet's rows and keeps what the lock holds of the rest,
+so that the drafts a later pass reads stay unreviewed.
 
 A sheet has a row per distinct English and translation, with the
 identifiers that share them, the English's comment, and, from `--extra`
