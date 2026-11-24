@@ -74,7 +74,11 @@ is explained before it reaches your wallet, as on Solana:
   account", with a warning that it has no limit), a swap through
   Uniswap's own router on Ethereum and Base ("Swap 48.494261 USDT for
   ≥ 4,560,778 … through Uniswap"), with a warning when the swap sets no
-  least amount to receive or pays what comes out to another address, and
+  least amount to receive or pays what comes out to another address,
+  taking a Seaport order on Ethereum and Base, which buys or sells an NFT
+  ("Buy item #15688 of the collection 0x6339…E114 for 0.052849 ETH on
+  Seaport"), with a warning when what it gives goes to another address,
+  and cancelling Seaport orders, and
   the calls of the contracts SignLens has a reviewed description of: so
   far, on Ethereum, Aave v3's pool and the gateway its app uses for ETH
   itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's

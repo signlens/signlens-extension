@@ -22,7 +22,8 @@ uses [Semantic Versioning](https://semver.org/).
   orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend
   UNLIMITED USDC from your account"), and some transactions: a send of
   ETH, a token's or an NFT's transfer or approval, a swap through
-  Uniswap's own router on Ethereum and Base, and the calls of contracts
+  Uniswap's own router on Ethereum and Base, taking or cancelling a
+  Seaport order on both, and the calls of contracts
   the engine has a reviewed description of (on Ethereum, Aave v3's pool and its
   gateway for ETH, and Uniswap's three older routers; on Base,
   Uniswap's SwapRouter02 and V2 router; on both, wrapping ETH into WETH
