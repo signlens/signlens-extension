@@ -491,7 +491,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
         'popup-evm-more': {
             value: [
-                "SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and swaps through Uniswap's own router; any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in",
+                "SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in",
             ],
         },
         'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
@@ -1328,7 +1328,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
         'popup-evm-more': {
             value: [
-                "[SígñLéñs áppéárs ás á wállét óñ Éthéréúm dápps tóó áñd pássés réqúésts tó ýóúr wállét. Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd swáps thróúgh Úñíswáp's ówñ róútér; áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Séñds éáçh réqúést tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ························································································································································]",
+                "[SígñLéñs áppéárs ás á wállét óñ Éthéréúm dápps tóó áñd pássés réqúésts tó ýóúr wállét. Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Séñds éáçh réqúést tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ··················································································································································································································]",
             ],
         },
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },

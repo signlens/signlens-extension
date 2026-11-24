@@ -124,7 +124,7 @@ popup-simulate-more = and hold the balance changes against the explanation, as a
 # A choice's line: $name, its name in bold (popup-evm-name), then $more, what it does (popup-evm-more). Ethereum is a name; "early" says the feature is new and incomplete.
 popup-evm = { $name } { $more }
 popup-evm-name = Explain Ethereum requests (early)
-popup-evm-more = SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and swaps through Uniswap's own router; any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in
+popup-evm-more = SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in
 # The label of a choice: the Ethereum wallet SignLens passes requests to.
 popup-evm-upstream-label = Pass Ethereum requests to
 # The first choice of the Ethereum wallet to pass requests to: none named. SignLens then uses the wallet named above if the page has it as an Ethereum wallet too, else the only one the page has, else asks.
