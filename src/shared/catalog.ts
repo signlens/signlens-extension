@@ -2206,6 +2206,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'language-note': { value: ['用于 SignLens 自身的文字和它给出的解释。'] },
         'manifest-description': { value: ['在签名之前，看清一笔 Solana 交易会做什么。解释每个签名请求，然后将其原样转交给您自己的钱包。'] },
         'manifest-name': { value: ['SignLens（测试版）'] },
+        'network-name': {
+            value: [{ select: 'id', cases: { '1': ['以太坊'], '8453': ['Base'], other: ['链 ', { arg: 'id' }] }, other: 'other' }],
+        },
         'popup-accounts': { value: [{ arg: 'name' }, '，', { arg: 'more' }] },
         'popup-accounts-more': {
             value: ['例如多签提案中存储的交易或治理提案的选项，从 RPC 读取，作为未验证的声称；会将这些账户的地址发送给 RPC'],
@@ -2419,6 +2422,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'row-effects-title': { value: ['此交易会做什么'] },
         'row-findings-title': { value: ['SignLens 的检查结果'] },
         'row-full-text': { value: ['引擎输出的完整文本'] },
+        'row-help-app-description': {
+            value: [
+                '此部分中的名称出自应用自身：这是它为说明其合约的这一函数而发布的内容。各项数值读取自请求本身。SignLens 未将这些名称与合约的实际行为进行核对，因此它们说明的是应用的说法，而不是实际会发生什么。',
+            ],
+        },
         'row-help-claimed': {
             value: ['此信息来自网站，或来自扩展程序所查询的 RPC，而不是交易本身。SignLens 无法验证它，因此请勿依赖它。'],
         },
@@ -2453,6 +2461,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'row-raw-units': { value: [{ select: 'count', cases: { other: [{ arg: 'units' }, ' 原始单位'] }, other: 'other' }] },
         'row-save': { value: ['保存交易'] },
         'row-save-numbered': { value: ['保存第 ', { arg: 'part' }, ' 笔交易'] },
+        'row-save-request': { value: ['保存请求'] },
+        'row-save-request-title': { value: ['请求内容，采用 SignLens 引擎读取的格式'] },
         'row-save-title': { value: ['交易及其查找表，采用 SignLens 引擎读取的格式'] },
         'row-severity-critical': { value: ['严重'] },
         'row-severity-high': { value: ['高危'] },
@@ -2584,6 +2594,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'window-heading-transactions': {
             value: [{ select: 'count', cases: { other: ['签名 ', { arg: 'count' }, ' 笔交易'] }, other: 'other' }],
         },
+        'window-network': { value: ['按 ', { arg: 'network' }, ' 解释。在钱包中批准之前，请确认钱包显示的是同一网络。'] },
         'window-no-answer': { value: ['SignLens 没有响应，因此无法得知此请求是否已生效：弹出窗口中的请求记录会显示其结果。'] },
         'window-not-explained-again': { value: ['此请求已不再待处理，因此没有重新解释。如果您仍打算签名，请回到网站重新发起请求。'] },
         'window-not-passed-on': { value: ['未转交任何内容：此请求已不再待处理。如果您仍打算签名，请回到网站重新发起请求。'] },
@@ -2680,6 +2691,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-api-error-unsaid': { value: ['SignLens API 返回了错误，但没有错误信息'] },
         'worker-api-no-answer': { value: ['位于 ', { arg: 'url' }, ' 的 SignLens API 没有响应（', { arg: 'error' }, '）'] },
         'worker-api-no-document': { value: ['SignLens API 返回了 HTTP ', { arg: 'status' }, '，但没有返回文档'] },
+        'worker-api-no-evm': {
+            value: ['位于 ', { arg: 'url' }, ' 的 SignLens API 尚不解释以太坊请求；请更新该 API，或在设置中使用默认 API'],
+        },
         'worker-api-no-v2': {
             value: ['位于 ', { arg: 'url' }, ' 的 SignLens API 不提供此版本所需的 /v2/explain；请更新该 API，或在设置中使用默认 API'],
         },
@@ -2712,6 +2726,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-endpoint-refused-api': { value: ['设置中的 API 地址不可用：', { arg: 'problem' }] },
         'worker-endpoint-refused-rpc': { value: ['设置中的 RPC 地址不可用：', { arg: 'problem' }] },
         'worker-endpoint-refused-tokens': { value: ['设置中的代币列表地址不可用：', { arg: 'problem' }] },
+        'worker-failed-evm-method': { value: ['不是签名或发送请求'] },
+        'worker-failed-evm-request': { value: ['请求的参数必须是 JSON 列表'] },
+        'worker-failed-evm-too-long': { value: ['请求超过 ', { arg: 'max' }, ' 个字符'] },
         'worker-failed-message-not-base64': { value: ['消息不是 base64 编码'] },
         'worker-failed-message-too-long': { value: ['消息超过 ', { arg: 'max' }, ' 字节'] },
         'worker-failed-no-message': { value: ['必须提供消息'] },
@@ -2735,6 +2752,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-list-separator': { value: ['、'] },
         'worker-message-not-text': { value: ['（', { arg: 'count' }, ' 字节，非文本）', { arg: 'hex' }] },
         'worker-refused-address-not-kept': { value: ['无法保存您的地址：', { arg: 'error' }] },
+        'worker-refused-evm-off': { value: ['SignLens 的设置中已关闭对以太坊请求的解释'] },
         'worker-refused-no-decision': { value: ['未在时限内作出决定'] },
         'worker-refused-not-watched': { value: ['页面指定的地址不是 SignLens 观察的地址'] },
         'worker-refused-not-yours-ask-off': {
