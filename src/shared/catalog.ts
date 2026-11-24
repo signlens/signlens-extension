@@ -2230,6 +2230,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-ask-first-name': { value: ['显示解释并先询问'] },
+        'popup-base-rpc-label': { value: ['Base 的 RPC'] },
         'popup-checking': { value: ['正在检查 SignLens API…'] },
         'popup-clear': { value: ['清除'], attributes: { 'aria-label': ['清除请求记录'] } },
         'popup-clear-failed': { value: ['未能清除请求记录，请重试。'] },
@@ -2286,6 +2287,23 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-engine-unsafe': { value: ['未使用 SignLens API：设置中的 API 地址不是 SignLens 可以调用的地址。'] },
+        'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
+        'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
+        'popup-evm-more': {
+            value: [
+                'SignLens 也会在以太坊 DApp 中显示为钱包，并将请求转交给您的钱包。消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送',
+            ],
+        },
+        'popup-evm-name': { value: ['解释以太坊请求（早期功能）'] },
+        'popup-evm-rpc-note': {
+            value: [
+                '当请求仅以编号指明某个 Uniswap 流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
+            ],
+        },
+        'popup-evm-upstream-ask': { value: ['页面有多个钱包时询问我'] },
+        'popup-evm-upstream-found': { value: ['此页面上的以太坊钱包：', { arg: 'wallets' }, '。'] },
+        'popup-evm-upstream-label': { value: ['以太坊请求转交给'] },
+        'popup-evm-upstream-none': { value: ['此页面上未找到以太坊钱包。请打开一个 DApp，然后回到这里。'] },
         'popup-language': {
             value: [
                 {
@@ -2804,6 +2822,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'yours-list-separator': { value: ['、'] },
         'yours-none': { value: ['暂无。'] },
         'yours-not-added': { value: ['未添加：', { arg: 'error' }] },
+        'yours-not-address': { value: ['不是 Solana 或以太坊地址：', { arg: 'words' }, '。'] },
         'yours-not-removed': { value: ['未移除：', { arg: 'error' }] },
         'yours-remove': { value: ['移除'] },
         'yours-remove-label': { value: ['移除 ', { arg: 'address' }] },
