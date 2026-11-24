@@ -128,5 +128,5 @@ popup-evm-upstream-ask = 页面有多个钱包时询问我
 popup-evm-upstream-found = 此页面上的以太坊钱包：{ $wallets }。
 popup-ethereum-rpc-label = 以太坊的 RPC
 popup-base-rpc-label = Base 的 RPC
-popup-evm-rpc-note = 当请求仅以编号指明某个 Uniswap 流动性头寸时，SignLens 会向此 RPC 查询该头寸的两种代币。查询由 SignLens 自行发出，页面无法代为应答。
+popup-evm-rpc-note = 当请求仅以编号指明某个 Uniswap 流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。
 popup-evm-upstream-none = 此页面上未找到以太坊钱包。请打开一个 DApp，然后回到这里。
