@@ -399,6 +399,13 @@ The API retains **nothing else** from an explanation request. Full transaction
 bytes are stored **only** if you explicitly check *"Send this transaction to
 SignLens so it can be looked into"* in the feedback bar.
 
+For an Ethereum request, the API logs the verdict, the finding codes, the
+request's method (such as `personal_sign`) and its chain, the size and
+latency, and for a message the Keccak-256 hash that is signed. It never
+writes the text, the typed data, your addresses or the site. Whoever has the
+message, the site that asked among them, can compute the same hash and so
+match a log line to it.
+
 ### Feedback ratings
 
 The feedback bar sends nothing unless you submit a rating, and explains what
@@ -421,9 +428,18 @@ explanation that was marked **OK** but looked wrong to you. Ratings are sent
 when you click **"Clear"** or when you finish deciding on the transaction
 (including closing the window).
 
+A rating of an Ethereum message names it by the hash that is signed; the
+message, its typed data and the site's request never go with a rating, and
+the box that would send them is not offered. An Ethereum transaction has no
+such hash, so there is nothing to rate it by and no feedback bar.
+
 ### Local-only data
 
-- **Off-chain messages (`signMessage`)** never leave the extension.
+- **Solana's off-chain messages (`signMessage`)** never leave the extension:
+  SignLens shows them as they are. An Ethereum message to sign is sent to the
+  API to be explained, as above, when Ethereum requests are on.
+- **"Save the request"** writes the request, as the engine reads it, to a file
+  on your computer; nothing is sent.
 - **Connected dapps** never learn the explanation or verdict, nor do they learn
   your watched address in watch-only mode unless you click **Allow**.
 - **Custom endpoints:** Every endpoint URL is visible in settings. You can point

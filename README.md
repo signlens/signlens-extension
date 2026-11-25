@@ -277,7 +277,9 @@ In short:
   per-request placeholder before leaving the extension.
 - **Retained by the API**: for each explanation, the API logs only the verdict,
   finding codes, program names, transaction size, latency, and a hash of the
-  transaction message. Full transaction bytes are **not** stored unless you
+  transaction message (for an Ethereum request: its method and chain, and for a
+  message the hash that is signed; never the text, the typed data, your
+  addresses or the site). Full transaction bytes are **not** stored unless you
   explicitly check *"Send this transaction to SignLens so it can be looked
   into"* when submitting feedback.
 - **Your IP address** is visible to Cloudflare, as with any Cloudflare-hosted
@@ -291,17 +293,20 @@ In short:
   RPC and token list URLs.
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
-- **Off-chain messages (`signMessage`)** never leave the extension. Furthermore,
-  the connected dapp never learns the explanation or verdict.
+- **Solana's off-chain messages (`signMessage`)** never leave the extension.
+  Furthermore, the connected dapp never learns the explanation or verdict.
 
 For a full breakdown of every network request and payload, see
 [Privacy in Using SignLens](docs/guide.md#privacy) and the privacy policy at
 <https://signlens.dev/privacy>.
 
 With the early Ethereum setting on (it is off by default), an Ethereum request
-you sign through SignLens goes to the API as the dapp made it, with the chain
-and your Ethereum addresses, and the site only for a sign-in message; see
-[Ethereum](docs/guide.md#ethereum-early-off-by-default).
+you sign through SignLens goes to the API as the dapp made it (the text, the
+typed data or the transaction), with the chain and your Ethereum addresses, and
+the site only for a sign-in message, in Firefox only once you allow it. The
+RPCs for Ethereum and Base (by default publicnode's) are asked which code a
+proxy contract runs and the tokens of a Uniswap position a transaction names;
+see [Ethereum](docs/guide.md#ethereum-early-off-by-default).
 
 ## Verifying a package
 

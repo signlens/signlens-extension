@@ -72,9 +72,9 @@ What it warns about
 
 What it sends
 
-In this beta the explanation is computed by SignLens's server, api.signlens.dev. Each transaction you are asked to sign goes there, with the addresses it loads, a simulation's outcome, the accounts it names as your RPC returned them, your addresses and the addresses in your address book, so that the explanation can say "you" and tell your contacts from lookalikes; the names in your address book stay in your browser. The server keeps verdicts and finding codes, not the transaction. Your RPC, by default solana-rpc.publicnode.com, is asked for what the transaction refers to and simulates it. A rating sends nothing until you give one. https://signlens.dev/privacy says it all.
+In this beta the explanation is computed by SignLens's server, api.signlens.dev. Each transaction you are asked to sign goes there, with the addresses it loads, a simulation's outcome, the accounts it names as your RPC returned them, your addresses and the addresses in your address book, so that the explanation can say "you" and tell your contacts from lookalikes; the names in your address book stay in your browser. The server keeps verdicts and finding codes, not the transaction. Your RPC, by default solana-rpc.publicnode.com, is asked for what the transaction refers to and simulates it. With the early Ethereum setting on, which it is not by default, each Ethereum request goes there too: the text, typed data or transaction you are asked to sign, the chain and your Ethereum addresses, and with a sign-in the site you are on; the server keeps its verdict and finding codes, never the text or your addresses. A rating sends nothing until you give one. https://signlens.dev/privacy says it all.
 
-Solana mainnet, on a computer. Open source under the Apache 2.0 licence, and built reproducibly: https://github.com/signlens/signlens-extension
+Solana mainnet, and Ethereum and Base in an early setting, on a computer. Open source under the Apache 2.0 licence, and built reproducibly: https://github.com/signlens/signlens-extension
 
 SignLens is not affiliated with the wallets and projects whose programs it explains.
 ```
@@ -95,7 +95,7 @@ in this order:
 ### Single purpose
 
 ```text
-SignLens explains each Solana transaction a dapp asks you to sign, in a window of its own, before passing it unchanged to your own wallet extension, which signs it as usual.
+SignLens explains each Solana transaction a dapp asks you to sign, and with its early Ethereum setting on each Ethereum request to sign, in a window of its own, before passing it unchanged to your own wallet extension, which signs it as usual.
 ```
 
 ### Permission justification
@@ -109,7 +109,7 @@ Keeps the settings (your addresses, your address book, the wallet to pass reques
 Host permission:
 
 ```text
-SignLens is a Solana wallet in the Wallet Standard, which lives in each page's own scripts, so its content scripts run on every https page a dapp may be on: page/injected.js registers the "SignLens" wallet in the page and relays its calls, and page/content.js passes them to the background over a MessageChannel the page cannot reach. Neither reads nor changes the page's content; the content script reads only the page's origin, so that the window can name the site. The background sends requests to the SignLens API, the Solana RPC and the token list named in the settings, which the user may point at any https endpoint, or at one on their own machine (localhost, 127.0.0.1).
+SignLens is a Solana wallet in the Wallet Standard, and with its Ethereum setting on an Ethereum wallet the page finds by EIP-6963; both live in each page's own scripts, so its content scripts run on every https page a dapp may be on: page/injected.js registers the "SignLens" wallet in the page and relays its calls, and page/content.js passes them to the background over a MessageChannel the page cannot reach. Neither reads nor changes the page's content; the content script reads only the page's origin, so that the window can name the site. The background sends requests to the SignLens API, the Solana RPC, the Ethereum and Base RPCs and the token list named in the settings, which the user may point at any https endpoint, or at one on their own machine (localhost, 127.0.0.1).
 ```
 
 ### Remote code
@@ -125,13 +125,13 @@ text.
 |---|---|---|
 | Personally identifiable information | no | the address book's names stay in the browser: the API is sent a random stand-in for each (`src/worker/contacts.ts`) |
 | Health information | no | |
-| Financial and payment information | yes | each transaction to sign, your addresses and the address book's, and the accounts an explanation names |
+| Financial and payment information | yes | each transaction to sign, your addresses and the address book's, and the accounts an explanation names; with the Ethereum setting on, each Ethereum request to sign and your Ethereum addresses |
 | Authentication information | no | no keys, seed phrases or passwords, ever |
 | Personal communications | no | |
 | Location | no | the API sees each request's IP address, through Cloudflare, and uses it only to count requests against its limit, in memory as a keyed hash, logged nowhere |
-| Web history | yes | the host of the site a rating was given on, which a rating carries |
+| Web history | yes | the host of the site a rating was given on, which a rating carries; with the Ethereum setting on, the site an Ethereum sign-in is asked on, checked against the site the message names |
 | User activity | no | |
-| Website content | no | the content scripts read only the page's origin |
+| Website content | yes | with the Ethereum setting on, the text or typed data a site asks you to sign, which the explanation needs; the content scripts read only the page's origin, never its content |
 
 All three certifications: SignLens sells no data, uses none for anything
 but explaining transactions, and none to judge creditworthiness.
@@ -191,9 +191,9 @@ SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您�
 
 它会发送什么
 
-在此测试版中，解释由 SignLens 的服务器 api.signlens.dev 计算。每一笔请您签名的交易都会发送到那里，同时发送它加载的地址、模拟的结果、您的 RPC 返回的它所指明的账户、您的地址以及您地址簿中的地址，以便解释能用“您”来称呼您，并分辨您的联系人与相似地址；地址簿中的名称会留在您的浏览器中。服务器保存结论和检查结果代码，而不保存交易本身。您的 RPC（默认为 solana-rpc.publicnode.com）会被询问交易所引用的内容，并对交易进行模拟。在您给出评价之前，评价功能不会发送任何内容。https://signlens.dev/privacy 对此有完整说明。
+在此测试版中，解释由 SignLens 的服务器 api.signlens.dev 计算。每一笔请您签名的交易都会发送到那里，同时发送它加载的地址、模拟的结果、您的 RPC 返回的它所指明的账户、您的地址以及您地址簿中的地址，以便解释能用“您”来称呼您，并分辨您的联系人与相似地址；地址簿中的名称会留在您的浏览器中。服务器保存结论和检查结果代码，而不保存交易本身。您的 RPC（默认为 solana-rpc.publicnode.com）会被询问交易所引用的内容，并对交易进行模拟。开启早期以太坊设置（默认关闭）后，每个以太坊请求也会发送到那里：请您签名的文本、结构化数据或交易，链，以及您的以太坊地址；登录时还会发送您所在的网站。服务器保存其结论和检查结果代码，从不保存文本或您的地址。在您给出评价之前，评价功能不会发送任何内容。https://signlens.dev/privacy 对此有完整说明。
 
-支持电脑上的 Solana 主网。基于 Apache 2.0 许可证开源，并可重现构建：https://github.com/signlens/signlens-extension
+支持电脑上的 Solana 主网，以及以早期设置提供的以太坊和 Base。基于 Apache 2.0 许可证开源，并可重现构建：https://github.com/signlens/signlens-extension
 
 SignLens 与其所解释程序背后的钱包和项目没有关联。
 ```
