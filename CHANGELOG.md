@@ -20,11 +20,13 @@ uses [Semantic Versioning](https://semver.org/).
   are explained, the sign-in's site checked against the page that asks (in
   Firefox once the site may be sent: Firefox asks when Ethereum is turned on);
   so are token permits, Permit2 allowances and transfers, UniswapX
-  orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend
-  UNLIMITED USDC from your account"), and some transactions: a send of
-  ETH, a token's or an NFT's transfer or approval, a swap through
-  Uniswap's own router on Ethereum and Base, taking or cancelling a
-  Seaport order on both, and the calls of contracts
+  orders, Safe transactions, Seaport orders and authorizations on Morpho
+  ("Let 0x0000…8BA3 spend UNLIMITED USDC from your account"), and some
+  transactions: a send of ETH, a token's or an NFT's transfer or
+  approval, a swap through Uniswap's own router on Ethereum and Base,
+  taking or cancelling a Seaport order on both, supplying, withdrawing,
+  borrowing and repaying on Morpho through its app's contract on both,
+  and the calls of contracts
   the engine has a reviewed description of (on Ethereum, Aave v3's pool and its
   gateway for ETH, and Uniswap's three older routers; on Base,
   Uniswap's SwapRouter02 and V2 router; on both, wrapping ETH into WETH

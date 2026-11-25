@@ -68,8 +68,11 @@ is explained before it reaches your wallet, as on Solana:
 
 - **Explained:** a text to sign; a sign-in message, whose site is checked
   against the page that asks; typed data that is a token permit, a Permit2
-  allowance or transfer, a UniswapX order, a Safe transaction or a Seaport
-  order; and some transactions: a send of ETH, a token's or an NFT's
+  allowance or transfer, a UniswapX order, a Safe transaction, a Seaport
+  order, or an authorization on Morpho (which address may then manage
+  your Morpho positions: Morpho's own bundling contract, which its app
+  asks for, is explained, and any other address is blocked); and some
+  transactions: a send of ETH, a token's or an NFT's
   transfer or approval ("Let 0x38B0…e6AD spend UNLIMITED USDT from your
   account", with a warning that it has no limit), a swap through
   Uniswap's own router on Ethereum and Base ("Swap 48.494261 USDT for
@@ -78,7 +81,11 @@ is explained before it reaches your wallet, as on Solana:
   taking a Seaport order on Ethereum and Base, which buys or sells an NFT
   ("Buy item #15688 of the collection 0x6339…E114 for 0.052849 ETH on
   Seaport"), with a warning when what it gives goes to another address,
-  and cancelling Seaport orders, and
+  and cancelling Seaport orders, supplying, withdrawing, borrowing and
+  repaying on Morpho through the contract its app uses, on Ethereum and
+  Base ("Withdraw 1,000 USDC from Morpho"), with the app's fee and a
+  warning when funds go into a market, since anyone can create one: its
+  ID is shown to compare with the one the app shows, and
   the calls of the contracts SignLens has a reviewed description of: so
   far, on Ethereum, Aave v3's pool and the gateway its app uses for ETH
   itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's
