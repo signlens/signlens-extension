@@ -9,7 +9,8 @@
 // contract the request calls that is a proxy, the implementation it
 // points to, which the page read from the wallet's node. The page's
 // origin goes only with a sign-in message, whose whole point is the site
-// it names, which the engine checks against it. An address is yours when
+// it names, which the engine checks against it, and in Firefox only once
+// the user allowed the site to leave the browser (consent.ts). An address is yours when
 // your settings have it, never because a request names it: that is the
 // page's word (requests.ts says why that matters).
 
@@ -133,6 +134,7 @@ export async function explainEvm(
     own: EvmOwn = { account: null, others: [] },
     stop?: AbortSignal,
     locale: string[] = readerLocales(),
+    sendSite = true,
 ): Promise<Entry> {
     const { method } = payload;
     if (typeof method !== 'string' || !EVM_SIGNING.includes(method)) return failed('worker-failed-evm-method');
@@ -152,7 +154,8 @@ export async function explainEvm(
         method,
         params,
         ...(chain ? { chain_id: chain } : {}),
-        ...(site && asksToSignIn(method, params) ? { origin: site } : {}),
+        // Only where the user allowed it (Firefox asks: consent.ts); without it the engine says the site is unchecked.
+        ...(site && sendSite && asksToSignIn(method, params) ? { origin: site } : {}),
         ...(own.account ? { account: own.account } : {}),
         ...(own.others.length > 0 ? { own_accounts: [...own.others] } : {}),
         ...(Object.keys(implementations).length > 0 ? { implementations } : {}),

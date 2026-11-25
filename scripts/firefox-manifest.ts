@@ -19,9 +19,10 @@ export interface Manifest {
  * names (financial), sent to the SignLens API, and the transactions and
  * those accounts' addresses to the RPC, none of it optional to what the
  * add-on does (the address book's names stay: src/worker/contacts.ts);
- * and the site a rating was given on (browsing activity) and the add-on's
- * version (technical), which a rating carries only once the user allowed
- * them when Firefox asked (src/shared/consent.ts).
+ * and the site a rating was given on, or an Ethereum sign-in is asked on
+ * (browsing activity), and the add-on's version (technical), which go only
+ * once the user allowed them when Firefox asked: from the first rating,
+ * and for the site from turning Ethereum on (src/shared/consent.ts).
  */
 const DATA_COLLECTION = {
     required: ['financialAndPaymentInfo'],

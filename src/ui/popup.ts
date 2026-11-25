@@ -1,6 +1,7 @@
 // The popup: the latest requests, the settings with the sites allowed to
 // see the watched address, and whether the SignLens API answers.
 
+import { askForSite } from '../shared/consent.ts';
 import { endpointProblem, hostsNeeded } from '../shared/endpoint.ts';
 import { send, type WalletList } from '../shared/messages.ts';
 import type { HistoryEntry, Row } from '../shared/model.ts';
@@ -607,6 +608,10 @@ async function start(): Promise<void> {
         field(name).addEventListener('change', () => void saveEndpoints(true).then(checkEngine).then(checkPermissions));
     }
     form.addEventListener('submit', (event) => event.preventDefault());
+    // Turning Ethereum on is when Firefox may ask to send the site a sign-in is asked on (consent.ts): from the click, before anything is awaited.
+    field('evm').addEventListener('click', () => {
+        if (field('evm').checked) void askForSite();
+    });
 
     byId('setup-again').addEventListener('click', openSetup);
     void checkPermissions();

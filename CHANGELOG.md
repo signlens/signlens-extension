@@ -17,7 +17,8 @@ uses [Semantic Versioning](https://semver.org/).
   else the only one the page has, else asks which at the first connect,
   and it never passes a request to another wallet than the one its
   window names. A text and a sign-in message
-  are explained, the sign-in's site checked against the page that asks;
+  are explained, the sign-in's site checked against the page that asks (in
+  Firefox once the site may be sent: Firefox asks when Ethereum is turned on);
   so are token permits, Permit2 allowances and transfers, UniswapX
   orders, Safe transactions and Seaport orders ("Let 0x0000…8BA3 spend
   UNLIMITED USDC from your account"), and some transactions: a send of

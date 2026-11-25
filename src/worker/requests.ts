@@ -4,6 +4,7 @@
 // kept for the popup (history.ts). Apart from the worker's listeners
 // (background.ts), so that it runs in Node under test.
 
+import { siteAllowed } from '../shared/consent.ts';
 import { objectFields } from '../shared/json.ts';
 import type {
     ChooseReply,
@@ -213,7 +214,8 @@ async function answer(
     }
     const explain = async (using: Settings, english = false): Promise<Entry> => {
         try {
-            if (type === 'evm') return await explainEvm(payload, using, ownEvm, flight.signal, english ? ['en'] : undefined);
+            if (type === 'evm')
+                return await explainEvm(payload, using, ownEvm, flight.signal, english ? ['en'] : undefined, await siteAllowed());
             return type === 'message'
                 ? showMessage(payload)
                 : await explainTransactions(

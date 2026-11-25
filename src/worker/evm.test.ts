@@ -142,6 +142,24 @@ test('a sign-in is the one request the site goes with, and a sign-in to another 
     );
 });
 
+test('a sign-in goes without its site where the user has not allowed it, and the site is then unchecked', async () => {
+    const hex = `0x${Buffer.from(SIGN_IN).toString('hex')}`;
+    const entry = await explainEvm(
+        { ...PAGE, method: 'personal_sign', params: JSON.stringify([hex, ACCOUNT]), chainId: '0x1' },
+        config(),
+        { account: null, others: [] },
+        undefined,
+        ['en'],
+        false,
+    );
+    const row = rowOf(entry, 'explained');
+    assert.equal('origin' in sent(0), false);
+    assert.deepEqual(
+        row.findings.map((finding) => finding.code),
+        ['SIGN_IN_SITE_UNCHECKED'],
+    );
+});
+
 test('which requests are sign-ins is read as the engine reads the parameters', () => {
     const hex = `0x${Buffer.from(SIGN_IN).toString('hex')}`;
     assert.equal(asksToSignIn('personal_sign', [SIGN_IN, ACCOUNT]), true);

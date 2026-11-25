@@ -325,7 +325,12 @@ With **"Explain Ethereum requests (early)"** on, an Ethereum request you are
 asked to sign through SignLens is sent to the API as the dapp made it: its
 method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in
-message, which is checked against it. Your Ethereum addresses from "Your
+message, which is checked against it, and in Firefox only once you allow
+SignLens to send the sites you use: Firefox asks when you turn Ethereum
+requests on (and when you first rate an explanation), and "Permissions and
+data" in its add-ons manager changes the answer. Without it, the window
+warns that SignLens could not check the site, and asks you to make sure
+the address bar shows the one the message names. Your Ethereum addresses from "Your
 addresses" go with it, at most eight, so that the explanation can say "you";
 the one that signs is in the request already, as the dapp wrote it. Your
 Solana addresses do not go with an Ethereum request, nor your contacts.

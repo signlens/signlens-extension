@@ -1,12 +1,12 @@
-// Firefox's consent for a rating to carry the site and the version: asked
-// only where the manifest says so, once, and each sent only once given.
+// Firefox's consent for the site and the version to leave the browser:
+// asked only where the manifest says so, and each sent only once given.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { firefoxManifest, type Manifest } from '../../scripts/firefox-manifest.ts';
 import { installFakeChrome } from '../../test/chrome.fake.ts';
-import { askBeforeRating, asksBeforeRating, ratingAllowed, SITE_DATA, VERSION_DATA } from './consent.ts';
+import { askBeforeRating, askForSite, asksBeforeRating, ratingAllowed, SITE_DATA, siteAllowed, VERSION_DATA } from './consent.ts';
 import { local } from './store.ts';
 
 const CHROME = JSON.parse(readFileSync(new URL('../../static/manifest.json', import.meta.url), 'utf8')) as Manifest;
@@ -64,4 +64,24 @@ test('Firefox is asked once, for both in one question, from the click, and Chrom
     assert.deepEqual(await local.get('ratingAsked'), { ratingAsked: true });
     await askBeforeRating(true);
     assert.equal(firefox.asked.length, 1, 'asked before: the add-on manager has it from there');
+});
+
+test("an Ethereum sign-in's site goes in Chrome always, and in Firefox only once the site is allowed", async () => {
+    browser(CHROME);
+    assert.equal(await siteAllowed(), true);
+    browser(FIREFOX, [SITE_DATA]);
+    assert.equal(await siteAllowed(), true);
+    browser(FIREFOX, [VERSION_DATA]);
+    assert.equal(await siteAllowed(), false);
+    browser(FIREFOX);
+    assert.equal(await siteAllowed(), false);
+});
+
+test('turning Ethereum on asks Firefox for the site alone, and Chrome nothing', async () => {
+    const chrome = browser(CHROME);
+    await askForSite();
+    assert.deepEqual(chrome.asked, []);
+    const firefox = browser(FIREFOX, []);
+    await askForSite();
+    assert.deepEqual(firefox.asked, [{ data_collection: [SITE_DATA] }]);
 });
