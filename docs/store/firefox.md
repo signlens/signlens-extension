@@ -242,7 +242,7 @@ The privacy policy stays the English one above, the authoritative text.
 
 在此测试版中，解释由 SignLens 的服务器 api.signlens.dev 计算。每一笔请您签名的交易都会发送到那里，同时发送它加载的地址、模拟的结果、您的 RPC 返回的它所指明的账户、您的地址以及您地址簿中的地址，以便解释能用“您”来称呼您，并分辨您的联系人与相似地址；地址簿中的名称会留在您的浏览器中。服务器保存结论和检查结果代码，而不保存交易本身。您的 RPC（默认为 solana-rpc.publicnode.com）会被询问交易所引用的内容，并对交易进行模拟。开启早期以太坊设置（默认关闭）后，每个以太坊请求也会发送到那里：请您签名的文本、结构化数据或交易，链，以及您的以太坊地址；登录时，在您允许后还会发送您所在的网站。服务器保存其结论和检查结果代码，从不保存文本或您的地址。在您给出评价之前，评价功能不会发送任何内容；只有在您允许后，才会发送网站和 SignLens 的版本。下方的隐私政策以及 https://signlens.dev/privacy 对此有完整说明。
 
-支持电脑上的 Solana 主网，以及以早期设置提供的以太坊和 Base。基于 Apache 2.0 许可证开源，并可重现构建：https://github.com/signlens/signlens-extension
+支持电脑上的 Solana 主网，以及作为早期功能提供的以太坊和 Base。基于 Apache 2.0 许可证开源，并可重现构建：https://github.com/signlens/signlens-extension
 
 SignLens 与其所解释程序背后的钱包和项目没有关联。
 ```
