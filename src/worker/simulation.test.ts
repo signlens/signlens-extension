@@ -3,7 +3,16 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { balanceChanges, failureText, readSimulation, SIMULATED_ACCOUNTS, watchList } from './simulation.ts';
+import {
+    balanceChanges,
+    failureText,
+    READ_ACCOUNTS,
+    readList,
+    readSimulation,
+    SIMULATED_ACCOUNTS,
+    tokenAccountsOf,
+    watchList,
+} from './simulation.ts';
 import { type Balance, base58Decode, type RpcAccount, toBase64, tokenBalance } from './solana.ts';
 
 const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
@@ -56,6 +65,50 @@ test('an account closed or created moves its rent too, named with the token it h
         { account: SOURCE, owner: PAYER, mint: USDC, delta: '7' },
         { account: SOURCE, owner: PAYER, delta: '2039280' },
     ]);
+});
+
+test('every account that does not sign is read, the writable ones first; a signer only when it may be written', () => {
+    const accounts = [
+        { address: PAYER, writable: true, signer: true },
+        { address: 'cosigner', writable: false, signer: true },
+        { address: SOURCE, writable: true, signer: false },
+        { address: USDC, writable: false, signer: false },
+        { address: TOKEN_PROGRAM, writable: false, signer: false },
+    ];
+    const loaded = { writable: ['pool', SOURCE], readonly: ['oracle', USDC] };
+    assert.deepEqual(readList(accounts, loaded), {
+        writable: [PAYER, SOURCE, 'pool'],
+        read: [PAYER, SOURCE, 'pool', USDC, TOKEN_PROGRAM, 'oracle'],
+        unread: [],
+    });
+    assert.deepEqual(readList(accounts, undefined).read, [PAYER, SOURCE, USDC, TOKEN_PROGRAM]);
+});
+
+test('past the most that is read, the accounts left are said to be unread, read-only ones before writable ones', () => {
+    const writable = Array.from({ length: 60 }, (_, i) => ({ address: `w${i}`, writable: true, signer: false }));
+    const readonly = Array.from({ length: 60 }, (_, i) => ({ address: `r${i}`, writable: false, signer: false }));
+    const list = readList([...readonly, ...writable], undefined);
+    assert.equal(list.read.length, READ_ACCOUNTS);
+    assert.deepEqual(
+        list.writable,
+        writable.map((a) => a.address),
+    );
+    assert.deepEqual(
+        list.unread,
+        readonly.slice(40).map((a) => a.address),
+    );
+});
+
+test('the token accounts read go with their mints; what is not one, or is not there, does not', () => {
+    const before = balances([
+        [PAYER, wallet(1)],
+        [SOURCE, tokenAccount(OTHER, 5n)],
+        [USDC, null],
+    ]);
+    assert.deepEqual(tokenAccountsOf([PAYER, SOURCE, USDC], ['late'], before), {
+        read: [{ address: SOURCE, mint: USDC }],
+        unread: ['late'],
+    });
 });
 
 test('the signers are watched first, then their token accounts, then the rest in order, as many as a node reports', () => {

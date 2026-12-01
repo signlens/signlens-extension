@@ -6,6 +6,23 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **A wallet SignLens has not seen is explained as fast as one it has.**
+  To know a token account as yours, the API worked out your account's
+  address for each of some 4,000 verified tokens, which was nearly all
+  the time an explanation took the first time a wallet asked. With
+  simulation on, the extension already read the accounts a transaction
+  may write from your RPC, to take their balances. It now reads the
+  accounts the transaction only reads as well, and sends the API the
+  token accounts among them, each with its mint, so the API works out
+  your account for those tokens alone. A mint is checked, not trusted:
+  an account is shown as yours only when its address follows from your
+  address and that mint. Your token accounts of tokens no list names
+  are known as yours this way too. The RPC learns nothing new: with
+  simulation on, it sees the whole transaction. With simulation off,
+  nothing is read and explanations are as before.
+
 ## [0.3.3] - 2026-11-08
 
 ### Added

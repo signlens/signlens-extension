@@ -18,7 +18,15 @@ import {
 import { type Entry, failed, failure, type Row } from '../shared/model.ts';
 import type { Settings } from '../shared/settings.ts';
 import { printable, withoutControls } from '../shared/text.ts';
-import { type AccountData, type Contact, type EngineAnswer, type EngineRequest, isError, type TokenHint } from '../shared/types.ts';
+import {
+    type AccountData,
+    type Contact,
+    type EngineAnswer,
+    type EngineRequest,
+    isError,
+    type TokenAccounts,
+    type TokenHint,
+} from '../shared/types.ts';
 import { verdictOf } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
 import { withAccounts } from './accounts.ts';
@@ -139,8 +147,11 @@ export async function explainTransactions(
         const { loaded, note } = await resolveTables(bytes, config.rpcUrl, stop);
         let simulation: SimulationResult = null;
         let simulationNote: string | null = null;
+        let tokenAccounts: TokenAccounts | undefined;
         if (config.simulate) {
             simulation = await simulate(transaction, bytes, loaded, config.rpcUrl, stop);
+            // The reading stands when the simulation after it could not run.
+            tokenAccounts = simulation?.tokenAccounts;
             if (!simulation) simulationNote = t('worker-simulation-not-parsed');
             else if (simulation.unavailable) {
                 simulationNote = t('worker-simulation-unavailable', { error: simulation.unavailable });
@@ -155,6 +166,7 @@ export async function explainTransactions(
             ...(loaded ? { loaded_writable: loaded.writable, loaded_readonly: loaded.readonly } : {}),
             contacts: book.sent,
             ...(simulation ? { simulation: { failure: simulation.failure, units: simulation.units, changes: simulation.changes } } : {}),
+            ...(tokenAccounts ? { token_accounts: tokenAccounts } : {}),
             render: true,
             locale,
         };

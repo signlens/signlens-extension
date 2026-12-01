@@ -63,6 +63,19 @@
         "units": 4200,
         "changes": []
       },
+      "token_accounts": {
+        "read": [
+          {
+            "address": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+            "mint": "So11111111111111111111111111111111111111112"
+          },
+          {
+            "address": "DT2krA8vSP96D68nH86eAztZHVM18YB5i4gDXjLBDXm7",
+            "mint": "So11111111111111111111111111111111111111112"
+          }
+        ],
+        "unread": []
+      },
       "render": true,
       "locale": [
         "en-US"
