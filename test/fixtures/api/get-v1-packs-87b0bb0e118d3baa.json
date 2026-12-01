@@ -9,7 +9,7 @@
     "body": {
       "build": null,
       "descriptor_pack": {
-        "created_at": 1795132800,
+        "created_at": 1795996800,
         "programs": 62,
         "source": "packs/descriptors"
       },
@@ -18,13 +18,13 @@
         {
           "direction": "ltr",
           "locale": "zh-Hans",
-          "messages": 5306,
+          "messages": 5384,
           "review": {
             "by": [
               "a native speaker"
             ],
             "kind": "reviewed",
-            "on": "2026-11-20"
+            "on": "2026-11-30"
           },
           "serves": []
         }
