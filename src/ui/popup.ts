@@ -1,7 +1,6 @@
 // The popup: the latest requests, the settings with the sites allowed to
 // see the watched address, and whether the SignLens API answers.
 
-import { askForSite } from '../shared/consent.ts';
 import { endpointProblem, hostsNeeded } from '../shared/endpoint.ts';
 import { send, type WalletList } from '../shared/messages.ts';
 import type { HistoryEntry, Row } from '../shared/model.ts';
@@ -23,6 +22,7 @@ import { rowVerdictWord, summaryOf, verdictText } from '../shared/verdict.ts';
 import { interfaceLocale, spoken, t } from '../shared/words.ts';
 import { access } from './access.ts';
 import { byId } from './dom.ts';
+import { ethereumChoice } from './ethereum.ts';
 import { languageField } from './language.ts';
 import { localize, nodes } from './localize.ts';
 import { languages, noWalletHint, runsOn } from './pages.ts';
@@ -608,10 +608,8 @@ async function start(): Promise<void> {
         field(name).addEventListener('change', () => void saveEndpoints(true).then(checkEngine).then(checkPermissions));
     }
     form.addEventListener('submit', (event) => event.preventDefault());
-    // Turning Ethereum on is when Firefox may ask to send the site a sign-in is asked on (consent.ts): from the click, before anything is awaited.
-    field('evm').addEventListener('click', () => {
-        if (field('evm').checked) void askForSite();
-    });
+    // The form saves the box with its other fields; Firefox's question about a sign-in's site goes with it (ethereum.ts).
+    void ethereumChoice(field('evm'), byId('evm-site-field'), byId('evm-site', HTMLButtonElement), null);
 
     byId('setup-again').addEventListener('click', openSetup);
     void checkPermissions();

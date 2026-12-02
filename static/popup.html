@@ -44,116 +44,136 @@
                     <small id="language-note" class="note" data-l10n-id="language-note"></small>
                 </div>
                 <form id="settings" autocomplete="off">
-                    <fieldset>
-                        <legend data-l10n-id="popup-mode-legend"></legend>
+                    <!-- What holds for every request, whichever chain it is of. -->
+                    <div class="group" role="group" aria-labelledby="group-general">
+                        <h2 id="group-general" class="group-title" data-l10n-id="popup-group-general"></h2>
+                        <fieldset>
+                            <legend data-l10n-id="popup-mode-legend"></legend>
+                            <label class="choice">
+                                <input type="radio" name="mode" value="passthrough" />
+                                <span data-l10n-id="popup-mode-pass"></span>
+                            </label>
+                            <label class="choice">
+                                <input type="radio" name="mode" value="watch" />
+                                <span data-l10n-id="popup-mode-watch"></span>
+                            </label>
+                        </fieldset>
+
+                        <!-- A choice is named by its bold words; the rest of its line describes it. popup.ts lays the two out as the line's message orders them. -->
                         <label class="choice">
-                            <input type="radio" name="mode" value="passthrough" />
-                            <span data-l10n-id="popup-mode-pass"></span>
+                            <input type="checkbox" name="askFirst" aria-labelledby="askFirst-name" aria-describedby="askFirst-more" />
+                            <span><strong id="askFirst-name" data-l10n-id="popup-ask-first-name"></strong><span id="askFirst-more" data-l10n-id="popup-ask-first-more"></span></span>
                         </label>
-                        <label class="choice">
-                            <input type="radio" name="mode" value="watch" />
-                            <span data-l10n-id="popup-mode-watch"></span>
-                        </label>
-                    </fieldset>
 
-                    <div id="upstream-field" class="field">
-                        <label for="upstream" data-l10n-id="popup-upstream-label"></label>
-                        <select id="upstream" name="upstream" aria-describedby="upstream-hint">
-                            <option value="" data-l10n-id="popup-upstream-first"></option>
-                        </select>
-                        <small id="upstream-hint" class="note"></small>
-                    </div>
-
-                    <div id="my-addresses-field" class="field">
-                        <p class="field-title" data-l10n-id="popup-yours-title"></p>
-                        <div id="my-addresses"></div>
-                        <small id="myAddresses-note" class="note" data-l10n-id="popup-yours-note"></small>
-                    </div>
-
-                    <div id="address-field" class="field">
-                        <label for="address" data-l10n-id="popup-address-label"></label>
-                        <input id="address" type="text" name="address" aria-describedby="address-hint" spellcheck="false" data-l10n-id="popup-address-field" />
-                        <small id="address-hint"></small>
-                    </div>
-
-                    <div id="sites-field">
-                        <p id="sites-title" class="field-title" data-l10n-id="popup-sites-title"></p>
-                        <ul id="sites" aria-labelledby="sites-title"></ul>
-                        <small id="sites-empty" class="note" tabindex="-1" data-l10n-id="popup-sites-empty"></small>
-                    </div>
-
-                    <!-- A choice is named by its bold words; the rest of its line describes it. popup.ts lays the two out as the line's message orders them. -->
-                    <label class="choice">
-                        <input type="checkbox" name="askFirst" aria-labelledby="askFirst-name" aria-describedby="askFirst-more" />
-                        <span><strong id="askFirst-name" data-l10n-id="popup-ask-first-name"></strong><span id="askFirst-more" data-l10n-id="popup-ask-first-more"></span></span>
-                    </label>
-
-                    <div class="field">
-                        <label for="contacts" data-l10n-id="popup-contacts-label"></label>
-                        <textarea id="contacts" name="contacts" aria-describedby="contacts-hint" rows="3" spellcheck="false" data-l10n-id="popup-contacts-field"></textarea>
-                        <small id="contacts-hint"></small>
-                    </div>
-
-                    <div class="field">
-                        <label for="apiUrl" data-l10n-id="popup-api-label"></label>
-                        <input id="apiUrl" type="text" name="apiUrl" aria-describedby="apiUrl-hint apiUrl-note" spellcheck="false" />
-                        <small id="apiUrl-hint"></small>
-                        <small id="apiUrl-note" class="note" data-l10n-id="popup-api-note"></small>
-                    </div>
-
-                    <div class="field">
-                        <label for="rpcUrl" data-l10n-id="popup-rpc-label"></label>
-                        <input id="rpcUrl" type="text" name="rpcUrl" aria-describedby="rpcUrl-hint" spellcheck="false" />
-                        <small id="rpcUrl-hint"></small>
-                    </div>
-
-                    <label class="choice">
-                        <input type="checkbox" name="simulate" aria-labelledby="simulate-name" aria-describedby="simulate-more" />
-                        <span><strong id="simulate-name" data-l10n-id="popup-simulate-name"></strong><span id="simulate-more" data-l10n-id="popup-simulate-more"></span></span>
-                    </label>
-
-                    <label class="choice">
-                        <input type="checkbox" name="lookupAccounts" aria-labelledby="accounts-name" aria-describedby="accounts-more" />
-                        <span><strong id="accounts-name" data-l10n-id="popup-accounts-name"></strong><span id="accounts-more" data-l10n-id="popup-accounts-more"></span></span>
-                    </label>
-
-                    <label class="choice">
-                        <input type="checkbox" name="lookupTokens" aria-labelledby="lookup-name" aria-describedby="lookup-more" />
-                        <span><strong id="lookup-name" data-l10n-id="popup-tokens-name"></strong><span id="lookup-more" data-l10n-id="popup-tokens-more"></span></span>
-                    </label>
-
-                    <label class="choice">
-                        <input type="checkbox" name="evm" aria-labelledby="evm-name" aria-describedby="evm-more" />
-                        <span><strong id="evm-name" data-l10n-id="popup-evm-name"></strong><span id="evm-more" data-l10n-id="popup-evm-more"></span></span>
-                    </label>
-
-                    <div id="evm-upstream-field" class="field">
-                        <label for="evmUpstream" data-l10n-id="popup-evm-upstream-label"></label>
-                        <select id="evmUpstream" name="evmUpstream" aria-describedby="evmUpstream-note">
-                            <option value="" data-l10n-id="popup-evm-upstream-ask"></option>
-                        </select>
-                        <small id="evmUpstream-note" class="note"></small>
-                    </div>
-
-                    <div id="evm-rpc-fields">
-                        <div class="field">
-                            <label for="ethereumRpcUrl" data-l10n-id="popup-ethereum-rpc-label"></label>
-                            <input id="ethereumRpcUrl" type="text" name="ethereumRpcUrl" aria-describedby="ethereumRpcUrl-hint evm-rpc-note" spellcheck="false" />
-                            <small id="ethereumRpcUrl-hint"></small>
+                        <div id="my-addresses-field" class="field">
+                            <p class="field-title" data-l10n-id="popup-yours-title"></p>
+                            <div id="my-addresses"></div>
+                            <small id="myAddresses-note" class="note" data-l10n-id="popup-yours-note"></small>
                         </div>
+
                         <div class="field">
-                            <label for="baseRpcUrl" data-l10n-id="popup-base-rpc-label"></label>
-                            <input id="baseRpcUrl" type="text" name="baseRpcUrl" aria-describedby="baseRpcUrl-hint evm-rpc-note" spellcheck="false" />
-                            <small id="baseRpcUrl-hint"></small>
-                            <small id="evm-rpc-note" class="note" data-l10n-id="popup-evm-rpc-note"></small>
+                            <label for="contacts" data-l10n-id="popup-contacts-label"></label>
+                            <textarea id="contacts" name="contacts" aria-describedby="contacts-hint" rows="3" spellcheck="false" data-l10n-id="popup-contacts-field"></textarea>
+                            <small id="contacts-hint"></small>
+                        </div>
+
+                        <div class="field">
+                            <label for="apiUrl" data-l10n-id="popup-api-label"></label>
+                            <input id="apiUrl" type="text" name="apiUrl" aria-describedby="apiUrl-hint apiUrl-note" spellcheck="false" />
+                            <small id="apiUrl-hint"></small>
+                            <small id="apiUrl-note" class="note" data-l10n-id="popup-api-note"></small>
                         </div>
                     </div>
 
-                    <div id="token-api-field" class="field">
-                        <label for="tokenApiUrl" data-l10n-id="popup-token-list-label"></label>
-                        <input id="tokenApiUrl" type="text" name="tokenApiUrl" aria-describedby="tokenApiUrl-hint tokenApiUrl-note" spellcheck="false" />
-                        <small id="tokenApiUrl-hint"></small>
-                        <small id="tokenApiUrl-note" class="note" data-l10n-id="popup-token-list-note"></small>
+                    <!-- Solana: the wallet behind, the watched address, and what is read from the RPC. -->
+                    <div class="group" role="group" aria-labelledby="group-solana">
+                        <h2 id="group-solana" class="group-title" data-l10n-id="popup-group-solana"></h2>
+                        <div id="upstream-field" class="field">
+                            <label for="upstream" data-l10n-id="popup-upstream-label"></label>
+                            <select id="upstream" name="upstream" aria-describedby="upstream-hint">
+                                <option value="" data-l10n-id="popup-upstream-first"></option>
+                            </select>
+                            <small id="upstream-hint" class="note"></small>
+                        </div>
+
+                        <div id="address-field" class="field">
+                            <label for="address" data-l10n-id="popup-address-label"></label>
+                            <input id="address" type="text" name="address" aria-describedby="address-hint" spellcheck="false" data-l10n-id="popup-address-field" />
+                            <small id="address-hint"></small>
+                        </div>
+
+                        <div id="sites-field">
+                            <p id="sites-title" class="field-title" data-l10n-id="popup-sites-title"></p>
+                            <ul id="sites" aria-labelledby="sites-title"></ul>
+                            <small id="sites-empty" class="note" tabindex="-1" data-l10n-id="popup-sites-empty"></small>
+                        </div>
+
+                        <div class="field">
+                            <label for="rpcUrl" data-l10n-id="popup-rpc-label"></label>
+                            <input id="rpcUrl" type="text" name="rpcUrl" aria-describedby="rpcUrl-hint" spellcheck="false" />
+                            <small id="rpcUrl-hint"></small>
+                        </div>
+
+                        <label class="choice">
+                            <input type="checkbox" name="simulate" aria-labelledby="simulate-name" aria-describedby="simulate-more" />
+                            <span><strong id="simulate-name" data-l10n-id="popup-simulate-name"></strong><span id="simulate-more" data-l10n-id="popup-simulate-more"></span></span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="checkbox" name="lookupAccounts" aria-labelledby="accounts-name" aria-describedby="accounts-more" />
+                            <span><strong id="accounts-name" data-l10n-id="popup-accounts-name"></strong><span id="accounts-more" data-l10n-id="popup-accounts-more"></span></span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="checkbox" name="lookupTokens" aria-labelledby="lookup-name" aria-describedby="lookup-more" />
+                            <span><strong id="lookup-name" data-l10n-id="popup-tokens-name"></strong><span id="lookup-more" data-l10n-id="popup-tokens-more"></span></span>
+                        </label>
+
+                        <div id="token-api-field" class="field">
+                            <label for="tokenApiUrl" data-l10n-id="popup-token-list-label"></label>
+                            <input id="tokenApiUrl" type="text" name="tokenApiUrl" aria-describedby="tokenApiUrl-hint tokenApiUrl-note" spellcheck="false" />
+                            <small id="tokenApiUrl-hint"></small>
+                            <small id="tokenApiUrl-note" class="note" data-l10n-id="popup-token-list-note"></small>
+                        </div>
+                    </div>
+
+                    <!-- Ethereum and Base: the switch, then what it needs, shown while it is on. -->
+                    <div class="group" role="group" aria-labelledby="group-ethereum">
+                        <h2 id="group-ethereum" class="group-title" data-l10n-id="popup-group-ethereum"></h2>
+                        <label class="choice">
+                            <input type="checkbox" name="evm" aria-labelledby="evm-name" aria-describedby="evm-more evm-note" />
+                            <span><strong id="evm-name" data-l10n-id="popup-evm-name"></strong><span id="evm-more" data-l10n-id="popup-evm-more"></span></span>
+                        </label>
+
+                        <small id="evm-note" class="note" data-l10n-id="popup-evm-note"></small>
+
+                        <!-- Firefox only, while it has not let the site go with a sign-in (consent.ts): asked from this click. -->
+                        <div id="evm-site-field" class="field" hidden>
+                            <small id="evm-site-note" class="note" data-l10n-id="evm-site-note"></small>
+                            <button id="evm-site" type="button" class="small" data-l10n-id="evm-site-ask"></button>
+                        </div>
+
+                        <div id="evm-upstream-field" class="field">
+                            <label for="evmUpstream" data-l10n-id="popup-evm-upstream-label"></label>
+                            <select id="evmUpstream" name="evmUpstream" aria-describedby="evmUpstream-note">
+                                <option value="" data-l10n-id="popup-evm-upstream-ask"></option>
+                            </select>
+                            <small id="evmUpstream-note" class="note"></small>
+                        </div>
+
+                        <div id="evm-rpc-fields">
+                            <div class="field">
+                                <label for="ethereumRpcUrl" data-l10n-id="popup-ethereum-rpc-label"></label>
+                                <input id="ethereumRpcUrl" type="text" name="ethereumRpcUrl" aria-describedby="ethereumRpcUrl-hint evm-rpc-note" spellcheck="false" />
+                                <small id="ethereumRpcUrl-hint"></small>
+                            </div>
+                            <div class="field">
+                                <label for="baseRpcUrl" data-l10n-id="popup-base-rpc-label"></label>
+                                <input id="baseRpcUrl" type="text" name="baseRpcUrl" aria-describedby="baseRpcUrl-hint evm-rpc-note" spellcheck="false" />
+                                <small id="baseRpcUrl-hint"></small>
+                                <small id="evm-rpc-note" class="note" data-l10n-id="popup-evm-rpc-note"></small>
+                            </div>
+                        </div>
                     </div>
                 </form>
                 <p class="setup-again"><button id="setup-again" type="button" class="small" data-l10n-id="popup-setup-again"></button></p>

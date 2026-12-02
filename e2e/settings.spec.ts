@@ -31,6 +31,34 @@ test('settings survive closing the popup', async ({ popup, worker }) => {
     });
 });
 
+test('the settings come in three groups, and Ethereum is on until it is turned off, which hides what it needs', async ({
+    popup,
+    worker,
+}) => {
+    const group = (name: string) => popup.getByRole('group', { name, exact: true });
+    await expect(popup.locator('#settings .group-title')).toHaveText(['General', 'Solana', 'Ethereum']);
+    // Each field is under the chain it is of.
+    await expect(group('General').getByLabel('SignLens API')).toBeVisible();
+    await expect(group('Solana').getByLabel('RPC for lookup tables')).toBeVisible();
+    await expect(group('Solana').getByLabel('Wallet to pass requests to')).toBeVisible();
+    const ethereum = group('Ethereum');
+    const box = ethereum.getByRole('checkbox', { name: 'Explain Ethereum requests (early)' });
+    await expect(box).toBeChecked();
+    await expect(ethereum.getByLabel('Pass Ethereum requests to')).toBeVisible();
+    await expect(ethereum.getByLabel('RPC for Ethereum')).toBeVisible();
+    await expect(ethereum.getByLabel('RPC for Base')).toBeVisible();
+    // Chrome asks nothing before a sign-in carries its site.
+    await expect(ethereum.getByRole('button', { name: 'Let SignLens check sign-ins against the site' })).toBeHidden();
+
+    await box.uncheck();
+    await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('evm'))).toEqual({ evm: false });
+    await expect(ethereum.getByLabel('Pass Ethereum requests to')).toBeHidden();
+    await expect(ethereum.getByLabel('RPC for Ethereum')).toBeHidden();
+    await popup.reload();
+    await expect(box).not.toBeChecked();
+    await expect(ethereum.getByLabel('RPC for Base')).toBeHidden();
+});
+
 test('the API that answers is reported with its engine and packs', async ({ configure, popup, server }) => {
     await configure({ apiUrl: server.api });
     await popup.reload();

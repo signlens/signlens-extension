@@ -19,7 +19,8 @@ uses [Semantic Versioning](https://semver.org/).
   and it never passes a request to another wallet than the one its
   window names. A text and a sign-in message
   are explained, the sign-in's site checked against the page that asks (in
-  Firefox once the site may be sent: Firefox asks when Ethereum is turned on);
+  Firefox once the site may be sent: a button in the settings has
+  Firefox ask);
   so are token permits, Permit2 allowances and transfers, UniswapX
   orders, Safe transactions, Seaport orders and authorizations on Morpho
   ("Let 0x0000…8BA3 spend UNLIMITED USDC from your account"), and some
@@ -83,6 +84,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The settings come in three groups**, General, Solana and Ethereum,
+  each chain with its wallet and its RPCs under its own heading, where
+  they stood in one list. In Firefox, a button under Ethereum lets a
+  sign-in be checked against the site that asks, for as long as
+  Firefox has not been asked or said no.
 - A hexadecimal address is shortened to its `0x`, four digits and its
   last four (`0xA0b8…eB48`), as the engine shortens it.
 - **A wallet SignLens has not seen is explained as fast as one it has.**

@@ -70,6 +70,12 @@ popup-decision-rejected = rejected
 # Under a request SignLens refused. $reason: why, a lowercase clause (“the page closed or reloaded”).
 popup-refused = Refused by SignLens: { $reason }
 
+## The settings: the heading of each group. Solana and Ethereum are names of chains.
+
+popup-group-general = General
+popup-group-solana = Solana
+popup-group-ethereum = Ethereum
+
 ## The settings: what happens to a request
 
 popup-not-saved = Not saved: { $error }
@@ -122,9 +128,11 @@ popup-simulate = { $name } { $more }
 popup-simulate-name = Simulate over the RPC
 popup-simulate-more = and hold the balance changes against the explanation, as an unverified claim; sends the whole transaction to the RPC
 # A choice's line: $name, its name in bold (popup-evm-name), then $more, what it does (popup-evm-more). Ethereum is a name; "early" says the feature is new and incomplete.
-popup-evm = { $name } { $more }
+popup-evm = { $name }: { $more }
 popup-evm-name = Explain Ethereum requests (early)
-popup-evm-more = SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in
+popup-evm-more = SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained
+# Under the choice: what is explained of an Ethereum request, and what is sent to explain it.
+popup-evm-note = Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses, and the site only with a sign-in.
 # The label of a choice: the Ethereum wallet SignLens passes requests to.
 popup-evm-upstream-label = Pass Ethereum requests to
 # The first choice of the Ethereum wallet to pass requests to: none named. SignLens then uses the wallet named above if the page has it as an Ethereum wallet too, else the only one the page has, else asks.

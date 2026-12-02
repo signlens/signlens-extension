@@ -28,6 +28,8 @@ export interface Args {
     readonly 'connect-question': undefined;
     readonly 'connect-where': { readonly origin: Value };
     readonly 'connect-window-title': { readonly site: Value };
+    readonly 'evm-site-ask': undefined;
+    readonly 'evm-site-note': undefined;
     readonly 'language-browser': { readonly language: Value };
     readonly 'language-label': undefined;
     readonly 'language-not-saved': { readonly error: Value };
@@ -72,11 +74,15 @@ export interface Args {
     readonly 'popup-evm': { readonly more: Value; readonly name: Value };
     readonly 'popup-evm-more': undefined;
     readonly 'popup-evm-name': undefined;
+    readonly 'popup-evm-note': undefined;
     readonly 'popup-evm-rpc-note': undefined;
     readonly 'popup-evm-upstream-ask': undefined;
     readonly 'popup-evm-upstream-found': { readonly wallets: Value };
     readonly 'popup-evm-upstream-label': undefined;
     readonly 'popup-evm-upstream-none': undefined;
+    readonly 'popup-group-ethereum': undefined;
+    readonly 'popup-group-general': undefined;
+    readonly 'popup-group-solana': undefined;
     readonly 'popup-language': { readonly language: Value; readonly on: Value; readonly review: Value };
     readonly 'popup-language-named': { readonly name: Value; readonly tag: Value };
     readonly 'popup-languages': { readonly count: number; readonly languages: Value };
@@ -384,6 +390,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['Let this site see the address?'] },
         'connect-where': { value: [{ arg: 'origin' }, ' wants to see the address SignLens watches'] },
         'connect-window-title': { value: [{ arg: 'site' }, ' asks to see the watched address · SignLens'] },
+        'evm-site-ask': { value: ['Let SignLens check sign-ins against the site'] },
+        'evm-site-note': {
+            value: [
+                'Firefox has not let SignLens send the site you are on, so a sign-in is explained without checking that the site asking is the one it names.',
+            ],
+        },
         'language-browser': { value: ["Your browser's languages (", { arg: 'language' }, ')'] },
         'language-label': { value: ['Language'] },
         'language-not-saved': { value: ['Not saved: ', { arg: 'error' }] },
@@ -488,13 +500,16 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-engine-unsafe': { value: ['SignLens API not used: its address in the settings is not one SignLens may call.'] },
         'popup-ethereum-rpc-label': { value: ['RPC for Ethereum'] },
-        'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
+        'popup-evm': { value: [{ arg: 'name' }, ': ', { arg: 'more' }] },
         'popup-evm-more': {
-            value: [
-                "SignLens appears as a wallet on Ethereum dapps too and passes requests to your wallet. Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Sends each request to the SignLens API with your Ethereum addresses, and the site only with a sign-in",
-            ],
+            value: ['SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained'],
         },
         'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
+        'popup-evm-note': {
+            value: [
+                "Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses, and the site only with a sign-in.",
+            ],
+        },
         'popup-evm-rpc-note': {
             value: [
                 'Asked for the two tokens of a Uniswap liquidity position, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
@@ -504,6 +519,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-upstream-found': { value: ['Ethereum wallets on this page: ', { arg: 'wallets' }, '.'] },
         'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
         'popup-evm-upstream-none': { value: ['No Ethereum wallet found on this page. Open a dapp, then come back here.'] },
+        'popup-group-ethereum': { value: ['Ethereum'] },
+        'popup-group-general': { value: ['General'] },
+        'popup-group-solana': { value: ['Solana'] },
         'popup-language': {
             value: [
                 {
@@ -1206,6 +1224,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['[Lét thís síté séé thé áddréss?············]'] },
         'connect-where': { value: ['[', { arg: 'origin' }, ' wáñts tó séé thé áddréss SígñLéñs wátçhés·················]'] },
         'connect-window-title': { value: ['[', { arg: 'site' }, ' ásks tó séé thé wátçhéd áddréss · SígñLéñs·················]'] },
+        'evm-site-ask': { value: ['[Lét SígñLéñs çhéçk sígñ-íñs ágáíñst thé síté··················]'] },
+        'evm-site-note': {
+            value: [
+                '[Fíréfóx hás ñót lét SígñLéñs séñd thé síté ýóú áré óñ, só á sígñ-íñ ís éxpláíñéd wíthóút çhéçkíñg thát thé síté áskíñg ís thé óñé ít ñámés.························································]',
+            ],
+        },
         'language-browser': { value: ["[Ýóúr brówsér's láñgúágés (", { arg: 'language' }, ')···········]'] },
         'language-label': { value: ['[Láñgúágé···]'] },
         'language-not-saved': { value: ['[Ñót sávéd: ', { arg: 'error' }, '····]'] },
@@ -1325,13 +1349,18 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             value: ['[SígñLéñs ÁPÍ ñót úséd: íts áddréss íñ thé séttíñgs ís ñót óñé SígñLéñs máý çáll.································]'],
         },
         'popup-ethereum-rpc-label': { value: ['[RPÇ fór Éthéréúm······]'] },
-        'popup-evm': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
+        'popup-evm': { value: ['[', { arg: 'name' }, ': ', { arg: 'more' }, '·]'] },
         'popup-evm-more': {
             value: [
-                "[SígñLéñs áppéárs ás á wállét óñ Éthéréúm dápps tóó áñd pássés réqúésts tó ýóúr wállét. Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Séñds éáçh réqúést tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ··················································································································································································································]",
+                '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó, áñd pássés éáçh réqúést tó ýóúr wállét óñçé éxpláíñéd··············································]',
             ],
         },
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },
+        'popup-evm-note': {
+            value: [
+                "[Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Éáçh réqúést ís séñt tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ.·················································································································································································]",
+            ],
+        },
         'popup-evm-rpc-note': {
             value: [
                 '[Áskéd fór thé twó tókéñs óf á Úñíswáp líqúídítý pósítíóñ, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.··································································]',
@@ -1343,6 +1372,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-upstream-none': {
             value: ['[Ñó Éthéréúm wállét fóúñd óñ thís págé. Ópéñ á dápp, théñ çómé báçk héré.·····························]'],
         },
+        'popup-group-ethereum': { value: ['[Éthéréúm···]'] },
+        'popup-group-general': { value: ['[Géñérál···]'] },
+        'popup-group-solana': { value: ['[Sóláñá··]'] },
         'popup-language': {
             value: [
                 '[',
@@ -2288,12 +2320,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-engine-unsafe': { value: ['未使用 SignLens API：设置中的 API 地址不是 SignLens 可以调用的地址。'] },
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
-        'popup-evm': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
-        'popup-evm-more': {
-            value: [
-                'SignLens 也会在以太坊 DApp 中显示为钱包，并将请求转交给您的钱包。消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送',
-            ],
-        },
         'popup-evm-name': { value: ['解释以太坊请求（早期功能）'] },
         'popup-evm-rpc-note': {
             value: [

@@ -48,7 +48,9 @@ transaction:
   active request at a time—any concurrent request while a window is already
   open is refused.
 
-From the popup settings, you can:
+The popup's settings come in three groups: **General**, for what holds for
+every request, then **Solana** and **Ethereum**, each with its wallet and its
+RPC. From them, you can:
 - Change the backing wallet (from those detected in the active tab)
 - Switch to **watch-only mode** (connect as any address, explain transactions,
   and refuse signing)
@@ -63,7 +65,7 @@ From the popup settings, you can:
 
 SignLens appears in an Ethereum dapp's wallet list too (it announces itself
 as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum requests
-(early)"** in the settings. Pick it there, and what the dapp asks to be signed
+(early)"** under Ethereum in the settings. Pick it there, and what the dapp asks to be signed
 is explained before it reaches your wallet, as on Solana:
 
 - **Explained:** a text to sign; a sign-in message, whose site is checked
@@ -333,8 +335,9 @@ asked to sign through SignLens is sent to the API as the dapp made it: its
 method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in
 message, which is checked against it, and in Firefox only once you allow
-SignLens to send the sites you use: Firefox asks when you turn Ethereum
-requests on (and when you first rate an explanation), and "Permissions and
+SignLens to send the sites you use: Firefox asks from the button the settings
+show under Ethereum until you allow it (and when you first rate an
+explanation), and "Permissions and
 data" in its add-ons manager changes the answer. Without it, the window
 warns that SignLens could not check the site, and asks you to make sure
 the address bar shows the one the message names. Your Ethereum addresses from "Your
