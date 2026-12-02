@@ -496,7 +496,7 @@ function signEthereum(payload: Record<string, unknown> = {}) {
 }
 
 test('an Ethereum request is refused while explaining them is off, and nothing is asked of anyone', BOUNDED, async () => {
-    await configure({});
+    await configure({ evm: false });
     assert.deepEqual(await signEthereum(), {
         decision: 'reject',
         refused: "explaining Ethereum requests is off in SignLens's settings",

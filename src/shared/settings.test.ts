@@ -84,15 +84,16 @@ test("your addresses are Solana's and Ethereum's, each kind apart, an Ethereum o
 
 test('every page gets the mode and the wallet to pass to, and never the watched address', () => {
     const config = { ...DEFAULTS, mode: 'watch' as const, address: ' EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v ', upstream: 'Phantom' };
-    assert.deepEqual(pageConfig(config), { mode: 'watch', upstream: 'Phantom', evm: false, evmUpstream: '' });
+    assert.deepEqual(pageConfig(config), { mode: 'watch', upstream: 'Phantom', evm: true, evmUpstream: '' });
     assert.deepEqual(pageConfig({ ...config, mode: 'passthrough', evmUpstream: 'Rabby' }), {
         mode: 'passthrough',
         upstream: 'Phantom',
-        evm: false,
+        evm: true,
         evmUpstream: 'Rabby',
     });
-    // Standing before Ethereum wallets is off unless the settings turn it on, whatever is stored there.
-    assert.equal(pageConfig({ ...config, evm: true }).evm, true);
+    // Standing before Ethereum wallets is on by default, off once the settings say so, and off for anything else stored there.
+    assert.equal(DEFAULTS.evm, true);
+    assert.equal(pageConfig({ ...config, evm: false }).evm, false);
     assert.equal(pageConfig({ ...config, evm: 'yes' as unknown as boolean }).evm, false);
 });
 

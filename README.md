@@ -300,13 +300,13 @@ For a full breakdown of every network request and payload, see
 [Privacy in Using SignLens](docs/guide.md#privacy) and the privacy policy at
 <https://signlens.dev/privacy>.
 
-With the early Ethereum setting on (it is off by default), an Ethereum request
+With the early Ethereum setting on (as it is unless you turn it off), an Ethereum request
 you sign through SignLens goes to the API as the dapp made it (the text, the
 typed data or the transaction), with the chain and your Ethereum addresses, and
 the site only for a sign-in message, in Firefox only once you allow it. The
 RPCs for Ethereum and Base (by default publicnode's) are asked which code a
 proxy contract runs and the tokens of a Uniswap position a transaction names;
-see [Ethereum](docs/guide.md#ethereum-early-off-by-default).
+see [Ethereum](docs/guide.md#ethereum-early).
 
 ## Verifying a package
 

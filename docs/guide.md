@@ -59,11 +59,11 @@ From the popup settings, you can:
 - Configure a custom RPC or API URL (`https://`, or `http://` for `localhost` /
   loopback only), and with Ethereum on, an RPC each for Ethereum and Base
 
-### Ethereum (early, off by default)
+### Ethereum (early)
 
-Turn on **"Explain Ethereum requests (early)"** in the settings and SignLens
-appears in an Ethereum dapp's wallet list too (it announces itself as
-EIP-6963 has wallets do). Pick it there, and what the dapp asks to be signed
+SignLens appears in an Ethereum dapp's wallet list too (it announces itself
+as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum requests
+(early)"** in the settings. Pick it there, and what the dapp asks to be signed
 is explained before it reaches your wallet, as on Solana:
 
 - **Explained:** a text to sign; a sign-in message, whose site is checked

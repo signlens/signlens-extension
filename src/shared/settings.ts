@@ -69,7 +69,7 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
     lookupAccounts: true,
     showInstructions: false,
     language: '',
-    evm: false,
+    evm: true,
     evmUpstream: '',
     ethereumRpcUrl: 'https://ethereum-rpc.publicnode.com',
     baseRpcUrl: 'https://base-rpc.publicnode.com',
