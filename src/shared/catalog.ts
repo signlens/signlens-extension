@@ -2246,6 +2246,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['允许此网站查看该地址？'] },
         'connect-where': { value: [{ arg: 'origin' }, ' 想要查看 SignLens 观察的地址'] },
         'connect-window-title': { value: [{ arg: 'site' }, ' 请求查看观察的地址 · SignLens'] },
+        'evm-site-ask': { value: ['允许 SignLens 核对登录与所在网站'] },
+        'evm-site-note': {
+            value: ['Firefox 尚未允许 SignLens 发送您所在的网站，因此解释登录时无法核对提出请求的网站是否就是消息中指明的网站。'],
+        },
         'language-browser': { value: ['您的浏览器语言（', { arg: 'language' }, '）'] },
         'language-label': { value: ['语言'] },
         'language-not-saved': { value: ['未保存：', { arg: 'error' }] },
@@ -2334,7 +2338,14 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-engine-unsafe': { value: ['未使用 SignLens API：设置中的 API 地址不是 SignLens 可以调用的地址。'] },
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
+        'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
+        'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
         'popup-evm-name': { value: ['解释以太坊请求（早期功能）'] },
+        'popup-evm-note': {
+            value: [
+                '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
+            ],
+        },
         'popup-evm-rpc-note': {
             value: [
                 '当请求仅以编号指明某个 Uniswap 流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
@@ -2344,6 +2355,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-upstream-found': { value: ['此页面上的以太坊钱包：', { arg: 'wallets' }, '。'] },
         'popup-evm-upstream-label': { value: ['以太坊请求转交给'] },
         'popup-evm-upstream-none': { value: ['此页面上未找到以太坊钱包。请打开一个 DApp，然后回到这里。'] },
+        'popup-group-ethereum': { value: ['以太坊'] },
+        'popup-group-general': { value: ['通用'] },
+        'popup-group-solana': { value: ['Solana'] },
         'popup-language': {
             value: [
                 {
@@ -2565,9 +2579,25 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-addresses-note': {
             value: ['对于您未在此填写的地址，SignLens 会在网站第一次用它请求签名时询问您。您可以随时在 SignLens 的设置中更改这些地址。'],
         },
+        'welcome-addresses-text': {
+            value: [
+                '在解释中，SignLens 只把这些地址称为“您”，因此网站无法把它自己的地址冒充为您的地址。请从您的钱包（Phantom、Solflare、Backpack、MetaMask、Rabby…）中复制这些地址，Solana 和以太坊的地址都可以。',
+            ],
+        },
         'welcome-addresses-title': { value: ['1. 您的钱包地址'] },
         'welcome-done': { value: ['完成'] },
+        'welcome-ethereum-text': {
+            value: [
+                'SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。这部分功能较新，能解释的内容较少：消息、登录、签名授权和订单，转账、代币转账和授权，以及 SignLens 已审核的应用的调用。其他交易会显示为未解释。',
+            ],
+        },
+        'welcome-ethereum-title': { value: ['3. 以太坊（早期功能）'] },
         'welcome-heading': { value: ['SignLens 初始设置'] },
+        'welcome-intro': {
+            value: [
+                'SignLens 会在您的钱包请您签名之前，向您显示一笔 Solana 交易或一个以太坊请求会做什么。它不持有私钥：仍由您的钱包签名，钱包也会像往常一样询问您。',
+            ],
+        },
         'welcome-more': { value: ['以上所有内容以及更多选项，都在 SignLens 弹出窗口的设置中。'] },
         'welcome-page-title': { value: ['SignLens 初始设置'] },
         'welcome-pin-steps': {
@@ -2575,7 +2605,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '打开扩展程序菜单（工具栏中的拼图图标）并固定 SignLens：之后，它图标上的角标会显示每个请求的结论，它的弹出窗口会列出这些请求。',
             ],
         },
+        'welcome-pin-title': { value: ['4. 将 SignLens 固定到工具栏'] },
         'welcome-pinned': { value: ['已固定：SignLens 已在工具栏上。'] },
+        'welcome-privacy-text': {
+            value: [
+                '在此测试版中，每笔请您签名的交易都会发送到 SignLens 的 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易，除非您选择在评价时一并发送交易。以太坊请求也会发送到那里，同时发送所在的链和您的以太坊地址，网站仅在登录时一并发送。查找表、账户和模拟结果从设置中的 RPC 读取。',
+            ],
+        },
         'welcome-privacy-title': { value: ['哪些内容会离开您的浏览器'] },
         'welcome-use-choose': {
             value: [
@@ -2588,6 +2624,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'welcome-use-title': { value: ['2. 在 DApp 中使用'] },
+        'welcome-use-wallets': {
+            value: [
+                '使用多个钱包？首次连接时，SignLens 会询问将您的请求转交给哪个钱包（Solana 和以太坊分别询问），并记住您的选择；可在 SignLens 弹出窗口的设置中更改。',
+            ],
+        },
         'welcome-use-window': { value: ['之后，每个请求都会先打开 SignLens 的窗口。请阅读交易会做什么，然后继续前往您的钱包，或拒绝。'] },
         'window-anyway-back': { value: ['返回'] },
         'window-anyway-go': { value: ['仍要继续'] },
