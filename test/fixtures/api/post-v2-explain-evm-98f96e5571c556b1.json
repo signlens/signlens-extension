@@ -29,7 +29,7 @@
             "id": "evm-siwe-site-unchecked",
             "parts": [
               {
-                "text": "The site that asks was not given, so "
+                "text": "SignLens could not check that the site asking is "
               },
               {
                 "text": "app.example.org",
@@ -39,10 +39,20 @@
                 }
               },
               {
-                "text": " could not be checked against it"
+                "text": ". Before you sign, make sure your browser's address bar shows "
+              },
+              {
+                "text": "app.example.org",
+                "value": {
+                  "type": "text",
+                  "value": "app.example.org"
+                }
+              },
+              {
+                "text": ": a site that gets you to sign another site's sign-in can open your session there"
               }
             ],
-            "text": "The site that asks was not given, so app.example.org could not be checked against it"
+            "text": "SignLens could not check that the site asking is app.example.org. Before you sign, make sure your browser's address bar shows app.example.org: a site that gets you to sign another site's sign-in can open your session there"
           },
           "severity": "warning"
         }
@@ -248,7 +258,7 @@
         ],
         "text": "Sign in to app.example.org"
       },
-      "text": "Sign in to app.example.org\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] The site that asks was not given, so app.example.org could not be checked against it\n\n== Sign in\n  Site: app.example.org\n  Account: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Statement: Sign in to Example\n  Signs you in to: https://app.example.org/login\n  Chain: Ethereum (chain 1)\n  Nonce: 32891756\n  Issued at: 2026-11-10T16:25:24Z\n\nRaw: eip-191 (263 bytes)\n  digest: 00084d163993dda6807932b5e5e6cd88baabd288327c1fbe5b1da3e7f38961b0\n",
+      "text": "Sign in to app.example.org\nWARNING: review the findings before approving\n\nFindings:\n  [WARNING] SignLens could not check that the site asking is app.example.org. Before you sign, make sure your browser's address bar shows app.example.org: a site that gets you to sign another site's sign-in can open your session there\n\n== Sign in\n  Site: app.example.org\n  Account: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\n  Statement: Sign in to Example\n  Signs you in to: https://app.example.org/login\n  Chain: Ethereum (chain 1)\n  Nonce: 32891756\n  Issued at: 2026-11-10T16:25:24Z\n\nRaw: eip-191 (263 bytes)\n  digest: 00084d163993dda6807932b5e5e6cd88baabd288327c1fbe5b1da3e7f38961b0\n",
       "verdict": "warn"
     }
   }
