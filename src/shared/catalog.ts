@@ -201,6 +201,8 @@ export interface Args {
     readonly 'welcome-addresses-text': undefined;
     readonly 'welcome-addresses-title': undefined;
     readonly 'welcome-done': undefined;
+    readonly 'welcome-ethereum-text': undefined;
+    readonly 'welcome-ethereum-title': undefined;
     readonly 'welcome-heading': undefined;
     readonly 'welcome-intro': undefined;
     readonly 'welcome-more': undefined;
@@ -820,15 +822,21 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-addresses-text': {
             value: [
-                'SignLens calls only these addresses “you” in its explanations, so a site cannot pass off its own address as yours. Copy them from your wallet (Phantom, Solflare, Backpack, …).',
+                "SignLens calls only these addresses “you” in its explanations, so a site cannot pass off its own address as yours. Copy them from your wallets, Solana's and Ethereum's alike (Phantom, Solflare, Backpack, MetaMask, Rabby, …).",
             ],
         },
         'welcome-addresses-title': { value: ['1. Your wallet addresses'] },
         'welcome-done': { value: ['Done'] },
+        'welcome-ethereum-text': {
+            value: [
+                'SignLens is in the wallet list of Ethereum and Base dapps too. It is newer there and explains less: messages, sign-ins, permits and orders, sends, token transfers and approvals, and the calls of the apps it has reviewed. Any other transaction is shown as not explained.',
+            ],
+        },
+        'welcome-ethereum-title': { value: ['3. Ethereum (early)'] },
         'welcome-heading': { value: ['Set up SignLens'] },
         'welcome-intro': {
             value: [
-                'SignLens shows what a Solana transaction does before your wallet asks you to sign it. It holds no keys: your wallet still signs, and asks you as it always has.',
+                'SignLens shows what a Solana transaction or an Ethereum request does before your wallet asks you to sign it. It holds no keys: your wallet still signs, and asks you as it always has.',
             ],
         },
         'welcome-more': { value: ["All of this, and more, is in the settings in SignLens's popup."] },
@@ -838,11 +846,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 'Open the extensions menu (the puzzle-piece icon in the toolbar) and pin SignLens: its badge then shows the verdict of each request, and its popup lists them.',
             ],
         },
-        'welcome-pin-title': { value: ['3. Pin SignLens to the toolbar'] },
+        'welcome-pin-title': { value: ['4. Pin SignLens to the toolbar'] },
         'welcome-pinned': { value: ['Pinned: SignLens is on the toolbar.'] },
         'welcome-privacy-text': {
             value: [
-                "In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. Lookup tables, accounts and a simulation are read from the RPC in the settings.",
+                "In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. An Ethereum request goes there too, with the chain and your Ethereum addresses, and the site only with a sign-in. Lookup tables, accounts and a simulation are read from the RPC in the settings.",
             ],
         },
         'welcome-privacy-title': { value: ['What leaves your browser'] },
@@ -859,7 +867,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-use-title': { value: ['2. Use it in a dapp'] },
         'welcome-use-wallets': {
             value: [
-                "Using more than one wallet? The first time you connect, SignLens asks which one it passes your requests to, and keeps your choice; its popup's settings change it.",
+                "Using more than one wallet? The first time you connect, SignLens asks which one it passes your requests to, for Solana and for Ethereum apart, and keeps your choice; its popup's settings change it.",
             ],
         },
         'welcome-use-window': {
@@ -1753,15 +1761,21 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-addresses-text': {
             value: [
-                '[SígñLéñs çálls óñlý thésé áddréssés “ýóú” íñ íts éxpláñátíóñs, só á síté çáññót páss óff íts ówñ áddréss ás ýóúrs. Çópý thém fróm ýóúr wállét (Pháñtóm, Sólfláré, Báçkpáçk, …).······································································]',
+                "[SígñLéñs çálls óñlý thésé áddréssés “ýóú” íñ íts éxpláñátíóñs, só á síté çáññót páss óff íts ówñ áddréss ás ýóúrs. Çópý thém fróm ýóúr wálléts, Sóláñá's áñd Éthéréúm's álíké (Pháñtóm, Sólfláré, Báçkpáçk, MétáMásk, Rábbý, …).··························································································]",
             ],
         },
         'welcome-addresses-title': { value: ['[1. Ýóúr wállét áddréssés··········]'] },
         'welcome-done': { value: ['[Dóñé··]'] },
+        'welcome-ethereum-text': {
+            value: [
+                '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó. Ít ís ñéwér théré áñd éxpláíñs léss: mésságés, sígñ-íñs, pérmíts áñd órdérs, séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps ít hás révíéwéd. Áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd.············································································································]',
+            ],
+        },
+        'welcome-ethereum-title': { value: ['[3. Éthéréúm (éárlý)········]'] },
         'welcome-heading': { value: ['[Sét úp SígñLéñs······]'] },
         'welcome-intro': {
             value: [
-                '[SígñLéñs shóws whát á Sóláñá tráñsáçtíóñ dóés béfóré ýóúr wállét ásks ýóú tó sígñ ít. Ít hólds ñó kéýs: ýóúr wállét stíll sígñs, áñd ásks ýóú ás ít álwáýs hás.································································]',
+                '[SígñLéñs shóws whát á Sóláñá tráñsáçtíóñ ór áñ Éthéréúm réqúést dóés béfóré ýóúr wállét ásks ýóú tó sígñ ít. Ít hólds ñó kéýs: ýóúr wállét stíll sígñs, áñd ásks ýóú ás ít álwáýs hás.·········································································]',
             ],
         },
         'welcome-more': { value: ["[Áll óf thís, áñd móré, ís íñ thé séttíñgs íñ SígñLéñs's pópúp.·························]"] },
@@ -1771,11 +1785,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '[Ópéñ thé éxtéñsíóñs méñú (thé púzzlé-píéçé íçóñ íñ thé tóólbár) áñd píñ SígñLéñs: íts bádgé théñ shóws thé vérdíçt óf éáçh réqúést, áñd íts pópúp lísts thém.·······························································]',
             ],
         },
-        'welcome-pin-title': { value: ['[3. Píñ SígñLéñs tó thé tóólbár············]'] },
+        'welcome-pin-title': { value: ['[4. Píñ SígñLéñs tó thé tóólbár············]'] },
         'welcome-pinned': { value: ['[Píññéd: SígñLéñs ís óñ thé tóólbár.··············]'] },
         'welcome-privacy-text': {
             value: [
-                "[Íñ thís bétá, éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ ís séñt tó SígñLéñs's ÁPÍ tó bé éxpláíñéd, wíth ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók, só thé éxpláñátíóñ çáñ sáý “ýóú” áñd téll ýóúr çóñtáçts fróm lóókálíkés; théír ñámés stáý íñ ýóúr brówsér. Thé sérvér kééps vérdíçts áñd fíñdíñg çódés, ñót thé tráñsáçtíóñ, úñléss ýóú çhóósé tó séñd ít wíth á rátíñg. Lóókúp táblés, áççóúñts áñd á símúlátíóñ áré réád fróm thé RPÇ íñ thé séttíñgs.··················································································································································································]",
+                "[Íñ thís bétá, éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ ís séñt tó SígñLéñs's ÁPÍ tó bé éxpláíñéd, wíth ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók, só thé éxpláñátíóñ çáñ sáý “ýóú” áñd téll ýóúr çóñtáçts fróm lóókálíkés; théír ñámés stáý íñ ýóúr brówsér. Thé sérvér kééps vérdíçts áñd fíñdíñg çódés, ñót thé tráñsáçtíóñ, úñléss ýóú çhóósé tó séñd ít wíth á rátíñg. Áñ Éthéréúm réqúést góés théré tóó, wíth thé çháíñ áñd ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ. Lóókúp táblés, áççóúñts áñd á símúlátíóñ áré réád fróm thé RPÇ íñ thé séttíñgs.·······························································································································································································································]",
             ],
         },
         'welcome-privacy-title': { value: ['[Whát léávés ýóúr brówsér··········]'] },
@@ -1792,7 +1806,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-use-title': { value: ['[2. Úsé ít íñ á dápp········]'] },
         'welcome-use-wallets': {
             value: [
-                "[Úsíñg móré tháñ óñé wállét? Thé fírst tímé ýóú çóññéçt, SígñLéñs ásks whíçh óñé ít pássés ýóúr réqúésts tó, áñd kééps ýóúr çhóíçé; íts pópúp's séttíñgs çháñgé ít.·································································]",
+                "[Úsíñg móré tháñ óñé wállét? Thé fírst tímé ýóú çóññéçt, SígñLéñs ásks whíçh óñé ít pássés ýóúr réqúésts tó, fór Sóláñá áñd fór Éthéréúm ápárt, áñd kééps ýóúr çhóíçé; íts pópúp's séttíñgs çháñgé ít.···············································································]",
             ],
         },
         'welcome-use-window': {
@@ -2551,19 +2565,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-addresses-note': {
             value: ['对于您未在此填写的地址，SignLens 会在网站第一次用它请求签名时询问您。您可以随时在 SignLens 的设置中更改这些地址。'],
         },
-        'welcome-addresses-text': {
-            value: [
-                '在解释中，SignLens 只把这些地址称为“您”，因此网站无法把它自己的地址冒充为您的地址。请从您的钱包（Phantom、Solflare、Backpack…）中复制这些地址。',
-            ],
-        },
         'welcome-addresses-title': { value: ['1. 您的钱包地址'] },
         'welcome-done': { value: ['完成'] },
         'welcome-heading': { value: ['SignLens 初始设置'] },
-        'welcome-intro': {
-            value: [
-                'SignLens 会在您的钱包请您签名之前，向您显示一笔 Solana 交易会做什么。它不持有私钥：仍由您的钱包签名，钱包也会像往常一样询问您。',
-            ],
-        },
         'welcome-more': { value: ['以上所有内容以及更多选项，都在 SignLens 弹出窗口的设置中。'] },
         'welcome-page-title': { value: ['SignLens 初始设置'] },
         'welcome-pin-steps': {
@@ -2571,13 +2575,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '打开扩展程序菜单（工具栏中的拼图图标）并固定 SignLens：之后，它图标上的角标会显示每个请求的结论，它的弹出窗口会列出这些请求。',
             ],
         },
-        'welcome-pin-title': { value: ['3. 将 SignLens 固定到工具栏'] },
         'welcome-pinned': { value: ['已固定：SignLens 已在工具栏上。'] },
-        'welcome-privacy-text': {
-            value: [
-                '在此测试版中，每笔请您签名的交易都会发送到 SignLens 的 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易，除非您选择在评价时一并发送交易。查找表、账户和模拟结果从设置中的 RPC 读取。',
-            ],
-        },
         'welcome-privacy-title': { value: ['哪些内容会离开您的浏览器'] },
         'welcome-use-choose': {
             value: [
@@ -2590,11 +2588,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'welcome-use-title': { value: ['2. 在 DApp 中使用'] },
-        'welcome-use-wallets': {
-            value: [
-                '使用多个钱包？首次连接时，SignLens 会询问将您的请求转交给哪个钱包，并记住您的选择；可在 SignLens 弹出窗口的设置中更改。',
-            ],
-        },
         'welcome-use-window': { value: ['之后，每个请求都会先打开 SignLens 的窗口。请阅读交易会做什么，然后继续前往您的钱包，或拒绝。'] },
         'window-anyway-back': { value: ['返回'] },
         'window-anyway-go': { value: ['仍要继续'] },

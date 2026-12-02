@@ -1,6 +1,6 @@
 // The setup page: a new install opens it, and an address added there is
 // yours, so the address window has nothing to ask. It says how to use
-// SignLens and to pin it, and Done closes it.
+// SignLens, offers to turn Ethereum off, says to pin it, and Done closes it.
 
 import type { BrowserContext, Page } from '@playwright/test';
 import { explanation, fixture } from '../test/server.ts';
@@ -86,6 +86,17 @@ test('a new install opens the setup page; an address added there is yours, so a 
     await expect(mine.getByRole('listitem')).toHaveText([`${OTHER}Remove`]);
     await expect(setup.getByRole('button', { name: `Remove ${OTHER}` })).toBeFocused();
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('myAddresses'))).toEqual({ myAddresses: OTHER });
+
+    // Ethereum is explained too unless turned off here, as the settings have it.
+    const ethereum = setup.getByRole('checkbox', { name: 'Explain Ethereum requests (early)' });
+    await expect(setup.getByRole('heading', { name: '3. Ethereum (early)' })).toBeVisible();
+    await expect(ethereum).toBeChecked();
+    await expect(setup.getByRole('button', { name: 'Let SignLens check sign-ins against the site' })).toBeHidden();
+    await ethereum.uncheck();
+    await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('evm'))).toEqual({ evm: false });
+    // Changed in the settings, it follows.
+    await worker.evaluate(() => chrome.storage.local.set({ evm: true }));
+    await expect(ethereum).toBeChecked();
 
     // Done closes it.
     await closing(setup, () => setup.getByRole('button', { name: 'Done' }).click());

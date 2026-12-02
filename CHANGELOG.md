@@ -10,8 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 - **Ethereum, early.** SignLens appears in an Ethereum dapp's wallet
   list (EIP-6963), unless "Explain Ethereum requests (early)" is turned
-  off in the settings, and explains what the dapp asks to be signed
-  before handing it, unchanged, to the wallet chosen
+  off on the setup page or in the settings, and explains what the dapp
+  asks to be signed before handing it, unchanged, to the wallet chosen
   under "Pass Ethereum requests to": one of the page's Ethereum wallets,
   apart from the
   Solana wallet. With none chosen it takes the Solana wallet's namesake,
@@ -19,8 +19,8 @@ uses [Semantic Versioning](https://semver.org/).
   and it never passes a request to another wallet than the one its
   window names. A text and a sign-in message
   are explained, the sign-in's site checked against the page that asks (in
-  Firefox once the site may be sent: a button in the settings has
-  Firefox ask);
+  Firefox once the site may be sent: a button on the setup page and in
+  the settings has Firefox ask);
   so are token permits, Permit2 allowances and transfers, UniswapX
   orders, Safe transactions, Seaport orders and authorizations on Morpho
   ("Let 0x0000…8BA3 spend UNLIMITED USDC from your account"), and some
@@ -86,9 +86,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 - **The settings come in three groups**, General, Solana and Ethereum,
   each chain with its wallet and its RPCs under its own heading, where
-  they stood in one list. In Firefox, a button under Ethereum lets a
-  sign-in be checked against the site that asks, for as long as
-  Firefox has not been asked or said no.
+  they stood in one list. The setup page a new install opens names
+  Ethereum too: what SignLens explains there, the choice to turn it
+  off, and, in Firefox, the button that lets a sign-in be checked
+  against the site that asks.
 - A hexadecimal address is shortened to its `0x`, four digits and its
   last four (`0xA0b8…eB48`), as the engine shortens it.
 - **A wallet SignLens has not seen is explained as fast as one it has.**

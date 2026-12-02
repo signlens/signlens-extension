@@ -11,12 +11,13 @@ instructions, see the [README](../README.md).
 
 A fresh installation opens a setup page in a new tab where you can enter your
 wallet addresses (so SignLens doesn't have to ask a connected site first),
-learn how to pin the extension, and review what leaves your browser. Updating
+turn the early Ethereum support off, learn how to pin the extension, and
+review what leaves your browser. Updating
 the extension does not reopen the setup page.
 
 Your addresses are managed as a list both on the setup page and in the popup
 settings—one full address per row with a **Remove** button and an input field
-that validates Solana addresses. If you are in pass-through mode and haven't
+that validates Solana and Ethereum addresses. If you are in pass-through mode and haven't
 added an address yet, the popup prompts you to add one inline, and the popup
 settings link back to the setup page.
 
@@ -65,7 +66,8 @@ RPC. From them, you can:
 
 SignLens appears in an Ethereum dapp's wallet list too (it announces itself
 as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum requests
-(early)"** under Ethereum in the settings. Pick it there, and what the dapp asks to be signed
+(early)"** on the setup page or under Ethereum in the settings. Pick it
+there, and what the dapp asks to be signed
 is explained before it reaches your wallet, as on Solana:
 
 - **Explained:** a text to sign; a sign-in message, whose site is checked
@@ -335,9 +337,9 @@ asked to sign through SignLens is sent to the API as the dapp made it: its
 method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in
 message, which is checked against it, and in Firefox only once you allow
-SignLens to send the sites you use: Firefox asks from the button the settings
-show under Ethereum until you allow it (and when you first rate an
-explanation), and "Permissions and
+SignLens to send the sites you use: Firefox asks from the button the setup
+page and the settings show under Ethereum until you allow it (and when you
+first rate an explanation), and "Permissions and
 data" in its add-ons manager changes the answer. Without it, the window
 warns that SignLens could not check the site, and asks you to make sure
 the address bar shows the one the message names. Your Ethereum addresses from "Your

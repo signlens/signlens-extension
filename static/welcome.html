@@ -45,6 +45,20 @@
                 <p class="note" data-l10n-id="welcome-use-wallets"></p>
             </section>
 
+            <section aria-labelledby="ethereum-title">
+                <h2 id="ethereum-title" data-l10n-id="welcome-ethereum-title"></h2>
+                <p id="ethereum-text" data-l10n-id="welcome-ethereum-text"></p>
+                <label class="choice">
+                    <input id="evm" type="checkbox" aria-describedby="ethereum-text" />
+                    <span data-l10n-id="popup-evm-name"></span>
+                </label>
+                <!-- Firefox only, while it has not let the site go with a sign-in (consent.ts): asked from this click. -->
+                <div id="evm-site-field" hidden>
+                    <p id="evm-site-note" class="note" data-l10n-id="evm-site-note"></p>
+                    <button id="evm-site" type="button" data-l10n-id="evm-site-ask"></button>
+                </div>
+            </section>
+
             <section aria-labelledby="pin-title">
                 <h2 id="pin-title" data-l10n-id="welcome-pin-title"></h2>
                 <p id="pin-status" role="status"></p>
