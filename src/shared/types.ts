@@ -274,6 +274,21 @@ export interface EngineRequest {
     accounts?: AccountData[];
     /** The reader's languages, BCP 47 tags in order: the engine words the explanation in the first it has. */
     locale?: string[];
+    /** What reading the transaction's accounts found, when they were read. */
+    token_accounts?: TokenAccounts;
+}
+
+/**
+ * The token accounts among a transaction's accounts, each with the mint
+ * its data names, and the accounts that could not be read. Sent, it says
+ * every other account the transaction names was read and is not a token
+ * account, so the engine derives the user's token accounts for these
+ * mints and not for every verified token. A mint is a claim: the engine
+ * takes an account as the user's only when its address derives from it.
+ */
+export interface TokenAccounts {
+    read: { address: string; mint: string }[];
+    unread: string[];
 }
 
 /** What `GET /v1/packs` answers. */

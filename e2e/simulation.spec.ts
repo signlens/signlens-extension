@@ -42,8 +42,8 @@ test('a simulation within the effects is shown as a claim and agrees quietly', a
         base64: transfer.base64,
     });
     expect(answer.error).toContain('holds no keys');
-    expect(server.calls.map((c) => c.method)).toEqual(['getMultipleAccounts', 'simulateTransaction']);
-    expect(addressesOf(server.calls[1])).toContain(payer);
+    expect(server.calls.map((c) => c.method)).toEqual(['getMultipleAccounts', 'getMultipleAccounts', 'simulateTransaction']);
+    expect(addressesOf(server.calls[2])).toContain(payer);
 
     await popup.reload();
     const row = popup.locator('#history li').first();
@@ -225,7 +225,7 @@ test('a page naming another chain does not switch the simulation off, and the wi
         ({ wallet, base64 }: { wallet: string; base64: string }) => window.sign(wallet, base64, 'solana:signTransaction', 'solana:devnet'),
         { wallet: WALLET, base64: transfer.base64 },
     );
-    expect(server.calls.map((c) => c.method)).toEqual(['getMultipleAccounts', 'simulateTransaction']);
+    expect(server.calls.map((c) => c.method)).toEqual(['getMultipleAccounts', 'getMultipleAccounts', 'simulateTransaction']);
 
     await popup.reload();
     const row = popup.locator('#history li').first();

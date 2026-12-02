@@ -224,11 +224,17 @@ test('the simulation goes with the request, as the balance changes of the accoun
     server.wallet(payer, 1_000_000_000, 1_000_000_000 - 12_218);
     server.answerApi(recorded('legacy_durable_nonce_token_transfer.simulated_to_contact'));
     const entry = await explainTransactions({ ...PAGE, transactions: [transfer.base64] }, config({ simulate: true }), [], [payer]);
+    // Every account that does not sign is read, ten to a call, the read-only ones too.
     assert.deepEqual(
         server.calls.map((c) => c.method),
-        ['getMultipleAccounts', 'simulateTransaction'],
+        ['getMultipleAccounts', 'getMultipleAccounts', 'simulateTransaction'],
     );
-    const sent = server.apiCalls[0]?.body as { simulation: { failure: unknown; units: unknown; changes: unknown[] } };
+    const sent = server.apiCalls[0]?.body as {
+        simulation: { failure: unknown; units: unknown; changes: unknown[] };
+        token_accounts: unknown;
+    };
+    // What the reading found goes too: the token accounts with their mints, and nothing unread.
+    assert.deepEqual(sent.token_accounts, { read: [{ address: SOURCE, mint: USDC }], unread: [] });
     assert.equal(sent.simulation.failure, null);
     assert.equal(sent.simulation.units, 4200);
     assert.deepEqual(
@@ -256,7 +262,7 @@ test('the chain a page names is its word: the transaction is read and simulated 
     // A page that called a mainnet drain "devnet" cannot keep the simulation from seeing it.
     assert.deepEqual(
         server.calls.map((c) => c.method),
-        ['getMultipleAccounts', 'simulateTransaction'],
+        ['getMultipleAccounts', 'getMultipleAccounts', 'simulateTransaction'],
     );
     const sent = server.apiCalls[0]?.body as { simulation?: { changes: unknown[] } } | undefined;
     assert.equal(sent?.simulation?.changes.length, 2);
