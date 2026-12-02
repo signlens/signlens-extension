@@ -326,9 +326,10 @@ test('a deploy, a restart or a busy server is tried once more, after a pause the
         ],
     });
     try {
-        const started = Date.now();
+        // By the clock that never steps: the wall clock is set back now and then (a virtual machine syncing its time), and the pause then reads short.
+        const started = performance.now();
         assert.deepEqual(await explainRemotely(busy.url, new Uint8Array([1]), {}), EXPLANATION);
-        assert.ok(Date.now() - started >= 950, 'the one second the server asked for');
+        assert.ok(performance.now() - started >= 950, 'the one second the server asked for');
     } finally {
         await busy.close();
     }
