@@ -30,6 +30,12 @@ explanation of the transaction, and is only forwarded to your wallet if you
 choose to continue. Your wallet still prompts you to approve or reject as
 usual. SignLens holds no keys and never signs anything.
 
+**Ethereum and Base, early.** SignLens also appears in an Ethereum dapp's
+wallet list, beside MetaMask, Rabby or whichever wallet you use, and explains
+what the dapp asks you to sign before handing it, unchanged, to that wallet:
+messages and sign-ins, permits and other typed data, and transactions. See
+[Works with](#ethereum-and-base-early) for what it explains so far.
+
 - **Explains every instruction in plain English.** Deposits, swaps, liquidity
   positions, stakes, perps orders, and multisig proposals—showing who sends
   what to whom, the network fee, and how long the signature stays valid.
@@ -174,7 +180,7 @@ To build and load the extension from source, see [`DEVELOPMENT.md`](DEVELOPMENT.
 2. **Connect "SignLens" in a dapp.** Select **SignLens** wherever you normally
    pick your wallet. It connects through your existing wallet; if you have
    multiple wallets installed, SignLens asks once which wallet you want to sign
-   with.
+   with. In an Ethereum dapp it is in the wallet list the same way.
 3. **Review, then decide.** Every signing request opens the SignLens window
    with a verdict, a one-line summary, and a step-by-step breakdown. Reject it
    directly, or continue to your wallet to sign as usual.
@@ -187,6 +193,8 @@ From the popup settings, you can:
   you when a transaction is blocked or fails to decode
 - Manage your address book of trusted contacts
 - Configure a custom Solana RPC endpoint
+- Choose the wallet Ethereum requests are passed to, set your own RPCs for
+  Ethereum and Base, or turn **"Explain Ethereum requests (early)"** off
 
 See [Using SignLens](docs/guide.md) for the complete user guide.
 
@@ -197,6 +205,9 @@ SignLens registers itself as a
 holds no private keys. When a dapp requests a signature, SignLens receives the
 transaction bytes, explains them in its own popup window, and—only after you
 click continue—forwards the exact same bytes to your real wallet to sign.
+For Ethereum it announces itself to dapps as wallets do
+([EIP-6963](https://eips.ethereum.org/EIPS/eip-6963)) and passes each request,
+unchanged, to the Ethereum wallet you chose.
 
 ```
 dapp ──signTransaction──▶ SignLens wallet ──bytes──▶ SignLens API ──▶ explanation window
@@ -224,9 +235,12 @@ SHA-256 checksums and GitHub build provenance attestations; see
 - **Not offline (in this beta).** Explanations are computed by the SignLens API
   server, which receives the transaction to decode it; see [Privacy](#privacy)
   for what is logged.
-- **Solana mainnet only.**
+- **Not on every chain.** Solana mainnet, and early, Ethereum mainnet and
+  Base.
 
 ## Works with
+
+### Solana
 
 SignLens decodes instructions at the program level, regardless of which website
 or frontend builds the transaction. A Jupiter swap reads the same on `jup.ag` as
@@ -264,6 +278,34 @@ all: the runtime gives such a program nothing to read or change, so the most
 it can do is make the transaction fail, and SignLens warns instead of
 blocking. SignLens is not affiliated with any of these projects;
 all product and protocol names are trademarks of their respective owners.
+
+### Ethereum and Base (early)
+
+Signatures:
+
+- **Messages and sign-ins**: a text, and a Sign-In with Ethereum message, its
+  site checked against the page that asks
+- **Token permits**, and **Permit2** allowances and transfers
+- **UniswapX** orders, **Seaport** orders, **Safe** transactions, and
+  authorizations on **Morpho**
+
+Transactions:
+
+- **Sends and tokens**: a send of ETH; a token's or an NFT's transfer or
+  approval; wrapping ETH into WETH and back
+- **Uniswap**: swaps through its routers, opening a v3 liquidity position,
+  and opening or taking out of a v4 one
+- **Aave v3** (Ethereum): its pool and its gateway for ETH
+- **Morpho**: supplying, withdrawing, borrowing and repaying through its
+  app's contract
+- **Seaport**: taking or cancelling an order
+- **1inch**: swaps through its router
+- **Relay**: deposits
+
+Other typed data, a bare hash and every other transaction are shown and
+blocked, with "Continue anyway" for whoever insists. A described contract
+behind a proxy is explained only for the code that was reviewed. See
+[Ethereum in Using SignLens](docs/guide.md#ethereum-early) for the details.
 
 ## Privacy
 
