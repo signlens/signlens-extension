@@ -25,18 +25,12 @@
 
 SignLens works alongside the Solana wallet you already use (Phantom, Backpack,
 Solflare, or any other Wallet Standard wallet). When you connect SignLens in a
-dapp, every signing request opens in SignLens first with a plain-English
+dapp, every signing request opens in SignLens first with a plain-language
 explanation of the transaction, and is only forwarded to your wallet if you
 choose to continue. Your wallet still prompts you to approve or reject as
 usual. SignLens holds no keys and never signs anything.
 
-**Ethereum and Base, early.** SignLens also appears in an Ethereum dapp's
-wallet list, beside MetaMask, Rabby or whichever wallet you use, and explains
-what the dapp asks you to sign before handing it, unchanged, to that wallet:
-messages and sign-ins, permits and other typed data, and transactions. See
-[Works with](#ethereum-and-base-early) for what it explains so far.
-
-- **Explains every instruction in plain English.** Deposits, swaps, liquidity
+- **Explains every instruction in plain language.** Deposits, swaps, liquidity
   positions, stakes, perps orders, and multisig proposals—showing who sends
   what to whom, the network fee, and how long the signature stays valid.
 - **Catches what balance previews miss.** Token spending approvals, account
@@ -49,6 +43,11 @@ messages and sign-ins, permits and other typed data, and transactions. See
   nothing changes.
 - **Open source and reproducibly built.** All browser extension code lives in
   this repository, and every release builds to identical bytes from source.
+
+**Ethereum and Base, early.** SignLens also appears in an Ethereum dapp's
+wallet list beside MetaMask or Rabby, and explains messages, permits and some
+transactions before passing them, unchanged, to that wallet. See
+[what it explains so far](#ethereum-and-base-early).
 
 Available in English and Simplified Chinese for Chrome, Brave, Edge, and Firefox.
 
@@ -102,7 +101,8 @@ verdict:
   SignLens blocks these automatically.
 - **Signatures that never expire.** Transactions built with a durable nonce
   remain valid until that nonce is consumed, allowing whoever holds the
-  signature to broadcast it weeks or months later; the window warns `"Valid FOREVER"`.
+  signature to broadcast it weeks or months later; the window warns
+  that the signature has **NO TIME LIMIT**.
 - **Lookalike addresses (address poisoning).** An address that matches the
   first and last four characters of one of your own wallets or saved contacts
   to trick you into sending funds to an attacker.
@@ -203,7 +203,7 @@ See [Using SignLens](docs/guide.md) for the complete user guide.
 SignLens registers itself as a
 [Wallet Standard](https://github.com/anza-xyz/wallet-standard) wallet that
 holds no private keys. When a dapp requests a signature, SignLens receives the
-transaction bytes, explains them in its own popup window, and—only after you
+transaction bytes, explains them in its own window, and—only after you
 click continue—forwards the exact same bytes to your real wallet to sign.
 For Ethereum it announces itself to dapps as wallets do
 ([EIP-6963](https://eips.ethereum.org/EIPS/eip-6963)) and passes each request,
@@ -235,8 +235,8 @@ SHA-256 checksums and GitHub build provenance attestations; see
 - **Not offline (in this beta).** Explanations are computed by the SignLens API
   server, which receives the transaction to decode it; see [Privacy](#privacy)
   for what is logged.
-- **Not on every chain.** Solana mainnet, and early, Ethereum mainnet and
-  Base.
+- **Not on every chain.** Solana mainnet, plus early support for Ethereum
+  mainnet and Base.
 
 ## Works with
 
@@ -318,10 +318,13 @@ Transactions:
 - **1inch**: swaps through its router
 - **Relay**: deposits
 
-Other typed data, a bare hash and every other transaction are shown and
-blocked, with "Continue anyway" for whoever insists. A described contract
-behind a proxy is explained only for the code that was reviewed. See
-[Ethereum in Using SignLens](docs/guide.md#ethereum-early) for the details.
+A call SignLens has not reviewed, but whose app publishes its own description,
+is shown in the app's words with a warning. Everything else (other typed data,
+a bare hash, any other transaction) is shown and blocked; you can still pass
+it on with "Continue anyway". For an upgradeable (proxy) contract, SignLens
+checks which code it currently runs and blocks the call if that is not the
+code it reviewed. See [Ethereum in Using SignLens](docs/guide.md#ethereum-early)
+for the details.
 
 ## Privacy
 
@@ -349,6 +352,13 @@ In short:
   RPC and a token list (by default Jupiter's). Simulation, account lookup, and
   token lookup can each be disabled in settings, and you can configure your own
   RPC and token list URLs.
+- **Ethereum requests** (while "Explain Ethereum requests (early)" is on, as
+  it is unless you turn it off): the request as the dapp made it (the text,
+  typed data or transaction), the chain, and your Ethereum addresses go to the
+  API. The site is sent only with a sign-in message, and in Firefox only after
+  you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
+  asked which code a proxy contract runs and which tokens a Uniswap position
+  holds; see [Ethereum](docs/guide.md#ethereum-early).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
 - **Solana's off-chain messages (`signMessage`)** never leave the extension.
@@ -357,14 +367,6 @@ In short:
 For a full breakdown of every network request and payload, see
 [Privacy in Using SignLens](docs/guide.md#privacy) and the privacy policy at
 <https://signlens.dev/privacy>.
-
-With the early Ethereum setting on (as it is unless you turn it off), an Ethereum request
-you sign through SignLens goes to the API as the dapp made it (the text, the
-typed data or the transaction), with the chain and your Ethereum addresses, and
-the site only for a sign-in message, in Firefox only once you allow it. The
-RPCs for Ethereum and Base (by default publicnode's) are asked which code a
-proxy contract runs and the tokens of a Uniswap position a transaction names;
-see [Ethereum](docs/guide.md#ethereum-early).
 
 ## Verifying a package
 
