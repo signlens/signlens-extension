@@ -1,0 +1,814 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0xa415bcad000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000000000000000000000000000000000009502f90000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "implementations": {
+        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x4295fe69b3e978eb511e4558b4407ad871612fcb"
+      },
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-receive",
+            "parts": [
+              {
+                "text": "You receive "
+              },
+              {
+                "text": "2,500 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "2500000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "2,500 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "2,500 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " into "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Aave",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-0-from",
+                      "parts": [
+                        {
+                          "text": "Aave"
+                        }
+                      ],
+                      "text": "Aave"
+                    },
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You receive 2,500 USDC into Your account (0xd8dA…6045) from Aave"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "2500000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "2,500 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "2,500 USDC"
+              }
+            },
+            "from": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-0-from",
+                "parts": [
+                  {
+                    "text": "Aave"
+                  }
+                ],
+                "text": "Aave"
+              },
+              "words": null
+            },
+            "to": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-1",
+            "parts": [
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " owes the loan, with interest, until it is repaid"
+              }
+            ],
+            "text": "Your account (0xd8dA…6045) owes the loan, with interest, until it is repaid"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-1",
+              "parts": [
+                {
+                  "text": "Your account (0xd8dA…6045)",
+                  "value": {
+                    "type": "address",
+                    "value": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      },
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": {
+                        "id": "address-labelled",
+                        "parts": [
+                          {
+                            "text": "Your account",
+                            "value": {
+                              "type": "words",
+                              "value": {
+                                "id": "evm-your-account",
+                                "parts": [
+                                  {
+                                    "text": "Your account"
+                                  }
+                                ],
+                                "text": "Your account"
+                              }
+                            }
+                          },
+                          {
+                            "text": " ("
+                          },
+                          {
+                            "short": {
+                              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                              "is_self": true,
+                              "label": null,
+                              "label_trust": "verified",
+                              "stand_in": null,
+                              "words": null
+                            },
+                            "text": "0xd8dA…6045"
+                          },
+                          {
+                            "text": ")"
+                          }
+                        ],
+                        "text": "Your account (0xd8dA…6045)"
+                      }
+                    }
+                  }
+                },
+                {
+                  "text": " owes the loan, with interest, until it is repaid"
+                }
+              ],
+              "text": "Your account (0xd8dA…6045) owes the loan, with interest, until it is repaid"
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount to borrow"
+                  }
+                ],
+                "text": "Amount to borrow"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "2500000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "2,500 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "2,500 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-interest_rate_mode",
+                "parts": [
+                  {
+                    "text": "Interest Rate mode"
+                  }
+                ],
+                "text": "Interest Rate mode"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/enum-interest_rate_mode-2",
+                  "parts": [
+                    {
+                      "text": "variable"
+                    }
+                  ],
+                  "text": "variable"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "Debtor"
+                  }
+                ],
+                "text": "Debtor"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xd8dA…6045)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-title",
+            "parts": [
+              {
+                "text": "Borrow"
+              }
+            ],
+            "text": "Borrow"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount to borrow"
+                  }
+                ],
+                "text": "Amount to borrow"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "2500000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "2,500 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "2,500 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-interest_rate_mode",
+                "parts": [
+                  {
+                    "text": "Interest Rate mode"
+                  }
+                ],
+                "text": "Interest Rate mode"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/enum-interest_rate_mode-2",
+                  "parts": [
+                    {
+                      "text": "variable"
+                    }
+                  ],
+                  "text": "variable"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "Debtor"
+                  }
+                ],
+                "text": "Debtor"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xd8dA…6045)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-referral_code",
+                "parts": [
+                  {
+                    "text": "Referral Code"
+                  }
+                ],
+                "text": "Referral Code"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "integer",
+                "value": "0"
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-title",
+            "parts": [
+              {
+                "text": "Borrow"
+              }
+            ],
+            "text": "Borrow"
+          },
+          "title": {
+            "id": "evm-described-title",
+            "parts": [
+              {
+                "text": "The app's own description"
+              }
+            ],
+            "text": "The app's own description"
+          }
+        }
+      ],
+      "summary": {
+        "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-summary",
+        "parts": [
+          {
+            "text": "Borrow "
+          },
+          {
+            "text": "2,500 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "2500000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "2,500 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "2,500 USDC"
+                }
+              }
+            }
+          },
+          {
+            "text": " from Aave"
+          }
+        ],
+        "text": "Borrow 2,500 USDC from Aave"
+      },
+      "text": "Borrow 2,500 USDC from Aave\nOK\n\n== Borrow\n  Amount to borrow: 2,500 USDC\n  Interest Rate mode: variable\n  Debtor: Your account (0xd8dA…6045)\n\n== The app's own description | Borrow (claimed, unverified) [collapsed]\n  Amount to borrow: 2,500 USDC\n  Interest Rate mode: variable\n  Debtor: Your account (0xd8dA…6045)\n  Referral Code: 0\n\nEffects:\n  - You receive 2,500 USDC into Your account (0xd8dA…6045) from Aave\n  - Your account (0xd8dA…6045) owes the loan, with interest, until it is repaid\n",
+      "verdict": "ok"
+    }
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_signTypedData_v4",
+      "params": [
+        "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "{\"types\":{\"EIP712Domain\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"chainId\",\"type\":\"uint256\"},{\"name\":\"verifyingContract\",\"type\":\"address\"}],\"Permit\":[{\"name\":\"owner\",\"type\":\"address\"},{\"name\":\"spender\",\"type\":\"address\"},{\"name\":\"value\",\"type\":\"uint256\"},{\"name\":\"nonce\",\"type\":\"uint256\"},{\"name\":\"deadline\",\"type\":\"uint256\"}]},\"primaryType\":\"Permit\",\"domain\":{\"name\":\"USD Coin\",\"version\":\"2\",\"chainId\":1,\"verifyingContract\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\"},\"message\":{\"owner\":\"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\",\"spender\":\"0x000000000022D473030F116dDEE9F6B43aC78BA3\",\"value\":\"115792089237316195423570985008687907853269984665640564039457584007913129639935\",\"nonce\":0,\"deadline\":\"1825804800\"}}"
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "render": true,
+      "locale": [
+        "zh-CN"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-delegate",
+            "parts": [
+              {
+                "text": "允许 "
+              },
+              {
+                "text": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " 从"
+              },
+              {
+                "text": "您的账户（0xd8dA…6045）",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "您的账户"
+                        }
+                      ],
+                      "text": "您的账户"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "您的账户",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "您的账户"
+                                }
+                              ],
+                              "text": "您的账户"
+                            }
+                          }
+                        },
+                        {
+                          "text": "（"
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": "）"
+                        }
+                      ],
+                      "text": "您的账户（0xd8dA…6045）"
+                    }
+                  }
+                }
+              },
+              {
+                "text": "支出"
+              },
+              {
+                "text": "无限 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "unlimited",
+                    "note": null,
+                    "note_words": null,
+                    "units": "340282366920938463463374607431768211455",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "emphasis": true,
+                          "text": "无限"
+                        },
+                        {
+                          "text": " "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "无限 USDC"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "允许 0x000000000022D473030F116dDEE9F6B43aC78BA3 从您的账户（0xd8dA…6045）支出无限 USDC"
+          },
+          "type": "delegate",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "unlimited",
+              "note": null,
+              "note_words": null,
+              "units": "340282366920938463463374607431768211455",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "emphasis": true,
+                    "text": "无限"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "无限 USDC"
+              }
+            },
+            "delegate": {
+              "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "subject": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "您的账户"
+                  }
+                ],
+                "text": "您的账户"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "您的账户",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "您的账户"
+                          }
+                        ],
+                        "text": "您的账户"
+                      }
+                    }
+                  },
+                  {
+                    "text": "（"
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": "）"
+                  }
+                ],
+                "text": "您的账户（0xd8dA…6045）"
+              }
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "PERMIT_UNLIMITED",
+          "instruction": null,
+          "message": {
+            "id": "evm-permit-unlimited",
+            "parts": [
+              {
+                "text": "这会让 "
+              },
+              {
+                "short": {
+                  "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                },
+                "text": "0x0000…8BA3"
+              },
+              {
+                "text": " 可以从您的账户取走全部此代币，包括现在的和日后到账的，直到您通过交易撤销"
+              }
+            ],
+            "text": "这会让 0x0000…8BA3 可以从您的账户取走全部此代币，包括现在的和日后到账的，直到您通过交易撤销"
+          },
+          "severity": "high"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "zh-CN"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": {
+          "by": [
+            "a native speaker"
+          ],
+          "kind": "reviewed",
+          "on": "2026-12-02"
+        },
+        "used": "zh-Hans"
+      },
+      "raw": {
+        "digest": "ef1095e9b2bfcc63dd152c88f36fe3e3d737c892b714565074760aa04fc5e9c8",
+        "format": "eip-712"
+      },
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-verifying-contract",
+                "parts": [
+                  {
+                    "text": "验证签名的合约"
+                  }
+                ],
+                "text": "验证签名的合约"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-chain",
+                "parts": [
+                  {
+                    "text": "链"
+                  }
+                ],
+                "text": "链"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-chain-named",
+                  "parts": [
+                    {
+                      "text": "Ethereum",
+                      "value": {
+                        "type": "text",
+                        "value": "Ethereum"
+                      }
+                    },
+                    {
+                      "text": "（链 "
+                    },
+                    {
+                      "text": "1",
+                      "value": {
+                        "type": "text",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "text": "）"
+                    }
+                  ],
+                  "text": "Ethereum（链 1）"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-app-name",
+                "parts": [
+                  {
+                    "text": "自称的名称"
+                  }
+                ],
+                "text": "自称的名称"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "USD Coin"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-app-version",
+                "parts": [
+                  {
+                    "text": "版本"
+                  }
+                ],
+                "text": "版本"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-typed-domain-title",
+            "parts": [
+              {
+                "text": "签名的使用方"
+              }
+            ],
+            "text": "签名的使用方"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-token",
+                "parts": [
+                  {
+                    "text": "代币合约"
+                  }
+                ],
+                "text": "代币合约"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-owner",
+                "parts": [
+                  {
+                    "text": "所有者"
+                  }
+                ],
+                "text": "所有者"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "您的账户"
+                      }
+                    ],
+                    "text": "您的账户"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "您的账户",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "您的账户"
+                              }
+                            ],
+                            "text": "您的账户"
+                          }
+                        }
+                      },
+                      {
+                        "text": "（"
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": "）"
+                      }
+                    ],
+                    "text": "您的账户（0xd8dA…6045）"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-spender",
+                "parts": [
+                  {
+                    "text": "支出方"
+                  }
+                ],
+                "text": "支出方"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "数量"
+                  }
+                ],
+                "text": "数量"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "unlimited",
+                  "note": null,
+                  "note_words": null,
+                  "units": "340282366920938463463374607431768211455",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "emphasis": true,
+                        "text": "无限"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "无限 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-deadline",
+                "parts": [
+                  {
+                    "text": "可使用至"
+                  }
+                ],
+                "text": "可使用至"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "timestamp",
+                "value": 1825804800
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-nonce",
+                "parts": [
+                  {
+                    "text": "随机数"
+                  }
+                ],
+                "text": "随机数"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "integer",
+                "value": "0"
+              }
+            }
+          ],
+          "kind": {
+            "type": "message"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-permit-title",
+            "parts": [
+              {
+                "text": "代币签名授权"
+              }
+            ],
+            "text": "代币签名授权"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-domain-hash",
+                "parts": [
+                  {
+                    "text": "域哈希"
+                  }
+                ],
+                "text": "域哈希"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-message-hash",
+                "parts": [
+                  {
+                    "text": "消息哈希"
+                  }
+                ],
+                "text": "消息哈希"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "bytes",
+                "value": "00209277c90a15dfac915eca08403d09cec2c247f64a60bad8bc827e258345b3"
+              }
+            }
+          ],
+          "kind": {
+            "type": "raw"
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-typed-hashes-title",
+            "parts": [
+              {
+                "text": "硬件钱包显示的哈希"
+              }
+            ],
+            "text": "硬件钱包显示的哈希"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-permit-summary",
+        "parts": [
+          {
+            "text": "允许 "
+          },
+          {
+            "short": {
+              "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0x0000…8BA3"
+          },
+          {
+            "text": " 从您的账户支出"
+          },
+          {
+            "text": "无限 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "unlimited",
+                "note": null,
+                "note_words": null,
+                "units": "340282366920938463463374607431768211455",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "emphasis": true,
+                      "text": "无限"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "无限 USDC"
+                }
+              }
+            }
+          }
+        ],
+        "text": "允许 0x0000…8BA3 从您的账户支出无限 USDC"
+      },
+      "text": "允许 0x0000…8BA3 从您的账户支出无限 USDC\n警告：批准前请查看检查结果\n\n检查结果：\n  [高危] 这会让 0x0000…8BA3 可以从您的账户取走全部此代币，包括现在的和日后到账的，直到您通过交易撤销\n\n== 签名的使用方\n  验证签名的合约：0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  链：Ethereum（链 1）\n  自称的名称：USD Coin\n  版本：2\n\n== 代币签名授权\n  代币合约：0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  所有者：您的账户（0xd8dA…6045）\n  支出方：0x000000000022D473030F116dDEE9F6B43aC78BA3\n  数量：无限 USDC\n  可使用至：2027-11-10 00:00:00 UTC\n  随机数：0\n\n== 硬件钱包显示的哈希 [已折叠]\n  域哈希：0x06c37168a7db5138defc7866392bb87a741f9b3d104deb5094588ce041cae335\n  消息哈希：0x00209277c90a15dfac915eca08403d09cec2c247f64a60bad8bc827e258345b3\n\n影响：\n  - 允许 0x000000000022D473030F116dDEE9F6B43aC78BA3 从您的账户（0xd8dA…6045）支出无限 USDC\n\n原始数据：eip-712（66 字节）\n  摘要：ef1095e9b2bfcc63dd152c88f36fe3e3d737c892b714565074760aa04fc5e9c8\n",
+      "verdict": "warn"
+    }
+  }
+}

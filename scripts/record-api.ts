@@ -1,8 +1,9 @@
-// `npm run test:e2e:record`: runs the end-to-end suite, then the Node
-// tests, against a running SignLens API (`SIGNLENS_API_URL`, by default
+// `npm run test:e2e:record`: runs the end-to-end suite, the Ethereum
+// requests of the screenshots (their answers alone: no image is written),
+// then the Node tests, against a running SignLens API (`SIGNLENS_API_URL`, by default
 // http://127.0.0.1:8787) and keeps every answer it gives under
-// test/fixtures/api/, replacing what was there, so that both replay them
-// without an API. Both suites whole, always: a recording no test asks for
+// test/fixtures/api/, replacing what was there, so that all replay them
+// without an API. Each whole, always: a recording no test asks for
 // any more goes with the old ones.
 
 import { spawnSync } from 'node:child_process';
@@ -19,6 +20,7 @@ try {
 rmSync(RECORDINGS, { recursive: true, force: true });
 for (const [command, args] of [
     ['npx', ['playwright', 'test']],
+    ['npx', ['playwright', 'test', '-c', 'playwright.screenshots.config.ts', '-g', 'Ethereum']],
     ['npm', ['test']],
 ] as const) {
     const run = spawnSync(command, args, {

@@ -1,0 +1,823 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "data": "0xa415bcad000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000000000000000000000000000000000009502f90000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "implementations": {
+        "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "0x4295fe69b3e978eb511e4558b4407ad871612fcb"
+      },
+      "render": true,
+      "locale": [
+        "zh-CN"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-receive",
+            "parts": [
+              {
+                "text": "您从 "
+              },
+              {
+                "text": "Aave",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": null,
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": {
+                      "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-0-from",
+                      "parts": [
+                        {
+                          "text": "Aave"
+                        }
+                      ],
+                      "text": "Aave"
+                    },
+                    "words": null
+                  }
+                }
+              },
+              {
+                "text": " 收到 "
+              },
+              {
+                "text": "2,500 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "2500000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "2,500 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "2,500 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": "，转入"
+              },
+              {
+                "text": "您的账户（0xd8dA…6045）",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "您的账户"
+                        }
+                      ],
+                      "text": "您的账户"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "您的账户",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "您的账户"
+                                }
+                              ],
+                              "text": "您的账户"
+                            }
+                          }
+                        },
+                        {
+                          "text": "（"
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": "）"
+                        }
+                      ],
+                      "text": "您的账户（0xd8dA…6045）"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "您从 Aave 收到 2,500 USDC，转入您的账户（0xd8dA…6045）"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "2500000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "2,500 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "2,500 USDC"
+              }
+            },
+            "from": {
+              "address": null,
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-0-from",
+                "parts": [
+                  {
+                    "text": "Aave"
+                  }
+                ],
+                "text": "Aave"
+              },
+              "words": null
+            },
+            "to": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "您的账户"
+                  }
+                ],
+                "text": "您的账户"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "您的账户",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "您的账户"
+                          }
+                        ],
+                        "text": "您的账户"
+                      }
+                    }
+                  },
+                  {
+                    "text": "（"
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": "）"
+                  }
+                ],
+                "text": "您的账户（0xd8dA…6045）"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-1",
+            "parts": [
+              {
+                "text": "在偿还之前，"
+              },
+              {
+                "text": "您的账户（0xd8dA…6045）",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "您的账户"
+                        }
+                      ],
+                      "text": "您的账户"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "您的账户",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "您的账户"
+                                }
+                              ],
+                              "text": "您的账户"
+                            }
+                          }
+                        },
+                        {
+                          "text": "（"
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": "）"
+                        }
+                      ],
+                      "text": "您的账户（0xd8dA…6045）"
+                    }
+                  }
+                }
+              },
+              {
+                "text": "欠有这笔贷款及其利息"
+              }
+            ],
+            "text": "在偿还之前，您的账户（0xd8dA…6045）欠有这笔贷款及其利息"
+          },
+          "type": "other",
+          "value": {
+            "description": {
+              "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-effect-1",
+              "parts": [
+                {
+                  "text": "在偿还之前，"
+                },
+                {
+                  "text": "您的账户（0xd8dA…6045）",
+                  "value": {
+                    "type": "address",
+                    "value": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "您的账户"
+                          }
+                        ],
+                        "text": "您的账户"
+                      },
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": {
+                        "id": "address-labelled",
+                        "parts": [
+                          {
+                            "text": "您的账户",
+                            "value": {
+                              "type": "words",
+                              "value": {
+                                "id": "evm-your-account",
+                                "parts": [
+                                  {
+                                    "text": "您的账户"
+                                  }
+                                ],
+                                "text": "您的账户"
+                              }
+                            }
+                          },
+                          {
+                            "text": "（"
+                          },
+                          {
+                            "short": {
+                              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                              "is_self": true,
+                              "label": null,
+                              "label_trust": "verified",
+                              "stand_in": null,
+                              "words": null
+                            },
+                            "text": "0xd8dA…6045"
+                          },
+                          {
+                            "text": "）"
+                          }
+                        ],
+                        "text": "您的账户（0xd8dA…6045）"
+                      }
+                    }
+                  }
+                },
+                {
+                  "text": "欠有这笔贷款及其利息"
+                }
+              ],
+              "text": "在偿还之前，您的账户（0xd8dA…6045）欠有这笔贷款及其利息"
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "zh-CN"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": {
+          "by": [
+            "a native speaker"
+          ],
+          "kind": "reviewed",
+          "on": "2026-12-02"
+        },
+        "used": "zh-Hans"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-amount",
+                "parts": [
+                  {
+                    "text": "借入数量"
+                  }
+                ],
+                "text": "借入数量"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "2500000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "2,500 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "2,500 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-interest_rate_mode",
+                "parts": [
+                  {
+                    "text": "利率模式"
+                  }
+                ],
+                "text": "利率模式"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/enum-interest_rate_mode-2",
+                  "parts": [
+                    {
+                      "text": "浮动"
+                    }
+                  ],
+                  "text": "浮动"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "债务人"
+                  }
+                ],
+                "text": "债务人"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "您的账户"
+                      }
+                    ],
+                    "text": "您的账户"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "您的账户",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "您的账户"
+                              }
+                            ],
+                            "text": "您的账户"
+                          }
+                        }
+                      },
+                      {
+                        "text": "（"
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": "）"
+                      }
+                    ],
+                    "text": "您的账户（0xd8dA…6045）"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-title",
+            "parts": [
+              {
+                "text": "借入"
+              }
+            ],
+            "text": "借入"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-amount",
+                "parts": [
+                  {
+                    "text": "借入数量"
+                  }
+                ],
+                "text": "借入数量"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "2500000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "2,500 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "2,500 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-interest_rate_mode",
+                "parts": [
+                  {
+                    "text": "利率模式"
+                  }
+                ],
+                "text": "利率模式"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/enum-interest_rate_mode-2",
+                  "parts": [
+                    {
+                      "text": "浮动"
+                    }
+                  ],
+                  "text": "浮动"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "债务人"
+                  }
+                ],
+                "text": "债务人"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "您的账户"
+                      }
+                    ],
+                    "text": "您的账户"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "您的账户",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "您的账户"
+                              }
+                            ],
+                            "text": "您的账户"
+                          }
+                        }
+                      },
+                      {
+                        "text": "（"
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": "）"
+                      }
+                    ],
+                    "text": "您的账户（0xd8dA…6045）"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-label-referral_code",
+                "parts": [
+                  {
+                    "text": "推荐码"
+                  }
+                ],
+                "text": "推荐码"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "integer",
+                "value": "0"
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-title",
+            "parts": [
+              {
+                "text": "借入"
+              }
+            ],
+            "text": "借入"
+          },
+          "title": {
+            "id": "evm-described-title",
+            "parts": [
+              {
+                "text": "应用自己的描述"
+              }
+            ],
+            "text": "应用自己的描述"
+          }
+        }
+      ],
+      "summary": {
+        "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/fa415bcad-summary",
+        "parts": [
+          {
+            "text": "从 Aave 借入 "
+          },
+          {
+            "text": "2,500 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "2500000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "2,500 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "2,500 USDC"
+                }
+              }
+            }
+          }
+        ],
+        "text": "从 Aave 借入 2,500 USDC"
+      },
+      "text": "从 Aave 借入 2,500 USDC\n正常\n\n== 借入\n  借入数量：2,500 USDC\n  利率模式：浮动\n  债务人：您的账户（0xd8dA…6045）\n\n== 应用自己的描述 | 借入（声称，未验证） [已折叠]\n  借入数量：2,500 USDC\n  利率模式：浮动\n  债务人：您的账户（0xd8dA…6045）\n  推荐码：0\n\n影响：\n  - 您从 Aave 收到 2,500 USDC，转入您的账户（0xd8dA…6045）\n  - 在偿还之前，您的账户（0xd8dA…6045）欠有这笔贷款及其利息\n",
+      "verdict": "ok"
+    }
+  }
+}
