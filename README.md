@@ -281,6 +281,22 @@ all product and protocol names are trademarks of their respective owners.
 
 ### Ethereum and Base (early)
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/ethereum-permit-dark.png">
+    <img src="docs/images/ethereum-permit-light.png" width="400" alt="The SignLens window on a message to sign: Warning, Let 0x0000…8BA3 spend UNLIMITED USDC from your account; High: this lets it take all of this token from your account, now and whenever more arrives, until you revoke it with a transaction.">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/ethereum-borrow-dark.png">
+    <img src="docs/images/ethereum-borrow-light.png" width="400" alt="The SignLens window on a transaction: OK, Borrow 2,500 USDC from Aave; you receive 2,500 USDC into your account from Aave, and your account owes the loan, with interest, until it is repaid.">
+  </picture>
+</p>
+
+A signature moves nothing when you give it, so a balance preview has nothing
+to show: the first window is a permit, signed as a message, that lets its
+spender take every USDC the account holds or ever receives. The second is a
+loan taken on Aave, with what you receive and what you then owe.
+
 Signatures:
 
 - **Messages and sign-ins**: a text, and a Sign-In with Ethereum message, its
