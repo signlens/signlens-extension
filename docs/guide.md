@@ -150,10 +150,10 @@ signed: an address that is not in your list is simply not called yours.
 **Contracts that can be upgraded.** Many apps' contracts are proxies: the
 address stays, and the code behind it can be replaced. SignLens's
 description of such a contract is for the code that was reviewed, so
-before it explains a call to one it reads from the chain, through your
-wallet, which code the contract points to now. Your wallet asks you
-nothing for that. If the code is not the one reviewed, the call is
-blocked and says the contract was upgraded since; if your wallet would not
+before it explains a call to one it reads from the chain, from the RPC
+in the settings and never through the page, which code the contract
+points to now. If the code is not the one reviewed, the call is
+blocked and says the contract was upgraded since; if the RPC would not
 answer, it is blocked as not looked up.
 
 **Saving a request.** Under an Ethereum request's explanation, in the
@@ -243,7 +243,7 @@ Inside the window:
   action buttons stay pinned at the bottom.
 - In between, SignLens displays any **findings**, a step-by-step list of **what
   the transaction does to you** (e.g., *"You send 0.5 SOL to …"*, *"You pay a
-  fee of …"*, *"Valid FOREVER until …"*), each decoded instruction with its
+  fee of …"*, *"NO TIME LIMIT"*), each decoded instruction with its
   parameters, and collapsible raw details.
 - For batch requests containing multiple transactions, each transaction appears
   under its own heading, and the top banner reflects the most severe verdict
