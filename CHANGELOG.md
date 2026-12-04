@@ -6,6 +6,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Added
 
 - **Ethereum, early.** SignLens appears in an Ethereum dapp's wallet
@@ -79,8 +81,7 @@ uses [Semantic Versioning](https://semver.org/).
   ("Explained for Ethereum. Check that your wallet shows the same
   network…"): the chain is the page's word, and a transaction is what
   it is on one chain only. Needs an API
-  that serves `/v2/explain/evm`. The new words are in English until
-  their Chinese is reviewed.
+  that serves `/v2/explain/evm`.
 
 ### Changed
 
@@ -569,7 +570,8 @@ before it, so everything below is new.
   A release runs every test, the live API included, and carries a build
   provenance attestation.
 
-[Unreleased]: https://github.com/signlens/signlens-extension/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/signlens/signlens-extension/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/signlens/signlens-extension/releases/tag/v0.4.0
 [0.3.3]: https://github.com/signlens/signlens-extension/releases/tag/v0.3.3
 [0.3.2]: https://github.com/signlens/signlens-extension/releases/tag/v0.3.2
 [0.3.1]: https://github.com/signlens/signlens-extension/releases/tag/v0.3.1
