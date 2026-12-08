@@ -33,9 +33,9 @@
     "messages": "node scripts/messages.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@fluent/syntax": "^0.19.0",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/chrome": "^0.3.9",
     "@types/node": "^26.6.11",
     "axe-core": "^4.14.1",
