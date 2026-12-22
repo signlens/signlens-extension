@@ -2346,6 +2346,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
             ],
         },
+        'popup-evm-rpc-note': {
+            value: [
+                '当请求仅以编号指明 Uniswap 或 Aerodrome 上的某个流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
+            ],
+        },
         'popup-evm-upstream-ask': { value: ['页面有多个钱包时询问我'] },
         'popup-evm-upstream-found': { value: ['此页面上的以太坊钱包：', { arg: 'wallets' }, '。'] },
         'popup-evm-upstream-label': { value: ['以太坊请求转交给'] },
