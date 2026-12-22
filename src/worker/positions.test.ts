@@ -212,6 +212,12 @@ test("the v3 manager's positions are the numbers of its collects, increases and 
     holderAnswers = false;
     const unheld = await positionsOf('eth_sendTransaction', [{ to: manager, data: multicall }], '0x1', config);
     assert.deepEqual(unheld, { [manager]: { '1386770': [`0x${usdc}`, `0x${weth}`] } });
+    // Aerodrome's manager on Base is asked in the same way, and only there.
+    holderAnswers = true;
+    const aerodrome = '0x4857db576ee0e45f10525ec59527bfd10beec60b';
+    const there = await positionsOf('eth_sendTransaction', [{ to: aerodrome, data: multicall }], '0x2105', config);
+    assert.deepEqual(there, { [aerodrome]: { '1386770': [`0x${usdc}`, `0x${weth}`, `0x${holder}`] } });
+    assert.deepEqual(await positionsOf('eth_sendTransaction', [{ to: aerodrome, data: multicall }], '0x1', config), {});
 });
 
 test('an address is one clean word, or nothing', () => {

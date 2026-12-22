@@ -1,7 +1,7 @@
 // The liquidity positions an Ethereum request names by their number, and
 // their tokens, read from the chain (engine ADR-0023).
 //
-// A call to one of Uniswap's position managers says "position
+// A call to a position manager of Uniswap's or Aerodrome's says "position
 // #1373654" and not which two tokens it holds: those are in the
 // manager's storage. The engine explains such a call fully only with
 // them. They are read here, in the worker, from the RPC the settings
@@ -142,7 +142,7 @@ export function v3PositionNumbers(data: unknown): string[] {
 }
 
 /**
- * Uniswap's position managers and the RPC setting of their chain, by the
+ * Uniswap's position managers, Aerodrome's, and the RPC setting of their chain, by the
  * chain's number as `eth_chainId` says it. The v4 manager answers
  * `getPoolAndPositionInfo(uint256)` with the pool's key first; the v3 one
  * answers `positions(uint256)` with the two tokens third and fourth.
@@ -160,6 +160,8 @@ const MANAGERS: Readonly<Record<string, { rpc: Rpc; managers: readonly Manager[]
         managers: [
             { address: '0x7c5f5a4bbd8fd63184577525326123b519429bdc', numbers: positionNumbers, read: '0x7ba03aad', at: 0, holder: false },
             { address: '0x03a520b32c04bf3beef7beb72e919cf822ed34f1', numbers: v3PositionNumbers, read: '0x99fbab88', at: 2, holder: true },
+            // Aerodrome's, made from Uniswap's v3 one: the same calls and the same answers.
+            { address: '0x4857db576ee0e45f10525ec59527bfd10beec60b', numbers: v3PositionNumbers, read: '0x99fbab88', at: 2, holder: true },
         ],
     },
 };

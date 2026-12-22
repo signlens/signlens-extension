@@ -514,7 +514,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-evm-rpc-note': {
             value: [
-                'Asked for the two tokens of a Uniswap liquidity position, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
+                'Asked for the two tokens of a liquidity position on Uniswap or Aerodrome, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
             ],
         },
         'popup-evm-upstream-ask': { value: ['Ask me when a page has several'] },
@@ -1371,7 +1371,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-evm-rpc-note': {
             value: [
-                '[Áskéd fór thé twó tókéñs óf á Úñíswáp líqúídítý pósítíóñ, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.··································································]',
+                '[Áskéd fór thé twó tókéñs óf á líqúídítý pósítíóñ óñ Úñíswáp ór Áéródrómé, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.········································································]',
             ],
         },
         'popup-evm-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
@@ -2344,11 +2344,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-note': {
             value: [
                 '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
-            ],
-        },
-        'popup-evm-rpc-note': {
-            value: [
-                '当请求仅以编号指明某个 Uniswap 流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
             ],
         },
         'popup-evm-upstream-ask': { value: ['页面有多个钱包时询问我'] },

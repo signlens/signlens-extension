@@ -357,8 +357,8 @@ In short:
   typed data or transaction), the chain, and your Ethereum addresses go to the
   API. The site is sent only with a sign-in message, and in Firefox only after
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
-  asked which code a proxy contract runs and which tokens a Uniswap position
-  holds; see [Ethereum](docs/guide.md#ethereum-early).
+  asked which code a proxy contract runs and which tokens a Uniswap or
+  Aerodrome position holds; see [Ethereum](docs/guide.md#ethereum-early).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
 - **Solana's off-chain messages (`signMessage`)** never leave the extension.

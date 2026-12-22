@@ -142,7 +142,7 @@ popup-evm-upstream-found = Ethereum wallets on this page: { $wallets }.
 # The RPCs asked for what an Ethereum request names and does not say. Ethereum and Base are names of chains; RPC is the term.
 popup-ethereum-rpc-label = RPC for Ethereum
 popup-base-rpc-label = RPC for Base
-popup-evm-rpc-note = Asked for the two tokens of a Uniswap liquidity position, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.
+popup-evm-rpc-note = Asked for the two tokens of a liquidity position on Uniswap or Aerodrome, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.
 popup-evm-upstream-none = No Ethereum wallet found on this page. Open a dapp, then come back here.
 # A choice's line: $name, its name in bold (popup-accounts-name), then $more, what it does (popup-accounts-more).
 popup-accounts = { $name } { $more }

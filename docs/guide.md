@@ -357,8 +357,8 @@ What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
 wallet's place: for each contract a transaction calls, the one storage
 slot that says which code a proxy points to; and the two tokens of a
-Uniswap liquidity position (v3 or v4), when a request names the position
-only by its number. Both go with the request, and the explanation shows
+Uniswap (v3 or v4) or Aerodrome liquidity position, when a request names
+the position only by its number. Both go with the request, and the explanation shows
 the tokens as what your RPC reports. See "What is
 sent to your RPC" below.
 
@@ -385,9 +385,10 @@ For an Ethereum request to send a transaction, the RPC set for its chain
 is asked which code each contract the transaction calls points to, if it
 is a proxy: the RPC sees those contracts' addresses. It is also asked one
 more thing: the tokens of each liquidity position a call to one of Uniswap's
-position managers (v3 or v4) names by number, eight at most, and for a
-v3 position who holds it, since anyone can add liquidity to a v3 position
-and a page could have you pay into one that is not yours. The RPC sees the
+position managers (v3 or v4), or to Aerodrome's on Base, names by number,
+eight at most, and for a position of v3 or Aerodrome who holds it, since
+anyone can add liquidity to such a position and a page could have you pay
+into one that is not yours. The RPC sees the
 position's number and your IP address; nothing else of the request is sent
 to it. With no answer, the call is explained without the tokens' names, or
 refused.

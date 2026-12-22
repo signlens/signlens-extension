@@ -6,6 +6,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The two tokens of an Aerodrome liquidity position on Base, and who
+  holds it, are read from your RPC for Base when a request names the
+  position only by its number, as those of Uniswap's positions are.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
