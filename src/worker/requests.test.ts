@@ -32,6 +32,8 @@ async function configure(changes: Partial<Settings>): Promise<void> {
     await chrome.storage.local.set({
         apiUrl: server.api,
         rpcUrl: server.rpc,
+        ethereumRpcUrl: server.rpc,
+        baseRpcUrl: server.rpc,
         simulate: false,
         lookupTokens: false,
         lookupAccounts: false,
