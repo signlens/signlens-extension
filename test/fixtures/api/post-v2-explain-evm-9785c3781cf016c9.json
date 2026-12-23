@@ -531,65 +531,68 @@
             "text": " to "
           },
           {
-            "short": {
-              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
-              "is_self": true,
-              "label": {
-                "id": "evm-your-other-account",
-                "parts": [
-                  {
-                    "text": "Your other account"
-                  }
-                ],
-                "text": "Your other account"
-              },
-              "label_trust": "verified",
-              "stand_in": null,
-              "words": {
-                "id": "address-labelled",
-                "parts": [
-                  {
-                    "text": "Your other account",
-                    "value": {
-                      "type": "words",
-                      "value": {
-                        "id": "evm-your-other-account",
-                        "parts": [
-                          {
-                            "text": "Your other account"
-                          }
-                        ],
-                        "text": "Your other account"
-                      }
+            "text": "Your other account (0xbBbB…BBbB)",
+            "value": {
+              "type": "address",
+              "value": {
+                "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                "is_self": true,
+                "label": {
+                  "id": "evm-your-other-account",
+                  "parts": [
+                    {
+                      "text": "Your other account"
                     }
-                  },
-                  {
-                    "text": " ("
-                  },
-                  {
-                    "short": {
-                      "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
-                      "is_self": true,
-                      "label": null,
-                      "label_trust": "verified",
-                      "stand_in": null,
-                      "words": null
+                  ],
+                  "text": "Your other account"
+                },
+                "label_trust": "verified",
+                "stand_in": null,
+                "words": {
+                  "id": "address-labelled",
+                  "parts": [
+                    {
+                      "text": "Your other account",
+                      "value": {
+                        "type": "words",
+                        "value": {
+                          "id": "evm-your-other-account",
+                          "parts": [
+                            {
+                              "text": "Your other account"
+                            }
+                          ],
+                          "text": "Your other account"
+                        }
+                      }
                     },
-                    "text": "0xbBbB…BBbB"
-                  },
-                  {
-                    "text": ")"
-                  }
-                ],
-                "text": "Your other account (0xbBbB…BBbB)"
+                    {
+                      "text": " ("
+                    },
+                    {
+                      "short": {
+                        "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                        "is_self": true,
+                        "label": null,
+                        "label_trust": "verified",
+                        "stand_in": null,
+                        "words": null
+                      },
+                      "text": "0xbBbB…BBbB"
+                    },
+                    {
+                      "text": ")"
+                    }
+                  ],
+                  "text": "Your other account (0xbBbB…BBbB)"
+                }
               }
-            },
-            "text": "0xbBbB…BBbB"
+            }
           }
         ],
-        "text": "Send 1 ETH to 0xbBbB…BBbB"
+        "text": "Send 1 ETH to Your other account (0xbBbB…BBbB)"
       },
-      "text": "Send 1 ETH to 0xbBbB…BBbB\nOK\n\n== Transfer\n  To: Your other account (0xbBbB…BBbB)\n  Amount: 1 ETH\n\nEffects:\n  - Transfer 1 ETH from Your account (0xd8dA…6045) to Your other account (0xbBbB…BBbB)\n",
+      "text": "Send 1 ETH to Your other account (0xbBbB…BBbB)\nOK\n\n== Transfer\n  To: Your other account (0xbBbB…BBbB)\n  Amount: 1 ETH\n\nEffects:\n  - Transfer 1 ETH from Your account (0xd8dA…6045) to Your other account (0xbBbB…BBbB)\n",
       "verdict": "ok"
     }
   }

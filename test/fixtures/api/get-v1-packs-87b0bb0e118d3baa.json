@@ -9,38 +9,38 @@
     "body": {
       "build": null,
       "descriptor_pack": {
-        "created_at": 1795996800,
-        "programs": 62,
+        "created_at": 1797984000,
+        "programs": 67,
         "source": "packs/descriptors"
       },
       "engine": "0.3.0",
       "evm_descriptor_pack": {
-        "contracts": 19,
-        "created_at": 1794528000,
-        "explained": 69,
-        "functions": 167,
+        "contracts": 55,
+        "created_at": 1797984000,
+        "explained": 160,
+        "functions": 274,
         "source": "packs/evm"
       },
       "locales": [
         {
           "direction": "ltr",
           "locale": "zh-Hans",
-          "messages": 6487,
+          "messages": 8083,
           "review": {
             "by": [
               "a native speaker"
             ],
             "kind": "reviewed",
-            "on": "2026-12-02"
+            "on": "2026-12-23"
           },
           "serves": []
         }
       ],
       "schema": "signlens-api-status/1",
       "token_snapshot": {
-        "created_at": 1792354634,
-        "source": "https://lite-api.jup.ag/tokens/v2/tag?query=verified fetched 2026-10-18",
-        "tokens": 4003
+        "created_at": 1797963947,
+        "source": "https://lite-api.jup.ag/tokens/v2/tag?query=verified fetched 2026-12-22",
+        "tokens": 3871
       }
     }
   }
