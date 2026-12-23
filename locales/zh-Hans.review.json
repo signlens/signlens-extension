@@ -2,7 +2,7 @@
   "by": [
     "a native speaker"
   ],
-  "on": "2026-12-22",
+  "on": "2026-12-23",
   "digests": {
     "access-allow": "b2da1a098733b62b",
     "access-allow-local": "c69ebe8f4bc9fdb7",
@@ -72,7 +72,7 @@
     "popup-ethereum-rpc-label": "899e119219f2759d",
     "popup-evm": "c43eb8db61a8d1ca",
     "popup-evm-more": "ff37f469f48165ff",
-    "popup-evm-name": "bfb018a8f95b798f",
+    "popup-evm-name": "e2432a12f3f0b7b0",
     "popup-evm-note": "f38b3467684306ae",
     "popup-evm-rpc-note": "d2ea0cf61a1dd791",
     "popup-evm-upstream-ask": "da3736e753492540",
@@ -200,8 +200,8 @@
     "welcome-addresses-text": "123dac34e57cf94a",
     "welcome-addresses-title": "47902f1d28277e80",
     "welcome-done": "11a6767d5674c7e4",
-    "welcome-ethereum-text": "971961980be6ac3d",
-    "welcome-ethereum-title": "a6b30d1f8f5aea8b",
+    "welcome-ethereum-text": "3d57be15dd98a4f0",
+    "welcome-ethereum-title": "23966a060496688f",
     "welcome-heading": "6c6c077c486d7cc1",
     "welcome-intro": "b7da5491abb134c4",
     "welcome-more": "b6a81dee65c81122",

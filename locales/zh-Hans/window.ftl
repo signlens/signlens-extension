@@ -196,7 +196,7 @@ row-save = 保存交易
 row-save-numbered = 保存第 { $part } 笔交易
 row-save-title = 交易及其查找表，采用 SignLens 引擎读取的格式
 
-## Ethereum (early): drafted 2026-11-12, awaiting review
+## Ethereum
 
 row-save-request = 保存请求
 row-save-request-title = 请求内容，采用 SignLens 引擎读取的格式

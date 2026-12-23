@@ -2340,6 +2340,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
         'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
         'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
+        'popup-evm-name': { value: ['解释以太坊请求'] },
         'popup-evm-note': {
             value: [
                 '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
@@ -2585,6 +2586,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-addresses-title': { value: ['1. 您的钱包地址'] },
         'welcome-done': { value: ['完成'] },
+        'welcome-ethereum-text': {
+            value: [
+                'SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。对 Base 的支持尚属早期。SignLens 会解释消息、登录、签名授权和订单，转账、代币转账和授权，以及 SignLens 已审核的应用的调用。其他交易会显示为未解释。',
+            ],
+        },
+        'welcome-ethereum-title': { value: ['3. 以太坊'] },
         'welcome-heading': { value: ['SignLens 初始设置'] },
         'welcome-intro': {
             value: [

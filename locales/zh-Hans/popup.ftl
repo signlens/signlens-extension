@@ -124,7 +124,7 @@ popup-endpoint-none = { $endpoint ->
 }
 popup-setup-again = 打开初始设置页面
 
-## Ethereum (early): drafted 2026-11-11, awaiting review
+## Ethereum
 
 popup-evm = { $name }：{ $more }
 popup-evm-name = 解释以太坊请求
