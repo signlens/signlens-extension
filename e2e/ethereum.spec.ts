@@ -56,9 +56,12 @@ function handed(dapp: Page) {
     );
 }
 
-test('SignLens is an Ethereum wallet only once the settings turn it on', async ({ configure, dapp }) => {
+test('SignLens is an Ethereum wallet unless the settings turn it off', async ({ configure, dapp }) => {
     const names = () => dapp.evaluate(() => window.ethereumWalletNames().sort());
-    expect(await names()).toEqual([BEHIND]);
+    // On as it is installed: nothing has touched the setting yet.
+    await expect.poll(names).toEqual([BEHIND, WALLET]);
+    await configure({ evm: false });
+    await expect.poll(names).toEqual([BEHIND]);
     await configure(ON);
     await expect.poll(names).toEqual([BEHIND, WALLET]);
     // What does not sign goes straight to the wallet behind.
