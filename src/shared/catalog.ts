@@ -506,7 +506,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-more': {
             value: ['SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained'],
         },
-        'popup-evm-name': { value: ['Explain Ethereum requests (early)'] },
+        'popup-evm-name': { value: ['Explain Ethereum requests'] },
         'popup-evm-note': {
             value: [
                 "Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses, and the site only with a sign-in.",
@@ -829,10 +829,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-done': { value: ['Done'] },
         'welcome-ethereum-text': {
             value: [
-                'SignLens is in the wallet list of Ethereum and Base dapps too. It is newer there and explains less: messages, sign-ins, permits and orders, sends, token transfers and approvals, and the calls of the apps it has reviewed. Any other transaction is shown as not explained.',
+                'SignLens is in the wallet list of Ethereum and Base dapps too. On Base this is early. It explains messages, sign-ins, permits and orders, sends, token transfers and approvals, and the calls of the apps it has reviewed. Any other transaction is shown as not explained.',
             ],
         },
-        'welcome-ethereum-title': { value: ['3. Ethereum (early)'] },
+        'welcome-ethereum-title': { value: ['3. Ethereum'] },
         'welcome-heading': { value: ['Set up SignLens'] },
         'welcome-intro': {
             value: [
@@ -1363,7 +1363,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó, áñd pássés éáçh réqúést tó ýóúr wállét óñçé éxpláíñéd··············································]',
             ],
         },
-        'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts (éárlý)·············]'] },
+        'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts··········]'] },
         'popup-evm-note': {
             value: [
                 "[Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Éáçh réqúést ís séñt tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ.·················································································································································································]",
@@ -1768,10 +1768,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-done': { value: ['[Dóñé··]'] },
         'welcome-ethereum-text': {
             value: [
-                '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó. Ít ís ñéwér théré áñd éxpláíñs léss: mésságés, sígñ-íñs, pérmíts áñd órdérs, séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps ít hás révíéwéd. Áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd.············································································································]',
+                '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó. Óñ Básé thís ís éárlý. Ít éxpláíñs mésságés, sígñ-íñs, pérmíts áñd órdérs, séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps ít hás révíéwéd. Áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd.···········································································································]',
             ],
         },
-        'welcome-ethereum-title': { value: ['[3. Éthéréúm (éárlý)········]'] },
+        'welcome-ethereum-title': { value: ['[3. Éthéréúm····]'] },
         'welcome-heading': { value: ['[Sét úp SígñLéñs······]'] },
         'welcome-intro': {
             value: [
@@ -2340,7 +2340,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
         'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
         'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
-        'popup-evm-name': { value: ['解释以太坊请求（早期功能）'] },
         'popup-evm-note': {
             value: [
                 '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
@@ -2586,12 +2585,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-addresses-title': { value: ['1. 您的钱包地址'] },
         'welcome-done': { value: ['完成'] },
-        'welcome-ethereum-text': {
-            value: [
-                'SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。这部分功能较新，能解释的内容较少：消息、登录、签名授权和订单，转账、代币转账和授权，以及 SignLens 已审核的应用的调用。其他交易会显示为未解释。',
-            ],
-        },
-        'welcome-ethereum-title': { value: ['3. 以太坊（早期功能）'] },
         'welcome-heading': { value: ['SignLens 初始设置'] },
         'welcome-intro': {
             value: [

@@ -23,8 +23,8 @@ welcome-use-wallets = 使用多个钱包？首次连接时，SignLens 会询问�
 
 ## 3. Ethereum
 
-welcome-ethereum-title = 3. 以太坊（早期功能）
-welcome-ethereum-text = SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。这部分功能较新，能解释的内容较少：消息、登录、签名授权和订单，转账、代币转账和授权，以及 SignLens 已审核的应用的调用。其他交易会显示为未解释。
+welcome-ethereum-title = 3. 以太坊
+welcome-ethereum-text = SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。对 Base 的支持尚属早期。SignLens 会解释消息、登录、签名授权和订单，转账、代币转账和授权，以及 SignLens 已审核的应用的调用。其他交易会显示为未解释。
 
 ## 4. Pinning it
 

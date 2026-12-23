@@ -42,7 +42,7 @@ test('the settings come in three groups, and Ethereum is on until it is turned o
     await expect(group('Solana').getByLabel('RPC for lookup tables')).toBeVisible();
     await expect(group('Solana').getByLabel('Wallet to pass requests to')).toBeVisible();
     const ethereum = group('Ethereum');
-    const box = ethereum.getByRole('checkbox', { name: 'Explain Ethereum requests (early)' });
+    const box = ethereum.getByRole('checkbox', { name: 'Explain Ethereum requests' });
     await expect(box).toBeChecked();
     await expect(ethereum.getByLabel('Pass Ethereum requests to')).toBeVisible();
     await expect(ethereum.getByLabel('RPC for Ethereum')).toBeVisible();

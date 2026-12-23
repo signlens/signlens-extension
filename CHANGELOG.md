@@ -12,6 +12,10 @@ uses [Semantic Versioning](https://semver.org/).
   holds it, are read from your RPC for Base when a request names the
   position only by its number, as those of Uniswap's positions are.
 
+### Changed
+
+- Ethereum is no longer marked as early. Base still is.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added

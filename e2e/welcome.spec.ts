@@ -88,8 +88,8 @@ test('a new install opens the setup page; an address added there is yours, so a 
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('myAddresses'))).toEqual({ myAddresses: OTHER });
 
     // Ethereum is explained too unless turned off here, as the settings have it.
-    const ethereum = setup.getByRole('checkbox', { name: 'Explain Ethereum requests (early)' });
-    await expect(setup.getByRole('heading', { name: '3. Ethereum (early)' })).toBeVisible();
+    const ethereum = setup.getByRole('checkbox', { name: 'Explain Ethereum requests' });
+    await expect(setup.getByRole('heading', { name: '3. Ethereum' })).toBeVisible();
     await expect(ethereum).toBeChecked();
     await expect(setup.getByRole('button', { name: 'Let SignLens check sign-ins against the site' })).toBeHidden();
     await ethereum.uncheck();

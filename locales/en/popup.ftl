@@ -127,9 +127,9 @@ popup-ask-first-more = before refusing or passing a request on; when off, in pas
 popup-simulate = { $name } { $more }
 popup-simulate-name = Simulate over the RPC
 popup-simulate-more = and hold the balance changes against the explanation, as an unverified claim; sends the whole transaction to the RPC
-# A choice's line: $name, its name in bold (popup-evm-name), then $more, what it does (popup-evm-more). Ethereum is a name; "early" says the feature is new and incomplete.
+# A choice's line: $name, its name in bold (popup-evm-name), then $more, what it does (popup-evm-more). Ethereum is a name.
 popup-evm = { $name }: { $more }
-popup-evm-name = Explain Ethereum requests (early)
+popup-evm-name = Explain Ethereum requests
 popup-evm-more = SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained
 # Under the choice: what is explained of an Ethereum request, and what is sent to explain it.
 popup-evm-note = Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses, and the site only with a sign-in.

@@ -41,7 +41,7 @@ export interface Settings {
     /** The language of the interface and of the explanations, one the interface is worded in; empty for the browser's languages (words.ts). */
     language: string;
     /**
-     * Stand before an Ethereum wallet too (early): SignLens announces itself
+     * Stand before an Ethereum wallet too: SignLens announces itself
      * as a wallet to Ethereum dapps, explains what is to be signed, and
      * passes requests to the wallet named in `evmUpstream`, or the first found.
      */

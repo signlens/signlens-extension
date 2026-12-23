@@ -44,7 +44,7 @@ usual. SignLens holds no keys and never signs anything.
 - **Open source and reproducibly built.** All browser extension code lives in
   this repository, and every release builds to identical bytes from source.
 
-**Ethereum and Base, early.** SignLens also appears in an Ethereum dapp's
+**Ethereum too, and Base, early.** SignLens also appears in an Ethereum dapp's
 wallet list beside MetaMask or Rabby, and explains messages, permits and some
 transactions before passing them, unchanged, to that wallet. See
 [what it explains so far](#ethereum-and-base-early).
@@ -194,7 +194,7 @@ From the popup settings, you can:
 - Manage your address book of trusted contacts
 - Configure a custom Solana RPC endpoint
 - Choose the wallet Ethereum requests are passed to, set your own RPCs for
-  Ethereum and Base, or turn **"Explain Ethereum requests (early)"** off
+  Ethereum and Base, or turn **"Explain Ethereum requests"** off
 
 See [Using SignLens](docs/guide.md) for the complete user guide.
 
@@ -235,8 +235,8 @@ SHA-256 checksums and GitHub build provenance attestations; see
 - **Not offline (in this beta).** Explanations are computed by the SignLens API
   server, which receives the transaction to decode it; see [Privacy](#privacy)
   for what is logged.
-- **Not on every chain.** Solana mainnet, plus early support for Ethereum
-  mainnet and Base.
+- **Not on every chain.** Solana and Ethereum mainnet, plus early support for
+  Base.
 
 ## Works with
 
@@ -279,7 +279,7 @@ it can do is make the transaction fail, and SignLens warns instead of
 blocking. SignLens is not affiliated with any of these projects;
 all product and protocol names are trademarks of their respective owners.
 
-### Ethereum and Base (early)
+### Ethereum, and Base (early)
 
 <p align="center">
   <picture>
@@ -323,7 +323,7 @@ is shown in the app's words with a warning. Everything else (other typed data,
 a bare hash, any other transaction) is shown and blocked; you can still pass
 it on with "Continue anyway". For an upgradeable (proxy) contract, SignLens
 checks which code it currently runs and blocks the call if that is not the
-code it reviewed. See [Ethereum in Using SignLens](docs/guide.md#ethereum-early)
+code it reviewed. See [Ethereum in Using SignLens](docs/guide.md#ethereum)
 for the details.
 
 ## Privacy
@@ -352,13 +352,13 @@ In short:
   RPC and a token list (by default Jupiter's). Simulation, account lookup, and
   token lookup can each be disabled in settings, and you can configure your own
   RPC and token list URLs.
-- **Ethereum requests** (while "Explain Ethereum requests (early)" is on, as
+- **Ethereum requests** (while "Explain Ethereum requests" is on, as
   it is unless you turn it off): the request as the dapp made it (the text,
   typed data or transaction), the chain, and your Ethereum addresses go to the
   API. The site is sent only with a sign-in message, and in Firefox only after
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
   asked which code a proxy contract runs and which tokens a Uniswap or
-  Aerodrome position holds; see [Ethereum](docs/guide.md#ethereum-early).
+  Aerodrome position holds; see [Ethereum](docs/guide.md#ethereum).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
 - **Solana's off-chain messages (`signMessage`)** never leave the extension.

@@ -27,10 +27,10 @@ welcome-use-wallets = Using more than one wallet? The first time you connect, Si
 
 ## 3. Ethereum
 
-# Ethereum is a name; "early" says the feature is new and incomplete.
-welcome-ethereum-title = 3. Ethereum (early)
+# Ethereum is a name.
+welcome-ethereum-title = 3. Ethereum
 # Base is the name of a chain. The choice under it is popup-evm-name.
-welcome-ethereum-text = SignLens is in the wallet list of Ethereum and Base dapps too. It is newer there and explains less: messages, sign-ins, permits and orders, sends, token transfers and approvals, and the calls of the apps it has reviewed. Any other transaction is shown as not explained.
+welcome-ethereum-text = SignLens is in the wallet list of Ethereum and Base dapps too. On Base this is early. It explains messages, sign-ins, permits and orders, sends, token transfers and approvals, and the calls of the apps it has reviewed. Any other transaction is shown as not explained.
 
 ## 4. Pinning it
 

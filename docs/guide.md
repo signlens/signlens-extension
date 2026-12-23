@@ -11,7 +11,7 @@ instructions, see the [README](../README.md).
 
 A fresh installation opens a setup page in a new tab where you can enter your
 wallet addresses (so SignLens doesn't have to ask a connected site first),
-turn the early Ethereum support off, learn how to pin the extension, and
+turn the Ethereum support off, learn how to pin the extension, and
 review what leaves your browser. Updating
 the extension does not reopen the setup page.
 
@@ -62,13 +62,14 @@ RPC. From them, you can:
 - Configure a custom RPC or API URL (`https://`, or `http://` for `localhost` /
   loopback only), and with Ethereum on, an RPC each for Ethereum and Base
 
-### Ethereum (early)
+### Ethereum
 
 SignLens appears in an Ethereum dapp's wallet list too (it announces itself
-as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum requests
-(early)"** on the setup page or under Ethereum in the settings. Pick it
+as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum
+requests"** on the setup page or under Ethereum in the settings. Pick it
 there, and what the dapp asks to be signed
-is explained before it reaches your wallet, as on Solana:
+is explained before it reaches your wallet, as on Solana. It works on
+Base too, where support is early:
 
 - **Explained:** a text to sign; a sign-in message, whose site is checked
   against the page that asks; typed data that is a token permit, a Permit2
@@ -332,7 +333,7 @@ token lookup is enabled), the extension re-queries the API with their resolved
 symbols. These requests happen automatically when a dapp requests a signature,
 even when **"Show the explanation and ask first"** is turned off.
 
-With **"Explain Ethereum requests (early)"** on, an Ethereum request you are
+With **"Explain Ethereum requests"** on, an Ethereum request you are
 asked to sign through SignLens is sent to the API as the dapp made it: its
 method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in

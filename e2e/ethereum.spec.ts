@@ -1,4 +1,4 @@
-// SignLens before an Ethereum wallet (early, off unless turned on): it
+// SignLens before an Ethereum wallet: it
 // announces itself as a wallet, explains what a dapp asks to be signed, and
 // hands the request, unchanged, to the wallet behind it on Continue.
 

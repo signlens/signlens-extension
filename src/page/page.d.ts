@@ -11,7 +11,7 @@ declare namespace SignLensPage {
     interface Config {
         mode: 'passthrough' | 'watch';
         upstream: string;
-        /** Whether SignLens stands before an Ethereum wallet too (early): off, the page gets no Ethereum provider of SignLens's. */
+        /** Whether SignLens stands before an Ethereum wallet too: off, the page gets no Ethereum provider of SignLens's. */
         evm: boolean;
         /** The Ethereum wallet requests go to, by the name it announces; empty for the first found. */
         evmUpstream: string;

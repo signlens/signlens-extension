@@ -893,7 +893,7 @@
     window.addEventListener('wallet-standard:app-ready', (event) => register((event as Event & { detail?: unknown }).detail));
     window.dispatchEvent(new DetailEvent('wallet-standard:register-wallet', register));
 
-    // ---- Ethereum (early, off unless the settings turn it on) ----
+    // ---- Ethereum (unless the settings turn it off) ----
     //
     // The same place as for Solana: SignLens is a wallet the dapp lists,
     // announced as EIP-6963 has every wallet announce itself, and behind it
