@@ -509,7 +509,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-name': { value: ['Explain Ethereum requests'] },
         'popup-evm-note': {
             value: [
-                "Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses, and the site only with a sign-in.",
+                "Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses and those in your address book, and the site only with a sign-in.",
             ],
         },
         'popup-evm-rpc-note': {
@@ -850,7 +850,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-pinned': { value: ['Pinned: SignLens is on the toolbar.'] },
         'welcome-privacy-text': {
             value: [
-                "In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. An Ethereum request goes there too, with the chain and your Ethereum addresses, and the site only with a sign-in. Lookup tables, accounts and a simulation are read from the RPC in the settings.",
+                "In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. An Ethereum request goes there too, with the chain, your Ethereum addresses and those in your address book, and the site only with a sign-in. Lookup tables, accounts and a simulation are read from the RPC in the settings.",
             ],
         },
         'welcome-privacy-title': { value: ['What leaves your browser'] },
@@ -1366,7 +1366,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts··········]'] },
         'popup-evm-note': {
             value: [
-                "[Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Éáçh réqúést ís séñt tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ.·················································································································································································]",
+                "[Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Éáçh réqúést ís séñt tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés áñd thósé íñ ýóúr áddréss bóók, áñd thé síté óñlý wíth á sígñ-íñ.·····························································································································································································]",
             ],
         },
         'popup-evm-rpc-note': {
@@ -1789,7 +1789,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'welcome-pinned': { value: ['[Píññéd: SígñLéñs ís óñ thé tóólbár.··············]'] },
         'welcome-privacy-text': {
             value: [
-                "[Íñ thís bétá, éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ ís séñt tó SígñLéñs's ÁPÍ tó bé éxpláíñéd, wíth ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók, só thé éxpláñátíóñ çáñ sáý “ýóú” áñd téll ýóúr çóñtáçts fróm lóókálíkés; théír ñámés stáý íñ ýóúr brówsér. Thé sérvér kééps vérdíçts áñd fíñdíñg çódés, ñót thé tráñsáçtíóñ, úñléss ýóú çhóósé tó séñd ít wíth á rátíñg. Áñ Éthéréúm réqúést góés théré tóó, wíth thé çháíñ áñd ýóúr Éthéréúm áddréssés, áñd thé síté óñlý wíth á sígñ-íñ. Lóókúp táblés, áççóúñts áñd á símúlátíóñ áré réád fróm thé RPÇ íñ thé séttíñgs.·······························································································································································································································]",
+                "[Íñ thís bétá, éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ ís séñt tó SígñLéñs's ÁPÍ tó bé éxpláíñéd, wíth ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók, só thé éxpláñátíóñ çáñ sáý “ýóú” áñd téll ýóúr çóñtáçts fróm lóókálíkés; théír ñámés stáý íñ ýóúr brówsér. Thé sérvér kééps vérdíçts áñd fíñdíñg çódés, ñót thé tráñsáçtíóñ, úñléss ýóú çhóósé tó séñd ít wíth á rátíñg. Áñ Éthéréúm réqúést góés théré tóó, wíth thé çháíñ, ýóúr Éthéréúm áddréssés áñd thósé íñ ýóúr áddréss bóók, áñd thé síté óñlý wíth á sígñ-íñ. Lóókúp táblés, áççóúñts áñd á símúlátíóñ áré réád fróm thé RPÇ íñ thé séttíñgs.··········································································································································································································································]",
             ],
         },
         'welcome-privacy-title': { value: ['[Whát léávés ýóúr brówsér··········]'] },
@@ -2341,11 +2341,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
         'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
         'popup-evm-name': { value: ['解释以太坊请求'] },
-        'popup-evm-note': {
-            value: [
-                '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
-            ],
-        },
         'popup-evm-rpc-note': {
             value: [
                 '当请求仅以编号指明 Uniswap 或 Aerodrome 上的某个流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
@@ -2607,11 +2602,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-pin-title': { value: ['4. 将 SignLens 固定到工具栏'] },
         'welcome-pinned': { value: ['已固定：SignLens 已在工具栏上。'] },
-        'welcome-privacy-text': {
-            value: [
-                '在此测试版中，每笔请您签名的交易都会发送到 SignLens 的 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易，除非您选择在评价时一并发送交易。以太坊请求也会发送到那里，同时发送所在的链和您的以太坊地址，网站仅在登录时一并发送。查找表、账户和模拟结果从设置中的 RPC 读取。',
-            ],
-        },
         'welcome-privacy-title': { value: ['哪些内容会离开您的浏览器'] },
         'welcome-use-choose': {
             value: [

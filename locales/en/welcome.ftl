@@ -41,7 +41,7 @@ welcome-pin-steps = Open the extensions menu (the puzzle-piece icon in the toolb
 ## What leaves the browser
 
 welcome-privacy-title = What leaves your browser
-welcome-privacy-text = In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. An Ethereum request goes there too, with the chain and your Ethereum addresses, and the site only with a sign-in. Lookup tables, accounts and a simulation are read from the RPC in the settings.
+welcome-privacy-text = In this beta, each transaction you are asked to sign is sent to SignLens's API to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the transaction, unless you choose to send it with a rating. An Ethereum request goes there too, with the chain, your Ethereum addresses and those in your address book, and the site only with a sign-in. Lookup tables, accounts and a simulation are read from the RPC in the settings.
 
 welcome-more = All of this, and more, is in the settings in SignLens's popup.
 welcome-done = Done

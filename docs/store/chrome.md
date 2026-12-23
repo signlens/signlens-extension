@@ -72,7 +72,7 @@ What it warns about
 
 What it sends
 
-In this beta the explanation is computed by SignLens's server, api.signlens.dev. Each transaction you are asked to sign goes there, with the addresses it loads, a simulation's outcome, the accounts it names as your RPC returned them, your addresses and the addresses in your address book, so that the explanation can say "you" and tell your contacts from lookalikes; the names in your address book stay in your browser. The server keeps verdicts and finding codes, not the transaction. Your RPC, by default solana-rpc.publicnode.com, is asked for what the transaction refers to and simulates it. With the Ethereum setting on, as it is unless you turn it off, each Ethereum request goes there too: the text, typed data or transaction you are asked to sign, the chain and your Ethereum addresses, and with a sign-in the site you are on; the server keeps its verdict and finding codes, never the text or your addresses. A rating sends nothing until you give one. https://signlens.dev/privacy says it all.
+In this beta the explanation is computed by SignLens's server, api.signlens.dev. Each transaction you are asked to sign goes there, with the addresses it loads, a simulation's outcome, the accounts it names as your RPC returned them, your addresses and the addresses in your address book, so that the explanation can say "you" and tell your contacts from lookalikes; the names in your address book stay in your browser. The server keeps verdicts and finding codes, not the transaction. Your RPC, by default solana-rpc.publicnode.com, is asked for what the transaction refers to and simulates it. With the Ethereum setting on, as it is unless you turn it off, each Ethereum request goes there too: the text, typed data or transaction you are asked to sign, the chain, your Ethereum addresses and those in your address book, and with a sign-in the site you are on; the server keeps its verdict and finding codes, never the text or your addresses. A rating sends nothing until you give one. https://signlens.dev/privacy says it all.
 
 Solana and Ethereum mainnet, and, early, Base, on a computer. Open source under the Apache 2.0 licence, and built reproducibly: https://github.com/signlens/signlens-extension
 
@@ -125,7 +125,7 @@ text.
 |---|---|---|
 | Personally identifiable information | no | the address book's names stay in the browser: the API is sent a random stand-in for each (`src/worker/contacts.ts`) |
 | Health information | no | |
-| Financial and payment information | yes | each transaction to sign, your addresses and the address book's, and the accounts an explanation names; with the Ethereum setting on, each Ethereum request to sign and your Ethereum addresses |
+| Financial and payment information | yes | each transaction to sign, your addresses and the address book's, and the accounts an explanation names; with the Ethereum setting on, each Ethereum request to sign, your Ethereum addresses and the address book's |
 | Authentication information | no | no keys, seed phrases or passwords, ever |
 | Personal communications | no | |
 | Location | no | the API sees each request's IP address, through Cloudflare, and uses it only to count requests against its limit, in memory as a keyed hash, logged nowhere |
@@ -191,7 +191,7 @@ SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您�
 
 它会发送什么
 
-在此测试版中，解释由 SignLens 的服务器 api.signlens.dev 计算。每一笔请您签名的交易都会发送到那里，同时发送它加载的地址、模拟的结果、您的 RPC 返回的它所指明的账户、您的地址以及您地址簿中的地址，以便解释能用“您”来称呼您，并分辨您的联系人与相似地址；地址簿中的名称会留在您的浏览器中。服务器保存结论和检查结果代码，而不保存交易本身。您的 RPC（默认为 solana-rpc.publicnode.com）会被询问交易所引用的内容，并对交易进行模拟。以太坊设置开启时（默认开启，可以关闭），每个以太坊请求也会发送到那里：请您签名的文本、结构化数据或交易，链，以及您的以太坊地址；登录时还会发送您所在的网站。服务器保存其结论和检查结果代码，从不保存文本或您的地址。在您给出评价之前，评价功能不会发送任何内容。https://signlens.dev/privacy 对此有完整说明。
+在此测试版中，解释由 SignLens 的服务器 api.signlens.dev 计算。每一笔请您签名的交易都会发送到那里，同时发送它加载的地址、模拟的结果、您的 RPC 返回的它所指明的账户、您的地址以及您地址簿中的地址，以便解释能用“您”来称呼您，并分辨您的联系人与相似地址；地址簿中的名称会留在您的浏览器中。服务器保存结论和检查结果代码，而不保存交易本身。您的 RPC（默认为 solana-rpc.publicnode.com）会被询问交易所引用的内容，并对交易进行模拟。以太坊设置开启时（默认开启，可以关闭），每个以太坊请求也会发送到那里：请您签名的文本、结构化数据或交易，链，您的以太坊地址以及您地址簿中的以太坊地址；登录时还会发送您所在的网站。服务器保存其结论和检查结果代码，从不保存文本或您的地址。在您给出评价之前，评价功能不会发送任何内容。https://signlens.dev/privacy 对此有完整说明。
 
 支持电脑上的 Solana 和以太坊主网，以及作为早期功能提供的 Base。基于 Apache 2.0 许可证开源，并可重现构建：https://github.com/signlens/signlens-extension
 
