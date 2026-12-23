@@ -125,6 +125,8 @@ export interface EvmRequest {
     contacts?: Contact[];
     /** For each proxy the request calls, the implementation it points to now, read from your RPC. */
     implementations?: Record<string, string>;
+    /** For each contract the request calls that keeps each function's code apart (a diamond), the function called and the contract that runs it now, read from your RPC. */
+    facets?: Record<string, Record<string, string>>;
     /** For each liquidity position the request names, read from your RPC: its manager, its number, its two tokens in order, and for a v3 position who holds it. */
     positions?: Record<string, Record<string, [string, string] | [string, string, string]>>;
     render?: boolean;

@@ -153,14 +153,16 @@ address stays, and the code behind it can be replaced. SignLens's
 description of such a contract is for the code that was reviewed, so
 before it explains a call to one it reads from the chain, from the RPC
 in the settings and never through the page, which code the contract
-points to now. If the code is not the one reviewed, the call is
-blocked and says the contract was upgraded since; if the RPC would not
+points to now. A few, LI.FI's and Rango's among them, are diamonds: each
+of their functions has code of its own that can be replaced, and it is
+that of the function called that is read. If the code is not the one
+reviewed, the call is blocked and says the contract was upgraded since; if the RPC would not
 answer, it is blocked as not looked up.
 
 **Saving a request.** Under an Ethereum request's explanation, in the
 window and in the popup's history, "Save the request" writes it to a file
 on your computer as it was sent to the API: the method, the parameters,
-the chain, your addresses and what a proxy pointed to, with the site and
+the chain, your addresses and which code the contracts ran, with the site and
 the time. `signlens explain-evm` reads the file, so a request that was
 explained wrongly, or not at all, can be looked at again or reported.
 Nothing is sent anywhere by saving; the request is kept in the history on
@@ -360,7 +362,8 @@ blocked.
 What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
 wallet's place: for each contract a transaction calls, the one storage
-slot that says which code a proxy points to; and the two tokens of a
+slot that says which code a proxy points to, and the one that says which
+code a diamond runs the function called in; and the two tokens of a
 Uniswap (v3 or v4) or Aerodrome liquidity position, when a request names
 the position only by its number. Both go with the request, and the explanation shows
 the tokens as what your RPC reports. See "What is
@@ -387,8 +390,10 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
 For an Ethereum request to send a transaction, the RPC set for its chain
 (by default `ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`)
 is asked which code each contract the transaction calls points to, if it
-is a proxy: the RPC sees those contracts' addresses. It is also asked one
-more thing: the tokens of each liquidity position a call to one of Uniswap's
+is a proxy, and which code runs the function called, if it is a diamond:
+the RPC sees those contracts' addresses, and could tell from the second
+question which of their functions is called. It is also asked one more
+thing: the tokens of each liquidity position a call to one of Uniswap's
 position managers (v3 or v4), or to Aerodrome's on Base, names by number,
 eight at most, and for a position of v3 or Aerodrome who holds it, since
 anyone can add liquidity to such a position and a page could have you pay

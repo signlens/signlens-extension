@@ -11,6 +11,7 @@ import { MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, type Row, requestError } from '../shared/model.ts';
 import { DEFAULTS, type Settings } from '../shared/settings.ts';
 import type { Contact } from '../shared/types.ts';
+import { facetSlot } from './diamonds.ts';
 import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, namedAccount } from './evm.ts';
 import { IMPLEMENTATION_SLOT } from './proxies.ts';
 
@@ -358,6 +359,16 @@ function pointsTo(implementation: string | null): void {
     server.ethStorage(POOL, IMPLEMENTATION_SLOT, word);
 }
 
+test('the facet that runs a function of a diamond goes with the request', async () => {
+    const facet = '0x02db8a1c2170aee6cd17715ecd1c567c9b296e2c';
+    const lifi = '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae';
+    server.ethStorage(lifi, facetSlot('0x5fd9ae2e'), `0x${'3'.padStart(24, '0')}${facet.slice(2)}`);
+    const params = JSON.stringify([{ from: ACCOUNT, to: lifi, data: '0x5fd9ae2e' }]);
+    await explainEvm({ ...PAGE, method: 'eth_sendTransaction', params, chainId: '0x1' }, config());
+    assert.deepEqual(sent(0).facets, { [lifi]: { '0x5fd9ae2e': facet } });
+    assert.equal('implementations' in sent(0), false);
+});
+
 test('a contract behind a proxy is explained for the code reviewed, and refused for any other or for none told', async () => {
     const mine = ACCOUNT.toLowerCase();
     const supply = (implementation: string | null) => {
@@ -378,11 +389,16 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
     const explained = rowOf(await supply(REVIEWED), 'explained');
     // A transaction is what it is on one chain: the row says which it was explained for.
     assert.equal(explained.network, '1');
-    // Read from the RPC of the settings, by the worker: the standard slot, at the latest block.
+    // Read from the RPC of the settings, by the worker: the standard slot, and a diamond's for the function, at the latest block.
     assert.deepEqual(
         server.calls.filter((call) => call.method === 'eth_getStorageAt').map((call) => call.params),
-        [[POOL.toLowerCase(), IMPLEMENTATION_SLOT, 'latest']],
+        [
+            [POOL.toLowerCase(), IMPLEMENTATION_SLOT, 'latest'],
+            [POOL.toLowerCase(), facetSlot('0x617ba037'), 'latest'],
+        ],
     );
+    // The pool is no diamond, and nothing is said of one.
+    assert.equal('facets' in sent(0), false);
     assert.deepEqual(sent(0).implementations, { [POOL.toLowerCase()]: REVIEWED });
     assert.equal(explained.verdict, 'ok');
     assert.equal(explained.summary.text, 'Supply 1 USDT to Aave for Your account (0xd8dA…6045)');

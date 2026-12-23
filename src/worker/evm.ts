@@ -27,6 +27,7 @@ import { verdictOf } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
 import { type EvmRequest, explainEvmRemotely } from './api.ts';
 import { eachString, standIns } from './contacts.ts';
+import { facetsOf } from './diamonds.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
@@ -150,9 +151,10 @@ export async function explainEvm(
     const chain = typeof payload.chainId === 'string' && /^0x[0-9a-fA-F]{1,16}$/.test(payload.chainId) ? payload.chainId : null;
     const site = /^https?:\/\/[^/]+$/.test(payload.origin) ? payload.origin : null;
     // What the call names by number and does not say: read from the RPC, here and not in the page.
-    const [positions, implementations] = await Promise.all([
+    const [positions, implementations, facets] = await Promise.all([
         positionsOf(method, params, chain, config, stop),
         implementationsOf(method, params, chain, config, stop),
+        facetsOf(method, params, chain, config, stop),
     ]);
     if (stop?.aborted) return stopped(stop.reason);
     const book = standIns(contacts);
@@ -166,6 +168,7 @@ export async function explainEvm(
         ...(own.others.length > 0 ? { own_accounts: [...own.others] } : {}),
         ...(book.sent.length > 0 ? { contacts: book.sent } : {}),
         ...(Object.keys(implementations).length > 0 ? { implementations } : {}),
+        ...(Object.keys(facets).length > 0 ? { facets } : {}),
         ...(Object.keys(positions).length > 0 ? { positions } : {}),
         render: true,
         locale,

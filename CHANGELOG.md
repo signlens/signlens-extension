@@ -17,6 +17,12 @@ uses [Semantic Versioning](https://semver.org/).
 - The two tokens of an Aerodrome liquidity position on Base, and who
   holds it, are read from your RPC for Base when a request names the
   position only by its number, as those of Uniswap's positions are.
+- Swaps and bridges through LI.FI and Rango on Ethereum can be explained.
+  Their contracts keep the code of each function apart (diamonds,
+  ERC-2535), so for each function a request calls, eight at most, the
+  RPC is asked which code runs it now, and the answer goes with the
+  request (`facets`). The RPC can tell from the question which function
+  is called.
 
 ### Changed
 
