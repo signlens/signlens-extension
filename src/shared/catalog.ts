@@ -2341,6 +2341,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
         'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
         'popup-evm-name': { value: ['解释以太坊请求'] },
+        'popup-evm-note': {
+            value: [
+                '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址和您地址簿中的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
+            ],
+        },
         'popup-evm-rpc-note': {
             value: [
                 '当请求仅以编号指明 Uniswap 或 Aerodrome 上的某个流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
@@ -2602,6 +2607,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'welcome-pin-title': { value: ['4. 将 SignLens 固定到工具栏'] },
         'welcome-pinned': { value: ['已固定：SignLens 已在工具栏上。'] },
+        'welcome-privacy-text': {
+            value: [
+                '在此测试版中，每笔请您签名的交易都会发送到 SignLens 的 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易，除非您选择在评价时一并发送交易。以太坊请求也会发送到那里，同时发送所在的链、您的以太坊地址和您地址簿中的以太坊地址，网站仅在登录时一并发送。查找表、账户和模拟结果从设置中的 RPC 读取。',
+            ],
+        },
         'welcome-privacy-title': { value: ['哪些内容会离开您的浏览器'] },
         'welcome-use-choose': {
             value: [
