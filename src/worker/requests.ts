@@ -215,7 +215,15 @@ async function answer(
     const explain = async (using: Settings, english = false): Promise<Entry> => {
         try {
             if (type === 'evm')
-                return await explainEvm(payload, using, ownEvm, flight.signal, english ? ['en'] : undefined, await siteAllowed());
+                return await explainEvm(
+                    payload,
+                    using,
+                    ownEvm,
+                    flight.signal,
+                    english ? ['en'] : undefined,
+                    await siteAllowed(),
+                    parseContacts(using.contacts).ethereum,
+                );
             return type === 'message'
                 ? showMessage(payload)
                 : await explainTransactions(

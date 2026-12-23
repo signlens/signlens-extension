@@ -10,6 +10,7 @@ import { startTestServer, type TestServer } from '../../test/server.ts';
 import { MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, type Row, requestError } from '../shared/model.ts';
 import { DEFAULTS, type Settings } from '../shared/settings.ts';
+import type { Contact } from '../shared/types.ts';
 import { asksToSignIn, EVM_SIGNING, type EvmOwn, explainEvm, namedAccount } from './evm.ts';
 import { IMPLEMENTATION_SLOT } from './proxies.ts';
 
@@ -158,6 +159,40 @@ test('a sign-in goes without its site where the user has not allowed it, and the
         row.findings.map((finding) => finding.code),
         ['SIGN_IN_SITE_UNCHECKED'],
     );
+});
+
+/** A transfer of WBTC to `to`, explained with `contacts`: the one that lost 1,155 WBTC in May 2024 (0x3374abc5…) went to LOOKALIKE. */
+function sendWbtc(to: string, contacts: Contact[]): Promise<Entry> {
+    const data = `0xa9059cbb${to.slice(2).toLowerCase().padStart(64, '0')}${115528802767n.toString(16).padStart(64, '0')}`;
+    const params = JSON.stringify([{ from: ACCOUNT, to: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', data }]);
+    const payload = { ...PAGE, method: 'eth_sendTransaction', params, chainId: '0x1' };
+    return explainEvm(payload, config(), undefined, undefined, ['en'], true, contacts);
+}
+const GENUINE = '0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91';
+const LOOKALIKE = '0xd9A1C3788D81257612E2581A6ea0aDa244853a91';
+
+test('your contacts go with a request under stand-ins, their names come back, and a lookalike of one is flagged', async () => {
+    const contacts = [{ name: 'Bob', address: GENUINE.toLowerCase() }];
+    const poisoned = rowOf(await sendWbtc(LOOKALIKE, contacts), 'explained');
+    assert.equal(poisoned.verdict, 'warning');
+    const finding = poisoned.findings.find((each) => each.code === 'LOOKALIKE_ADDRESS');
+    assert.equal(finding?.severity, 'high');
+    assert.match(finding?.message.text ?? '', /Bob/);
+    const [stand] = sent(0).contacts as Contact[];
+    assert.equal(stand?.address, GENUINE.toLowerCase());
+    assert.match(stand?.name ?? '', /^\[\[contact-1-[0-9a-f]{16}\]\]$/);
+
+    const genuine = rowOf(await sendWbtc(GENUINE, contacts), 'explained');
+    assert.equal(genuine.verdict, 'ok');
+    assert.equal(genuine.summary.text, 'Send 1,155.28802767 WBTC to Bob (0xd9A1…3a91)');
+    // A rating reports no name, and nothing the window keeps has a stand-in.
+    assert.equal(genuine.reportedSummary, 'Send 1,155.28802767 WBTC to a contact (0xd9A1…3a91)');
+    assert.doesNotMatch(JSON.stringify([poisoned, genuine]), /\[\[contact-/);
+    // The saved request has no address book: it is the user's, not the site's.
+    assert.equal('contacts' in JSON.parse(genuine.capture), false);
+    // No name in anything sent, and a tag of its own for each request.
+    assert.doesNotMatch(JSON.stringify(server.apiCalls), /Bob/);
+    assert.notEqual((sent(1).contacts as Contact[])[0]?.name, stand?.name);
 });
 
 test('which requests are sign-ins is read as the engine reads the parameters', () => {

@@ -345,8 +345,11 @@ data" in its add-ons manager changes the answer. Without it, the window
 warns that SignLens could not check the site, and asks you to make sure
 the address bar shows the one the message names. Your Ethereum addresses from "Your
 addresses" go with it, at most eight, so that the explanation can say "you";
-the one that signs is in the request already, as the dapp wrote it. Your
-Solana addresses do not go with an Ethereum request, nor your contacts.
+the one that signs is in the request already, as the dapp wrote it. The
+Ethereum addresses in your address book go with it too, each with a random
+placeholder for its name as for Solana, so that a lookalike of a contact is
+flagged. Your Solana addresses and contacts do not go with an Ethereum
+request, nor your Ethereum ones with a Solana transaction.
 SignLens also reads from the wallet itself, which asks you nothing: its
 chain and its account. The chain is therefore the page's word. The
 window says which chain a transaction was explained for, under its

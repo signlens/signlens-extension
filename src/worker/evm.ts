@@ -5,7 +5,9 @@
 // the browser's, so it runs in Node under test as it does in the worker.
 //
 // What leaves the browser is the request itself, the chain, your
-// Ethereum addresses, so that the explanation can say "you", and for a
+// Ethereum addresses, so that the explanation can say "you", those of
+// your address book, with stand-ins for their names (contacts.ts), so
+// that it can tell a contact from a lookalike, and for a
 // contract the request calls that is a proxy, the implementation it
 // points to, which the page read from the wallet's node. The page's
 // origin goes only with a sign-in message, whose whole point is the site
@@ -20,10 +22,11 @@ import { type EvmPayload, MAX_EVM_REQUEST } from '../shared/messages.ts';
 import { type Entry, failed } from '../shared/model.ts';
 import type { Settings } from '../shared/settings.ts';
 import { withoutControls } from '../shared/text.ts';
-import { isError } from '../shared/types.ts';
+import { type Contact, isError } from '../shared/types.ts';
 import { verdictOf } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
 import { type EvmRequest, explainEvmRemotely } from './api.ts';
+import { eachString, standIns } from './contacts.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
@@ -112,17 +115,18 @@ export interface EvmOwn {
 
 /**
  * A request as `signlens explain-evm` reads it, to save: what the API was
- * asked, without the wording it was asked in, and under `captured`, which
+ * asked, without the wording it was asked in or your address book, and under `captured`, which
  * the engine does not read, when and from which site.
  */
 function captureOf(request: EvmRequest, site: string | null): string {
-    const { render: _render, locale: _locale, ...asked } = request;
+    const { render: _render, locale: _locale, contacts: _contacts, ...asked } = request;
     const captured = { by: 'the SignLens extension, before signing', at: new Date().toISOString(), ...(site ? { site } : {}) };
     return `${JSON.stringify({ captured, ...asked }, null, 2)}\n`;
 }
 
 /**
- * Explains an `evm` request through the API, as one row, for `own`. Refused before
+ * Explains an `evm` request through the API, as one row, for `own`, with
+ * the Ethereum `contacts` of the address book. Refused before
  * anyone is asked when it is not a method that signs, or its parameters
  * are not a JSON list within bounds. Once `stop` aborts, the page went or
  * stopped waiting and nothing more is asked. The explanation is asked for
@@ -135,6 +139,7 @@ export async function explainEvm(
     stop?: AbortSignal,
     locale: string[] = readerLocales(),
     sendSite = true,
+    contacts: Contact[] = [],
 ): Promise<Entry> {
     const { method } = payload;
     if (typeof method !== 'string' || !EVM_SIGNING.includes(method)) return failed('worker-failed-evm-method');
@@ -150,6 +155,7 @@ export async function explainEvm(
         implementationsOf(method, params, chain, config, stop),
     ]);
     if (stop?.aborted) return stopped(stop.reason);
+    const book = standIns(contacts);
     const request: EvmRequest = {
         method,
         params,
@@ -158,6 +164,7 @@ export async function explainEvm(
         ...(site && sendSite && asksToSignIn(method, params) ? { origin: site } : {}),
         ...(own.account ? { account: own.account } : {}),
         ...(own.others.length > 0 ? { own_accounts: [...own.others] } : {}),
+        ...(book.sent.length > 0 ? { contacts: book.sent } : {}),
         ...(Object.keys(implementations).length > 0 ? { implementations } : {}),
         ...(Object.keys(positions).length > 0 ? { positions } : {}),
         render: true,
@@ -175,25 +182,27 @@ export async function explainEvm(
     // A transaction is what it is on one chain only: the window says which it was explained for.
     const sends = method === 'eth_sendTransaction' || method === 'eth_signTransaction' || method === 'wallet_sendCalls';
     const network = sends ? /^eip155:([0-9]{1,20})$/.exec(document.chain)?.[1] : undefined;
+    // The window and the history have the names; a rating reports none.
+    const said = eachString(document, book.named);
     return {
         rows: [
             {
                 kind: 'explained',
-                verdict: verdictOf(document),
-                text: withoutControls(document.text),
+                verdict: verdictOf(said),
+                text: withoutControls(said.text),
                 // Nothing is shown as read for it: no lookup tables, no simulation, no token names. A position's tokens, when read, are in the explanation as a claim.
                 tables: null,
                 simulation: null,
                 hints: [],
                 capture,
-                summary: document.summary,
-                actions: document.actions,
-                findings: document.findings,
-                effects: document.effects,
-                sections: document.sections,
+                summary: said.summary,
+                actions: said.actions,
+                findings: said.findings,
+                effects: said.effects,
+                sections: said.sections,
                 // What a rating names it by: the digest that is signed, as the API's feedback takes one. A transaction, which the wallet builds, has none.
                 digest: document.raw?.digest?.replace(/^0x/, '') ?? null,
-                reportedSummary: document.summary.text,
+                reportedSummary: book.unnamed(document.summary.text),
                 // Never sent with a rating: a message can hold what its signer would not send anyone.
                 transaction: '',
                 ...(document.locale ? { locale: document.locale } : {}),

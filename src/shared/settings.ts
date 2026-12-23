@@ -105,28 +105,32 @@ export const MAX_CONTACTS = 64;
 export const MAX_OWN_KEYS = 8;
 
 /**
- * The address book as the engine takes it: the first {@link MAX_CONTACTS}
- * valid `Name = address` lines of `text`, the line numbers of the lines
- * that are not one, and those of the valid lines past the limit.
+ * The address book as the engine takes it, by chain, since a request
+ * carries only its own chain's: the first {@link MAX_CONTACTS} valid
+ * `Name = address` lines of `text` of each, an Ethereum address in
+ * lowercase, the line numbers of the lines that are not one, and those of
+ * the valid lines past the limit.
  */
-export function parseContacts(text: string): { contacts: Contact[]; bad: number[]; over: number[] } {
+export function parseContacts(text: string): { contacts: Contact[]; ethereum: Contact[]; bad: number[]; over: number[] } {
     const contacts: Contact[] = [];
+    const ethereum: Contact[] = [];
     const bad: number[] = [];
     const over: number[] = [];
     text.split('\n').forEach((line, i) => {
         const trimmed = line.trim();
         if (trimmed === '') return;
-        const match = /^(.+?)\s*=\s*([1-9A-HJ-NP-Za-km-z]+)$/.exec(trimmed);
+        const match = /^(.+?)\s*=\s*([0-9A-Za-z]+)$/.exec(trimmed);
         const name = match?.[1]?.trim();
-        const address = match?.[2];
-        if (!match || !name || !address || !addressBytes(address)) {
+        const found = kept(match?.[2] ?? '');
+        if (!name || !found) {
             bad.push(i + 1);
             return;
         }
-        if (contacts.length < MAX_CONTACTS) contacts.push({ name, address });
+        const book = found.ethereum ? ethereum : contacts;
+        if (book.length < MAX_CONTACTS) book.push({ name, address: found.address });
         else over.push(i + 1);
     });
-    return { contacts, bad, over };
+    return { contacts, ethereum, bad, over };
 }
 
 /**
@@ -153,7 +157,7 @@ export interface YourAddresses {
     bad: number[];
 }
 
-/** The address a line of your addresses holds, as it is kept: a Solana one as it is, an Ethereum one in lowercase; `null` for anything else. */
+/** The address a line of your addresses, or of the address book after its name, holds, as it is kept: a Solana one as it is, an Ethereum one in lowercase; `null` for anything else. */
 function kept(line: string): { address: string; ethereum: boolean } | null {
     const text = line.trim();
     if (addressBytes(text)) return { address: text, ethereum: false };

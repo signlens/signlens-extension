@@ -8,6 +8,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The address book takes Ethereum addresses. They go with an Ethereum
+  request, at most 64, each with a random stand-in for its name as a
+  Solana contact's: the window shows a contact by name and warns of an
+  address that begins and ends as a contact's, or one of yours, and is
+  another (address poisoning). A request carries only the contacts of its
+  own kind of chain.
 - The two tokens of an Aerodrome liquidity position on Base, and who
   holds it, are read from your RPC for Base when a request names the
   position only by its number, as those of Uniswap's positions are.

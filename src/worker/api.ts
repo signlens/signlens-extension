@@ -9,7 +9,15 @@
 import { refusedEndpoint, within } from '../shared/endpoint.ts';
 import { objectFields } from '../shared/json.ts';
 import { describe, printable } from '../shared/text.ts';
-import { type ApiStatus, type EngineAnswer, type EngineRequest, type ErrorDocument, type Feedback, isError } from '../shared/types.ts';
+import {
+    type ApiStatus,
+    type Contact,
+    type EngineAnswer,
+    type EngineRequest,
+    type ErrorDocument,
+    type Feedback,
+    isError,
+} from '../shared/types.ts';
 import { t } from '../shared/words.ts';
 import { DocumentError, EXPLANATION_SCHEMA, parseExplanation, review, tag } from './explanation.ts';
 import { toBase64 } from './solana.ts';
@@ -113,6 +121,8 @@ export interface EvmRequest {
     account?: string;
     /** Your other Ethereum addresses. */
     own_accounts?: string[];
+    /** The Ethereum addresses of your address book, each with a stand-in for its name (contacts.ts). */
+    contacts?: Contact[];
     /** For each proxy the request calls, the implementation it points to now, read from your RPC. */
     implementations?: Record<string, string>;
     /** For each liquidity position the request names, read from your RPC: its manager, its number, its two tokens in order, and for a v3 position who holds it. */

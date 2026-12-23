@@ -33,6 +33,20 @@ test('the address book keeps valid lines and names the others by number', () => 
     assert.deepEqual(bad, [3, 4]);
 });
 
+test('the address book keeps Ethereum addresses apart from Solana ones, in lowercase, each up to the limit', () => {
+    const genuine = '0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91';
+    const { contacts, ethereum, bad } = parseContacts(
+        `Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\nEve = ${genuine}\nShort = 0xd9A1\nLong = ${genuine}0`,
+    );
+    assert.deepEqual(contacts, [{ name: 'Bob', address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }]);
+    assert.deepEqual(ethereum, [{ name: 'Eve', address: genuine.toLowerCase() }]);
+    assert.deepEqual(bad, [3, 4]);
+    // One kind of chain's contacts take no place of the other's.
+    const full = ['Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', ...Array(MAX_CONTACTS + 1).fill(`Eve = ${genuine}`)];
+    const both = parseContacts(full.join('\n'));
+    assert.deepEqual([both.contacts.length, both.ethereum.length, both.over], [1, MAX_CONTACTS, [MAX_CONTACTS + 2]]);
+});
+
 test('the address book sends its first 64 contacts and names the lines past them', () => {
     const line = (i: number) => `Contact ${i} = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`;
     const text = ['nope', ...Array.from({ length: MAX_CONTACTS + 2 }, (_, i) => line(i))].join('\n');

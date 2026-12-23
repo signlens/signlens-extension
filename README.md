@@ -354,7 +354,8 @@ In short:
   RPC and token list URLs.
 - **Ethereum requests** (while "Explain Ethereum requests" is on, as
   it is unless you turn it off): the request as the dapp made it (the text,
-  typed data or transaction), the chain, and your Ethereum addresses go to the
+  typed data or transaction), the chain, your Ethereum addresses, and the
+  Ethereum addresses in your address book (never their names) go to the
   API. The site is sent only with a sign-in message, and in Firefox only after
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
   asked which code a proxy contract runs and which tokens a Uniswap or
