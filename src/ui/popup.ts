@@ -246,18 +246,37 @@ function save(): void {
 /** Says in the status line `status` when the worker did not do what it was asked (`failed`), and stops saying so once it does. */
 async function done(action: Promise<boolean>, status: string, failed: string): Promise<void> {
     const ok = await action.catch(() => false);
+    clearTimeout(savedTimer);
+    byId(status).classList.remove('kept');
     byId(status).textContent = ok ? '' : failed;
 }
 
-/** Says, under the settings, when the browser would not keep them, and stops saying so once it does. */
+/** How long a word that a change was kept stays, and how long after the last change it comes: once for a word typed, not at each key. */
+const SAVED_FOR_MS = 2_000;
+const SAVED_AFTER_MS = 400;
+let savedTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Says, at the foot of the settings, that a change was kept, for a moment; or that the browser would not keep it, until it does. */
 async function saved(write: Promise<void>): Promise<void> {
     const status = byId('save-status');
+    clearTimeout(savedTimer);
     try {
         await write;
-        status.textContent = '';
     } catch (error) {
+        clearTimeout(savedTimer);
+        status.classList.remove('kept');
         status.textContent = t('popup-not-saved', { error: describe(error) });
+        return;
     }
+    clearTimeout(savedTimer);
+    status.textContent = '';
+    savedTimer = setTimeout(() => {
+        status.classList.add('kept');
+        status.textContent = t('popup-saved');
+        savedTimer = setTimeout(() => {
+            status.textContent = '';
+        }, SAVED_FOR_MS);
+    }, SAVED_AFTER_MS);
 }
 
 /**

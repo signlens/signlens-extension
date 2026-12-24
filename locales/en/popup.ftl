@@ -92,6 +92,8 @@ popup-watch-note = <strong>Watch-only is on.</strong> Each request is explained 
 
 ## The settings: what happens to a request
 
+# At the foot of the settings, for a moment after a change: it is kept.
+popup-saved = Saved
 popup-not-saved = Not saved: { $error }
 popup-mode-legend = After explaining a request
 popup-mode-pass = <strong>Pass it to your wallet</strong> to sign, unchanged

@@ -441,7 +441,7 @@ small.note {
     color: var(--muted);
 }
 
-/* The foot of the settings: what the browser would not keep. Always in sight, it covers a line only while it says something. */
+/* The foot of the settings: a change was kept, or the browser would not keep it. Always in sight, it covers a line only while it says something. */
 #save-status {
     position: sticky;
     bottom: 0;
@@ -452,6 +452,10 @@ small.note {
 
 #save-status:empty {
     padding: 0;
+}
+
+#save-status.kept {
+    color: var(--ok);
 }
 
 /* Empty, it takes no room, but stays in the page, so what it says is announced. */

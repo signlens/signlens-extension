@@ -28,6 +28,7 @@ uses [Semantic Versioning](https://semver.org/).
   RPCs for Ethereum and Base are asked which code contracts run, and can
   tell which function is called, was not said there before.
 - A server whose address you changed has "Use default" beside it.
+- The settings say "Saved" after a change.
 
 ### Changed
 

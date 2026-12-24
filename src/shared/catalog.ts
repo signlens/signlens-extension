@@ -118,6 +118,7 @@ export interface Args {
     readonly 'popup-revoke-failed': { readonly site: Value };
     readonly 'popup-revoke-label': { readonly address: Value; readonly site: Value };
     readonly 'popup-rpc-label': undefined;
+    readonly 'popup-saved': undefined;
     readonly 'popup-sent-api': undefined;
     readonly 'popup-sent-evm': undefined;
     readonly 'popup-sent-evm-title': undefined;
@@ -583,6 +584,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-revoke-failed': { value: [{ arg: 'site' }, ' could not be revoked; try again.'] },
         'popup-revoke-label': { value: ['Revoke ', { arg: 'site' }, ' for ', { arg: 'address' }] },
         'popup-rpc-label': { value: ['RPC for Solana'] },
+        'popup-saved': { value: ['Saved'] },
         'popup-sent-api': {
             value: [
                 'Each transaction you are asked to sign, with what the RPC answered about it, your addresses and those in your address book; the names stay in your browser. On Ethereum also each message, the chain, and for a sign-in the site. A Solana message is not sent. The server logs the verdict, the program names, the finding codes and a hash, not what was sent. A rating is sent when you give one, and the transaction is kept only when you tick “Send this transaction to SignLens so it can be looked into”.',
@@ -1462,6 +1464,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-revoke-failed': { value: ['[', { arg: 'site' }, ' çóúld ñót bé révókéd; trý ágáíñ.·············]'] },
         'popup-revoke-label': { value: ['[Révóké ', { arg: 'site' }, ' fór ', { arg: 'address' }, '·····]'] },
         'popup-rpc-label': { value: ['[RPÇ fór Sóláñá······]'] },
+        'popup-saved': { value: ['[Sávéd··]'] },
         'popup-sent-api': {
             value: [
                 '[Éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ, wíth whát thé RPÇ áñswéréd ábóút ít, ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók; thé ñámés stáý íñ ýóúr brówsér. Óñ Éthéréúm álsó éáçh mésságé, thé çháíñ, áñd fór á sígñ-íñ thé síté. Á Sóláñá mésságé ís ñót séñt. Thé sérvér lógs thé vérdíçt, thé prógrám ñámés, thé fíñdíñg çódés áñd á hásh, ñót whát wás séñt. Á rátíñg ís séñt whéñ ýóú gívé óñé, áñd thé tráñsáçtíóñ ís képt óñlý whéñ ýóú tíçk “Séñd thís tráñsáçtíóñ tó SígñLéñs só ít çáñ bé lóókéd íñtó”.·······································································································································································································]',

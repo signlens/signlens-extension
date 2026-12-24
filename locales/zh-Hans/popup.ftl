@@ -117,6 +117,7 @@ popup-evm-upstream-none = 此页面上未找到以太坊钱包。请打开一个
 popup-engine-ready = 已连接 SignLens API
 popup-engine-details = 详情
 popup-engine-more = 引擎 { $engine }：{ $programs } 个 Solana 程序，{ $contracts } 个以太坊和 Base 合约，{ $tokens } 种已验证代币。{ $languages }
+popup-saved = 已保存
 popup-group-wallets = 您的钱包
 popup-wallets-note = SignLens 会解释每个请求，然后原样转交给在此选择的钱包。
 popup-group-window = 转交请求之前

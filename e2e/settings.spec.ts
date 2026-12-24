@@ -86,14 +86,17 @@ test('what is sent, and where, is listed by server', async ({ popup }) => {
     await expect(popup.locator('#sent dd').last()).toContainText('which of their functions');
 });
 
-test('a server has its default put back', async ({ popup, worker }) => {
+test('a change says it is saved, and a server has its default put back', async ({ popup, worker }) => {
     const kept = () => worker.evaluate(() => chrome.storage.local.get('rpcUrl'));
     await openAdvanced(popup);
     const rpc = popup.getByRole('textbox', { name: 'RPC for Solana' });
     const back = popup.getByRole('button', { name: 'Use default RPC for Solana' });
     await expect(back).toBeHidden();
     await rpc.fill('https://rpc.example.com');
+    await expect(popup.locator('#save-status')).toHaveText('Saved');
+    await expect(popup.locator('#save-status')).toBeInViewport();
     await expect.poll(kept).toEqual({ rpcUrl: 'https://rpc.example.com' });
+    await expect(popup.locator('#save-status')).toBeEmpty();
 
     await back.click();
     await expect(rpc).toHaveValue('https://solana-rpc.publicnode.com');
