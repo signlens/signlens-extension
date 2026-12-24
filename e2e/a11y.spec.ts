@@ -163,6 +163,9 @@ test('each control is called by its label alone, words apart, and like controls 
     await expect(popup.getByRole('textbox', { name: 'Address to connect as', exact: true })).toBeVisible();
     await expect(popup.getByRole('textbox', { name: 'SignLens API', exact: true })).toBeVisible();
     await expect(popup.getByRole('textbox', { name: 'Token list', exact: true })).toBeVisible();
+    // The buttons that put a default back are told apart by the server each is of.
+    await popup.getByRole('textbox', { name: 'RPC for Solana', exact: true }).fill('https://rpc.example.com');
+    await expect(popup.getByRole('button', { name: 'Use default RPC for Solana', exact: true })).toBeVisible();
     await expect(popup.getByRole('button', { name: 'Revoke jup.ag for Ffz5…piwg', exact: true })).toBeVisible();
     await expect(popup.getByRole('button', { name: 'Revoke jup.ag for DV3B…L7Qp', exact: true })).toBeVisible();
     await popup.getByRole('radio', { name: /^Pass it to your wallet/ }).check();

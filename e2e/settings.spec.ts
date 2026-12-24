@@ -86,6 +86,22 @@ test('what is sent, and where, is listed by server', async ({ popup }) => {
     await expect(popup.locator('#sent dd').last()).toContainText('which of their functions');
 });
 
+test('a server has its default put back', async ({ popup, worker }) => {
+    const kept = () => worker.evaluate(() => chrome.storage.local.get('rpcUrl'));
+    await openAdvanced(popup);
+    const rpc = popup.getByRole('textbox', { name: 'RPC for Solana' });
+    const back = popup.getByRole('button', { name: 'Use default RPC for Solana' });
+    await expect(back).toBeHidden();
+    await rpc.fill('https://rpc.example.com');
+    await expect.poll(kept).toEqual({ rpcUrl: 'https://rpc.example.com' });
+
+    await back.click();
+    await expect(rpc).toHaveValue('https://solana-rpc.publicnode.com');
+    await expect(rpc).toBeFocused();
+    await expect(back).toBeHidden();
+    await expect.poll(kept).toEqual({});
+});
+
 test('the API that answers is reported, with its engine and packs behind Details', async ({ configure, popup, server }) => {
     await configure({ apiUrl: server.api });
     await popup.reload();

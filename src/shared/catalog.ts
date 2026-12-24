@@ -144,6 +144,7 @@ export interface Args {
     readonly 'popup-upstream-found-here': { readonly wallets: Value };
     readonly 'popup-upstream-label': undefined;
     readonly 'popup-upstream-none': undefined;
+    readonly 'popup-use-default': undefined;
     readonly 'popup-verdict-connect': undefined;
     readonly 'popup-views': undefined;
     readonly 'popup-wallets-note': undefined;
@@ -622,6 +623,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-upstream-found-here': { value: ['Found on this page: ', { arg: 'wallets' }, '.'] },
         'popup-upstream-label': { value: ['Solana wallet'] },
         'popup-upstream-none': { value: ['No other wallet found. Open a dapp, then come back here.'] },
+        'popup-use-default': { value: ['Use default'] },
         'popup-verdict-connect': { value: ['connect'] },
         'popup-views': { attributes: { 'aria-label': ['Views'] } },
         'popup-wallets-note': { value: ['SignLens explains each request, then passes it on, unchanged, to the wallet chosen here.'] },
@@ -1510,6 +1512,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-upstream-found-here': { value: ['[Fóúñd óñ thís págé: ', { arg: 'wallets' }, '.········]'] },
         'popup-upstream-label': { value: ['[Sóláñá wállét·····]'] },
         'popup-upstream-none': { value: ['[Ñó óthér wállét fóúñd. Ópéñ á dápp, théñ çómé báçk héré.······················]'] },
+        'popup-use-default': { value: ['[Úsé défáúlt····]'] },
         'popup-verdict-connect': { value: ['[çóññéçt···]'] },
         'popup-views': { attributes: { 'aria-label': ['[Víéws··]'] } },
         'popup-wallets-note': {

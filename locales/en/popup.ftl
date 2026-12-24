@@ -175,6 +175,8 @@ popup-endpoint-none = { $endpoint ->
     [rpcUrl] Not used: { $problem }. SignLens asks no RPC until it is fixed.
    *[tokenApiUrl] Not used: { $problem }. SignLens asks no token list until it is fixed.
 }
+# Beside the name of a server whose address is not the one SignLens came with: puts that one back.
+popup-use-default = Use default
 
 ## What is sent, and where: a list, each server by its name in the settings, and what it is sent
 

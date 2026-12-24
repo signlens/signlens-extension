@@ -279,6 +279,12 @@ function flagEndpoint(name: (typeof ENDPOINTS)[number], problem: string | null, 
     field(name).setAttribute('aria-invalid', String(problem !== null));
 }
 
+/** Offers the address SignLens came with, beside an endpoint that is another. An empty field uses it, and says it in grey. */
+function showDefault(name: (typeof ENDPOINTS)[number]): void {
+    const value = field(name).value.trim();
+    byId(`${name}-default`).hidden = value === '' || value === DEFAULTS[name];
+}
+
 /**
  * The endpoints as typed, saved at each key: the popup closes on Escape or
  * a click outside without telling the field it was left, so a pasted
@@ -294,6 +300,7 @@ async function saveEndpoints(flag: boolean): Promise<void> {
     for (const name of ENDPOINTS) {
         const value = field(name).value.trim();
         const problem = value === '' ? null : endpointProblem(value);
+        showDefault(name);
         if (problem) {
             refused.push([name, problem]);
             continue;
@@ -578,6 +585,7 @@ async function start(): Promise<void> {
         const problem = endpointProblem(config[name]);
         flagEndpoint(name, problem);
         field(name).placeholder = DEFAULTS[name];
+        showDefault(name);
         return problem;
     });
     // What needs a look is not left behind a closed heading.
@@ -597,7 +605,14 @@ async function start(): Promise<void> {
         else save();
     });
     for (const name of ENDPOINTS) {
-        field(name).addEventListener('change', () => void saveEndpoints(true).then(checkEngine).then(checkPermissions));
+        const used = () => void saveEndpoints(true).then(checkEngine).then(checkPermissions);
+        field(name).addEventListener('change', used);
+        byId(`${name}-default`).addEventListener('click', () => {
+            field(name).value = DEFAULTS[name];
+            // The button goes with the address it replaced; the focus goes to the field it filled.
+            field(name).focus();
+            used();
+        });
     }
     form.addEventListener('submit', (event) => event.preventDefault());
     // The form saves the box with its other fields; Firefox's question about a sign-in's site goes with it (ethereum.ts).

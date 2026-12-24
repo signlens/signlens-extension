@@ -1322,6 +1322,15 @@ span.wallet-icon {
     margin-top: 0;
 }
 
+/* A server's name, and at the other end of its line what puts the default back. */
+.field-head {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+button.use-default,
 #engine-toggle {
     flex: none;
     color: var(--accent);

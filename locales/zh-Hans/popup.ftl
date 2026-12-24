@@ -125,6 +125,7 @@ popup-group-servers = 服务器
 popup-advanced = 高级
 popup-watch-note = <strong>仅观察模式已开启。</strong>每个请求都会得到解释并被拒绝，不会转交给任何钱包。可在“高级”中更改。
 popup-ask-first-more-watch = 关闭后，请求会直接被拒绝，不打开此窗口。解释可在“请求”中查看。
+popup-use-default = 使用默认地址
 popup-sent-title = 发送的内容和去向
 popup-sent-api = 每笔请您签名的交易，连同 RPC 对它的查询结果、您的地址和您地址簿中的地址；名称留在您的浏览器中。在以太坊上还包括每条消息、所在的链，登录时还包括网站。Solana 消息不会发送。服务器记录结论、程序名称、检查结果代码和一个哈希值，不记录发送的内容。只有在您评价时才会发送评价；只有当您勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。
 popup-sent-rpc = 交易中指明的查找表和账户，以及未收录代币的地址。模拟交易时，还包括整笔交易。

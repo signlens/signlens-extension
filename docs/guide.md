@@ -67,7 +67,8 @@ The popup's settings start with what most people set:
   explanation needs, and the names of unlisted tokens
 - The servers: the API, the RPC for Solana, the token list, and with Ethereum
   on, an RPC each for Ethereum and Base (`https://`, or `http://` for
-  `localhost` / loopback only)
+  `localhost` / loopback only). **Use default** puts back the address SignLens
+  came with
 
 **What is sent, and where**, at the end, lists what each of these servers is
 sent. Changes are saved as you make them. **Details**, beside the line that
