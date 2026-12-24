@@ -71,6 +71,8 @@ export async function englishLeft(page: Page, locale: string, mark: RegExp): Pro
 
 /** Opens every part of the popup's settings that starts closed. */
 async function openParts(popup: Page): Promise<void> {
+    const details = popup.locator('#engine-toggle');
+    if ((await details.isVisible()) && (await details.getAttribute('aria-expanded')) !== 'true') await details.click();
     for (const part of await popup.locator('#settings > details:not([open]) > summary').all()) await part.click();
 }
 

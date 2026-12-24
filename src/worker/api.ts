@@ -230,6 +230,7 @@ export async function apiStatus(apiUrl: string): Promise<ApiStatus | { error: st
         return {
             engine: typeof packs.engine === 'string' ? printable(packs.engine, 40) : '?',
             programs,
+            contracts: count(objectFields(packs.evm_descriptor_pack)?.contracts) ?? 0,
             tokens: count(objectFields(packs.token_snapshot)?.tokens) ?? 0,
             packsAt: typeof pack?.created_at === 'number' && Number.isFinite(pack.created_at) ? pack.created_at : null,
             locales: locales(packs.locales),

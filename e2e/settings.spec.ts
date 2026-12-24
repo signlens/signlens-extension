@@ -86,11 +86,19 @@ test('what is sent, and where, is listed by server', async ({ popup }) => {
     await expect(popup.locator('#sent dd').last()).toContainText('which of their functions');
 });
 
-test('the API that answers is reported with its engine and packs', async ({ configure, popup, server }) => {
+test('the API that answers is reported, with its engine and packs behind Details', async ({ configure, popup, server }) => {
     await configure({ apiUrl: server.api });
     await popup.reload();
-    await expect(popup.locator('#engine-status')).toHaveText(/SignLens API ready: engine [\d.]+, \d+ programs, [\d,]+ verified tokens/);
+    await expect(popup.locator('#engine-status')).toHaveText('Connected to the SignLens API');
     await expect(popup.locator('#engine-status')).toHaveClass(/\bup\b/);
+    const more = popup.locator('#engine-more');
+    await expect(more).toBeHidden();
+    const details = popup.getByRole('button', { name: 'Details', exact: true });
+    await details.click();
+    await expect(details).toHaveAttribute('aria-expanded', 'true');
+    await expect(more).toHaveText(/^Engine [\d.]+: \d+ Solana programs, \d+ Ethereum and Base contracts, [\d,]+ verified tokens\./);
+    await details.click();
+    await expect(more).toBeHidden();
 });
 
 test('a half-typed address is flagged and not saved', async ({ popup, worker }) => {

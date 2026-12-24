@@ -38,6 +38,8 @@ uses [Semantic Versioning](https://semver.org/).
 - The settings say what happens with "Show the explanation and ask first"
   off: a request goes straight to your wallet, even with a warning, unless
   it is blocked or could not be explained.
+- The popup says "Connected to the SignLens API" in place of the engine's
+  version and counts, which are behind "Details".
 - The address book is a list, as your addresses are: a name and an address
   to add, and Remove on each. A list of `Name = address` lines, the form
   it was typed in before, can be pasted into either field. What you have

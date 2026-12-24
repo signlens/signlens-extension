@@ -70,7 +70,8 @@ The popup's settings start with what most people set:
   `localhost` / loopback only)
 
 **What is sent, and where**, at the end, lists what each of these servers is
-sent. Changes are saved as you make them.
+sent. Changes are saved as you make them. **Details**, beside the line that
+says whether the API answers, shows its engine and what it describes.
 
 ### Ethereum
 

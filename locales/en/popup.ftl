@@ -9,9 +9,13 @@ popup-checking = Checking the SignLens API…
 popup-engine-unsafe = SignLens API not used: its address in the settings is not one SignLens may call.
 # $error: why the API did not answer, as the browser or the API says it.
 popup-engine-down = SignLens API not reachable: { $error }
-# $engine: the engine's version (0.3.0); $programs: how many programs it describes; $tokens: how many tokens it knows as verified; $languages: the sentence on the languages it explains in (popup-languages).
-popup-engine-ready = SignLens API ready: engine { $engine }, { $programs } programs, { $tokens } verified tokens. { $languages }
-# Ends the status line: the languages the API explains in. $count: how many besides English; $languages: each of them (popup-language), separated by popup-languages-separator.
+# The status line when the API answers.
+popup-engine-ready = Connected to the SignLens API
+# Beside popup-engine-ready: a button that shows popup-engine-more under it.
+popup-engine-details = Details
+# What the API carries. $engine: the engine's version (0.3.0); $programs: how many Solana programs it describes; $contracts: how many contracts on Ethereum and Base; $tokens: how many tokens it knows as verified; $languages: the sentence on the languages it explains in (popup-languages).
+popup-engine-more = Engine { $engine }: { $programs } Solana programs, { $contracts } Ethereum and Base contracts, { $tokens } verified tokens. { $languages }
+# Ends popup-engine-more: the languages the API explains in. $count: how many besides English; $languages: each of them (popup-language), separated by popup-languages-separator.
 popup-languages = { $count ->
     [0] Explains in English.
    *[other] Explains in English, and in { $languages }, when your browser asks for it or you choose it in the settings.

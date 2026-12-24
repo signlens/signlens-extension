@@ -77,8 +77,16 @@ export interface Args {
     readonly 'popup-empty': undefined;
     readonly 'popup-endpoint-kept': { readonly kept: Value; readonly problem: Value };
     readonly 'popup-endpoint-none': { readonly endpoint: Value; readonly problem: Value };
+    readonly 'popup-engine-details': undefined;
     readonly 'popup-engine-down': { readonly error: Value };
-    readonly 'popup-engine-ready': { readonly engine: Value; readonly languages: Value; readonly programs: Value; readonly tokens: Value };
+    readonly 'popup-engine-more': {
+        readonly contracts: Value;
+        readonly engine: Value;
+        readonly languages: Value;
+        readonly programs: Value;
+        readonly tokens: Value;
+    };
+    readonly 'popup-engine-ready': undefined;
     readonly 'popup-engine-unsafe': undefined;
     readonly 'popup-ethereum-rpc-label': undefined;
     readonly 'popup-evm-more': undefined;
@@ -494,19 +502,23 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 },
             ],
         },
+        'popup-engine-details': { value: ['Details'] },
         'popup-engine-down': { value: ['SignLens API not reachable: ', { arg: 'error' }] },
-        'popup-engine-ready': {
+        'popup-engine-more': {
             value: [
-                'SignLens API ready: engine ',
+                'Engine ',
                 { arg: 'engine' },
-                ', ',
+                ': ',
                 { arg: 'programs' },
-                ' programs, ',
+                ' Solana programs, ',
+                { arg: 'contracts' },
+                ' Ethereum and Base contracts, ',
                 { arg: 'tokens' },
                 ' verified tokens. ',
                 { arg: 'languages' },
             ],
         },
+        'popup-engine-ready': { value: ['Connected to the SignLens API'] },
         'popup-engine-unsafe': { value: ['SignLens API not used: its address in the settings is not one SignLens may call.'] },
         'popup-ethereum-rpc-label': { value: ['RPC for Ethereum'] },
         'popup-evm-more': { value: ['SignLens is then in the wallet list of Ethereum and Base dapps too.'] },
@@ -1351,20 +1363,24 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '·······················]',
             ],
         },
+        'popup-engine-details': { value: ['[Détáíls···]'] },
         'popup-engine-down': { value: ['[SígñLéñs ÁPÍ ñót réáçháblé: ', { arg: 'error' }, '···········]'] },
-        'popup-engine-ready': {
+        'popup-engine-more': {
             value: [
-                '[SígñLéñs ÁPÍ réádý: éñgíñé ',
+                '[Éñgíñé ',
                 { arg: 'engine' },
-                ', ',
+                ': ',
                 { arg: 'programs' },
-                ' prógráms, ',
+                ' Sóláñá prógráms, ',
+                { arg: 'contracts' },
+                ' Éthéréúm áñd Básé çóñtráçts, ',
                 { arg: 'tokens' },
                 ' vérífíéd tókéñs. ',
                 { arg: 'languages' },
-                '·······················]',
+                '······························]',
             ],
         },
+        'popup-engine-ready': { value: ['[Çóññéçtéd tó thé SígñLéñs ÁPÍ············]'] },
         'popup-engine-unsafe': {
             value: ['[SígñLéñs ÁPÍ ñót úséd: íts áddréss íñ thé séttíñgs ís ñót óñé SígñLéñs máý çáll.································]'],
         },
@@ -2315,18 +2331,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
             ],
         },
         'popup-engine-down': { value: ['无法连接 SignLens API：', { arg: 'error' }] },
-        'popup-engine-ready': {
-            value: [
-                'SignLens API 已就绪：引擎 ',
-                { arg: 'engine' },
-                '，',
-                { arg: 'programs' },
-                ' 个程序，',
-                { arg: 'tokens' },
-                ' 种已验证代币。',
-                { arg: 'languages' },
-            ],
-        },
         'popup-engine-unsafe': { value: ['未使用 SignLens API：设置中的 API 地址不是 SignLens 可以调用的地址。'] },
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
         'popup-evm-name': { value: ['解释以太坊请求'] },

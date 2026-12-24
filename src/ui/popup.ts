@@ -190,6 +190,8 @@ async function checkEngine(): Promise<void> {
     if (endpointProblem(apiUrl)) {
         engineStatus.textContent = t('popup-engine-unsafe');
         engineStatus.className = 'status down';
+        byId('engine-toggle').hidden = true;
+        byId('engine-more').hidden = true;
         return;
     }
     let status: ApiStatus | { error: string };
@@ -203,14 +205,20 @@ async function checkEngine(): Promise<void> {
         engineStatus.textContent = t('popup-engine-down', { error: status.error });
         engineStatus.className = 'status down';
     } else {
-        engineStatus.textContent = t('popup-engine-ready', {
+        engineStatus.textContent = t('popup-engine-ready');
+        byId('engine-more').textContent = t('popup-engine-more', {
             engine: status.engine,
             programs: status.programs,
+            contracts: status.contracts,
             tokens: status.tokens,
             languages: languages(status.locales),
         });
         engineStatus.className = 'status up';
     }
+    // Only what answers has details, and they stay shut until asked for.
+    const toggle = byId('engine-toggle');
+    toggle.hidden = 'error' in status;
+    byId('engine-more').hidden = toggle.hidden || toggle.getAttribute('aria-expanded') !== 'true';
 }
 
 function save(): void {
@@ -578,6 +586,11 @@ async function start(): Promise<void> {
     checkAddress();
     void checkEngine();
     void showSites();
+    byId('engine-toggle').addEventListener('click', () => {
+        const more = byId('engine-more');
+        more.hidden = !more.hidden;
+        byId('engine-toggle').setAttribute('aria-expanded', String(!more.hidden));
+    });
 
     form.addEventListener('input', (event) => {
         if ((ENDPOINTS as readonly string[]).includes((event.target as HTMLInputElement).name)) void saveEndpoints(false);

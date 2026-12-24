@@ -51,6 +51,7 @@ async function stub({
             schema: 'signlens-api-status/1',
             engine: '0.1.0',
             descriptor_pack: { programs: 44, created_at: 1, source: 's' },
+            evm_descriptor_pack: { contracts: 154, created_at: 1, source: 'e' },
             token_snapshot: { tokens: 4003, created_at: 1, source: 's' },
         },
     },
@@ -188,7 +189,14 @@ test("the API's error document is passed through, and anything else is an error 
 test('the status names the engine and the packs, or why not', async () => {
     const api = await stub();
     try {
-        assert.deepEqual(await apiStatus(api.url), { engine: '0.1.0', programs: 44, tokens: 4003, packsAt: 1, locales: [] });
+        assert.deepEqual(await apiStatus(api.url), {
+            engine: '0.1.0',
+            programs: 44,
+            contracts: 154,
+            tokens: 4003,
+            packsAt: 1,
+            locales: [],
+        });
     } finally {
         await api.close();
     }
@@ -236,7 +244,7 @@ test('a status that is not one is said to be so, and what is shown of it is plai
         packs: { status: 200, body: { engine: '0.1\u202e.0', descriptor_pack: pack, token_snapshot: { tokens: 'many' } } },
     });
     try {
-        assert.deepEqual(await apiStatus(odd.url), { engine: '0.1?.0', programs: 44, tokens: 0, packsAt: 1, locales: [] });
+        assert.deepEqual(await apiStatus(odd.url), { engine: '0.1?.0', programs: 44, contracts: 0, tokens: 0, packsAt: 1, locales: [] });
     } finally {
         await odd.close();
     }

@@ -8,7 +8,11 @@
     <body>
         <header>
             <h1>SignLens <span class="beta" data-l10n-id="beta"></span></h1>
-            <p id="engine-status" class="status" data-l10n-id="popup-checking"></p>
+            <div class="status-line">
+                <p id="engine-status" class="status" data-l10n-id="popup-checking"></p>
+                <button id="engine-toggle" type="button" class="toggle" aria-expanded="false" aria-controls="engine-more" data-l10n-id="popup-engine-details" hidden></button>
+            </div>
+            <p id="engine-more" class="muted" hidden></p>
             <p id="permissions" hidden>
                 <span data-l10n-id="popup-permissions"></span>
                 <button id="allow" type="button" class="small"></button>
