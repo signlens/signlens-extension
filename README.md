@@ -186,15 +186,15 @@ To build and load the extension from source, see [`DEVELOPMENT.md`](DEVELOPMENT.
    directly, or continue to your wallet to sign as usual.
 
 From the popup settings, you can:
-- Change which wallet SignLens forwards requests to
-- Switch to **watch-only mode** (connect as any address to inspect and explain
-  transactions without signing)
+- Choose the Solana wallet and the Ethereum wallet requests are passed to, or
+  turn **"Explain Ethereum requests"** off
+- Manage your addresses and your address book of trusted contacts
 - Uncheck **"Show the explanation and ask first"** so the window only interrupts
   you when a transaction is blocked or fails to decode
-- Manage your address book of trusted contacts
-- Configure a custom Solana RPC endpoint
-- Choose the wallet Ethereum requests are passed to, set your own RPCs for
-  Ethereum and Base, or turn **"Explain Ethereum requests"** off
+- Read what is sent, and where
+- Under **Advanced**, switch to **watch-only mode** (connect as any address
+  to inspect and explain transactions without signing), turn off what is looked
+  up over the RPC, or set your own RPCs for Solana, Ethereum and Base
 
 See [Using SignLens](docs/guide.md) for the complete user guide.
 

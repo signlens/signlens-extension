@@ -24,9 +24,20 @@ uses [Semantic Versioning](https://semver.org/).
   request (`facets`). The RPC can tell from the question which function
   is called.
 
+- The settings list what is sent, and where, server by server. That the
+  RPCs for Ethereum and Base are asked which code contracts run, and can
+  tell which function is called, was not said there before.
+
 ### Changed
 
 - Ethereum is no longer marked as early. Base still is.
+- The settings start with what most people set: the wallets, your
+  addresses, the address book and whether SignLens asks first. Watch-only
+  mode, the lookups and the servers are under Advanced, which opens by
+  itself when watch-only mode is on or a server's address is not used.
+- The settings say what happens with "Show the explanation and ask first"
+  off: a request goes straight to your wallet, even with a warning, unless
+  it is blocked or could not be explained.
 - The address book is a list, as your addresses are: a name and an address
   to add, and Remove on each. A list of `Name = address` lines, the form
   it was typed in before, can be pasted into either field. What you have

@@ -150,7 +150,7 @@ as the instructions, which the store takes only up to 500 characters
 steps in full.
 
 ```text
-No wallet needed. In the popup's Settings, under "After explaining a request" choose "Refuse it (watch-only, no keys involved)", and in "Address to connect as" paste 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW, a public wallet with Kamino and Jupiter Lend positions. On app.kamino.finance or jup.ag, connect "SignLens", choose Allow, then withdraw or swap: the SignLens window explains the transaction and refuses it, so nothing is signed.
+No wallet needed. In the popup's Settings, open Advanced, and under "After explaining a request" choose "Refuse it (watch-only, no keys involved)", and in "Address to connect as" paste 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW, a public wallet with Kamino and Jupiter Lend positions. On app.kamino.finance or jup.ag, connect "SignLens", choose Allow, then withdraw or swap: the SignLens window explains the transaction and refuses it, so nothing is signed.
 ```
 
 The address is the wallet of the Kamino deposit in `test/fixtures/`. On

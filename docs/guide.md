@@ -49,24 +49,34 @@ transaction:
   active request at a time—any concurrent request while a window is already
   open is refused.
 
-The popup's settings come in three groups: **General**, for what holds for
-every request, then **Solana** and **Ethereum**, each with its wallet and its
-RPC. From them, you can:
-- Change the backing wallet (from those detected in the active tab)
-- Switch to **watch-only mode** (connect as any address, explain transactions,
-  and refuse signing)
+The popup's settings start with what most people set:
+- **Your wallets:** the Solana wallet and the Ethereum wallet requests are
+  passed to (from those detected in the active tab), and whether Ethereum
+  requests are explained
+- **Your addresses** and your **Address book**. A contact is a name and an
+  address; adding an address again gives it the new name, and a list of
+  `Name = address` lines can be pasted into either field
 - Uncheck **"Show the explanation and ask first"** (in pass-through mode, the
   window will then open only for transactions that are blocked or fail with an
   error)
-- Manage **Your addresses** and your **Address book**
-- Configure a custom RPC or API URL (`https://`, or `http://` for `localhost` /
-  loopback only), and with Ethereum on, an RPC each for Ethereum and Base
+
+**Advanced**, closed until you open it, holds the rest:
+- **Watch-only mode** (connect as any address, explain transactions, and
+  refuse signing). While it is on, a note at the top of the settings says so
+- What is looked up over the RPC: the simulation, the accounts an
+  explanation needs, and the names of unlisted tokens
+- The servers: the API, the RPC for Solana, the token list, and with Ethereum
+  on, an RPC each for Ethereum and Base (`https://`, or `http://` for
+  `localhost` / loopback only)
+
+**What is sent, and where**, at the end, lists what each of these servers is
+sent. Changes are saved as you make them.
 
 ### Ethereum
 
 SignLens appears in an Ethereum dapp's wallet list too (it announces itself
 as EIP-6963 has wallets do), unless you turn off **"Explain Ethereum
-requests"** on the setup page or under Ethereum in the settings. Pick it
+requests"** on the setup page or under Your wallets in the settings. Pick it
 there, and what the dapp asks to be signed
 is explained before it reaches your wallet, as on Solana. It works on
 Base too, where support is early:
@@ -121,7 +131,7 @@ Base too, where support is early:
 - **Untouched:** everything that does not sign (reading the chain, your
   accounts, switching chains) goes straight to your wallet.
 
-Requests go to the wallet chosen under **"Pass Ethereum requests to"**, which
+Requests go to the wallet chosen under **"Ethereum wallet"**, which
 lists the Ethereum wallets of the page in the current tab. A wallet chosen
 there that the page does not have gets nothing, and neither does any other:
 the window always says "Continue to" the wallet that will sign. With none
@@ -134,11 +144,9 @@ changes from one load of a page to the next.
 
 **Your addresses.** As on Solana, SignLens calls an Ethereum address
 "yours" only when it is in **"Your addresses"** in the settings, which
-takes Ethereum addresses beside Solana ones. An Ethereum address is kept
-and shown there in lowercase: its letters are the same ones your wallet
-shows, where some are capitals, and SignLens does not check those capitals
-(they are a checksum). The explanation itself writes addresses as your
-wallet does. When a request is to be signed with an address that
+takes Ethereum addresses beside Solana ones. An Ethereum address is
+shown there as your wallet shows it, some of its letters capitals. They
+are a checksum, which SignLens does not check in what you paste. When a request is to be signed with an address that
 is not there, SignLens asks first, in a window of its own, whether it is
 yours, before anything is explained or sent; a yes adds it. With "Show the
 explanation and ask first" off it does not ask, and refuses the request:
@@ -341,7 +349,7 @@ method and parameters (the text, the typed data or the transaction) and the
 chain your wallet says it is on. The site's origin is sent only with a sign-in
 message, which is checked against it, and in Firefox only once you allow
 SignLens to send the sites you use: Firefox asks from the button the setup
-page and the settings show under Ethereum until you allow it (and when you
+page and the settings show under "Explain Ethereum requests" until you allow it (and when you
 first rate an explanation), and "Permissions and
 data" in its add-ons manager changes the answer. Without it, the window
 warns that SignLens could not check the site, and asks you to make sure

@@ -15,7 +15,7 @@ import { addressBook } from './contacts.ts';
 import { byId } from './dom.ts';
 import { ethereumChoice } from './ethereum.ts';
 import { languageField } from './language.ts';
-import { localize, nodes } from './localize.ts';
+import { localize } from './localize.ts';
 import { languages, noWalletHint, runsOn } from './pages.ts';
 import { element, renderRow } from './render.ts';
 import { yourAddresses } from './yours.ts';
@@ -92,9 +92,13 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
     );
     ethereum.value = savedEthereum;
     if (ethereum.value !== savedEthereum) ethereum.value = '';
+    // Said once: where the page has no wallet at all, the Solana one's line says why.
+    const solanaSays = found.length === 0 && field('mode').value !== 'watch';
     byId('evmUpstream-note').textContent = foundEthereum.length
         ? t('popup-evm-upstream-found', { wallets: listed(foundEthereum) })
-        : t('popup-evm-upstream-none');
+        : solanaSays
+          ? ''
+          : t('popup-evm-upstream-none');
     const names = [...new Set([...found, ...(saved && !found.includes(saved) ? [saved] : [])])];
     select.replaceChildren(
         new Option(t('popup-upstream-ask'), ''),
@@ -106,6 +110,9 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         hint.textContent = list
             ? t('popup-upstream-found', { site: withoutScheme(list.origin), wallets: listed(found) })
             : t('popup-upstream-found-here', { wallets: listed(found) });
+    } else if (foundEthereum.length) {
+        // An Ethereum dapp, which needs no Solana wallet.
+        hint.textContent = '';
     } else if (tabId === undefined) {
         // No tab to ask about: the latest page's list stood in, and there is no page to say anything of.
         hint.textContent = t('popup-upstream-none');
@@ -154,6 +161,9 @@ function showUnseen(unseen: number): void {
 
 function showModeFields(): void {
     const watch = field('mode').value === 'watch';
+    byId('watch-note').hidden = !watch;
+    byId('wallets-note').hidden = watch;
+    byId('askFirst-more').textContent = watch ? t('popup-ask-first-more-watch') : t('popup-ask-first-more');
     byId('address-field').hidden = !watch;
     byId('sites-field').hidden = !watch;
     byId('upstream-field').hidden = watch;
@@ -284,7 +294,7 @@ async function saveEndpoints(flag: boolean): Promise<void> {
         if (value === '' || value === DEFAULTS[name]) reset.push(name);
         else update[name] = value;
     }
-    const writes = Promise.all([saved(local.set(update)), saved(local.remove(...reset))]);
+    const writes = saved(Promise.all([local.set(update), local.remove(...reset)]).then(() => {}));
     if (flag && refused.length > 0) {
         // What is kept in place of each: the address saved before, untouched by these writes.
         const config = await settings();
@@ -505,24 +515,6 @@ function openSetup(): void {
     chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }).catch(() => {});
 }
 
-/**
- * Each choice's line as its message lays it out: the bold name, then the
- * words that describe it, which keep their elements, since by their ids
- * they name and describe the box.
- */
-function layChoices(): void {
-    const lay = (name: string, more: string, line: (parts: { name: Node; more: Node }) => DocumentFragment): void => {
-        const named = byId(name);
-        const holder = named.parentElement;
-        holder?.replaceChildren(line({ name: named, more: byId(more) }));
-    };
-    lay('askFirst-name', 'askFirst-more', (parts) => nodes('popup-ask-first', parts));
-    lay('simulate-name', 'simulate-more', (parts) => nodes('popup-simulate', parts));
-    lay('accounts-name', 'accounts-more', (parts) => nodes('popup-accounts', parts));
-    lay('lookup-name', 'lookup-more', (parts) => nodes('popup-tokens', parts));
-    lay('evm-name', 'evm-more', (parts) => nodes('popup-evm', parts));
-}
-
 /** Whether an address was just added from the requests' own field: it says so there, until the popup closes. */
 let addedHere = false;
 
@@ -541,7 +533,6 @@ async function showSetup(): Promise<void> {
 async function start(): Promise<void> {
     await followChosenLanguage();
     localize();
-    layChoices();
     const config = await settings();
     languageField(byId('language', HTMLSelectElement), byId('save-status'), config.language);
     yourAddresses(byId('my-addresses'));
@@ -575,7 +566,14 @@ async function start(): Promise<void> {
     // An address kept from before that is no longer taken (plain http to a
     // LAN host, say) is not used: say so, rather than leave every request
     // to fail with no word here.
-    for (const name of ENDPOINTS) flagEndpoint(name, endpointProblem(config[name]));
+    const problems = ENDPOINTS.map((name) => {
+        const problem = endpointProblem(config[name]);
+        flagEndpoint(name, problem);
+        field(name).placeholder = DEFAULTS[name];
+        return problem;
+    });
+    // What needs a look is not left behind a closed heading.
+    byId('advanced', HTMLDetailsElement).open = config.mode === 'watch' || problems.some(Boolean);
     showModeFields();
     checkAddress();
     void checkEngine();

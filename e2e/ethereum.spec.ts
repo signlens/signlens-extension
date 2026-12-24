@@ -343,7 +343,7 @@ test('with several Ethereum wallets and none chosen, a connect asks which, keeps
 
     await dapp.bringToFront();
     await popup.reload();
-    const select = popup.getByLabel('Pass Ethereum requests to');
+    const select = popup.getByLabel('Ethereum wallet');
     await expect(select.locator('option')).toHaveText(['Ask me when a page has several', BEHIND, 'Other Ethereum Wallet']);
     await expect(select).toHaveValue('Other Ethereum Wallet');
 });

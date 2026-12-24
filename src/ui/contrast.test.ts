@@ -73,6 +73,6 @@ for (const [theme, colors] of [
 }
 
 test('every text field is edged in the field colour', () => {
-    const rule = /textarea,\s*select,\s*input\[type='text'\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    const rule = /select,\s*input\[type='text'\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
     assert.match(rule, /border:\s*1px solid var\(--field-line\)/);
 });

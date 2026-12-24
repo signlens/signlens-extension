@@ -153,18 +153,20 @@ test('each control is called by its label alone, words apart, and like controls 
 
     await popup.getByRole('tab', { name: 'Settings' }).click();
     const ask = popup.getByRole('checkbox', { name: 'Show the explanation and ask first', exact: true });
-    await expect(ask).toHaveAccessibleDescription(/^before refusing or passing a request on/);
-    await expect(popup.getByRole('checkbox', { name: 'Simulate over the RPC', exact: true })).toHaveAccessibleDescription(/^and hold/);
-    await expect(popup.getByRole('checkbox', { name: 'Name unlisted tokens', exact: true })).toHaveAccessibleDescription(/^from the RPC/);
-    await expect(popup.getByRole('textbox', { name: 'Address to connect as', exact: true })).toBeVisible();
-    await expect(popup.getByRole('textbox', { name: 'SignLens API', exact: true })).toHaveAccessibleDescription(/^Beta: every transaction/);
-    await expect(popup.getByRole('textbox', { name: 'Token list (symbols)', exact: true })).toHaveAccessibleDescription(
-        /mints of unlisted tokens are sent/,
+    await expect(ask).toHaveAccessibleDescription(/^When off, a request is refused without this window/);
+    await expect(popup.getByRole('checkbox', { name: 'Simulate over the RPC', exact: true })).toHaveAccessibleDescription(
+        /^Compares the balance changes/,
     );
+    await expect(popup.getByRole('checkbox', { name: 'Name unlisted tokens', exact: true })).toHaveAccessibleDescription(
+        /^Asks the RPC and the token list/,
+    );
+    await expect(popup.getByRole('textbox', { name: 'Address to connect as', exact: true })).toBeVisible();
+    await expect(popup.getByRole('textbox', { name: 'SignLens API', exact: true })).toBeVisible();
+    await expect(popup.getByRole('textbox', { name: 'Token list', exact: true })).toBeVisible();
     await expect(popup.getByRole('button', { name: 'Revoke jup.ag for Ffz5…piwg', exact: true })).toBeVisible();
     await expect(popup.getByRole('button', { name: 'Revoke jup.ag for DV3B…L7Qp', exact: true })).toBeVisible();
     await popup.getByRole('radio', { name: /^Pass it to your wallet/ }).check();
-    await expect(popup.getByRole('combobox', { name: 'Wallet to pass requests to', exact: true })).toBeVisible();
+    await expect(popup.getByRole('combobox', { name: 'Solana wallet', exact: true })).toBeVisible();
 
     // The window's band: the verdict, then the summary, apart.
     const gate = await windowFor(context, worker, request());

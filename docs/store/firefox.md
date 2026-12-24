@@ -175,7 +175,7 @@ The JavaScript is the TypeScript compiler's output, one file per source file, ne
 TRYING IT
 No account or wallet is needed: SignLens can run watch-only, explaining what a dapp asks a real mainnet wallet to sign and then refusing it, so nothing is ever signed.
 1. Click the SignLens button in the toolbar (or in the extensions menu) and open Settings. If the popup says Firefox has not let it reach the API, press "Allow https access".
-2. Under "After explaining a request", choose "Refuse it (watch-only, no keys involved)".
+2. Open Advanced at the foot of the settings, and under "After explaining a request", choose "Refuse it (watch-only, no keys involved)".
 3. In "Address to connect as", paste: 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW
    It is a public mainnet wallet with deposits on Kamino Lend and a Jupiter Lend USDC position. Settings save as you change them.
 4. Kamino: open https://app.kamino.finance, choose Connect wallet and pick "SignLens" from the list. SignLens asks whether the site may see the watched address: choose Allow. Kamino shows the wallet's deposits; choose Withdraw on one, enter a small amount and confirm.

@@ -70,11 +70,21 @@ popup-decision-rejected = rejected
 # Under a request SignLens refused. $reason: why, a lowercase clause (“the page closed or reloaded”).
 popup-refused = Refused by SignLens: { $reason }
 
-## The settings: the heading of each group. Solana and Ethereum are names of chains.
+## The settings: the heading of each group, and what is said of a whole group
 
-popup-group-general = General
-popup-group-solana = Solana
-popup-group-ethereum = Ethereum
+# Over the choices of the wallet on Solana and on Ethereum.
+popup-group-wallets = Your wallets
+popup-wallets-note = SignLens explains each request, then passes it on, unchanged, to the wallet chosen here.
+# Over the one choice of whether SignLens's window opens for each request (popup-ask-first-name).
+popup-group-window = Before a request goes on
+# Under Advanced: over what SignLens looks up to explain a transaction better (popup-simulate-name and the two after it).
+popup-group-checks = Looked up over the RPC
+# Under Advanced: over the addresses of the API, the RPCs and the token list.
+popup-group-servers = Servers
+# Opens the settings most readers never change. popup-watch-note names it.
+popup-advanced = Advanced
+# Over the settings while watch-only mode (popup-mode-watch) is on.
+popup-watch-note = <strong>Watch-only is on.</strong> Each request is explained and refused; none goes to a wallet. Change it under Advanced.
 
 ## The settings: what happens to a request
 
@@ -82,7 +92,7 @@ popup-not-saved = Not saved: { $error }
 popup-mode-legend = After explaining a request
 popup-mode-pass = <strong>Pass it to your wallet</strong> to sign, unchanged
 popup-mode-watch = <strong>Refuse it</strong> (watch-only, no keys involved)
-popup-upstream-label = Wallet to pass requests to
+popup-upstream-label = Solana wallet
 # The first choice of the wallet to pass requests to, Solana's and Ethereum's alike: none named. SignLens then asks at a connect when the page has several, and takes the only one it has without asking.
 popup-upstream-ask = Ask me when a page has several
 # A wallet chosen before that the page in the current tab does not have. $wallet: its name.
@@ -102,7 +112,7 @@ popup-list-separator = { ", " }
 
 popup-yours-title = Your addresses
 # “you”: the explanations' word for the reader. The quoted words are the name of the choice popup-ask-first-name.
-popup-yours-note = The only addresses SignLens calls “you”. When a site names another as yours, SignLens asks before explaining anything, or, with “Show the explanation and ask first” off, refuses it; copy them from your wallet.
+popup-yours-note = Only these addresses are called “you”. When a site names another as yours, SignLens asks first, or refuses with “Show the explanation and ask first” off. Copy them from your wallet.
 popup-address-label = Address to connect as
 popup-address-field =
     .placeholder = Any Solana address
@@ -117,39 +127,29 @@ popup-revoke-failed = { $site } could not be revoked; try again.
 # Beside a site allowed to see an address other than the one in the settings.
 popup-other-address = another address
 
-## The settings: the choices, each named by its bold words (…-name) and described by the rest of its line (…-more)
+## The settings: the choices
 
-# A choice's line: $name, its name in bold (popup-ask-first-name), then $more, what it does (popup-ask-first-more).
-popup-ask-first = { $name }, { $more }
+# A choice, named by its bold words (…-name); the line under them says what it does (…-more). The other pages and the notes quote this one by its name.
 popup-ask-first-name = Show the explanation and ask first
-popup-ask-first-more = before refusing or passing a request on; when off, in pass-through mode a request SignLens would refuse (blocked, or an error) still waits for you before it goes on to your wallet
-# A choice's line: $name, its name in bold (popup-simulate-name), then $more, what it does (popup-simulate-more).
-popup-simulate = { $name } { $more }
+# What happens with popup-ask-first-name off. In watch-only mode popup-ask-first-more-watch stands in its place.
+popup-ask-first-more = When off, a request goes straight to your wallet, even with a warning. Only one that is blocked or could not be explained still asks.
+popup-ask-first-more-watch = When off, a request is refused without this window. Its explanation is under Requests.
 popup-simulate-name = Simulate over the RPC
-popup-simulate-more = and hold the balance changes against the explanation, as an unverified claim; sends the whole transaction to the RPC
-# A choice's line: $name, its name in bold (popup-evm-name), then $more, what it does (popup-evm-more). Ethereum is a name.
-popup-evm = { $name }: { $more }
+popup-simulate-more = Compares the balance changes with the explanation. Sends the whole transaction to the RPC.
 popup-evm-name = Explain Ethereum requests
-popup-evm-more = SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained
-# Under the choice: what is explained of an Ethereum request, and what is sent to explain it.
-popup-evm-note = Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses and those in your address book, and the site only with a sign-in.
+popup-evm-more = SignLens is then in the wallet list of Ethereum and Base dapps too.
 # The label of a choice: the Ethereum wallet SignLens passes requests to.
-popup-evm-upstream-label = Pass Ethereum requests to
+popup-evm-upstream-label = Ethereum wallet
 # Under the choice of the Ethereum wallet. $wallets: the names of the Ethereum wallets the page in the current tab has, joined by popup-list-separator.
 popup-evm-upstream-found = Ethereum wallets on this page: { $wallets }.
 # The RPCs asked for what an Ethereum request names and does not say. Ethereum and Base are names of chains; RPC is the term.
 popup-ethereum-rpc-label = RPC for Ethereum
 popup-base-rpc-label = RPC for Base
-popup-evm-rpc-note = Asked for the two tokens of a liquidity position on Uniswap or Aerodrome, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.
 popup-evm-upstream-none = No Ethereum wallet found on this page. Open a dapp, then come back here.
-# A choice's line: $name, its name in bold (popup-accounts-name), then $more, what it does (popup-accounts-more).
-popup-accounts = { $name } { $more }
 popup-accounts-name = Read the accounts an explanation needs
-popup-accounts-more = such as a multisig proposal's stored transaction or a DAO proposal's options, from the RPC, as unverified claims; sends their addresses to the RPC
-# A choice's line: $name, its name in bold (popup-tokens-name), then $more, what it does (popup-tokens-more).
-popup-tokens = { $name } { $more }
+popup-accounts-more = Such as a multisig proposal's stored transaction or a DAO proposal's options. Sends their addresses to the RPC.
 popup-tokens-name = Name unlisted tokens
-popup-tokens-more = from the RPC's mint accounts and the token list below, as unverified claims
+popup-tokens-more = Asks the RPC and the token list for a name, shown as unverified. Sends them the token's address.
 
 ## The settings: the address book
 
@@ -159,11 +159,10 @@ popup-contacts-note = Explanations show these addresses by name, and warn of one
 ## The settings: the API, the RPC and the token list
 
 popup-api-label = SignLens API
-# The quoted words are the box under an explanation that sends its transaction with a rating.
-popup-api-note = Beta: every transaction you are asked to sign is sent here to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the bytes; the transaction is kept only when you tick “Send this transaction to SignLens so it can be looked into” under its explanation.
-popup-rpc-label = RPC for lookup tables, accounts, mints and simulation
-popup-token-list-label = Token list (symbols)
-popup-token-list-note = The mints of unlisted tokens are sent to the RPC and to this list.
+# Solana is the name of a chain; RPC is the term.
+popup-rpc-label = RPC for Solana
+# The list that gives the names of tokens SignLens does not know as verified.
+popup-token-list-label = Token list
 # Under an address SignLens does not use. $problem: what is wrong with it, a lowercase clause (“not a URL”); $kept: the address SignLens uses instead.
 popup-endpoint-kept = Not used: { $problem }. SignLens keeps using { $kept }.
 # Under an address SignLens does not use, with none to use instead. $problem: what is wrong with it, a lowercase clause (“not a URL”); $endpoint: which field it is.
@@ -172,4 +171,18 @@ popup-endpoint-none = { $endpoint ->
     [rpcUrl] Not used: { $problem }. SignLens asks no RPC until it is fixed.
    *[tokenApiUrl] Not used: { $problem }. SignLens asks no token list until it is fixed.
 }
+
+## What is sent, and where: a list, each server by its name in the settings, and what it is sent
+
+popup-sent-title = What is sent, and where
+# The quoted words are the box under an explanation that sends its transaction with a rating.
+popup-sent-api = Each transaction you are asked to sign, with what the RPC answered about it, your addresses and those in your address book; the names stay in your browser. On Ethereum also each message, the chain, and for a sign-in the site. A Solana message is not sent. The server logs the verdict, the program names, the finding codes and a hash, not what was sent. A rating is sent when you give one, and the transaction is kept only when you tick “Send this transaction to SignLens so it can be looked into”.
+popup-sent-rpc = The lookup tables and accounts a transaction names, and the addresses of unlisted tokens. To simulate it, the whole transaction.
+popup-sent-tokens = The addresses of unlisted tokens.
+# Names the two servers popup-ethereum-rpc-label and popup-base-rpc-label at once.
+popup-sent-evm-title = RPCs for Ethereum and Base
+# Uniswap and Aerodrome are names.
+popup-sent-evm = The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them.
+popup-sent-ip = Each of these also sees your IP address.
+
 popup-setup-again = Open the setup page
