@@ -28,6 +28,20 @@ export interface Args {
     readonly 'connect-question': undefined;
     readonly 'connect-where': { readonly origin: Value };
     readonly 'connect-window-title': { readonly site: Value };
+    readonly 'contacts-add-label': undefined;
+    readonly 'contacts-added': { readonly name: Value };
+    readonly 'contacts-added-many': { readonly count: number };
+    readonly 'contacts-address-label': undefined;
+    readonly 'contacts-address-placeholder': undefined;
+    readonly 'contacts-list-label': undefined;
+    readonly 'contacts-name-label': undefined;
+    readonly 'contacts-name-placeholder': undefined;
+    readonly 'contacts-no-address': undefined;
+    readonly 'contacts-no-name': undefined;
+    readonly 'contacts-remove-label': { readonly address: Value; readonly name: Value };
+    readonly 'contacts-removed': { readonly name: Value };
+    readonly 'contacts-unused': undefined;
+    readonly 'contacts-unused-note': { readonly max: Value };
     readonly 'evm-site-ask': undefined;
     readonly 'evm-site-note': undefined;
     readonly 'language-browser': { readonly language: Value };
@@ -52,11 +66,8 @@ export interface Args {
     readonly 'popup-checking': undefined;
     readonly 'popup-clear': undefined;
     readonly 'popup-clear-failed': undefined;
-    readonly 'popup-contacts-bad': { readonly count: number; readonly lines: Value };
-    readonly 'popup-contacts-both': { readonly bad: Value; readonly over: Value };
-    readonly 'popup-contacts-field': undefined;
-    readonly 'popup-contacts-label': undefined;
-    readonly 'popup-contacts-over': { readonly count: number; readonly lines: Value; readonly max: Value };
+    readonly 'popup-contacts-note': undefined;
+    readonly 'popup-contacts-title': undefined;
     readonly 'popup-decision-allowed': undefined;
     readonly 'popup-decision-denied': undefined;
     readonly 'popup-decision-passed-on': undefined;
@@ -391,6 +402,28 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['Let this site see the address?'] },
         'connect-where': { value: [{ arg: 'origin' }, ' wants to see the address SignLens watches'] },
         'connect-window-title': { value: [{ arg: 'site' }, ' asks to see the watched address · SignLens'] },
+        'contacts-add-label': { value: ['Add the contact'] },
+        'contacts-added': { value: ['Added ', { arg: 'name' }, '.'] },
+        'contacts-added-many': {
+            value: [{ select: 'count', cases: { other: ['Added ', { arg: 'count' }, ' contacts.'] }, other: 'other' }],
+        },
+        'contacts-address-label': { value: ['Address of a new contact'] },
+        'contacts-address-placeholder': { value: ['Address'] },
+        'contacts-list-label': { value: ['Address book'] },
+        'contacts-name-label': { value: ['Name of a new contact'] },
+        'contacts-name-placeholder': { value: ['Name'] },
+        'contacts-no-address': { value: ["Paste the contact's address first."] },
+        'contacts-no-name': { value: ['Give the address a name first.'] },
+        'contacts-remove-label': { value: ['Remove ', { arg: 'name' }, ' ', { arg: 'address' }] },
+        'contacts-removed': { value: ['Removed ', { arg: 'name' }, '.'] },
+        'contacts-unused': { value: ['Not used'] },
+        'contacts-unused-note': {
+            value: [
+                'A row marked “Not used” is not a name and an address, or comes after the first ',
+                { arg: 'max' },
+                ' contacts of its chain.',
+            ],
+        },
         'evm-site-ask': { value: ['Let SignLens check sign-ins against the site'] },
         'evm-site-note': {
             value: [
@@ -437,33 +470,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-checking': { value: ['Checking the SignLens API…'] },
         'popup-clear': { value: ['Clear'], attributes: { 'aria-label': ['Clear requests'] } },
         'popup-clear-failed': { value: ['The requests could not be cleared; try again.'] },
-        'popup-contacts-bad': {
+        'popup-contacts-note': {
             value: [
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Line ', { arg: 'lines' }, ' not read: expected Name = address.'],
-                        other: ['Lines ', { arg: 'lines' }, ' not read: expected Name = address.'],
-                    },
-                    other: 'other',
-                },
+                'Explanations show these addresses by name, and warn of one that only looks like them. The names stay in your browser.',
             ],
         },
-        'popup-contacts-both': { value: [{ arg: 'bad' }, ' ', { arg: 'over' }] },
-        'popup-contacts-field': { attributes: { placeholder: ['Bob = 7s3s…'] } },
-        'popup-contacts-label': { value: ['Address book, one <code>Name = address</code> per line'] },
-        'popup-contacts-over': {
-            value: [
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Only the first ', { arg: 'max' }, ' contacts are used; line ', { arg: 'lines' }, ' not.'],
-                        other: ['Only the first ', { arg: 'max' }, ' contacts are used; lines ', { arg: 'lines' }, ' not.'],
-                    },
-                    other: 'other',
-                },
-            ],
-        },
+        'popup-contacts-title': { value: ['Address book'] },
         'popup-decision-allowed': { value: ['allowed'] },
         'popup-decision-denied': { value: ['denied'] },
         'popup-decision-passed-on': { value: ['passed on'] },
@@ -1230,6 +1242,28 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['[Lét thís síté séé thé áddréss?············]'] },
         'connect-where': { value: ['[', { arg: 'origin' }, ' wáñts tó séé thé áddréss SígñLéñs wátçhés·················]'] },
         'connect-window-title': { value: ['[', { arg: 'site' }, ' ásks tó séé thé wátçhéd áddréss · SígñLéñs·················]'] },
+        'contacts-add-label': { value: ['[Ádd thé çóñtáçt······]'] },
+        'contacts-added': { value: ['[Áddéd ', { arg: 'name' }, '.···]'] },
+        'contacts-added-many': {
+            value: ['[', { select: 'count', cases: { other: ['Áddéd ', { arg: 'count' }, ' çóñtáçts.'] }, other: 'other' }, '······]'],
+        },
+        'contacts-address-label': { value: ['[Áddréss óf á ñéw çóñtáçt··········]'] },
+        'contacts-address-placeholder': { value: ['[Áddréss···]'] },
+        'contacts-list-label': { value: ['[Áddréss bóók·····]'] },
+        'contacts-name-label': { value: ['[Ñámé óf á ñéw çóñtáçt········]'] },
+        'contacts-name-placeholder': { value: ['[Ñámé··]'] },
+        'contacts-no-address': { value: ["[Pásté thé çóñtáçt's áddréss fírst.··············]"] },
+        'contacts-no-name': { value: ['[Gívé thé áddréss á ñámé fírst.············]'] },
+        'contacts-remove-label': { value: ['[Rémóvé ', { arg: 'name' }, ' ', { arg: 'address' }, '···]'] },
+        'contacts-removed': { value: ['[Rémóvéd ', { arg: 'name' }, '.····]'] },
+        'contacts-unused': { value: ['[Ñót úséd···]'] },
+        'contacts-unused-note': {
+            value: [
+                '[Á rów márkéd “Ñót úséd” ís ñót á ñámé áñd áñ áddréss, ór çómés áftér thé fírst ',
+                { arg: 'max' },
+                ' çóñtáçts óf íts çháíñ.·········································]',
+            ],
+        },
         'evm-site-ask': { value: ['[Lét SígñLéñs çhéçk sígñ-íñs ágáíñst thé síté··················]'] },
         'evm-site-note': {
             value: [
@@ -1280,37 +1314,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-checking': { value: ['[Çhéçkíñg thé SígñLéñs ÁPÍ…··········]'] },
         'popup-clear': { value: ['[Çléár··]'], attributes: { 'aria-label': ['[Çléár réqúésts······]'] } },
         'popup-clear-failed': { value: ['[Thé réqúésts çóúld ñót bé çléáréd; trý ágáíñ.··················]'] },
-        'popup-contacts-bad': {
+        'popup-contacts-note': {
             value: [
-                '[',
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Líñé ', { arg: 'lines' }, ' ñót réád: éxpéçtéd Ñámé = áddréss.'],
-                        other: ['Líñés ', { arg: 'lines' }, ' ñót réád: éxpéçtéd Ñámé = áddréss.'],
-                    },
-                    other: 'other',
-                },
-                '················]',
+                '[Éxpláñátíóñs shów thésé áddréssés bý ñámé, áñd wárñ óf óñé thát óñlý lóóks líké thém. Thé ñámés stáý íñ ýóúr brówsér.···············································]',
             ],
         },
-        'popup-contacts-both': { value: ['[', { arg: 'bad' }, ' ', { arg: 'over' }, ']'] },
-        'popup-contacts-field': { attributes: { placeholder: ['[Bób = 7s3s…····]'] } },
-        'popup-contacts-label': { value: ['[Áddréss bóók, óñé <code>Ñámé = áddréss</code> pér líñé················]'] },
-        'popup-contacts-over': {
-            value: [
-                '[',
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Óñlý thé fírst ', { arg: 'max' }, ' çóñtáçts áré úséd; líñé ', { arg: 'lines' }, ' ñót.'],
-                        other: ['Óñlý thé fírst ', { arg: 'max' }, ' çóñtáçts áré úséd; líñés ', { arg: 'lines' }, ' ñót.'],
-                    },
-                    other: 'other',
-                },
-                '··················]',
-            ],
-        },
+        'popup-contacts-title': { value: ['[Áddréss bóók·····]'] },
         'popup-decision-allowed': { value: ['[állówéd···]'] },
         'popup-decision-denied': { value: ['[déñíéd··]'] },
         'popup-decision-passed-on': { value: ['[pásséd óñ····]'] },
@@ -2281,23 +2290,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-checking': { value: ['正在检查 SignLens API…'] },
         'popup-clear': { value: ['清除'], attributes: { 'aria-label': ['清除请求记录'] } },
         'popup-clear-failed': { value: ['未能清除请求记录，请重试。'] },
-        'popup-contacts-bad': {
-            value: [
-                { select: 'count', cases: { other: ['第 ', { arg: 'lines' }, ' 行未能读取：格式应为“名称 = 地址”。'] }, other: 'other' },
-            ],
-        },
-        'popup-contacts-both': { value: [{ arg: 'bad' }, { arg: 'over' }] },
-        'popup-contacts-field': { attributes: { placeholder: ['Bob = 7s3s…'] } },
-        'popup-contacts-label': { value: ['地址簿，每行一条<code>名称 = 地址</code>'] },
-        'popup-contacts-over': {
-            value: [
-                {
-                    select: 'count',
-                    cases: { other: ['只使用前 ', { arg: 'max' }, ' 个联系人；第 ', { arg: 'lines' }, ' 行未使用。'] },
-                    other: 'other',
-                },
-            ],
-        },
         'popup-decision-allowed': { value: ['已允许'] },
         'popup-decision-denied': { value: ['您已拒绝'] },
         'popup-decision-passed-on': { value: ['已转交'] },

@@ -38,6 +38,37 @@ yours-already = Already in your list.
 # Between the items of a list of addresses, or of words that are not addresses.
 yours-list-separator = { ", " }
 
+## The address book, as the popup's settings edit it (ui/contacts.ts). It takes yours-add, yours-remove and what became of an add from above.
+
+# Names the list of contacts for screen readers.
+contacts-list-label = Address book
+# In the field for a new contact's name while it is empty; the field for its address is beside it.
+contacts-name-placeholder = Name
+# Names that field for screen readers.
+contacts-name-label = Name of a new contact
+contacts-address-placeholder = Address
+# Names the field for a new contact's address for screen readers.
+contacts-address-label = Address of a new contact
+# Names the button that adds the contact for screen readers; it shows yours-add.
+contacts-add-label = Add the contact
+# Names a row's Remove button for screen readers. $name: the contact's name; $address: its address, shortened (7s3s…L7Qp).
+contacts-remove-label = Remove { $name } { $address }
+# On the row of a contact no request carries; contacts-unused-note says why.
+contacts-unused = Not used
+# Under the list when a row is marked contacts-unused, the quoted words. $max: how many contacts of a chain are used.
+contacts-unused-note = A row marked “Not used” is not a name and an address, or comes after the first { $max } contacts of its chain.
+# $name: the name of the contact just added.
+contacts-added = Added { $name }.
+# $count: how many contacts a pasted list added, two or more.
+contacts-added-many = { $count ->
+   *[other] Added { $count } contacts.
+}
+# $name: the name of the contact just taken out.
+contacts-removed = Removed { $name }.
+# Under the fields, when Add was pressed with one of them empty.
+contacts-no-name = Give the address a name first.
+contacts-no-address = Paste the contact's address first.
+
 ## The button that asks the browser for the access SignLens needs
 
 # Asks for access to every https site.

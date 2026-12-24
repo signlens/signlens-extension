@@ -4,23 +4,14 @@
 import { endpointProblem, hostsNeeded } from '../shared/endpoint.ts';
 import { send, type WalletList } from '../shared/messages.ts';
 import type { HistoryEntry, Row } from '../shared/model.ts';
-import {
-    addressBytes,
-    DEFAULTS,
-    ENDPOINTS,
-    followChosenLanguage,
-    MAX_CONTACTS,
-    parseAddresses,
-    parseContacts,
-    type Settings,
-    settings,
-} from '../shared/settings.ts';
+import { addressBytes, DEFAULTS, ENDPOINTS, followChosenLanguage, parseAddresses, type Settings, settings } from '../shared/settings.ts';
 import { local, onChange, session } from '../shared/store.ts';
 import { describe, methodName, short, withoutScheme } from '../shared/text.ts';
 import type { ApiStatus } from '../shared/types.ts';
 import { rowVerdictWord, summaryOf, verdictText } from '../shared/verdict.ts';
 import { interfaceLocale, spoken, t } from '../shared/words.ts';
 import { access } from './access.ts';
+import { addressBook } from './contacts.ts';
 import { byId } from './dom.ts';
 import { ethereumChoice } from './ethereum.ts';
 import { languageField } from './language.ts';
@@ -32,7 +23,6 @@ import { yourAddresses } from './yours.ts';
 const form = byId('settings', HTMLFormElement);
 const engineStatus = byId('engine-status');
 const addressHint = byId('address-hint');
-const contactsHint = byId('contacts-hint');
 const historyList = byId('history', HTMLOListElement);
 const empty = byId('empty');
 
@@ -177,11 +167,6 @@ function checkAddress(): void {
     const badAddress = address !== '' && !addressBytes(address);
     addressHint.textContent = badAddress ? t('popup-address-bad') : '';
     field('address').setAttribute('aria-invalid', String(badAddress));
-    const { bad, over } = parseContacts(field('contacts').value);
-    const badLines = bad.length ? t('popup-contacts-bad', { count: bad.length, lines: listed(bad) }) : '';
-    const overLines = over.length ? t('popup-contacts-over', { count: over.length, lines: listed(over), max: MAX_CONTACTS }) : '';
-    contactsHint.textContent = badLines && overLines ? t('popup-contacts-both', { bad: badLines, over: overLines }) : badLines || overLines;
-    field('contacts').setAttribute('aria-invalid', String(bad.length > 0));
 }
 
 let statusCheck = 0;
@@ -228,7 +213,6 @@ function save(): void {
         ...(address === '' || addressBytes(address) ? { address } : {}),
         upstream: (form.elements.namedItem('upstream') as HTMLSelectElement).value.trim(),
         askFirst: field('askFirst').checked,
-        contacts: field('contacts').value,
         lookupTokens: field('lookupTokens').checked,
         simulate: field('simulate').checked,
         lookupAccounts: field('lookupAccounts').checked,
@@ -561,6 +545,7 @@ async function start(): Promise<void> {
     const config = await settings();
     languageField(byId('language', HTMLSelectElement), byId('save-status'), config.language);
     yourAddresses(byId('my-addresses'));
+    addressBook(byId('address-book'));
     yourAddresses(byId('setup-add'), {
         list: false,
         onAdded: () => {
@@ -576,7 +561,6 @@ async function start(): Promise<void> {
     // The list may wait on a tab that never answers: nothing else waits on it.
     void showWallets(config.upstream, config.evmUpstream);
     field('askFirst').checked = config.askFirst;
-    field('contacts').value = config.contacts;
     field('apiUrl').value = config.apiUrl;
     field('rpcUrl').value = config.rpcUrl;
     field('lookupTokens').checked = config.lookupTokens;

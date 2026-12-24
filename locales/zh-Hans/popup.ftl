@@ -98,18 +98,8 @@ popup-tokens-more = 名称取自 RPC 上的代币铸造账户和下方的代币�
 
 ## The settings: the address book
 
-popup-contacts-label = 地址簿，每行一条<code>名称 = 地址</code>
-popup-contacts-field =
-    .placeholder = Bob = 7s3s…
-popup-contacts-bad = { $count ->
-   *[other] 第 { $lines } 行未能读取：格式应为“名称 = 地址”。
-}
-popup-contacts-over = { $count ->
-   *[other] 只使用前 { $max } 个联系人；第 { $lines } 行未使用。
-}
-popup-contacts-both = { $bad }{ $over }
-
-## The settings: the API, the RPC and the token list
+popup-contacts-title = 地址簿
+popup-contacts-note = 解释会以名称显示这些地址，并在出现仅仅与它们相似的地址时发出警告。名称留在您的浏览器中。
 
 popup-api-label = SignLens API
 popup-api-note = 测试版：每笔请您签名的交易都会发送到此 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易的原始字节；只有当您在解释下方勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。

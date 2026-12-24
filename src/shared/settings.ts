@@ -104,33 +104,72 @@ export const MAX_CONTACTS = 64;
 /** The most of your addresses the API takes with a request, of the request's chain. */
 export const MAX_OWN_KEYS = 8;
 
-/**
- * The address book as the engine takes it, by chain, since a request
- * carries only its own chain's: the first {@link MAX_CONTACTS} valid
- * `Name = address` lines of `text` of each, an Ethereum address in
- * lowercase, the line numbers of the lines that are not one, and those of
- * the valid lines past the limit.
- */
-export function parseContacts(text: string): { contacts: Contact[]; ethereum: Contact[]; bad: number[]; over: number[] } {
-    const contacts: Contact[] = [];
-    const ethereum: Contact[] = [];
-    const bad: number[] = [];
-    const over: number[] = [];
-    text.split('\n').forEach((line, i) => {
-        const trimmed = line.trim();
-        if (trimmed === '') return;
-        const match = /^(.+?)\s*=\s*([0-9A-Za-z]+)$/.exec(trimmed);
+/** A line of the address book: the contact it holds, if it is one, and whether a request carries it. */
+export interface ContactLine {
+    /** Its number in the text, from 1. */
+    line: number;
+    /** The line as it is kept. */
+    text: string;
+    /** The name and the address, an Ethereum one in lowercase; `null` for a line that is not `Name = address`. */
+    contact: Contact | null;
+    ethereum: boolean;
+    /** Whether a request on its chain carries it: a contact among the first {@link MAX_CONTACTS} of its chain. */
+    used: boolean;
+}
+
+/** The lines of the address book that are not empty, read. */
+export function contactLines(text: string): ContactLine[] {
+    const taken = { ethereum: 0, solana: 0 };
+    return text.split('\n').flatMap((line, i): ContactLine[] => {
+        if (line.trim() === '') return [];
+        const match = /^(.+?)\s*=\s*([0-9A-Za-z]+)$/.exec(line.trim());
         const name = match?.[1]?.trim();
         const found = kept(match?.[2] ?? '');
-        if (!name || !found) {
-            bad.push(i + 1);
-            return;
-        }
-        const book = found.ethereum ? ethereum : contacts;
-        if (book.length < MAX_CONTACTS) book.push({ name, address: found.address });
-        else over.push(i + 1);
+        const read = { line: i + 1, text: line };
+        if (!name || !found) return [{ ...read, contact: null, ethereum: false, used: false }];
+        const chain = found.ethereum ? 'ethereum' : 'solana';
+        taken[chain] += 1;
+        return [{ ...read, contact: { name, address: found.address }, ethereum: found.ethereum, used: taken[chain] <= MAX_CONTACTS }];
     });
-    return { contacts, ethereum, bad, over };
+}
+
+/**
+ * The address book as the engine takes it, by chain, since a request
+ * carries only its own chain's: the first {@link MAX_CONTACTS} contacts of
+ * each, an Ethereum address in lowercase.
+ */
+export function parseContacts(text: string): { contacts: Contact[]; ethereum: Contact[] } {
+    const used = contactLines(text).filter((line) => line.used);
+    const of = (ethereum: boolean) => used.flatMap((line) => (line.contact && line.ethereum === ethereum ? [line.contact] : []));
+    return { contacts: of(false), ethereum: of(true) };
+}
+
+/** Adds `more` to the address book, in turn with any other write that reads first; an address already in it takes its new name where it is. */
+export function addContacts(more: readonly Contact[]): Promise<void> {
+    return inTurn(async () => {
+        const { contacts = '' } = await local.get('contacts');
+        const lines = contacts.split('\n').filter((line) => line.trim() !== '');
+        for (const { name, address } of more) {
+            const held = kept(address)?.address;
+            const at = lines.findIndex((line) => contactLines(line)[0]?.contact?.address === held);
+            const written = `${name} = ${address}`;
+            if (at < 0) lines.push(written);
+            else lines[at] = written;
+        }
+        await local.set({ contacts: lines.join('\n') });
+    });
+}
+
+/** Takes the first line that is `text` out of the address book, in turn with any other write that reads first; the others stay as they are. */
+export function removeContact(text: string): Promise<void> {
+    return inTurn(async () => {
+        const { contacts = '' } = await local.get('contacts');
+        const lines = contacts.split('\n');
+        const at = lines.indexOf(text);
+        if (at < 0) return;
+        lines.splice(at, 1);
+        await local.set({ contacts: lines.join('\n') });
+    });
 }
 
 /**

@@ -153,23 +153,8 @@ popup-tokens-more = from the RPC's mint accounts and the token list below, as un
 
 ## The settings: the address book
 
-# “Name = address” is the form of each line the field reads.
-popup-contacts-label = Address book, one <code>Name = address</code> per line
-# An example line of the address book: a name, then an address, shortened.
-popup-contacts-field =
-    .placeholder = Bob = 7s3s…
-# $count: how many lines were not read; $lines: their numbers, separated by popup-list-separator.
-popup-contacts-bad = { $count ->
-    [one] Line { $lines } not read: expected Name = address.
-   *[other] Lines { $lines } not read: expected Name = address.
-}
-# $max: how many contacts are used; $count: how many lines are past them; $lines: their numbers, separated by popup-list-separator.
-popup-contacts-over = { $count ->
-    [one] Only the first { $max } contacts are used; line { $lines } not.
-   *[other] Only the first { $max } contacts are used; lines { $lines } not.
-}
-# Both of the address book's problems at once: $bad is popup-contacts-bad, $over popup-contacts-over.
-popup-contacts-both = { $bad } { $over }
+popup-contacts-title = Address book
+popup-contacts-note = Explanations show these addresses by name, and warn of one that only looks like them. The names stay in your browser.
 
 ## The settings: the API, the RPC and the token list
 

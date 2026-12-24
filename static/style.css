@@ -1205,6 +1205,32 @@ input.yours-input {
     color: var(--blocked);
 }
 
+/* The address book (contacts.ts): a contact's name over its address. A long book scrolls in a box of its own. */
+.contacts-list {
+    max-height: 212px;
+    overflow-y: auto;
+}
+
+.contact {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.contact .yours-address {
+    display: block;
+    color: var(--muted);
+}
+
+.contact-unused {
+    color: var(--warning);
+    font-size: 11px;
+}
+
+input.contacts-name {
+    flex: 0 1 30%;
+}
+
 /* The wallet window: each wallet a button of its own, as wide as the window. */
 .wallet-choices {
     margin: 8px 0 10px;
