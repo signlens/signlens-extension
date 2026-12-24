@@ -366,8 +366,10 @@ test('a contract behind a proxy is explained for the code reviewed, and refused 
 
 test("a function its app describes and no one reviewed is shown in the app's words, warned of and not blocked", async () => {
     const mine = ACCOUNT.toLowerCase();
-    // setUserUseReserveAsCollateral(WBTC, true) on Aave v3's pool: described by Aave's file, not reviewed.
-    const data = `0x5a3b74b9${'2260fac5e5542a773aa44fbcfedf7c193bc2c599'.padStart(64, '0')}${'1'.padStart(64, '0')}`;
+    // setUserUseReserveAsCollateralOnBehalfOf(WBTC, true, the account) on Aave v3's pool: described by Aave's file, not reviewed.
+    const data = `0x972b35fa${['2260fac5e5542a773aa44fbcfedf7c193bc2c599', '1', 'd8da6bf26964af9d7eed9e03e53415d37aa96045']
+        .map((word) => word.padStart(64, '0'))
+        .join('')}`;
     pointsTo(REVIEWED);
     const entry = await explainEvm(
         {
@@ -397,6 +399,7 @@ test("a function its app describes and no one reviewed is shown in the app's wor
         [
             ['For asset', 'claimed'],
             ['Use as collateral', 'claimed'],
+            ['Debtor', 'claimed'],
         ],
     );
 });

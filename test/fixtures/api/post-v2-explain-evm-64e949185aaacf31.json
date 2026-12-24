@@ -8,7 +8,7 @@
         {
           "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
           "to": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
-          "data": "0x5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001"
+          "data": "0x972b35fa0000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045"
         }
       ],
       "chain_id": "0x1",
@@ -18,7 +18,7 @@
       },
       "render": true,
       "locale": [
-        "en-US"
+        "en"
       ]
     }
   },
@@ -46,7 +46,7 @@
       ],
       "locale": {
         "asked": [
-          "en-US"
+          "en"
         ],
         "direction": "ltr",
         "fallbacks": 0,
@@ -142,7 +142,7 @@
               "trust": "fact",
               "value": {
                 "type": "bytes",
-                "value": "5a3b74b9"
+                "value": "972b35fa"
               }
             },
             {
@@ -159,7 +159,7 @@
               "trust": "fact",
               "value": {
                 "type": "bytes",
-                "value": "5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001"
+                "value": "972b35fa0000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045"
               }
             }
           ],
@@ -197,7 +197,7 @@
             {
               "help": null,
               "label": {
-                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-label-asset",
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f972b35fa-label-asset",
                 "parts": [
                   {
                     "text": "For asset"
@@ -221,7 +221,7 @@
             {
               "help": null,
               "label": {
-                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-label-use_as_collateral",
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f972b35fa-label-use_as_collateral",
                 "parts": [
                   {
                     "text": "Use as collateral"
@@ -234,13 +234,82 @@
                 "type": "bool",
                 "value": true
               }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f972b35fa-label-on_behalf_of",
+                "parts": [
+                  {
+                    "text": "Debtor"
+                  }
+                ],
+                "text": "Debtor"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xd8dA…6045"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xd8dA…6045)"
+                  }
+                }
+              }
             }
           ],
           "kind": {
             "type": "claims"
           },
           "subtitle": {
-            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f5a3b74b9-title",
+            "id": "1:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2/f972b35fa-title",
             "parts": [
               {
                 "text": "Manage collateral"
@@ -268,7 +337,7 @@
         ],
         "text": "Manage collateral with Aave v3 Pool, as its app describes it"
       },
-      "text": "Manage collateral with Aave v3 Pool, as its app describes it\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] SignLens has not checked what this call does. What is shown is the app's own published description of it: it names the values, and does not say what moves, to whom, or what anyone is allowed to do afterwards (instruction 1)\n\n== Call to 0x8787…A4E2\n  To: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\n  Value sent: 0 ETH\n  Function selector: 0x5a3b74b9\n  Data: 0x5a3b74b90000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001\n\n== The app's own description | Manage collateral (claimed, unverified)\n  For asset: 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599\n  Use as collateral: yes\n",
+      "text": "Manage collateral with Aave v3 Pool, as its app describes it\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] SignLens has not checked what this call does. What is shown is the app's own published description of it: it names the values, and does not say what moves, to whom, or what anyone is allowed to do afterwards (instruction 1)\n\n== Call to 0x8787…A4E2\n  To: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\n  Value sent: 0 ETH\n  Function selector: 0x972b35fa\n  Data: 0x972b35fa0000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c5990000000000000000000000000000000000000000000000000000000000000001000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045\n\n== The app's own description | Manage collateral (claimed, unverified)\n  For asset: 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599\n  Use as collateral: yes\n  Debtor: Your account (0xd8dA…6045)\n",
       "verdict": "warn"
     }
   }

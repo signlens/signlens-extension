@@ -215,8 +215,13 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
 
     // A function of the pool that Aave's file describes and SignLens has not reviewed: shown in the app's words,
-    // its description open, warned of and not blocked.
-    const collateral = { from: ACCOUNT, to: pool, data: `0x5a3b74b9${word('0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599')}${word('1')}` };
+    // its description open, warned of and not blocked. setUserUseReserveAsCollateralOnBehalfOf(WBTC, true, the
+    // account): a user's wallet has no reason to call it, so that it is not likely to be reviewed soon.
+    const collateral = {
+        from: ACCOUNT,
+        to: pool,
+        data: `0x972b35fa${word('0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599')}${word('1')}${word(ACCOUNT)}`,
+    };
     const described = await ask(context, dapp, 'eth_sendTransaction', [collateral]);
     await expect(described.gate.locator('#band-summary')).toHaveText('Manage collateral with Aave v3 Pool, as its app describes it');
     await expect(described.gate.locator('#band-verdict')).toHaveText(/warning/i);
@@ -224,7 +229,11 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     await expect(described.gate.locator('.effects li')).toHaveCount(0);
     const open = described.gate.getByRole('button', { name: "The app's own description Manage collateral" });
     await expect(open).toHaveAttribute('aria-expanded', 'true');
-    await expect(described.gate.locator('.disclosure.section', { has: open }).locator('dt')).toHaveText(['For asset', 'Use as collateral']);
+    await expect(described.gate.locator('.disclosure.section', { has: open }).locator('dt')).toHaveText([
+        'For asset',
+        'Use as collateral',
+        'Debtor',
+    ]);
     await clickToClose(described.gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
     expect((await described.asking).ok).toBe('signed eth_sendTransaction');
 
