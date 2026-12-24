@@ -55,13 +55,10 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
     const hint = byId('upstream-hint');
     // The saved choice is in place before anything is awaited, so a save
     // meanwhile (any input in the form) keeps it rather than clearing it.
-    select.replaceChildren(new Option(t('popup-upstream-first'), ''), ...(saved ? [new Option(saved, saved)] : []));
+    select.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(saved ? [new Option(saved, saved)] : []));
     select.value = saved;
     const ethereum = form.elements.namedItem('evmUpstream') as HTMLSelectElement;
-    ethereum.replaceChildren(
-        new Option(t('popup-evm-upstream-ask'), ''),
-        ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []),
-    );
+    ethereum.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []));
     ethereum.value = savedEthereum;
     let tabId: number | undefined;
     let url: string | undefined;
@@ -98,7 +95,7 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         ...new Set([...foundEthereum, ...(savedEthereum && !foundEthereum.includes(savedEthereum) ? [savedEthereum] : [])]),
     ];
     ethereum.replaceChildren(
-        new Option(t('popup-evm-upstream-ask'), ''),
+        new Option(t('popup-upstream-ask'), ''),
         ...namesEthereum.map(
             (name) => new Option(foundEthereum.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name),
         ),
@@ -110,7 +107,7 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         : t('popup-evm-upstream-none');
     const names = [...new Set([...found, ...(saved && !found.includes(saved) ? [saved] : [])])];
     select.replaceChildren(
-        new Option(t('popup-upstream-first'), ''),
+        new Option(t('popup-upstream-ask'), ''),
         ...names.map((name) => new Option(found.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name)),
     );
     select.value = saved;

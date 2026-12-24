@@ -27,6 +27,9 @@ uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Ethereum is no longer marked as early. Base still is.
+- The settings say what happens when no Solana wallet is chosen: SignLens
+  asks which one when a page has several. They still said "First one
+  found".
 
 ## [0.4.0] - 2026-12-04
 

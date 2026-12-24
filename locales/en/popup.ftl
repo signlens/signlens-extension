@@ -83,8 +83,8 @@ popup-mode-legend = After explaining a request
 popup-mode-pass = <strong>Pass it to your wallet</strong> to sign, unchanged
 popup-mode-watch = <strong>Refuse it</strong> (watch-only, no keys involved)
 popup-upstream-label = Wallet to pass requests to
-# The first choice of the wallet to pass requests to: whichever wallet the dapp's page has first.
-popup-upstream-first = First one found
+# The first choice of the wallet to pass requests to, Solana's and Ethereum's alike: none named. SignLens then asks at a connect when the page has several, and takes the only one it has without asking.
+popup-upstream-ask = Ask me when a page has several
 # A wallet chosen before that the page in the current tab does not have. $wallet: its name.
 popup-upstream-elsewhere = { $wallet } (not on this page)
 # Under the wallet choice. $site: the page's host (jup.ag); $wallets: the wallets it has, separated by popup-list-separator.
@@ -135,8 +135,6 @@ popup-evm-more = SignLens is in the wallet list of Ethereum and Base dapps too, 
 popup-evm-note = Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses and those in your address book, and the site only with a sign-in.
 # The label of a choice: the Ethereum wallet SignLens passes requests to.
 popup-evm-upstream-label = Pass Ethereum requests to
-# The first choice of the Ethereum wallet to pass requests to: none named. SignLens then uses the wallet named above if the page has it as an Ethereum wallet too, else the only one the page has, else asks.
-popup-evm-upstream-ask = Ask me when a page has several
 # Under the choice of the Ethereum wallet. $wallets: the names of the Ethereum wallets the page in the current tab has, joined by popup-list-separator.
 popup-evm-upstream-found = Ethereum wallets on this page: { $wallets }.
 # The RPCs asked for what an Ethereum request names and does not say. Ethereum and Base are names of chains; RPC is the term.

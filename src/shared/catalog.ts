@@ -76,7 +76,6 @@ export interface Args {
     readonly 'popup-evm-name': undefined;
     readonly 'popup-evm-note': undefined;
     readonly 'popup-evm-rpc-note': undefined;
-    readonly 'popup-evm-upstream-ask': undefined;
     readonly 'popup-evm-upstream-found': { readonly wallets: Value };
     readonly 'popup-evm-upstream-label': undefined;
     readonly 'popup-evm-upstream-none': undefined;
@@ -119,8 +118,8 @@ export interface Args {
     readonly 'popup-tokens-more': undefined;
     readonly 'popup-tokens-name': undefined;
     readonly 'popup-unseen': { readonly count: Value };
+    readonly 'popup-upstream-ask': undefined;
     readonly 'popup-upstream-elsewhere': { readonly wallet: Value };
-    readonly 'popup-upstream-first': undefined;
     readonly 'popup-upstream-found': { readonly site: Value; readonly wallets: Value };
     readonly 'popup-upstream-found-here': { readonly wallets: Value };
     readonly 'popup-upstream-label': undefined;
@@ -517,7 +516,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 'Asked for the two tokens of a liquidity position on Uniswap or Aerodrome, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
             ],
         },
-        'popup-evm-upstream-ask': { value: ['Ask me when a page has several'] },
         'popup-evm-upstream-found': { value: ['Ethereum wallets on this page: ', { arg: 'wallets' }, '.'] },
         'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
         'popup-evm-upstream-none': { value: ['No Ethereum wallet found on this page. Open a dapp, then come back here.'] },
@@ -594,8 +592,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-tokens-more': { value: ["from the RPC's mint accounts and the token list below, as unverified claims"] },
         'popup-tokens-name': { value: ['Name unlisted tokens'] },
         'popup-unseen': { value: [{ arg: 'count' }, ' new'] },
+        'popup-upstream-ask': { value: ['Ask me when a page has several'] },
         'popup-upstream-elsewhere': { value: [{ arg: 'wallet' }, ' (not on this page)'] },
-        'popup-upstream-first': { value: ['First one found'] },
         'popup-upstream-found': { value: ['Found on ', { arg: 'site' }, ': ', { arg: 'wallets' }, '.'] },
         'popup-upstream-found-here': { value: ['Found on this page: ', { arg: 'wallets' }, '.'] },
         'popup-upstream-label': { value: ['Wallet to pass requests to'] },
@@ -1374,7 +1372,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '[Áskéd fór thé twó tókéñs óf á líqúídítý pósítíóñ óñ Úñíswáp ór Áéródrómé, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.········································································]',
             ],
         },
-        'popup-evm-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
         'popup-evm-upstream-found': { value: ['[Éthéréúm wálléts óñ thís págé: ', { arg: 'wallets' }, '.·············]'] },
         'popup-evm-upstream-label': { value: ['[Páss Éthéréúm réqúésts tó··········]'] },
         'popup-evm-upstream-none': {
@@ -1475,8 +1472,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-tokens-name': { value: ['[Ñámé úñlístéd tókéñs········]'] },
         'popup-unseen': { value: ['[', { arg: 'count' }, ' ñéw··]'] },
+        'popup-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
         'popup-upstream-elsewhere': { value: ['[', { arg: 'wallet' }, ' (ñót óñ thís págé)········]'] },
-        'popup-upstream-first': { value: ['[Fírst óñé fóúñd······]'] },
         'popup-upstream-found': { value: ['[Fóúñd óñ ', { arg: 'site' }, ': ', { arg: 'wallets' }, '.·····]'] },
         'popup-upstream-found-here': { value: ['[Fóúñd óñ thís págé: ', { arg: 'wallets' }, '.········]'] },
         'popup-upstream-label': { value: ['[Wállét tó páss réqúésts tó··········]'] },
@@ -2351,7 +2348,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '当请求仅以编号指明 Uniswap 或 Aerodrome 上的某个流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
             ],
         },
-        'popup-evm-upstream-ask': { value: ['页面有多个钱包时询问我'] },
         'popup-evm-upstream-found': { value: ['此页面上的以太坊钱包：', { arg: 'wallets' }, '。'] },
         'popup-evm-upstream-label': { value: ['以太坊请求转交给'] },
         'popup-evm-upstream-none': { value: ['此页面上未找到以太坊钱包。请打开一个 DApp，然后回到这里。'] },
@@ -2417,8 +2413,8 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-tokens-more': { value: ['名称取自 RPC 上的代币铸造账户和下方的代币列表，作为未验证的声称'] },
         'popup-tokens-name': { value: ['显示未收录代币的名称'] },
         'popup-unseen': { value: ['新增 ', { arg: 'count' }, ' 条'] },
+        'popup-upstream-ask': { value: ['页面有多个钱包时询问我'] },
         'popup-upstream-elsewhere': { value: [{ arg: 'wallet' }, '（不在此页面上）'] },
-        'popup-upstream-first': { value: ['找到的第一个钱包'] },
         'popup-upstream-found': { value: ['在 ', { arg: 'site' }, ' 上找到：', { arg: 'wallets' }, '。'] },
         'popup-upstream-found-here': { value: ['在此页面上找到：', { arg: 'wallets' }, '。'] },
         'popup-upstream-label': { value: ['转交请求的目标钱包'] },

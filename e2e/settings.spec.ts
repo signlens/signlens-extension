@@ -132,7 +132,7 @@ test('the pass-through wallet is picked from the wallets the page has', async ({
     await dapp.bringToFront();
     await popup.reload();
     const select = popup.getByLabel('Wallet to pass requests to');
-    await expect(select.locator('option')).toHaveText(['First one found', 'Fake Wallet']);
+    await expect(select.locator('option')).toHaveText(['Ask me when a page has several', 'Fake Wallet']);
     await expect(popup.locator('#upstream-hint')).toHaveText(/Found on localhost:\d+: Fake Wallet\./);
     await select.selectOption('Fake Wallet');
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('upstream'))).toEqual({ upstream: 'Fake Wallet' });
