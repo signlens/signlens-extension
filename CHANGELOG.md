@@ -30,6 +30,8 @@ uses [Semantic Versioning](https://semver.org/).
 - The settings say what happens when no Solana wallet is chosen: SignLens
   asks which one when a page has several. They still said "First one
   found".
+- Your Ethereum addresses are listed in the mixed case your wallet shows,
+  to be held against it. They were all in lowercase.
 
 ## [0.4.0] - 2026-12-04
 

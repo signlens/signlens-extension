@@ -43,8 +43,8 @@ test('a new install opens the setup page; an address added there is yours, so a 
     // An Ethereum address is one too, kept in lowercase however a wallet writes it; taken out again, the list is empty.
     await add.fill('0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed');
     await add.press('Enter');
-    await expect(mine.getByRole('listitem')).toHaveText(['0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaedRemove']);
-    await mine.getByRole('button', { name: 'Remove 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed' }).click();
+    await expect(mine.getByRole('listitem')).toHaveText(['0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAedRemove']);
+    await mine.getByRole('button', { name: 'Remove 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed' }).click();
     await expect(mine.getByRole('listitem')).toHaveCount(0);
 
     // Added by the button or by Enter, one row each, in full; several pasted at once are each added.
