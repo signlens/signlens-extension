@@ -285,8 +285,9 @@
 
     // The Ethereum wallets the page announced, by name, the first of a name kept: as the Solana ones are.
     const evmWallets: EthereumWallet[] = [];
-    // What the dapp subscribed to on SignLens's provider, for the wallet behind it.
+    // What the dapp subscribed to on SignLens's provider, and the wallet those subscriptions are with (`evmFollow`).
     const evmListeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
+    let evmFollowed: EthereumWallet | null = null;
     // (Declared here, with the rest of the state: a wallet that registers while this script starts is told of both kinds.)
 
     // The transaction versions a dapp is told each way to sign takes. It
@@ -393,6 +394,7 @@
     function applyConfig(next: SignLensPage.Config): void {
         const announce = next.evm && !config.evm;
         config = next;
+        evmFollow();
         // Standing before Ethereum wallets was turned on, or is on as the page loads: say so to the dapp.
         if (announce) announceEvm();
         // The dapp connected to a different kind of wallet, or to another
@@ -957,6 +959,40 @@
         return evmNamed(config.upstream) ?? (evmWallets.length === 1 ? (evmWallets[0] ?? null) : null);
     }
 
+    /** Subscribes `listener` to `event` of `wallet`, or takes it back; a wallet that fails at it is its own business. */
+    function evmListen(
+        wallet: EthereumWallet | null,
+        how: 'on' | 'removeListener',
+        event: string,
+        listener: (...args: unknown[]) => void,
+    ): void {
+        try {
+            wallet?.provider[how]?.(event, listener);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    /**
+     * Moves what the dapp subscribed to over to the wallet requests go to
+     * now, so that it hears of the accounts and the chain of the one that
+     * signs, and of no other. Called wherever that wallet may have changed:
+     * the settings, the user's choice, a wallet that announced itself.
+     */
+    function evmFollow(): void {
+        const now = config.evm ? evmBehind() : null;
+        const before = evmFollowed;
+        if (now === before) return;
+        evmFollowed = now;
+        // As they are now: a wallet that calls a listener at once may have the dapp subscribe to more.
+        const kept = [...evmListeners];
+        for (let i = 0; i < kept.length; i += 1) {
+            const { event, listener } = kept[i] as (typeof evmListeners)[number];
+            evmListen(before, 'removeListener', event, listener);
+            evmListen(now, 'on', event, listener);
+        }
+    }
+
     /** Whether the page has several Ethereum wallets and nothing says which one requests go to. */
     function evmUnsettled(): boolean {
         return !config.evmUpstream.trim() && evmWallets.length > 1 && evmBehind() === null;
@@ -982,6 +1018,7 @@
         if (!picked) throw providerError(4001, typeof error === 'string' ? error : 'no wallet was chosen');
         // The settings now name it; the notice that says so may come after the next request.
         config = { mode: config.mode, upstream: config.upstream, evm: config.evm, evmUpstream: picked.name };
+        evmFollow();
         return picked;
     }
 
@@ -1091,23 +1128,18 @@
         on(event: string, listener: (...args: unknown[]) => void) {
             if (typeof event !== 'string' || typeof listener !== 'function') return evmProvider;
             append(evmListeners, { event, listener });
-            try {
-                evmBehind()?.provider.on?.(event, listener);
-            } catch (error) {
-                console.error(error);
-            }
+            evmListen(evmFollowed, 'on', event, listener);
             return evmProvider;
         },
         removeListener(event: string, listener: (...args: unknown[]) => void) {
+            // One subscription for one call, as a provider does it: a listener subscribed twice is still there once.
             for (let i = evmListeners.length - 1; i >= 0; i -= 1) {
                 const kept = evmListeners[i];
-                if (kept && kept.event === event && kept.listener === listener) evmListeners.splice(i, 1);
+                if (kept?.event !== event || kept.listener !== listener) continue;
+                evmListeners.splice(i, 1);
+                break;
             }
-            try {
-                evmBehind()?.provider.removeListener?.(event, listener);
-            } catch (error) {
-                console.error(error);
-            }
+            evmListen(evmFollowed, 'removeListener', event, listener);
             return evmProvider;
         },
     });
@@ -1131,23 +1163,12 @@
         if (typeof name !== 'string' || name.length === 0 || typeof provider !== 'object' || provider === null) return;
         if (typeof provider.request !== 'function') return;
         for (let i = 0; i < evmWallets.length; i += 1) if (evmWallets[i]?.name === name) return;
-        const first = evmBehind();
         const icon = own(info, 'icon');
         append(evmWallets, { name, icon: typeof icon === 'string' ? icon : '', provider });
         // For the popup's list of this page's wallets.
         announceWallets();
-        // The wallet behind SignLens appeared, or changed to the one the settings name: it gets what the dapp subscribed to.
-        const now = evmBehind();
-        if (now !== null && now !== first) {
-            for (let i = 0; i < evmListeners.length; i += 1) {
-                const kept = evmListeners[i];
-                try {
-                    if (kept) now.provider.on?.(kept.event, kept.listener);
-                } catch (error) {
-                    console.error(error);
-                }
-            }
-        }
+        // It may be the one requests go to, or leave open which one is.
+        evmFollow();
     });
     window.addEventListener('eip6963:requestProvider', announceEvm);
     // Has the wallets already in the page announce themselves again, to this listener.

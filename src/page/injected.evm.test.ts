@@ -386,10 +386,12 @@ test("with several wallets and none named, the one of the Solana wallet's name i
     const choice = await nextAsked();
     assert.equal(choice.type, 'choose');
     assert.equal(choice.payload.ethereum, true);
-    assert.deepEqual(choice.payload.wallets, [
-        { name: 'MetaMask', icon: 'data:image/png;base64,MetaMask' },
-        { name: 'Rabby', icon: 'data:image/png;base64,Rabby' },
-    ]);
+    // MetaMask, Rabby, and any a test before this one announced: the tests run in no fixed order.
+    assert.ok(heard.has('MetaMask') && heard.has('Rabby'));
+    assert.deepEqual(
+        choice.payload.wallets,
+        [...heard].map((name) => ({ name, icon: `data:image/png;base64,${name}` })),
+    );
     choice.reply({ error: 'no wallet was chosen' });
     const outcome = await refused;
     assert.match(outcome.error ?? '', /no wallet was chosen/);
@@ -543,4 +545,57 @@ test('a wallet that does not say its chain, or never answers, leaves the request
         metamask.says.chain = chain;
         metamask.says.accounts = accounts;
     }
+});
+
+test('what a dapp subscribed to follows the wallet requests go to, however that changes', async () => {
+    rabby.announce();
+    // What a test before this one left with a wallet is its own.
+    const [none, some] = [metamask.listeners.length, rabby.listeners.length];
+    const heardBy = () => [metamask.listeners.length - none, rabby.listeners.length - some];
+    const [accounts, chain] = [() => {}, () => {}];
+    signlens.on('accountsChanged', accounts);
+    signlens.on('chainChanged', chain);
+    assert.deepEqual(heardBy(), [2, 0]);
+
+    // The settings name another.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Rabby' });
+    assert.deepEqual(heardBy(), [0, 2]);
+    assert.deepEqual(rabby.listeners.slice(-2), [
+        { event: 'accountsChanged', listener: accounts },
+        { event: 'chainChanged', listener: chain },
+    ]);
+    // One not on this page: none signs, and none is heard.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Phantom' });
+    assert.deepEqual(heardBy(), [0, 0]);
+    // The Solana wallet's name stands in for one not named.
+    await settings({ mode: 'passthrough', upstream: 'MetaMask', evm: true });
+    assert.deepEqual(heardBy(), [2, 0]);
+    // Several, and none named: none until the user says which, on a connect.
+    await settings({ mode: 'passthrough', upstream: '', evm: true });
+    assert.deepEqual(heardBy(), [0, 0]);
+    const connecting = ask({ method: 'eth_requestAccounts' });
+    (await nextAsked()).reply({ wallet: 'Rabby' });
+    await connecting;
+    assert.deepEqual(heardBy(), [0, 2]);
+    // The wallet named appears after the dapp subscribed.
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Late Wallet' });
+    assert.deepEqual(heardBy(), [0, 0]);
+    const late = realWallet('Late Wallet', '0x1');
+    late.announce();
+    assert.equal(late.listeners.length, 2);
+    // Off, SignLens is no Ethereum wallet, and passes nothing on.
+    await settings({ mode: 'passthrough', upstream: '', evm: false, evmUpstream: 'Late Wallet' });
+    assert.equal(late.listeners.length, 0);
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'Rabby' });
+    assert.deepEqual(heardBy(), [0, 2]);
+
+    // Subscribed twice and left once, a listener is still there once, as with a wallet's own provider.
+    signlens.on('chainChanged', chain);
+    signlens.removeListener('chainChanged', chain);
+    await settings({ mode: 'passthrough', upstream: '', evm: true, evmUpstream: 'MetaMask' });
+    assert.deepEqual(heardBy(), [2, 0]);
+    signlens.removeListener('accountsChanged', accounts);
+    signlens.removeListener('chainChanged', chain);
+    signlens.removeListener('chainChanged', chain);
+    assert.deepEqual(heardBy(), [0, 0]);
 });

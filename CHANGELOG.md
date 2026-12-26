@@ -75,6 +75,10 @@ uses [Semantic Versioning](https://semver.org/).
   seconds, with a small Ethereum request of lists nested thousands deep:
   the copy kept to be saved grew far past the request. It is now about as
   long as the request, and the list drops the copy before other requests.
+- A page connected through SignLens hears of a change of account or chain
+  from the Ethereum wallet that signs, also after you chose another one
+  in the settings or as the page connected. It went on hearing from the
+  wallet before, or from none.
 
 ## [0.4.0] - 2026-12-04
 
