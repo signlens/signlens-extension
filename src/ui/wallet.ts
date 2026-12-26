@@ -72,7 +72,7 @@ async function start(): Promise<void> {
             const button = element('button', 'wallet-choice');
             button.type = 'button';
             button.append(icon(wallet), element('span', 'wallet-name', wallet.name));
-            button.addEventListener('click', () => void choose(wallet.name, request.ethereum === true));
+            button.addEventListener('click', () => void choose(wallet.real ?? wallet.name, request.ethereum === true));
             item.append(button);
             return item;
         }),

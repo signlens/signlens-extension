@@ -79,6 +79,9 @@ uses [Semantic Versioning](https://semver.org/).
   from the Ethereum wallet that signs, also after you chose another one
   in the settings or as the page connected. It went on hearing from the
   wallet before, or from none.
+- A wallet whose name is not in plain ASCII can be chosen as a page
+  connects. SignLens kept the name as its window shows it, with "?" in
+  place of the other characters, and then found no wallet of that name.
 
 ## [0.4.0] - 2026-12-04
 

@@ -51,3 +51,15 @@ test('closing the window chooses no wallet: the connect is refused, saying so', 
     expect(await connecting).toBe('SignLens: no wallet was chosen');
     expect(await worker.evaluate(() => chrome.storage.local.get('upstream'))).toEqual({ upstream: '' });
 });
+
+test('a wallet named in Chinese can be chosen, and the next connect finds it', async ({ configure, context, dapp, worker }) => {
+    await configure({ mode: 'passthrough', upstream: '' });
+    await dapp.evaluate(() => window.addWallet('币安钱包'));
+    const connecting = dapp.evaluate(() => window.connect('SignLens'));
+    const chooser = await liveGate(context, 'wallet.html');
+    // The window says nothing in the page's words but plain ASCII; the icon tells it.
+    await clickToClose(chooser.getByRole('button', { name: '????' }));
+    expect(await connecting).toBe(FAKE_ACCOUNT);
+    await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('upstream'))).toEqual({ upstream: '币安钱包' });
+    expect(await dapp.evaluate(() => window.connect('SignLens'))).toBe(FAKE_ACCOUNT);
+});

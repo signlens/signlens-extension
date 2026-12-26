@@ -152,9 +152,11 @@ export interface AddressRequest {
     mine: string[];
 }
 
-/** A wallet as the wallet window offers it: the name it gave itself, in plain text, and its icon, if it gave one the window may show. */
+/** A wallet as the wallet window offers it: the name it gave itself, in plain ASCII, and its icon, if it gave one the window may show. */
 export interface WalletChoice {
     name: string;
+    /** Its name as the page has it, where `name` is not that: what the settings keep, and the page finds it by. */
+    real?: string;
     /** An image's data URL, as Wallet Standard has a wallet's icon. */
     icon?: string;
 }

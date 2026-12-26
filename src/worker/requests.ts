@@ -19,7 +19,7 @@ import type {
 import { type Entry, failure, type HistoryEntry, type Outcome, refusal, requestError, type WalletChoice } from '../shared/model.ts';
 import { addAddresses, ownKeysFor, parseAddresses, parseContacts, type Settings, settings, watched } from '../shared/settings.ts';
 import { session } from '../shared/store.ts';
-import { describe, logged, printable } from '../shared/text.ts';
+import { describe, logged, printable, withoutControls } from '../shared/text.ts';
 import { worstVerdict } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
 import { type EvmOwn, explainEvm, namedAccount } from './evm.ts';
@@ -283,19 +283,25 @@ function walletIcon(icon: unknown): string | undefined {
 
 /**
  * The wallets a page has, as the wallet window lists them: by name, in plain
- * ASCII, as the window says nothing in the page's words otherwise, once each
- * with the first's icon, as the page connects the first of a name; a few at
- * most.
+ * ASCII, as the window says nothing in the page's words otherwise, beside
+ * the name as the page has it where that is another (the settings keep it as
+ * the popup's list has it), once each with the first's icon, as the page
+ * connects the first of a name; a few at most.
  */
 function walletChoices(payload: WalletsPayload): WalletChoice[] {
     const given = Array.isArray(payload.wallets) ? payload.wallets : [];
     const choices = new Map<string, WalletChoice>();
     for (const wallet of given) {
         const { name, icon } = objectFields(wallet) ?? {};
-        const plain = typeof name === 'string' ? printable(name, 60).trim() : '';
-        if (!plain || choices.has(plain)) continue;
+        const real = typeof name === 'string' ? withoutControls(name).slice(0, 60).trim() : '';
+        if (!real || choices.has(real)) continue;
+        const plain = printable(real, 60);
         const shown = walletIcon(icon);
-        choices.set(plain, shown === undefined ? { name: plain } : { name: plain, icon: shown });
+        choices.set(real, {
+            name: plain,
+            ...(real !== plain ? { real } : {}),
+            ...(shown !== undefined ? { icon: shown } : {}),
+        });
     }
     return [...choices.values()].slice(0, 16);
 }
@@ -319,7 +325,7 @@ async function chooseWallet(payload: WalletsPayload, tabId: number): Promise<Cho
         if (outcome.decision !== 'continue') return { error: 'no wallet was chosen' };
         const kept = await settings();
         const name = ethereum ? kept.evmUpstream : kept.upstream;
-        return wallets.some((wallet) => wallet.name === name) ? { wallet: name } : { error: 'no wallet was chosen' };
+        return wallets.some((wallet) => (wallet.real ?? wallet.name) === name) ? { wallet: name } : { error: 'no wallet was chosen' };
     } catch (error) {
         return { error: `the SignLens window failed: ${describe(error)}` };
     } finally {

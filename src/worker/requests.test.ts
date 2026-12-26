@@ -185,6 +185,18 @@ test(
     },
 );
 
+test('which wallet signs: a name past plain ASCII is shown without it, and kept and answered as the page has it', BOUNDED, async () => {
+    await configure({ upstream: '' });
+    const asking = choose([{ name: '币安钱包' }, { name: '欧易钱包' }, { name: 'Phantom' }]);
+    const id = await windowId('wallet.html');
+    const { wallets } = fake.session[pendingKey('wallet.html', id)] as { wallets: unknown };
+    // Two names that read alike in ASCII are two wallets still.
+    assert.deepEqual(wallets, [{ name: '????', real: '币安钱包' }, { name: '????', real: '欧易钱包' }, { name: 'Phantom' }]);
+    await chrome.storage.local.set({ upstream: '欧易钱包' });
+    gate.decide(id, 'continue');
+    assert.deepEqual(await asking, { wallet: '欧易钱包' });
+});
+
 test('which wallet signs: closed, or kept as one the page did not have, it is none', BOUNDED, async () => {
     await configure({ upstream: '' });
     const closed = choose([{ name: 'Phantom' }, { name: 'Backpack' }]);
