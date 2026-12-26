@@ -69,6 +69,13 @@ export async function englishLeft(page: Page, locale: string, mark: RegExp): Pro
     );
 }
 
+/** Opens every part of the popup's settings that starts closed. */
+async function openParts(popup: Page): Promise<void> {
+    const details = popup.locator('#engine-toggle');
+    if ((await details.isVisible()) && (await details.getAttribute('aria-expanded')) !== 'true') await details.click();
+    for (const part of await popup.locator('#settings > details:not([open]) > summary').all()) await part.click();
+}
+
 /**
  * Every page, in the states axe.spec.ts checks, each handed to `visit`
  * once it shows: the setup page, the popup's requests and its settings in
@@ -110,11 +117,14 @@ export async function eachPage(
     await popup.locator('#history summary').first().click();
     await visit(popup, "the popup's requests");
     await popup.locator('#tab-settings').click();
+    await openParts(popup);
     await visit(popup, "the popup's settings, in watch mode");
     await worker.evaluate((address) => chrome.storage.local.set({ mode: 'passthrough', myAddresses: address }), WATCHED);
     await popup.reload();
     await popup.locator('#tab-settings').click();
     await visit(popup, "the popup's settings, in pass-through");
+    await openParts(popup);
+    await visit(popup, "the popup's settings, in pass-through, with every part open");
     await worker.evaluate(() => chrome.storage.local.set({ myAddresses: '' }));
     await popup.locator('#tab-requests').click();
     await expect(popup.locator('#setup')).toBeVisible();

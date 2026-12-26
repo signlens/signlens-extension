@@ -5,6 +5,7 @@
 // (`myAddresses`, one per line, as the worker reads them), in turn with the
 // address window, which adds one too; a change made elsewhere shows at once.
 
+import { asWalletsWrite } from '../shared/evm-address.ts';
 import { addAddresses, MAX_OWN_KEYS, parseAddresses, removeAddress, settings, type YourAddresses } from '../shared/settings.ts';
 import { onChange } from '../shared/store.ts';
 import { describe, short } from '../shared/text.ts';
@@ -64,12 +65,13 @@ export function yourAddresses(
         shown = addresses;
         rows.replaceChildren(
             ...addresses.map((address) => {
+                const written = asWalletsWrite(address);
                 const row = element('li', 'yours-row');
                 const remove = element('button', 'small danger', t('yours-remove'));
                 remove.type = 'button';
-                remove.setAttribute('aria-label', t('yours-remove-label', { address }));
+                remove.setAttribute('aria-label', t('yours-remove-label', { address: written }));
                 remove.addEventListener('click', () => void take(address));
-                row.append(element('code', 'yours-address', address), remove);
+                row.append(element('code', 'yours-address', written), remove);
                 return row;
             }),
         );
@@ -90,7 +92,7 @@ export function yourAddresses(
             return;
         }
         show(parseAddresses((await settings()).myAddresses));
-        say(t('yours-removed', { address: short(address) }));
+        say(t('yours-removed', { address: short(asWalletsWrite(address)) }));
         (rows.querySelectorAll('button')[Math.min(at, shown.length - 1)] ?? input).focus();
     };
 
@@ -115,7 +117,7 @@ export function yourAddresses(
         input.value = notAddresses.join(' ');
         input.setAttribute('aria-invalid', String(notAddresses.length > 0));
         if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
-        else if (fresh.length > 0) say(t('yours-added', { addresses: listed(fresh.map(short)) }));
+        else if (fresh.length > 0) say(t('yours-added', { addresses: listed(fresh.map((address) => short(asWalletsWrite(address)))) }));
         else say(t('yours-already'));
         show(parseAddresses((await settings()).myAddresses));
         input.focus();

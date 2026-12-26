@@ -53,29 +53,30 @@ release's zip, whose SHA-256 the release states.
 
 ### Summary
 
-See what a Solana transaction does before you sign it. Explains every
-signing request, then hands it unchanged to your own wallet.
+See what a Solana or Ethereum transaction does before you sign it.
+Explains each request, then hands it unchanged to your wallet.
 
 ### Description
 
 ```markdown
-**SignLens explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.**
+**SignLens explains, in plain words, each Solana or Ethereum transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.**
 
 Your wallet's preview shows what leaves your wallet. SignLens says where it goes and what it is for: a deposit into a lending market, a liquidity position, a stake, a leveraged order, or a drain.
 
 **How it works**
 
-- In a dapp, connect **SignLens** as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet.
+- In a dapp, connect **SignLens** as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet, and MetaMask, Rabby or another Ethereum wallet.
 - Each request opens the SignLens window first: the verdict (OK, Warning or Blocked), what the transaction does, and what SignLens found.
-- Continue, and the exact transaction SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
+- Continue, and the exact request SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
 
 **What it warns about**
 
 - An account or a whole wallet handed to someone else, which moves nothing when you sign
 - Spending rights, an unlimited one spelled out
+- Ethereum permits, which let someone take your tokens with nothing but your signature
 - Signatures that never expire (durable nonces)
 - Addresses that only look like yours or a contact's
-- Programs it has no reviewed description of, blocked rather than guessed
+- Solana programs it has no reviewed description of and Ethereum requests it cannot explain, blocked rather than guessed
 - Multisig approvals, with the proposal's steps read from your RPC
 - A swap that pays someone else
 
@@ -100,8 +101,8 @@ In this beta, SignLens's server (api.signlens.dev) computes the explanation. For
 
 For each request the API logs the time, how long it took, the verdict, the finding codes, the program names, the size and a SHA-256 hash of the transaction's message, and keeps nothing else. The hash cannot be turned back into the transaction, but once the transaction is on chain anyone can compute the same hash from it, so a log line can be matched to that transaction and its signer. A Solana message to sign never leaves the extension: SignLens shows it as it is.
 
-ETHEREUM REQUESTS, IF YOU TURN THEM ON
-With "Explain Ethereum requests" on in the settings, as it is unless you turn it off, SignLens also stands before your Ethereum wallet. For each request an Ethereum site asks you to sign, the extension sends the SignLens API the request as the site made it: the text to sign, the typed data (a token approval or an order, for instance) or the transaction; the chain your wallet says it is on; at most eight of your Ethereum addresses from the settings, so that the explanation can say "you"; at most 64 Ethereum addresses from your address book, each with a stand-in for its name, as above; and your languages, as above. With a sign-in message it also sends the site you are on, to be checked against the site the message names, only once you allow it: Firefox asks when you turn Ethereum requests on, and "Permissions and data" in its add-ons manager changes the answer. Without it, the window says that the site could not be checked. For a transaction it also sends what it read from your RPC, below: which code each contract the transaction calls runs, when the contract is a proxy, and the two tokens of a Uniswap liquidity position the transaction names only by its number. Your Solana addresses and your address book do not go with an Ethereum request.
+ETHEREUM REQUESTS, UNLESS YOU TURN THEM OFF
+With "Explain Ethereum requests" on in the settings, as it is unless you turn it off, SignLens also stands before your Ethereum wallet. For each request an Ethereum site asks you to sign, the extension sends the SignLens API the request as the site made it: the text to sign, the typed data (a token approval or an order, for instance) or the transaction; the chain your wallet says it is on; at most eight of your Ethereum addresses from the settings, so that the explanation can say "you"; at most 64 Ethereum addresses from your address book, each with a stand-in for its name, as above; and your languages, as above. With a sign-in message it also sends the site you are on, to be checked against the site the message names, only once you allow it: Firefox asks when you turn Ethereum requests on, and "Permissions and data" in its add-ons manager changes the answer. Without it, the window says that the site could not be checked. For a transaction it also sends what it read from your RPC, below: which code each contract the transaction calls runs, when the contract is a proxy, and the two tokens of a Uniswap liquidity position the transaction names only by its number. Your Solana addresses and the Solana addresses in your address book do not go with an Ethereum request.
 
 For an Ethereum request the API logs the time, how long it took, the verdict, the finding codes, the request's method (such as personal_sign) and its chain, the size, and for a message the Keccak-256 hash that is signed, and keeps nothing else: never the text, the typed data, your addresses or the site. Whoever has the message, the site that asked among them, can compute the same hash, and so match a log line to it.
 
@@ -175,7 +176,7 @@ The JavaScript is the TypeScript compiler's output, one file per source file, ne
 TRYING IT
 No account or wallet is needed: SignLens can run watch-only, explaining what a dapp asks a real mainnet wallet to sign and then refusing it, so nothing is ever signed.
 1. Click the SignLens button in the toolbar (or in the extensions menu) and open Settings. If the popup says Firefox has not let it reach the API, press "Allow https access".
-2. Under "After explaining a request", choose "Refuse it (watch-only, no keys involved)".
+2. Open Advanced at the foot of the settings, and under "After explaining a request", choose "Refuse it (watch-only, no keys involved)".
 3. In "Address to connect as", paste: 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW
    It is a public mainnet wallet with deposits on Kamino Lend and a Jupiter Lend USDC position. Settings save as you change them.
 4. Kamino: open https://app.kamino.finance, choose Connect wallet and pick "SignLens" from the list. SignLens asks whether the site may see the watched address: choose Allow. Kamino shows the wallet's deposits; choose Withdraw on one, enter a small amount and confirm.
@@ -203,7 +204,8 @@ some SOL.
 The store's listing in Simplified Chinese, for a reader whose Firefox asks
 for it: the name and summary are the extension's reviewed manifest words
 (`locales/zh-Hans/manifest.ftl`); the description and the captions were
-reviewed by a native speaker on 2026-10-31, as the interface's Chinese was.
+reviewed by a native speaker on 2026-10-31, as the interface's Chinese was,
+and the description's sentences on Ethereum on 2026-12-26.
 The privacy policy stays the English one above, the authoritative text.
 
 | Field | Value |
@@ -213,28 +215,29 @@ The privacy policy stays the English one above, the authoritative text.
 
 ### Summary
 
-在签名之前，看清一笔 Solana 交易会做什么。解释每个签名请求，然后将其原样转交给您自己的钱包。
+在签名之前，看清一笔 Solana 或以太坊交易会做什么。解释每个请求，然后将其原样转交给您的钱包。
 
 ### Description
 
 ```markdown
-**SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 交易；无法解释时，它也会如实说明。**
+**SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 或以太坊交易；无法解释时，它也会如实说明。**
 
 钱包的预览只显示有什么离开您的钱包。SignLens 则说明它去向何处、用途是什么：存入借贷市场、建立流动性仓位、质押、杠杆订单，还是在盗取您的资产。
 
 **工作方式**
 
-- 在 DApp 中，选择 **SignLens** 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包。
+- 在 DApp 中，选择 **SignLens** 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包，以及 MetaMask、Rabby 或其他以太坊钱包。
 - 每个请求都会先打开 SignLens 的窗口：结论（正常、警告或已拦截）、此交易会做什么，以及 SignLens 的检查结果。
-- 选择继续后，SignLens 所解释的这笔交易会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
+- 选择继续后，SignLens 所解释的这个请求会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
 
 **它会警示什么**
 
 - 将某个账户乃至整个钱包的控制权移交给他人（签名时并不会立即转移资产）
 - 代币支出授权，无限额度的授权会明确写出
+- 以太坊的许可签名（Permit）：仅凭您的一次签名，他人就能转走您的代币
 - 永不过期的签名（持久随机数）
 - 外观与您的地址或联系人地址相似的仿冒地址
-- 尚无经审核描述文件的程序：直接拦截，而不是猜测
+- 尚无经审核描述文件的 Solana 程序，以及无法解释的以太坊请求：直接拦截，而不是猜测
 - 多签批准，并从您的 RPC 读取提案的各个步骤
 - 将兑换所得付给他人的交易
 

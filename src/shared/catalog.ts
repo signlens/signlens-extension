@@ -28,6 +28,20 @@ export interface Args {
     readonly 'connect-question': undefined;
     readonly 'connect-where': { readonly origin: Value };
     readonly 'connect-window-title': { readonly site: Value };
+    readonly 'contacts-add-label': undefined;
+    readonly 'contacts-added': { readonly name: Value };
+    readonly 'contacts-added-many': { readonly count: number };
+    readonly 'contacts-address-label': undefined;
+    readonly 'contacts-address-placeholder': undefined;
+    readonly 'contacts-list-label': undefined;
+    readonly 'contacts-name-label': undefined;
+    readonly 'contacts-name-placeholder': undefined;
+    readonly 'contacts-no-address': undefined;
+    readonly 'contacts-no-name': undefined;
+    readonly 'contacts-remove-label': { readonly address: Value; readonly name: Value };
+    readonly 'contacts-removed': { readonly name: Value };
+    readonly 'contacts-unused': undefined;
+    readonly 'contacts-unused-note': { readonly max: Value };
     readonly 'evm-site-ask': undefined;
     readonly 'evm-site-note': undefined;
     readonly 'language-browser': { readonly language: Value };
@@ -37,26 +51,22 @@ export interface Args {
     readonly 'manifest-description': undefined;
     readonly 'manifest-name': undefined;
     readonly 'network-name': { readonly id: number };
-    readonly 'popup-accounts': { readonly more: Value; readonly name: Value };
     readonly 'popup-accounts-more': undefined;
     readonly 'popup-accounts-name': undefined;
     readonly 'popup-address-bad': undefined;
     readonly 'popup-address-field': undefined;
     readonly 'popup-address-label': undefined;
+    readonly 'popup-advanced': undefined;
     readonly 'popup-api-label': undefined;
-    readonly 'popup-api-note': undefined;
-    readonly 'popup-ask-first': { readonly more: Value; readonly name: Value };
     readonly 'popup-ask-first-more': undefined;
+    readonly 'popup-ask-first-more-watch': undefined;
     readonly 'popup-ask-first-name': undefined;
     readonly 'popup-base-rpc-label': undefined;
     readonly 'popup-checking': undefined;
     readonly 'popup-clear': undefined;
     readonly 'popup-clear-failed': undefined;
-    readonly 'popup-contacts-bad': { readonly count: number; readonly lines: Value };
-    readonly 'popup-contacts-both': { readonly bad: Value; readonly over: Value };
-    readonly 'popup-contacts-field': undefined;
-    readonly 'popup-contacts-label': undefined;
-    readonly 'popup-contacts-over': { readonly count: number; readonly lines: Value; readonly max: Value };
+    readonly 'popup-contacts-note': undefined;
+    readonly 'popup-contacts-title': undefined;
     readonly 'popup-decision-allowed': undefined;
     readonly 'popup-decision-denied': undefined;
     readonly 'popup-decision-passed-on': undefined;
@@ -67,22 +77,27 @@ export interface Args {
     readonly 'popup-empty': undefined;
     readonly 'popup-endpoint-kept': { readonly kept: Value; readonly problem: Value };
     readonly 'popup-endpoint-none': { readonly endpoint: Value; readonly problem: Value };
+    readonly 'popup-engine-details': undefined;
     readonly 'popup-engine-down': { readonly error: Value };
-    readonly 'popup-engine-ready': { readonly engine: Value; readonly languages: Value; readonly programs: Value; readonly tokens: Value };
+    readonly 'popup-engine-more': {
+        readonly contracts: Value;
+        readonly engine: Value;
+        readonly languages: Value;
+        readonly programs: Value;
+        readonly tokens: Value;
+    };
+    readonly 'popup-engine-ready': undefined;
     readonly 'popup-engine-unsafe': undefined;
     readonly 'popup-ethereum-rpc-label': undefined;
-    readonly 'popup-evm': { readonly more: Value; readonly name: Value };
     readonly 'popup-evm-more': undefined;
     readonly 'popup-evm-name': undefined;
-    readonly 'popup-evm-note': undefined;
-    readonly 'popup-evm-rpc-note': undefined;
-    readonly 'popup-evm-upstream-ask': undefined;
     readonly 'popup-evm-upstream-found': { readonly wallets: Value };
     readonly 'popup-evm-upstream-label': undefined;
     readonly 'popup-evm-upstream-none': undefined;
-    readonly 'popup-group-ethereum': undefined;
-    readonly 'popup-group-general': undefined;
-    readonly 'popup-group-solana': undefined;
+    readonly 'popup-group-checks': undefined;
+    readonly 'popup-group-servers': undefined;
+    readonly 'popup-group-wallets': undefined;
+    readonly 'popup-group-window': undefined;
     readonly 'popup-language': { readonly language: Value; readonly on: Value; readonly review: Value };
     readonly 'popup-language-named': { readonly name: Value; readonly tag: Value };
     readonly 'popup-languages': { readonly count: number; readonly languages: Value };
@@ -103,10 +118,17 @@ export interface Args {
     readonly 'popup-revoke-failed': { readonly site: Value };
     readonly 'popup-revoke-label': { readonly address: Value; readonly site: Value };
     readonly 'popup-rpc-label': undefined;
+    readonly 'popup-saved': undefined;
+    readonly 'popup-sent-api': undefined;
+    readonly 'popup-sent-evm': undefined;
+    readonly 'popup-sent-evm-title': undefined;
+    readonly 'popup-sent-ip': undefined;
+    readonly 'popup-sent-rpc': undefined;
+    readonly 'popup-sent-title': undefined;
+    readonly 'popup-sent-tokens': undefined;
     readonly 'popup-setup-added': undefined;
     readonly 'popup-setup-again': undefined;
     readonly 'popup-setup-ask': undefined;
-    readonly 'popup-simulate': { readonly more: Value; readonly name: Value };
     readonly 'popup-simulate-more': undefined;
     readonly 'popup-simulate-name': undefined;
     readonly 'popup-sites-empty': undefined;
@@ -114,19 +136,20 @@ export interface Args {
     readonly 'popup-tab-requests': undefined;
     readonly 'popup-tab-settings': undefined;
     readonly 'popup-token-list-label': undefined;
-    readonly 'popup-token-list-note': undefined;
-    readonly 'popup-tokens': { readonly more: Value; readonly name: Value };
     readonly 'popup-tokens-more': undefined;
     readonly 'popup-tokens-name': undefined;
     readonly 'popup-unseen': { readonly count: Value };
+    readonly 'popup-upstream-ask': undefined;
     readonly 'popup-upstream-elsewhere': { readonly wallet: Value };
-    readonly 'popup-upstream-first': undefined;
     readonly 'popup-upstream-found': { readonly site: Value; readonly wallets: Value };
     readonly 'popup-upstream-found-here': { readonly wallets: Value };
     readonly 'popup-upstream-label': undefined;
     readonly 'popup-upstream-none': undefined;
+    readonly 'popup-use-default': undefined;
     readonly 'popup-verdict-connect': undefined;
     readonly 'popup-views': undefined;
+    readonly 'popup-wallets-note': undefined;
+    readonly 'popup-watch-note': undefined;
     readonly 'popup-yours-note': undefined;
     readonly 'popup-yours-title': undefined;
     readonly 'row-accounts': { readonly accounts: Value };
@@ -392,6 +415,28 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['Let this site see the address?'] },
         'connect-where': { value: [{ arg: 'origin' }, ' wants to see the address SignLens watches'] },
         'connect-window-title': { value: [{ arg: 'site' }, ' asks to see the watched address · SignLens'] },
+        'contacts-add-label': { value: ['Add the contact'] },
+        'contacts-added': { value: ['Added ', { arg: 'name' }, '.'] },
+        'contacts-added-many': {
+            value: [{ select: 'count', cases: { other: ['Added ', { arg: 'count' }, ' contacts.'] }, other: 'other' }],
+        },
+        'contacts-address-label': { value: ['Address of a new contact'] },
+        'contacts-address-placeholder': { value: ['Address'] },
+        'contacts-list-label': { value: ['Address book'] },
+        'contacts-name-label': { value: ['Name of a new contact'] },
+        'contacts-name-placeholder': { value: ['Name'] },
+        'contacts-no-address': { value: ["Paste the contact's address first."] },
+        'contacts-no-name': { value: ['Give the address a name first.'] },
+        'contacts-remove-label': { value: ['Remove ', { arg: 'name' }, ' ', { arg: 'address' }] },
+        'contacts-removed': { value: ['Removed ', { arg: 'name' }, '.'] },
+        'contacts-unused': { value: ['Not used'] },
+        'contacts-unused-note': {
+            value: [
+                'A row marked “Not used” is not a name and an address, or comes after the first ',
+                { arg: 'max' },
+                ' contacts of its chain.',
+            ],
+        },
         'evm-site-ask': { value: ['Let SignLens check sign-ins against the site'] },
         'evm-site-note': {
             value: [
@@ -404,67 +449,39 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'language-note': { value: ["For SignLens's own words and for its explanations."] },
         'manifest-description': {
             value: [
-                'See what a Solana transaction does before you sign it. Explains every signing request, then hands it unchanged to your own wallet.',
+                'See what a Solana or Ethereum transaction does before you sign it. Explains each request, then hands it unchanged to your wallet.',
             ],
         },
         'manifest-name': { value: ['SignLens (beta)'] },
         'network-name': {
             value: [{ select: 'id', cases: { '1': ['Ethereum'], '8453': ['Base'], other: ['chain ', { arg: 'id' }] }, other: 'other' }],
         },
-        'popup-accounts': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
         'popup-accounts-more': {
-            value: [
-                "such as a multisig proposal's stored transaction or a DAO proposal's options, from the RPC, as unverified claims; sends their addresses to the RPC",
-            ],
+            value: ["Such as a multisig proposal's stored transaction or a DAO proposal's options. Sends their addresses to the RPC."],
         },
         'popup-accounts-name': { value: ['Read the accounts an explanation needs'] },
         'popup-address-bad': { value: ['Not a Solana address (base58 of 32 bytes).'] },
         'popup-address-field': { attributes: { placeholder: ['Any Solana address'] } },
         'popup-address-label': { value: ['Address to connect as'] },
+        'popup-advanced': { value: ['Advanced'] },
         'popup-api-label': { value: ['SignLens API'] },
-        'popup-api-note': {
-            value: [
-                'Beta: every transaction you are asked to sign is sent here to be explained, with your addresses and those in your address book, so the explanation can say “you” and tell your contacts from lookalikes; their names stay in your browser. The server keeps verdicts and finding codes, not the bytes; the transaction is kept only when you tick “Send this transaction to SignLens so it can be looked into” under its explanation.',
-            ],
-        },
-        'popup-ask-first': { value: [{ arg: 'name' }, ', ', { arg: 'more' }] },
         'popup-ask-first-more': {
             value: [
-                'before refusing or passing a request on; when off, in pass-through mode a request SignLens would refuse (blocked, or an error) still waits for you before it goes on to your wallet',
+                'When off, a request goes straight to your wallet, even with a warning. Only one that is blocked or could not be explained still asks.',
             ],
         },
+        'popup-ask-first-more-watch': { value: ['When off, a request is refused without this window. Its explanation is under Requests.'] },
         'popup-ask-first-name': { value: ['Show the explanation and ask first'] },
         'popup-base-rpc-label': { value: ['RPC for Base'] },
         'popup-checking': { value: ['Checking the SignLens API…'] },
         'popup-clear': { value: ['Clear'], attributes: { 'aria-label': ['Clear requests'] } },
         'popup-clear-failed': { value: ['The requests could not be cleared; try again.'] },
-        'popup-contacts-bad': {
+        'popup-contacts-note': {
             value: [
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Line ', { arg: 'lines' }, ' not read: expected Name = address.'],
-                        other: ['Lines ', { arg: 'lines' }, ' not read: expected Name = address.'],
-                    },
-                    other: 'other',
-                },
+                'Explanations show these addresses by name, and warn of one that only looks like them. The names stay in your browser.',
             ],
         },
-        'popup-contacts-both': { value: [{ arg: 'bad' }, ' ', { arg: 'over' }] },
-        'popup-contacts-field': { attributes: { placeholder: ['Bob = 7s3s…'] } },
-        'popup-contacts-label': { value: ['Address book, one <code>Name = address</code> per line'] },
-        'popup-contacts-over': {
-            value: [
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Only the first ', { arg: 'max' }, ' contacts are used; line ', { arg: 'lines' }, ' not.'],
-                        other: ['Only the first ', { arg: 'max' }, ' contacts are used; lines ', { arg: 'lines' }, ' not.'],
-                    },
-                    other: 'other',
-                },
-            ],
-        },
+        'popup-contacts-title': { value: ['Address book'] },
         'popup-decision-allowed': { value: ['allowed'] },
         'popup-decision-denied': { value: ['denied'] },
         'popup-decision-passed-on': { value: ['passed on'] },
@@ -487,43 +504,34 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 },
             ],
         },
+        'popup-engine-details': { value: ['Details'] },
         'popup-engine-down': { value: ['SignLens API not reachable: ', { arg: 'error' }] },
-        'popup-engine-ready': {
+        'popup-engine-more': {
             value: [
-                'SignLens API ready: engine ',
+                'Engine ',
                 { arg: 'engine' },
-                ', ',
+                ': ',
                 { arg: 'programs' },
-                ' programs, ',
+                ' Solana programs, ',
+                { arg: 'contracts' },
+                ' Ethereum and Base contracts, ',
                 { arg: 'tokens' },
                 ' verified tokens. ',
                 { arg: 'languages' },
             ],
         },
+        'popup-engine-ready': { value: ['Connected to the SignLens API'] },
         'popup-engine-unsafe': { value: ['SignLens API not used: its address in the settings is not one SignLens may call.'] },
         'popup-ethereum-rpc-label': { value: ['RPC for Ethereum'] },
-        'popup-evm': { value: [{ arg: 'name' }, ': ', { arg: 'more' }] },
-        'popup-evm-more': {
-            value: ['SignLens is in the wallet list of Ethereum and Base dapps too, and passes each request to your wallet once explained'],
-        },
+        'popup-evm-more': { value: ['SignLens is then in the wallet list of Ethereum and Base dapps too.'] },
         'popup-evm-name': { value: ['Explain Ethereum requests'] },
-        'popup-evm-note': {
-            value: [
-                "Messages, sign-ins, permits and orders are explained, and so are sends, token transfers and approvals, and the calls of the apps SignLens has reviewed, such as Uniswap, Aave and Seaport; a call an app describes and SignLens has not reviewed is shown in the app's words with a warning, and any other transaction is shown as not explained. Each request is sent to the SignLens API with your Ethereum addresses and those in your address book, and the site only with a sign-in.",
-            ],
-        },
-        'popup-evm-rpc-note': {
-            value: [
-                'Asked for the two tokens of a liquidity position on Uniswap or Aerodrome, when a request names one only by its number. SignLens asks it itself: the page cannot answer in its place.',
-            ],
-        },
-        'popup-evm-upstream-ask': { value: ['Ask me when a page has several'] },
         'popup-evm-upstream-found': { value: ['Ethereum wallets on this page: ', { arg: 'wallets' }, '.'] },
-        'popup-evm-upstream-label': { value: ['Pass Ethereum requests to'] },
+        'popup-evm-upstream-label': { value: ['Ethereum wallet'] },
         'popup-evm-upstream-none': { value: ['No Ethereum wallet found on this page. Open a dapp, then come back here.'] },
-        'popup-group-ethereum': { value: ['Ethereum'] },
-        'popup-group-general': { value: ['General'] },
-        'popup-group-solana': { value: ['Solana'] },
+        'popup-group-checks': { value: ['Looked up over the RPC'] },
+        'popup-group-servers': { value: ['Servers'] },
+        'popup-group-wallets': { value: ['Your wallets'] },
+        'popup-group-window': { value: ['Before a request goes on'] },
         'popup-language': {
             value: [
                 {
@@ -575,36 +583,60 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-revoke': { value: ['Revoke'] },
         'popup-revoke-failed': { value: [{ arg: 'site' }, ' could not be revoked; try again.'] },
         'popup-revoke-label': { value: ['Revoke ', { arg: 'site' }, ' for ', { arg: 'address' }] },
-        'popup-rpc-label': { value: ['RPC for lookup tables, accounts, mints and simulation'] },
+        'popup-rpc-label': { value: ['RPC for Solana'] },
+        'popup-saved': { value: ['Saved'] },
+        'popup-sent-api': {
+            value: [
+                'Each transaction you are asked to sign, with what the RPC answered about it, your addresses and those in your address book; the names stay in your browser. On Ethereum also each message, the chain, and for a sign-in the site. A Solana message is not sent. The server logs the verdict, the program names, the finding codes and a hash, not what was sent. A rating is sent when you give one, and the transaction is kept only when you tick “Send this transaction to SignLens so it can be looked into”.',
+            ],
+        },
+        'popup-sent-evm': {
+            value: [
+                'The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them.',
+            ],
+        },
+        'popup-sent-evm-title': { value: ['RPCs for Ethereum and Base'] },
+        'popup-sent-ip': { value: ['Each of these also sees your IP address.'] },
+        'popup-sent-rpc': {
+            value: [
+                'The lookup tables and accounts a transaction names, and the addresses of unlisted tokens. To simulate it, the whole transaction.',
+            ],
+        },
+        'popup-sent-title': { value: ['What is sent, and where'] },
+        'popup-sent-tokens': { value: ['The addresses of unlisted tokens.'] },
         'popup-setup-added': { value: ['Added. SignLens calls it “you” from now on; your addresses are in the settings.'] },
         'popup-setup-again': { value: ['Open the setup page'] },
         'popup-setup-ask': { value: ['Add the address your wallet shows, so SignLens need not ask which is yours.'] },
-        'popup-simulate': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
-        'popup-simulate-more': {
-            value: ['and hold the balance changes against the explanation, as an unverified claim; sends the whole transaction to the RPC'],
-        },
+        'popup-simulate-more': { value: ['Compares the balance changes with the explanation. Sends the whole transaction to the RPC.'] },
         'popup-simulate-name': { value: ['Simulate over the RPC'] },
         'popup-sites-empty': { value: ['None yet: a site asks the first time it connects.'] },
         'popup-sites-title': { value: ['Sites that may see it'] },
         'popup-tab-requests': { value: ['Requests'] },
         'popup-tab-settings': { value: ['Settings'] },
-        'popup-token-list-label': { value: ['Token list (symbols)'] },
-        'popup-token-list-note': { value: ['The mints of unlisted tokens are sent to the RPC and to this list.'] },
-        'popup-tokens': { value: [{ arg: 'name' }, ' ', { arg: 'more' }] },
-        'popup-tokens-more': { value: ["from the RPC's mint accounts and the token list below, as unverified claims"] },
+        'popup-token-list-label': { value: ['Token list'] },
+        'popup-tokens-more': {
+            value: ["Asks the RPC and the token list for a name, shown as unverified. Sends them the token's address."],
+        },
         'popup-tokens-name': { value: ['Name unlisted tokens'] },
         'popup-unseen': { value: [{ arg: 'count' }, ' new'] },
+        'popup-upstream-ask': { value: ['Ask me when a page has several'] },
         'popup-upstream-elsewhere': { value: [{ arg: 'wallet' }, ' (not on this page)'] },
-        'popup-upstream-first': { value: ['First one found'] },
         'popup-upstream-found': { value: ['Found on ', { arg: 'site' }, ': ', { arg: 'wallets' }, '.'] },
         'popup-upstream-found-here': { value: ['Found on this page: ', { arg: 'wallets' }, '.'] },
-        'popup-upstream-label': { value: ['Wallet to pass requests to'] },
+        'popup-upstream-label': { value: ['Solana wallet'] },
         'popup-upstream-none': { value: ['No other wallet found. Open a dapp, then come back here.'] },
+        'popup-use-default': { value: ['Use default'] },
         'popup-verdict-connect': { value: ['connect'] },
         'popup-views': { attributes: { 'aria-label': ['Views'] } },
+        'popup-wallets-note': { value: ['SignLens explains each request, then passes it on, unchanged, to the wallet chosen here.'] },
+        'popup-watch-note': {
+            value: [
+                '<strong>Watch-only is on.</strong> Each request is explained and refused; none goes to a wallet. Change it under Advanced.',
+            ],
+        },
         'popup-yours-note': {
             value: [
-                'The only addresses SignLens calls “you”. When a site names another as yours, SignLens asks before explaining anything, or, with “Show the explanation and ask first” off, refuses it; copy them from your wallet.',
+                'Only these addresses are called “you”. When a site names another as yours, SignLens asks first, or refuses with “Show the explanation and ask first” off. Copy them from your wallet.',
             ],
         },
         'popup-yours-title': { value: ['Your addresses'] },
@@ -1232,6 +1264,28 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['[Lét thís síté séé thé áddréss?············]'] },
         'connect-where': { value: ['[', { arg: 'origin' }, ' wáñts tó séé thé áddréss SígñLéñs wátçhés·················]'] },
         'connect-window-title': { value: ['[', { arg: 'site' }, ' ásks tó séé thé wátçhéd áddréss · SígñLéñs·················]'] },
+        'contacts-add-label': { value: ['[Ádd thé çóñtáçt······]'] },
+        'contacts-added': { value: ['[Áddéd ', { arg: 'name' }, '.···]'] },
+        'contacts-added-many': {
+            value: ['[', { select: 'count', cases: { other: ['Áddéd ', { arg: 'count' }, ' çóñtáçts.'] }, other: 'other' }, '······]'],
+        },
+        'contacts-address-label': { value: ['[Áddréss óf á ñéw çóñtáçt··········]'] },
+        'contacts-address-placeholder': { value: ['[Áddréss···]'] },
+        'contacts-list-label': { value: ['[Áddréss bóók·····]'] },
+        'contacts-name-label': { value: ['[Ñámé óf á ñéw çóñtáçt········]'] },
+        'contacts-name-placeholder': { value: ['[Ñámé··]'] },
+        'contacts-no-address': { value: ["[Pásté thé çóñtáçt's áddréss fírst.··············]"] },
+        'contacts-no-name': { value: ['[Gívé thé áddréss á ñámé fírst.············]'] },
+        'contacts-remove-label': { value: ['[Rémóvé ', { arg: 'name' }, ' ', { arg: 'address' }, '···]'] },
+        'contacts-removed': { value: ['[Rémóvéd ', { arg: 'name' }, '.····]'] },
+        'contacts-unused': { value: ['[Ñót úséd···]'] },
+        'contacts-unused-note': {
+            value: [
+                '[Á rów márkéd “Ñót úséd” ís ñót á ñámé áñd áñ áddréss, ór çómés áftér thé fírst ',
+                { arg: 'max' },
+                ' çóñtáçts óf íts çháíñ.·········································]',
+            ],
+        },
         'evm-site-ask': { value: ['[Lét SígñLéñs çhéçk sígñ-íñs ágáíñst thé síté··················]'] },
         'evm-site-note': {
             value: [
@@ -1244,7 +1298,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'language-note': { value: ["[Fór SígñLéñs's ówñ wórds áñd fór íts éxpláñátíóñs.····················]"] },
         'manifest-description': {
             value: [
-                '[Séé whát á Sóláñá tráñsáçtíóñ dóés béfóré ýóú sígñ ít. Éxpláíñs évérý sígñíñg réqúést, théñ háñds ít úñçháñgéd tó ýóúr ówñ wállét.····················································]',
+                '[Séé whát á Sóláñá ór Éthéréúm tráñsáçtíóñ dóés béfóré ýóú sígñ ít. Éxpláíñs éáçh réqúést, théñ háñds ít úñçháñgéd tó ýóúr wállét.····················································]',
             ],
         },
         'manifest-name': { value: ['[SígñLéñs (bétá)······]'] },
@@ -1255,26 +1309,25 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '··]',
             ],
         },
-        'popup-accounts': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
         'popup-accounts-more': {
             value: [
-                "[súçh ás á múltísíg própósál's stóréd tráñsáçtíóñ ór á DÁÓ própósál's óptíóñs, fróm thé RPÇ, ás úñvérífíéd çláíms; séñds théír áddréssés tó thé RPÇ··························································]",
+                "[Súçh ás á múltísíg própósál's stóréd tráñsáçtíóñ ór á DÁÓ própósál's óptíóñs. Séñds théír áddréssés tó thé RPÇ.············································]",
             ],
         },
         'popup-accounts-name': { value: ['[Réád thé áççóúñts áñ éxpláñátíóñ ñééds···············]'] },
         'popup-address-bad': { value: ['[Ñót á Sóláñá áddréss (básé58 óf 32 býtés).·················]'] },
         'popup-address-field': { attributes: { placeholder: ['[Áñý Sóláñá áddréss·······]'] } },
         'popup-address-label': { value: ['[Áddréss tó çóññéçt ás········]'] },
+        'popup-advanced': { value: ['[Ádváñçéd···]'] },
         'popup-api-label': { value: ['[SígñLéñs ÁPÍ·····]'] },
-        'popup-api-note': {
-            value: [
-                '[Bétá: évérý tráñsáçtíóñ ýóú áré áskéd tó sígñ ís séñt héré tó bé éxpláíñéd, wíth ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók, só thé éxpláñátíóñ çáñ sáý “ýóú” áñd téll ýóúr çóñtáçts fróm lóókálíkés; théír ñámés stáý íñ ýóúr brówsér. Thé sérvér kééps vérdíçts áñd fíñdíñg çódés, ñót thé býtés; thé tráñsáçtíóñ ís képt óñlý whéñ ýóú tíçk “Séñd thís tráñsáçtíóñ tó SígñLéñs só ít çáñ bé lóókéd íñtó” úñdér íts éxpláñátíóñ.········································································································································································]',
-            ],
-        },
-        'popup-ask-first': { value: ['[', { arg: 'name' }, ', ', { arg: 'more' }, '·]'] },
         'popup-ask-first-more': {
             value: [
-                '[béfóré réfúsíñg ór pássíñg á réqúést óñ; whéñ óff, íñ páss-thróúgh módé á réqúést SígñLéñs wóúld réfúsé (blóçkéd, ór áñ érrór) stíll wáíts fór ýóú béfóré ít góés óñ tó ýóúr wállét········································································]',
+                '[Whéñ óff, á réqúést góés stráíght tó ýóúr wállét, évéñ wíth á wárñíñg. Óñlý óñé thát ís blóçkéd ór çóúld ñót bé éxpláíñéd stíll ásks.·····················································]',
+            ],
+        },
+        'popup-ask-first-more-watch': {
+            value: [
+                '[Whéñ óff, á réqúést ís réfúséd wíthóút thís wíñdów. Íts éxpláñátíóñ ís úñdér Réqúésts.··································]',
             ],
         },
         'popup-ask-first-name': { value: ['[Shów thé éxpláñátíóñ áñd ásk fírst··············]'] },
@@ -1282,37 +1335,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-checking': { value: ['[Çhéçkíñg thé SígñLéñs ÁPÍ…··········]'] },
         'popup-clear': { value: ['[Çléár··]'], attributes: { 'aria-label': ['[Çléár réqúésts······]'] } },
         'popup-clear-failed': { value: ['[Thé réqúésts çóúld ñót bé çléáréd; trý ágáíñ.··················]'] },
-        'popup-contacts-bad': {
+        'popup-contacts-note': {
             value: [
-                '[',
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Líñé ', { arg: 'lines' }, ' ñót réád: éxpéçtéd Ñámé = áddréss.'],
-                        other: ['Líñés ', { arg: 'lines' }, ' ñót réád: éxpéçtéd Ñámé = áddréss.'],
-                    },
-                    other: 'other',
-                },
-                '················]',
+                '[Éxpláñátíóñs shów thésé áddréssés bý ñámé, áñd wárñ óf óñé thát óñlý lóóks líké thém. Thé ñámés stáý íñ ýóúr brówsér.···············································]',
             ],
         },
-        'popup-contacts-both': { value: ['[', { arg: 'bad' }, ' ', { arg: 'over' }, ']'] },
-        'popup-contacts-field': { attributes: { placeholder: ['[Bób = 7s3s…····]'] } },
-        'popup-contacts-label': { value: ['[Áddréss bóók, óñé <code>Ñámé = áddréss</code> pér líñé················]'] },
-        'popup-contacts-over': {
-            value: [
-                '[',
-                {
-                    select: 'count',
-                    cases: {
-                        one: ['Óñlý thé fírst ', { arg: 'max' }, ' çóñtáçts áré úséd; líñé ', { arg: 'lines' }, ' ñót.'],
-                        other: ['Óñlý thé fírst ', { arg: 'max' }, ' çóñtáçts áré úséd; líñés ', { arg: 'lines' }, ' ñót.'],
-                    },
-                    other: 'other',
-                },
-                '··················]',
-            ],
-        },
+        'popup-contacts-title': { value: ['[Áddréss bóók·····]'] },
         'popup-decision-allowed': { value: ['[állówéd···]'] },
         'popup-decision-denied': { value: ['[déñíéd··]'] },
         'popup-decision-passed-on': { value: ['[pásséd óñ····]'] },
@@ -1339,50 +1367,39 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '·······················]',
             ],
         },
+        'popup-engine-details': { value: ['[Détáíls···]'] },
         'popup-engine-down': { value: ['[SígñLéñs ÁPÍ ñót réáçháblé: ', { arg: 'error' }, '···········]'] },
-        'popup-engine-ready': {
+        'popup-engine-more': {
             value: [
-                '[SígñLéñs ÁPÍ réádý: éñgíñé ',
+                '[Éñgíñé ',
                 { arg: 'engine' },
-                ', ',
+                ': ',
                 { arg: 'programs' },
-                ' prógráms, ',
+                ' Sóláñá prógráms, ',
+                { arg: 'contracts' },
+                ' Éthéréúm áñd Básé çóñtráçts, ',
                 { arg: 'tokens' },
                 ' vérífíéd tókéñs. ',
                 { arg: 'languages' },
-                '·······················]',
+                '······························]',
             ],
         },
+        'popup-engine-ready': { value: ['[Çóññéçtéd tó thé SígñLéñs ÁPÍ············]'] },
         'popup-engine-unsafe': {
             value: ['[SígñLéñs ÁPÍ ñót úséd: íts áddréss íñ thé séttíñgs ís ñót óñé SígñLéñs máý çáll.································]'],
         },
         'popup-ethereum-rpc-label': { value: ['[RPÇ fór Éthéréúm······]'] },
-        'popup-evm': { value: ['[', { arg: 'name' }, ': ', { arg: 'more' }, '·]'] },
-        'popup-evm-more': {
-            value: [
-                '[SígñLéñs ís íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó, áñd pássés éáçh réqúést tó ýóúr wállét óñçé éxpláíñéd··············································]',
-            ],
-        },
+        'popup-evm-more': { value: ['[SígñLéñs ís théñ íñ thé wállét líst óf Éthéréúm áñd Básé dápps tóó.···························]'] },
         'popup-evm-name': { value: ['[Éxpláíñ Éthéréúm réqúésts··········]'] },
-        'popup-evm-note': {
-            value: [
-                "[Mésságés, sígñ-íñs, pérmíts áñd órdérs áré éxpláíñéd, áñd só áré séñds, tókéñ tráñsférs áñd áppróváls, áñd thé çálls óf thé ápps SígñLéñs hás révíéwéd, súçh ás Úñíswáp, Áávé áñd Séápórt; á çáll áñ ápp désçríbés áñd SígñLéñs hás ñót révíéwéd ís shówñ íñ thé ápp's wórds wíth á wárñíñg, áñd áñý óthér tráñsáçtíóñ ís shówñ ás ñót éxpláíñéd. Éáçh réqúést ís séñt tó thé SígñLéñs ÁPÍ wíth ýóúr Éthéréúm áddréssés áñd thósé íñ ýóúr áddréss bóók, áñd thé síté óñlý wíth á sígñ-íñ.·····························································································································································································]",
-            ],
-        },
-        'popup-evm-rpc-note': {
-            value: [
-                '[Áskéd fór thé twó tókéñs óf á líqúídítý pósítíóñ óñ Úñíswáp ór Áéródrómé, whéñ á réqúést ñámés óñé óñlý bý íts ñúmbér. SígñLéñs ásks ít ítsélf: thé págé çáññót áñswér íñ íts pláçé.········································································]',
-            ],
-        },
-        'popup-evm-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
         'popup-evm-upstream-found': { value: ['[Éthéréúm wálléts óñ thís págé: ', { arg: 'wallets' }, '.·············]'] },
-        'popup-evm-upstream-label': { value: ['[Páss Éthéréúm réqúésts tó··········]'] },
+        'popup-evm-upstream-label': { value: ['[Éthéréúm wállét······]'] },
         'popup-evm-upstream-none': {
             value: ['[Ñó Éthéréúm wállét fóúñd óñ thís págé. Ópéñ á dápp, théñ çómé báçk héré.·····························]'],
         },
-        'popup-group-ethereum': { value: ['[Éthéréúm···]'] },
-        'popup-group-general': { value: ['[Géñérál···]'] },
-        'popup-group-solana': { value: ['[Sóláñá··]'] },
+        'popup-group-checks': { value: ['[Lóókéd úp óvér thé RPÇ·········]'] },
+        'popup-group-servers': { value: ['[Sérvérs···]'] },
+        'popup-group-wallets': { value: ['[Ýóúr wálléts·····]'] },
+        'popup-group-window': { value: ['[Béfóré á réqúést góés óñ··········]'] },
         'popup-language': {
             value: [
                 '[',
@@ -1446,7 +1463,27 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-revoke': { value: ['[Révóké··]'] },
         'popup-revoke-failed': { value: ['[', { arg: 'site' }, ' çóúld ñót bé révókéd; trý ágáíñ.·············]'] },
         'popup-revoke-label': { value: ['[Révóké ', { arg: 'site' }, ' fór ', { arg: 'address' }, '·····]'] },
-        'popup-rpc-label': { value: ['[RPÇ fór lóókúp táblés, áççóúñts, míñts áñd símúlátíóñ·····················]'] },
+        'popup-rpc-label': { value: ['[RPÇ fór Sóláñá······]'] },
+        'popup-saved': { value: ['[Sávéd··]'] },
+        'popup-sent-api': {
+            value: [
+                '[Éáçh tráñsáçtíóñ ýóú áré áskéd tó sígñ, wíth whát thé RPÇ áñswéréd ábóút ít, ýóúr áddréssés áñd thósé íñ ýóúr áddréss bóók; thé ñámés stáý íñ ýóúr brówsér. Óñ Éthéréúm álsó éáçh mésságé, thé çháíñ, áñd fór á sígñ-íñ thé síté. Á Sóláñá mésságé ís ñót séñt. Thé sérvér lógs thé vérdíçt, thé prógrám ñámés, thé fíñdíñg çódés áñd á hásh, ñót whát wás séñt. Á rátíñg ís séñt whéñ ýóú gívé óñé, áñd thé tráñsáçtíóñ ís képt óñlý whéñ ýóú tíçk “Séñd thís tráñsáçtíóñ tó SígñLéñs só ít çáñ bé lóókéd íñtó”.·······································································································································································································]',
+            ],
+        },
+        'popup-sent-evm': {
+            value: [
+                '[Thé áddréssés óf thé çóñtráçts á tráñsáçtíóñ çálls, áñd whíçh óf théír fúñçtíóñs, tó léárñ whíçh çódé rúñs ñów. Thé ñúmbérs óf íts líqúídítý pósítíóñs óñ Úñíswáp áñd Áéródrómé, tó léárñ théír tókéñs áñd whó hólds thém.·······················································································]',
+            ],
+        },
+        'popup-sent-evm-title': { value: ['[RPÇs fór Éthéréúm áñd Básé··········]'] },
+        'popup-sent-ip': { value: ['[Éáçh óf thésé álsó séés ýóúr ÍP áddréss.················]'] },
+        'popup-sent-rpc': {
+            value: [
+                '[Thé lóókúp táblés áñd áççóúñts á tráñsáçtíóñ ñámés, áñd thé áddréssés óf úñlístéd tókéñs. Tó símúláté ít, thé whólé tráñsáçtíóñ.···················································]',
+            ],
+        },
+        'popup-sent-title': { value: ['[Whát ís séñt, áñd whéré·········]'] },
+        'popup-sent-tokens': { value: ['[Thé áddréssés óf úñlístéd tókéñs.·············]'] },
         'popup-setup-added': {
             value: ['[Áddéd. SígñLéñs çálls ít “ýóú” fróm ñów óñ; ýóúr áddréssés áré íñ thé séttíñgs.································]'],
         },
@@ -1454,10 +1491,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-setup-ask': {
             value: ['[Ádd thé áddréss ýóúr wállét shóws, só SígñLéñs ñééd ñót ásk whíçh ís ýóúrs.······························]'],
         },
-        'popup-simulate': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
         'popup-simulate-more': {
             value: [
-                '[áñd hóld thé báláñçé çháñgés ágáíñst thé éxpláñátíóñ, ás áñ úñvérífíéd çláím; séñds thé whólé tráñsáçtíóñ tó thé RPÇ··············································]',
+                '[Çómpárés thé báláñçé çháñgés wíth thé éxpláñátíóñ. Séñds thé whólé tráñsáçtíóñ tó thé RPÇ.····································]',
             ],
         },
         'popup-simulate-name': { value: ['[Símúláté óvér thé RPÇ········]'] },
@@ -1465,27 +1501,36 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-sites-title': { value: ['[Sítés thát máý séé ít········]'] },
         'popup-tab-requests': { value: ['[Réqúésts···]'] },
         'popup-tab-settings': { value: ['[Séttíñgs···]'] },
-        'popup-token-list-label': { value: ['[Tókéñ líst (sýmbóls)········]'] },
-        'popup-token-list-note': {
-            value: ['[Thé míñts óf úñlístéd tókéñs áré séñt tó thé RPÇ áñd tó thís líst.··························]'],
-        },
-        'popup-tokens': { value: ['[', { arg: 'name' }, ' ', { arg: 'more' }, ']'] },
+        'popup-token-list-label': { value: ['[Tókéñ líst····]'] },
         'popup-tokens-more': {
-            value: ["[fróm thé RPÇ's míñt áççóúñts áñd thé tókéñ líst bélów, ás úñvérífíéd çláíms······························]"],
+            value: [
+                "[Ásks thé RPÇ áñd thé tókéñ líst fór á ñámé, shówñ ás úñvérífíéd. Séñds thém thé tókéñ's áddréss.······································]",
+            ],
         },
         'popup-tokens-name': { value: ['[Ñámé úñlístéd tókéñs········]'] },
         'popup-unseen': { value: ['[', { arg: 'count' }, ' ñéw··]'] },
+        'popup-upstream-ask': { value: ['[Ásk mé whéñ á págé hás sévérál············]'] },
         'popup-upstream-elsewhere': { value: ['[', { arg: 'wallet' }, ' (ñót óñ thís págé)········]'] },
-        'popup-upstream-first': { value: ['[Fírst óñé fóúñd······]'] },
         'popup-upstream-found': { value: ['[Fóúñd óñ ', { arg: 'site' }, ': ', { arg: 'wallets' }, '.·····]'] },
         'popup-upstream-found-here': { value: ['[Fóúñd óñ thís págé: ', { arg: 'wallets' }, '.········]'] },
-        'popup-upstream-label': { value: ['[Wállét tó páss réqúésts tó··········]'] },
+        'popup-upstream-label': { value: ['[Sóláñá wállét·····]'] },
         'popup-upstream-none': { value: ['[Ñó óthér wállét fóúñd. Ópéñ á dápp, théñ çómé báçk héré.······················]'] },
+        'popup-use-default': { value: ['[Úsé défáúlt····]'] },
         'popup-verdict-connect': { value: ['[çóññéçt···]'] },
         'popup-views': { attributes: { 'aria-label': ['[Víéws··]'] } },
+        'popup-wallets-note': {
+            value: [
+                '[SígñLéñs éxpláíñs éáçh réqúést, théñ pássés ít óñ, úñçháñgéd, tó thé wállét çhóséñ héré.···································]',
+            ],
+        },
+        'popup-watch-note': {
+            value: [
+                '[<strong>Wátçh-óñlý ís óñ.</strong> Éáçh réqúést ís éxpláíñéd áñd réfúséd; ñóñé góés tó á wállét. Çháñgé ít úñdér Ádváñçéd.··········································]',
+            ],
+        },
         'popup-yours-note': {
             value: [
-                '[Thé óñlý áddréssés SígñLéñs çálls “ýóú”. Whéñ á síté ñámés áñóthér ás ýóúrs, SígñLéñs ásks béfóré éxpláíñíñg áñýthíñg, ór, wíth “Shów thé éxpláñátíóñ áñd ásk fírst” óff, réfúsés ít; çópý thém fróm ýóúr wállét.····················································································]',
+                '[Óñlý thésé áddréssés áré çálléd “ýóú”. Whéñ á síté ñámés áñóthér ás ýóúrs, SígñLéñs ásks fírst, ór réfúsés wíth “Shów thé éxpláñátíóñ áñd ásk fírst” óff. Çópý thém fróm ýóúr wállét.········································································]',
             ],
         },
         'popup-yours-title': { value: ['[Ýóúr áddréssés······]'] },
@@ -2246,6 +2291,22 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'connect-question': { value: ['允许此网站查看该地址？'] },
         'connect-where': { value: [{ arg: 'origin' }, ' 想要查看 SignLens 观察的地址'] },
         'connect-window-title': { value: [{ arg: 'site' }, ' 请求查看观察的地址 · SignLens'] },
+        'contacts-add-label': { value: ['添加联系人'] },
+        'contacts-added': { value: ['已添加 ', { arg: 'name' }, '。'] },
+        'contacts-added-many': {
+            value: [{ select: 'count', cases: { other: ['已添加 ', { arg: 'count' }, ' 个联系人。'] }, other: 'other' }],
+        },
+        'contacts-address-label': { value: ['新联系人的地址'] },
+        'contacts-address-placeholder': { value: ['地址'] },
+        'contacts-list-label': { value: ['地址簿'] },
+        'contacts-name-label': { value: ['新联系人的名称'] },
+        'contacts-name-placeholder': { value: ['名称'] },
+        'contacts-no-address': { value: ['请先粘贴联系人的地址。'] },
+        'contacts-no-name': { value: ['请先为该地址填写名称。'] },
+        'contacts-remove-label': { value: ['移除 ', { arg: 'name' }, ' ', { arg: 'address' }] },
+        'contacts-removed': { value: ['已移除 ', { arg: 'name' }, '。'] },
+        'contacts-unused': { value: ['未使用'] },
+        'contacts-unused-note': { value: ['标有“未使用”的行不是名称加地址的形式，或排在所属链的前 ', { arg: 'max' }, ' 个联系人之后。'] },
         'evm-site-ask': { value: ['允许 SignLens 核对登录与所在网站'] },
         'evm-site-note': {
             value: ['Firefox 尚未允许 SignLens 发送您所在的网站，因此解释登录时无法核对提出请求的网站是否就是消息中指明的网站。'],
@@ -2254,53 +2315,29 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'language-label': { value: ['语言'] },
         'language-not-saved': { value: ['未保存：', { arg: 'error' }] },
         'language-note': { value: ['用于 SignLens 自身的文字和它给出的解释。'] },
-        'manifest-description': { value: ['在签名之前，看清一笔 Solana 交易会做什么。解释每个签名请求，然后将其原样转交给您自己的钱包。'] },
+        'manifest-description': { value: ['在签名之前，看清一笔 Solana 或以太坊交易会做什么。解释每个请求，然后将其原样转交给您的钱包。'] },
         'manifest-name': { value: ['SignLens（测试版）'] },
         'network-name': {
             value: [{ select: 'id', cases: { '1': ['以太坊'], '8453': ['Base'], other: ['链 ', { arg: 'id' }] }, other: 'other' }],
         },
-        'popup-accounts': { value: [{ arg: 'name' }, '，', { arg: 'more' }] },
-        'popup-accounts-more': {
-            value: ['例如多签提案中存储的交易或治理提案的选项，从 RPC 读取，作为未验证的声称；会将这些账户的地址发送给 RPC'],
-        },
+        'popup-accounts-more': { value: ['例如多签提案中存储的交易或治理提案的选项。会将这些账户的地址发送给 RPC。'] },
         'popup-accounts-name': { value: ['读取解释所需的账户'] },
         'popup-address-bad': { value: ['不是 Solana 地址（应为 32 字节的 base58 编码）。'] },
         'popup-address-field': { attributes: { placeholder: ['任意 Solana 地址'] } },
         'popup-address-label': { value: ['连接时使用的地址'] },
+        'popup-advanced': { value: ['高级'] },
         'popup-api-label': { value: ['SignLens API'] },
-        'popup-api-note': {
-            value: [
-                '测试版：每笔请您签名的交易都会发送到此 API 进行解释，同时发送您的地址和您地址簿中的地址，以便解释能用“您”来称呼您，并区分您的联系人与相似地址；联系人的名称留在您的浏览器中。服务器保存结论和检查结果代码，不保存交易的原始字节；只有当您在解释下方勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。',
-            ],
-        },
-        'popup-ask-first': { value: [{ arg: 'name' }, '，', { arg: 'more' }] },
         'popup-ask-first-more': {
-            value: [
-                '再拒绝或转交请求；关闭此项时，在直通模式下，SignLens 默认会拒绝的请求（已拦截或错误）仍会先等待您的决定，再转交给您的钱包',
-            ],
+            value: ['关闭后，请求会直接转交给您的钱包，即使带有警告也是如此。只有已拦截或未能解释的请求仍会先询问您。'],
         },
+        'popup-ask-first-more-watch': { value: ['关闭后，请求会直接被拒绝，不打开此窗口。解释可在“请求”中查看。'] },
         'popup-ask-first-name': { value: ['显示解释并先询问'] },
         'popup-base-rpc-label': { value: ['Base 的 RPC'] },
         'popup-checking': { value: ['正在检查 SignLens API…'] },
         'popup-clear': { value: ['清除'], attributes: { 'aria-label': ['清除请求记录'] } },
         'popup-clear-failed': { value: ['未能清除请求记录，请重试。'] },
-        'popup-contacts-bad': {
-            value: [
-                { select: 'count', cases: { other: ['第 ', { arg: 'lines' }, ' 行未能读取：格式应为“名称 = 地址”。'] }, other: 'other' },
-            ],
-        },
-        'popup-contacts-both': { value: [{ arg: 'bad' }, { arg: 'over' }] },
-        'popup-contacts-field': { attributes: { placeholder: ['Bob = 7s3s…'] } },
-        'popup-contacts-label': { value: ['地址簿，每行一条<code>名称 = 地址</code>'] },
-        'popup-contacts-over': {
-            value: [
-                {
-                    select: 'count',
-                    cases: { other: ['只使用前 ', { arg: 'max' }, ' 个联系人；第 ', { arg: 'lines' }, ' 行未使用。'] },
-                    other: 'other',
-                },
-            ],
-        },
+        'popup-contacts-note': { value: ['解释会以名称显示这些地址，并在出现仅仅与它们相似的地址时发出警告。名称留在您的浏览器中。'] },
+        'popup-contacts-title': { value: ['地址簿'] },
         'popup-decision-allowed': { value: ['已允许'] },
         'popup-decision-denied': { value: ['您已拒绝'] },
         'popup-decision-passed-on': { value: ['已转交'] },
@@ -2323,41 +2360,34 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 },
             ],
         },
+        'popup-engine-details': { value: ['详情'] },
         'popup-engine-down': { value: ['无法连接 SignLens API：', { arg: 'error' }] },
-        'popup-engine-ready': {
+        'popup-engine-more': {
             value: [
-                'SignLens API 已就绪：引擎 ',
+                '引擎 ',
                 { arg: 'engine' },
-                '，',
+                '：',
                 { arg: 'programs' },
-                ' 个程序，',
+                ' 个 Solana 程序，',
+                { arg: 'contracts' },
+                ' 个以太坊和 Base 合约，',
                 { arg: 'tokens' },
                 ' 种已验证代币。',
                 { arg: 'languages' },
             ],
         },
+        'popup-engine-ready': { value: ['已连接 SignLens API'] },
         'popup-engine-unsafe': { value: ['未使用 SignLens API：设置中的 API 地址不是 SignLens 可以调用的地址。'] },
         'popup-ethereum-rpc-label': { value: ['以太坊的 RPC'] },
-        'popup-evm': { value: [{ arg: 'name' }, '：', { arg: 'more' }] },
-        'popup-evm-more': { value: ['SignLens 也会出现在以太坊和 Base DApp 的钱包列表中，并在解释后将每个请求转交给您的钱包'] },
+        'popup-evm-more': { value: ['开启后，SignLens 也会出现在以太坊和 Base DApp 的钱包列表中。'] },
         'popup-evm-name': { value: ['解释以太坊请求'] },
-        'popup-evm-note': {
-            value: [
-                '消息、登录、签名授权和订单会得到解释，转账、代币转账和授权，以及 SignLens 已审核的应用（如 Uniswap、Aave 和 Seaport）的调用也会得到解释；应用自己描述但 SignLens 未审核的调用会以应用的说法显示并附带警告，其他交易会显示为未解释。每个请求都会连同您的以太坊地址和您地址簿中的以太坊地址发送到 SignLens API，网站仅在登录时一并发送。',
-            ],
-        },
-        'popup-evm-rpc-note': {
-            value: [
-                '当请求仅以编号指明 Uniswap 或 Aerodrome 上的某个流动性仓位时，SignLens 会向此 RPC 查询该仓位的两种代币。查询由 SignLens 自行发出，页面无法代为应答。',
-            ],
-        },
-        'popup-evm-upstream-ask': { value: ['页面有多个钱包时询问我'] },
         'popup-evm-upstream-found': { value: ['此页面上的以太坊钱包：', { arg: 'wallets' }, '。'] },
-        'popup-evm-upstream-label': { value: ['以太坊请求转交给'] },
+        'popup-evm-upstream-label': { value: ['以太坊钱包'] },
         'popup-evm-upstream-none': { value: ['此页面上未找到以太坊钱包。请打开一个 DApp，然后回到这里。'] },
-        'popup-group-ethereum': { value: ['以太坊'] },
-        'popup-group-general': { value: ['通用'] },
-        'popup-group-solana': { value: ['Solana'] },
+        'popup-group-checks': { value: ['通过 RPC 查询'] },
+        'popup-group-servers': { value: ['服务器'] },
+        'popup-group-wallets': { value: ['您的钱包'] },
+        'popup-group-window': { value: ['转交请求之前'] },
         'popup-language': {
             value: [
                 {
@@ -2400,34 +2430,52 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-revoke': { value: ['撤销'] },
         'popup-revoke-failed': { value: ['未能撤销 ', { arg: 'site' }, ' 的权限，请重试。'] },
         'popup-revoke-label': { value: ['撤销 ', { arg: 'site' }, ' 查看 ', { arg: 'address' }, ' 的权限'] },
-        'popup-rpc-label': { value: ['用于查找表、账户、代币铸造账户和模拟的 RPC'] },
+        'popup-rpc-label': { value: ['Solana 的 RPC'] },
+        'popup-saved': { value: ['已保存'] },
+        'popup-sent-api': {
+            value: [
+                '每笔请您签名的交易，连同 RPC 对它的查询结果、您的地址和您地址簿中的地址；名称留在您的浏览器中。在以太坊上还包括每条消息、所在的链，登录时还包括网站。Solana 消息不会发送。服务器记录结论、程序名称、检查结果代码和一个哈希值，不记录发送的内容。只有在您评价时才会发送评价；只有当您勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。',
+            ],
+        },
+        'popup-sent-evm': {
+            value: [
+                '交易调用的合约的地址以及所调用的函数，用于查询当前运行的代码；交易在 Uniswap 和 Aerodrome 上的流动性仓位编号，用于查询其代币和持有者。',
+            ],
+        },
+        'popup-sent-evm-title': { value: ['以太坊和 Base 的 RPC'] },
+        'popup-sent-ip': { value: ['以上各方也会看到您的 IP 地址。'] },
+        'popup-sent-rpc': { value: ['交易中指明的查找表和账户，以及未收录代币的地址。模拟交易时，还包括整笔交易。'] },
+        'popup-sent-title': { value: ['发送的内容和去向'] },
+        'popup-sent-tokens': { value: ['未收录代币的地址。'] },
         'popup-setup-added': { value: ['已添加。从现在起，SignLens 会称它为“您”；您的地址都在设置中。'] },
         'popup-setup-again': { value: ['打开初始设置页面'] },
         'popup-setup-ask': { value: ['请添加您的钱包显示的地址，这样 SignLens 就不必询问哪个地址是您的。'] },
-        'popup-simulate': { value: [{ arg: 'name' }, '，', { arg: 'more' }] },
-        'popup-simulate-more': { value: ['并将余额变动作为未验证的声称，与解释对照；会将整笔交易发送给 RPC'] },
+        'popup-simulate-more': { value: ['将余额变动与解释对照。会将整笔交易发送给 RPC。'] },
         'popup-simulate-name': { value: ['通过 RPC 模拟交易'] },
         'popup-sites-empty': { value: ['暂无：网站首次连接时会先询问。'] },
         'popup-sites-title': { value: ['可查看该地址的网站'] },
         'popup-tab-requests': { value: ['请求'] },
         'popup-tab-settings': { value: ['设置'] },
-        'popup-token-list-label': { value: ['代币列表（符号）'] },
-        'popup-token-list-note': { value: ['未收录代币的代币铸造地址会发送给 RPC 和此列表。'] },
-        'popup-tokens': { value: [{ arg: 'name' }, '，', { arg: 'more' }] },
-        'popup-tokens-more': { value: ['名称取自 RPC 上的代币铸造账户和下方的代币列表，作为未验证的声称'] },
+        'popup-token-list-label': { value: ['代币列表'] },
+        'popup-tokens-more': { value: ['向 RPC 和代币列表查询名称，并显示为未验证。会将该代币的地址发送给它们。'] },
         'popup-tokens-name': { value: ['显示未收录代币的名称'] },
         'popup-unseen': { value: ['新增 ', { arg: 'count' }, ' 条'] },
+        'popup-upstream-ask': { value: ['页面有多个钱包时询问我'] },
         'popup-upstream-elsewhere': { value: [{ arg: 'wallet' }, '（不在此页面上）'] },
-        'popup-upstream-first': { value: ['找到的第一个钱包'] },
         'popup-upstream-found': { value: ['在 ', { arg: 'site' }, ' 上找到：', { arg: 'wallets' }, '。'] },
         'popup-upstream-found-here': { value: ['在此页面上找到：', { arg: 'wallets' }, '。'] },
-        'popup-upstream-label': { value: ['转交请求的目标钱包'] },
+        'popup-upstream-label': { value: ['Solana 钱包'] },
         'popup-upstream-none': { value: ['未找到其他钱包。请打开一个 DApp，然后回到这里。'] },
+        'popup-use-default': { value: ['使用默认地址'] },
         'popup-verdict-connect': { value: ['连接'] },
         'popup-views': { attributes: { 'aria-label': ['视图'] } },
+        'popup-wallets-note': { value: ['SignLens 会解释每个请求，然后原样转交给在此选择的钱包。'] },
+        'popup-watch-note': {
+            value: ['<strong>仅观察模式已开启。</strong>每个请求都会得到解释并被拒绝，不会转交给任何钱包。可在“高级”中更改。'],
+        },
         'popup-yours-note': {
             value: [
-                '只有这些地址会被 SignLens 称为“您”。当网站把另一个地址称为您的地址时，SignLens 会先询问您，再解释任何内容；如果关闭了“显示解释并先询问”，则会拒绝该请求。请从您的钱包中复制这些地址。',
+                '只有这些地址会被称为“您”。当网站把另一个地址称为您的地址时，SignLens 会先询问您；如果关闭了“显示解释并先询问”，则会拒绝该请求。请从您的钱包中复制这些地址。',
             ],
         },
         'popup-yours-title': { value: ['您的地址'] },

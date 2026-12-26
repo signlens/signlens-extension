@@ -7,7 +7,9 @@ import { base58Encode } from './base58.ts';
 import { endpointProblem } from './endpoint.ts';
 import {
     addAddresses,
+    addContacts,
     addressBytes,
+    contactLines,
     DEFAULTS,
     ENDPOINTS,
     followChosenLanguage,
@@ -18,14 +20,22 @@ import {
     parseAddresses,
     parseContacts,
     removeAddress,
+    removeContact,
     watched,
 } from './settings.ts';
 import { followLanguage, interfaceLocale, readerLanguages } from './words.ts';
 
+/** The numbers of the address book's lines that are no contact, and of the contacts no request carries. */
+function left(text: string): { bad: number[]; over: number[] } {
+    const unused = contactLines(text).filter((line) => !line.used);
+    return { bad: unused.filter((l) => !l.contact).map((l) => l.line), over: unused.filter((l) => l.contact).map((l) => l.line) };
+}
+
 test('the address book keeps valid lines and names the others by number', () => {
-    const { contacts, bad } = parseContacts(
-        'Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\n\nnot a line\nAlice=0OIl\n  Carol  =  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA  ',
-    );
+    const text =
+        'Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\n\nnot a line\nAlice=0OIl\n  Carol  =  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA  ';
+    const { contacts } = parseContacts(text);
+    const { bad } = left(text);
     assert.deepEqual(contacts, [
         { name: 'Bob', address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' },
         { name: 'Carol', address: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' },
@@ -35,26 +45,49 @@ test('the address book keeps valid lines and names the others by number', () => 
 
 test('the address book keeps Ethereum addresses apart from Solana ones, in lowercase, each up to the limit', () => {
     const genuine = '0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91';
-    const { contacts, ethereum, bad } = parseContacts(
-        `Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\nEve = ${genuine}\nShort = 0xd9A1\nLong = ${genuine}0`,
-    );
+    const text = `Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\nEve = ${genuine}\nShort = 0xd9A1\nLong = ${genuine}0`;
+    const { contacts, ethereum } = parseContacts(text);
+    const { bad } = left(text);
     assert.deepEqual(contacts, [{ name: 'Bob', address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }]);
     assert.deepEqual(ethereum, [{ name: 'Eve', address: genuine.toLowerCase() }]);
     assert.deepEqual(bad, [3, 4]);
     // One kind of chain's contacts take no place of the other's.
     const full = ['Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', ...Array(MAX_CONTACTS + 1).fill(`Eve = ${genuine}`)];
     const both = parseContacts(full.join('\n'));
-    assert.deepEqual([both.contacts.length, both.ethereum.length, both.over], [1, MAX_CONTACTS, [MAX_CONTACTS + 2]]);
+    assert.deepEqual([both.contacts.length, both.ethereum.length, left(full.join('\n')).over], [1, MAX_CONTACTS, [MAX_CONTACTS + 2]]);
 });
 
 test('the address book sends its first 64 contacts and names the lines past them', () => {
     const line = (i: number) => `Contact ${i} = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`;
     const text = ['nope', ...Array.from({ length: MAX_CONTACTS + 2 }, (_, i) => line(i))].join('\n');
-    const { contacts, bad, over } = parseContacts(text);
+    const { contacts } = parseContacts(text);
+    const { bad, over } = left(text);
     assert.equal(contacts.length, MAX_CONTACTS);
     assert.equal(contacts.at(-1)?.name, `Contact ${MAX_CONTACTS - 1}`);
     assert.deepEqual(bad, [1]);
     assert.deepEqual(over, [MAX_CONTACTS + 2, MAX_CONTACTS + 3]);
+});
+
+test('a contact is added at the end, renamed where it is, and taken out alone', async () => {
+    installFakeChrome();
+    const bob = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+    const eve = '0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91';
+    const kept = async () => (await chrome.storage.local.get('contacts')).contacts;
+    await addContacts([{ name: 'Bob', address: bob }]);
+    await addContacts([{ name: 'Eve', address: eve }]);
+    assert.equal(await kept(), `Bob = ${bob}\nEve = ${eve}`);
+    // The same address, in whatever case, is the same contact.
+    await addContacts([{ name: 'Evelyn', address: eve.toLowerCase() }]);
+    await addContacts([{ name: 'Robert', address: bob }]);
+    assert.equal(await kept(), `Robert = ${bob}\nEvelyn = ${eve.toLowerCase()}`);
+    // A line that is no contact stays until it is taken out itself.
+    await chrome.storage.local.set({ contacts: `not a line\nBob = ${bob}` });
+    await addContacts([{ name: 'Eve', address: eve }]);
+    await removeContact(`Bob = ${bob}`);
+    assert.equal(await kept(), `not a line\nEve = ${eve}`);
+    await removeContact('never there');
+    await removeContact('not a line');
+    assert.equal(await kept(), `Eve = ${eve}`);
 });
 
 test('a request carries your addresses, eight at most, those the page names first past that', () => {

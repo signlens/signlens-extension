@@ -304,7 +304,10 @@ export interface PacksDocument {
 /** What the popup shows of a `PacksDocument`, as the worker reads it. */
 export interface ApiStatus {
     engine: string;
+    /** Solana programs described. */
     programs: number;
+    /** Contracts described on Ethereum and Base; 0 from an API before them. */
+    contracts: number;
     tokens: number;
     packsAt: number | null;
     /** The languages the API explains in besides English, each with its review; empty from an API before them. */

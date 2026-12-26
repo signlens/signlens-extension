@@ -4,27 +4,18 @@
 import { endpointProblem, hostsNeeded } from '../shared/endpoint.ts';
 import { send, type WalletList } from '../shared/messages.ts';
 import type { HistoryEntry, Row } from '../shared/model.ts';
-import {
-    addressBytes,
-    DEFAULTS,
-    ENDPOINTS,
-    followChosenLanguage,
-    MAX_CONTACTS,
-    parseAddresses,
-    parseContacts,
-    type Settings,
-    settings,
-} from '../shared/settings.ts';
+import { addressBytes, DEFAULTS, ENDPOINTS, followChosenLanguage, parseAddresses, type Settings, settings } from '../shared/settings.ts';
 import { local, onChange, session } from '../shared/store.ts';
 import { describe, methodName, short, withoutScheme } from '../shared/text.ts';
 import type { ApiStatus } from '../shared/types.ts';
 import { rowVerdictWord, summaryOf, verdictText } from '../shared/verdict.ts';
 import { interfaceLocale, spoken, t } from '../shared/words.ts';
 import { access } from './access.ts';
+import { addressBook } from './contacts.ts';
 import { byId } from './dom.ts';
 import { ethereumChoice } from './ethereum.ts';
 import { languageField } from './language.ts';
-import { localize, nodes } from './localize.ts';
+import { localize } from './localize.ts';
 import { languages, noWalletHint, runsOn } from './pages.ts';
 import { element, renderRow } from './render.ts';
 import { yourAddresses } from './yours.ts';
@@ -32,7 +23,6 @@ import { yourAddresses } from './yours.ts';
 const form = byId('settings', HTMLFormElement);
 const engineStatus = byId('engine-status');
 const addressHint = byId('address-hint');
-const contactsHint = byId('contacts-hint');
 const historyList = byId('history', HTMLOListElement);
 const empty = byId('empty');
 
@@ -55,13 +45,10 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
     const hint = byId('upstream-hint');
     // The saved choice is in place before anything is awaited, so a save
     // meanwhile (any input in the form) keeps it rather than clearing it.
-    select.replaceChildren(new Option(t('popup-upstream-first'), ''), ...(saved ? [new Option(saved, saved)] : []));
+    select.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(saved ? [new Option(saved, saved)] : []));
     select.value = saved;
     const ethereum = form.elements.namedItem('evmUpstream') as HTMLSelectElement;
-    ethereum.replaceChildren(
-        new Option(t('popup-evm-upstream-ask'), ''),
-        ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []),
-    );
+    ethereum.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []));
     ethereum.value = savedEthereum;
     let tabId: number | undefined;
     let url: string | undefined;
@@ -98,19 +85,23 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         ...new Set([...foundEthereum, ...(savedEthereum && !foundEthereum.includes(savedEthereum) ? [savedEthereum] : [])]),
     ];
     ethereum.replaceChildren(
-        new Option(t('popup-evm-upstream-ask'), ''),
+        new Option(t('popup-upstream-ask'), ''),
         ...namesEthereum.map(
             (name) => new Option(foundEthereum.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name),
         ),
     );
     ethereum.value = savedEthereum;
     if (ethereum.value !== savedEthereum) ethereum.value = '';
+    // Said once: where the page has no wallet at all, the Solana one's line says why.
+    const solanaSays = found.length === 0 && field('mode').value !== 'watch';
     byId('evmUpstream-note').textContent = foundEthereum.length
         ? t('popup-evm-upstream-found', { wallets: listed(foundEthereum) })
-        : t('popup-evm-upstream-none');
+        : solanaSays
+          ? ''
+          : t('popup-evm-upstream-none');
     const names = [...new Set([...found, ...(saved && !found.includes(saved) ? [saved] : [])])];
     select.replaceChildren(
-        new Option(t('popup-upstream-first'), ''),
+        new Option(t('popup-upstream-ask'), ''),
         ...names.map((name) => new Option(found.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name)),
     );
     select.value = saved;
@@ -119,6 +110,9 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         hint.textContent = list
             ? t('popup-upstream-found', { site: withoutScheme(list.origin), wallets: listed(found) })
             : t('popup-upstream-found-here', { wallets: listed(found) });
+    } else if (foundEthereum.length) {
+        // An Ethereum dapp, which needs no Solana wallet.
+        hint.textContent = '';
     } else if (tabId === undefined) {
         // No tab to ask about: the latest page's list stood in, and there is no page to say anything of.
         hint.textContent = t('popup-upstream-none');
@@ -167,6 +161,9 @@ function showUnseen(unseen: number): void {
 
 function showModeFields(): void {
     const watch = field('mode').value === 'watch';
+    byId('watch-note').hidden = !watch;
+    byId('wallets-note').hidden = watch;
+    byId('askFirst-more').textContent = watch ? t('popup-ask-first-more-watch') : t('popup-ask-first-more');
     byId('address-field').hidden = !watch;
     byId('sites-field').hidden = !watch;
     byId('upstream-field').hidden = watch;
@@ -180,11 +177,6 @@ function checkAddress(): void {
     const badAddress = address !== '' && !addressBytes(address);
     addressHint.textContent = badAddress ? t('popup-address-bad') : '';
     field('address').setAttribute('aria-invalid', String(badAddress));
-    const { bad, over } = parseContacts(field('contacts').value);
-    const badLines = bad.length ? t('popup-contacts-bad', { count: bad.length, lines: listed(bad) }) : '';
-    const overLines = over.length ? t('popup-contacts-over', { count: over.length, lines: listed(over), max: MAX_CONTACTS }) : '';
-    contactsHint.textContent = badLines && overLines ? t('popup-contacts-both', { bad: badLines, over: overLines }) : badLines || overLines;
-    field('contacts').setAttribute('aria-invalid', String(bad.length > 0));
 }
 
 let statusCheck = 0;
@@ -198,6 +190,8 @@ async function checkEngine(): Promise<void> {
     if (endpointProblem(apiUrl)) {
         engineStatus.textContent = t('popup-engine-unsafe');
         engineStatus.className = 'status down';
+        byId('engine-toggle').hidden = true;
+        byId('engine-more').hidden = true;
         return;
     }
     let status: ApiStatus | { error: string };
@@ -211,14 +205,20 @@ async function checkEngine(): Promise<void> {
         engineStatus.textContent = t('popup-engine-down', { error: status.error });
         engineStatus.className = 'status down';
     } else {
-        engineStatus.textContent = t('popup-engine-ready', {
+        engineStatus.textContent = t('popup-engine-ready');
+        byId('engine-more').textContent = t('popup-engine-more', {
             engine: status.engine,
             programs: status.programs,
+            contracts: status.contracts,
             tokens: status.tokens,
             languages: languages(status.locales),
         });
         engineStatus.className = 'status up';
     }
+    // Only what answers has details, and they stay shut until asked for.
+    const toggle = byId('engine-toggle');
+    toggle.hidden = 'error' in status;
+    byId('engine-more').hidden = toggle.hidden || toggle.getAttribute('aria-expanded') !== 'true';
 }
 
 function save(): void {
@@ -231,7 +231,6 @@ function save(): void {
         ...(address === '' || addressBytes(address) ? { address } : {}),
         upstream: (form.elements.namedItem('upstream') as HTMLSelectElement).value.trim(),
         askFirst: field('askFirst').checked,
-        contacts: field('contacts').value,
         lookupTokens: field('lookupTokens').checked,
         simulate: field('simulate').checked,
         lookupAccounts: field('lookupAccounts').checked,
@@ -247,18 +246,37 @@ function save(): void {
 /** Says in the status line `status` when the worker did not do what it was asked (`failed`), and stops saying so once it does. */
 async function done(action: Promise<boolean>, status: string, failed: string): Promise<void> {
     const ok = await action.catch(() => false);
+    clearTimeout(savedTimer);
+    byId(status).classList.remove('kept');
     byId(status).textContent = ok ? '' : failed;
 }
 
-/** Says, under the settings, when the browser would not keep them, and stops saying so once it does. */
+/** How long a word that a change was kept stays, and how long after the last change it comes: once for a word typed, not at each key. */
+const SAVED_FOR_MS = 2_000;
+const SAVED_AFTER_MS = 400;
+let savedTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Says, at the foot of the settings, that a change was kept, for a moment; or that the browser would not keep it, until it does. */
 async function saved(write: Promise<void>): Promise<void> {
     const status = byId('save-status');
+    clearTimeout(savedTimer);
     try {
         await write;
-        status.textContent = '';
     } catch (error) {
+        clearTimeout(savedTimer);
+        status.classList.remove('kept');
         status.textContent = t('popup-not-saved', { error: describe(error) });
+        return;
     }
+    clearTimeout(savedTimer);
+    status.textContent = '';
+    savedTimer = setTimeout(() => {
+        status.classList.add('kept');
+        status.textContent = t('popup-saved');
+        savedTimer = setTimeout(() => {
+            status.textContent = '';
+        }, SAVED_FOR_MS);
+    }, SAVED_AFTER_MS);
 }
 
 /**
@@ -280,6 +298,12 @@ function flagEndpoint(name: (typeof ENDPOINTS)[number], problem: string | null, 
     field(name).setAttribute('aria-invalid', String(problem !== null));
 }
 
+/** Offers the address SignLens came with, beside an endpoint that is another. An empty field uses it, and says it in grey. */
+function showDefault(name: (typeof ENDPOINTS)[number]): void {
+    const value = field(name).value.trim();
+    byId(`${name}-default`).hidden = value === '' || value === DEFAULTS[name];
+}
+
 /**
  * The endpoints as typed, saved at each key: the popup closes on Escape or
  * a click outside without telling the field it was left, so a pasted
@@ -295,6 +319,7 @@ async function saveEndpoints(flag: boolean): Promise<void> {
     for (const name of ENDPOINTS) {
         const value = field(name).value.trim();
         const problem = value === '' ? null : endpointProblem(value);
+        showDefault(name);
         if (problem) {
             refused.push([name, problem]);
             continue;
@@ -303,7 +328,7 @@ async function saveEndpoints(flag: boolean): Promise<void> {
         if (value === '' || value === DEFAULTS[name]) reset.push(name);
         else update[name] = value;
     }
-    const writes = Promise.all([saved(local.set(update)), saved(local.remove(...reset))]);
+    const writes = saved(Promise.all([local.set(update), local.remove(...reset)]).then(() => {}));
     if (flag && refused.length > 0) {
         // What is kept in place of each: the address saved before, untouched by these writes.
         const config = await settings();
@@ -524,24 +549,6 @@ function openSetup(): void {
     chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }).catch(() => {});
 }
 
-/**
- * Each choice's line as its message lays it out: the bold name, then the
- * words that describe it, which keep their elements, since by their ids
- * they name and describe the box.
- */
-function layChoices(): void {
-    const lay = (name: string, more: string, line: (parts: { name: Node; more: Node }) => DocumentFragment): void => {
-        const named = byId(name);
-        const holder = named.parentElement;
-        holder?.replaceChildren(line({ name: named, more: byId(more) }));
-    };
-    lay('askFirst-name', 'askFirst-more', (parts) => nodes('popup-ask-first', parts));
-    lay('simulate-name', 'simulate-more', (parts) => nodes('popup-simulate', parts));
-    lay('accounts-name', 'accounts-more', (parts) => nodes('popup-accounts', parts));
-    lay('lookup-name', 'lookup-more', (parts) => nodes('popup-tokens', parts));
-    lay('evm-name', 'evm-more', (parts) => nodes('popup-evm', parts));
-}
-
 /** Whether an address was just added from the requests' own field: it says so there, until the popup closes. */
 let addedHere = false;
 
@@ -560,10 +567,10 @@ async function showSetup(): Promise<void> {
 async function start(): Promise<void> {
     await followChosenLanguage();
     localize();
-    layChoices();
     const config = await settings();
     languageField(byId('language', HTMLSelectElement), byId('save-status'), config.language);
     yourAddresses(byId('my-addresses'));
+    addressBook(byId('address-book'));
     yourAddresses(byId('setup-add'), {
         list: false,
         onAdded: () => {
@@ -579,7 +586,6 @@ async function start(): Promise<void> {
     // The list may wait on a tab that never answers: nothing else waits on it.
     void showWallets(config.upstream, config.evmUpstream);
     field('askFirst').checked = config.askFirst;
-    field('contacts').value = config.contacts;
     field('apiUrl').value = config.apiUrl;
     field('rpcUrl').value = config.rpcUrl;
     field('lookupTokens').checked = config.lookupTokens;
@@ -594,18 +600,38 @@ async function start(): Promise<void> {
     // An address kept from before that is no longer taken (plain http to a
     // LAN host, say) is not used: say so, rather than leave every request
     // to fail with no word here.
-    for (const name of ENDPOINTS) flagEndpoint(name, endpointProblem(config[name]));
+    const problems = ENDPOINTS.map((name) => {
+        const problem = endpointProblem(config[name]);
+        flagEndpoint(name, problem);
+        field(name).placeholder = DEFAULTS[name];
+        showDefault(name);
+        return problem;
+    });
+    // What needs a look is not left behind a closed heading.
+    byId('advanced', HTMLDetailsElement).open = config.mode === 'watch' || problems.some(Boolean);
     showModeFields();
     checkAddress();
     void checkEngine();
     void showSites();
+    byId('engine-toggle').addEventListener('click', () => {
+        const more = byId('engine-more');
+        more.hidden = !more.hidden;
+        byId('engine-toggle').setAttribute('aria-expanded', String(!more.hidden));
+    });
 
     form.addEventListener('input', (event) => {
         if ((ENDPOINTS as readonly string[]).includes((event.target as HTMLInputElement).name)) void saveEndpoints(false);
         else save();
     });
     for (const name of ENDPOINTS) {
-        field(name).addEventListener('change', () => void saveEndpoints(true).then(checkEngine).then(checkPermissions));
+        const used = () => void saveEndpoints(true).then(checkEngine).then(checkPermissions);
+        field(name).addEventListener('change', used);
+        byId(`${name}-default`).addEventListener('click', () => {
+            field(name).value = DEFAULTS[name];
+            // The button goes with the address it replaced; the focus goes to the field it filled.
+            field(name).focus();
+            used();
+        });
     }
     form.addEventListener('submit', (event) => event.preventDefault());
     // The form saves the box with its other fields; Firefox's question about a sign-in's site goes with it (ethereum.ts).

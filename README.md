@@ -5,7 +5,7 @@
 <h1 align="center">SignLens</h1>
 
 <p align="center">
-  <strong>See what a Solana transaction does before you sign it.</strong><br>
+  <strong>See what a Solana or Ethereum transaction does before you sign it.</strong><br>
   Not just what leaves your wallet, but where it goes and what it does.
 </p>
 
@@ -17,18 +17,24 @@
 </p>
 
 <p align="center">
+  <a href="#works-with"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.signlens.dev%2Fv1%2Fpacks&query=%24.descriptor_pack.programs&label=Solana%20programs%20explained&color=0e7490&logo=solana&logoColor=white" alt="Solana programs SignLens explains, counted by the live API"></a>
+  <a href="#works-with"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.signlens.dev%2Fv1%2Fpacks&query=%24.evm_descriptor_pack.contracts&label=Ethereum%20and%20Base%20contracts%20explained&color=0e7490&logo=ethereum&logoColor=white" alt="Ethereum and Base contracts SignLens explains, counted by the live API"></a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/deposit-dark.png">
     <img src="docs/images/deposit-light.png" width="440" alt="The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC (verified) into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom">
   </picture>
 </p>
 
-SignLens works alongside the Solana wallet you already use (Phantom, Backpack,
-Solflare, or any other Wallet Standard wallet). When you connect SignLens in a
-dapp, every signing request opens in SignLens first with a plain-language
-explanation of the transaction, and is only forwarded to your wallet if you
-choose to continue. Your wallet still prompts you to approve or reject as
-usual. SignLens holds no keys and never signs anything.
+SignLens works alongside the wallets you already use: on Solana, Phantom,
+Backpack, Solflare, or any other Wallet Standard wallet; on Ethereum, MetaMask,
+Rabby, or any other wallet that dapps find through EIP-6963. When you connect
+SignLens in a dapp, every signing request opens in SignLens first with a
+plain-language explanation, and is only forwarded to your wallet if you choose
+to continue. Your wallet still prompts you to approve or reject as usual.
+SignLens holds no keys and never signs anything.
 
 - **Explains every instruction in plain language.** Deposits, swaps, liquidity
   positions, stakes, perps orders, and multisig proposals—showing who sends
@@ -44,10 +50,8 @@ usual. SignLens holds no keys and never signs anything.
 - **Open source and reproducibly built.** All browser extension code lives in
   this repository, and every release builds to identical bytes from source.
 
-**Ethereum too, and Base, early.** SignLens also appears in an Ethereum dapp's
-wallet list beside MetaMask or Rabby, and explains messages, permits and some
-transactions before passing them, unchanged, to that wallet. See
-[what it explains so far](#ethereum-and-base-early).
+**On Ethereum** SignLens explains messages, permits and transactions; support
+for Base is early. See [what it explains so far](#ethereum-and-base-early).
 
 Available in English and Simplified Chinese for Chrome, Brave, Edge, and Firefox.
 
@@ -186,15 +190,15 @@ To build and load the extension from source, see [`DEVELOPMENT.md`](DEVELOPMENT.
    directly, or continue to your wallet to sign as usual.
 
 From the popup settings, you can:
-- Change which wallet SignLens forwards requests to
-- Switch to **watch-only mode** (connect as any address to inspect and explain
-  transactions without signing)
+- Choose the Solana wallet and the Ethereum wallet requests are passed to, or
+  turn **"Explain Ethereum requests"** off
+- Manage your addresses and your address book of trusted contacts
 - Uncheck **"Show the explanation and ask first"** so the window only interrupts
   you when a transaction is blocked or fails to decode
-- Manage your address book of trusted contacts
-- Configure a custom Solana RPC endpoint
-- Choose the wallet Ethereum requests are passed to, set your own RPCs for
-  Ethereum and Base, or turn **"Explain Ethereum requests"** off
+- Read what is sent, and where
+- Under **Advanced**, switch to **watch-only mode** (connect as any address
+  to inspect and explain transactions without signing), turn off what is looked
+  up over the RPC, or set your own RPCs for Solana, Ethereum and Base
 
 See [Using SignLens](docs/guide.md) for the complete user guide.
 

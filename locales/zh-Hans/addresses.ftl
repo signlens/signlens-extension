@@ -21,6 +21,23 @@ yours-list-separator = { "、" }
 
 ## The button that asks the browser for the access SignLens needs
 
+contacts-list-label = 地址簿
+contacts-name-placeholder = 名称
+contacts-name-label = 新联系人的名称
+contacts-address-placeholder = 地址
+contacts-address-label = 新联系人的地址
+contacts-add-label = 添加联系人
+contacts-remove-label = 移除 { $name } { $address }
+contacts-unused = 未使用
+contacts-unused-note = 标有“未使用”的行不是名称加地址的形式，或排在所属链的前 { $max } 个联系人之后。
+contacts-added = 已添加 { $name }。
+contacts-added-many = { $count ->
+   *[other] 已添加 { $count } 个联系人。
+}
+contacts-removed = 已移除 { $name }。
+contacts-no-name = 请先为该地址填写名称。
+contacts-no-address = 请先粘贴联系人的地址。
+
 access-allow = 允许 https 访问
 access-allow-local = 允许 https 和本地访问
 

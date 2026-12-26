@@ -1,23 +1,28 @@
 // The popup's settings: saved as typed, shown again, and only valid
 // addresses reach the wallet.
 
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/extension.ts';
 
 const ADDRESS = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 
+/** Opens the settings most readers never change. */
+const openAdvanced = (popup: Page) => popup.locator('#advanced > summary').click();
+
 test('settings survive closing the popup', async ({ popup, worker }) => {
+    await openAdvanced(popup);
     await popup.getByText('Refuse it', { exact: false }).click();
     await popup.getByLabel('Address to connect as').fill(ADDRESS);
-    await popup.getByLabel('RPC for lookup tables').fill('http://127.0.0.1:1/rpc');
+    await popup.getByRole('textbox', { name: 'RPC for Solana' }).fill('http://127.0.0.1:1/rpc');
     await popup.getByLabel('Read the accounts an explanation needs').uncheck();
-    await popup.getByLabel('SignLens API').fill('http://127.0.0.1:2');
+    await popup.getByRole('textbox', { name: 'SignLens API' }).fill('http://127.0.0.1:2');
     // An address is saved once its field is left, not at each key.
-    await popup.getByLabel('SignLens API').press('Tab');
+    await popup.getByRole('textbox', { name: 'SignLens API' }).press('Tab');
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('apiUrl'))).toEqual({ apiUrl: 'http://127.0.0.1:2' });
 
     await popup.reload();
     await expect(popup.getByLabel('Address to connect as')).toHaveValue(ADDRESS);
-    await expect(popup.getByLabel('SignLens API')).toHaveValue('http://127.0.0.1:2');
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toHaveValue('http://127.0.0.1:2');
     await expect(popup.getByLabel('Read the accounts an explanation needs')).not.toBeChecked();
     await expect(popup.locator('#engine-status')).toHaveText(/SignLens API not reachable: the API at http:\/\/127\.0\.0\.1:2/);
 
@@ -31,42 +36,92 @@ test('settings survive closing the popup', async ({ popup, worker }) => {
     });
 });
 
-test('the settings come in three groups, and Ethereum is on until it is turned off, which hides what it needs', async ({
-    popup,
-    worker,
-}) => {
+test('the page starts with what most readers set, and the rest is closed until asked for', async ({ popup, worker }) => {
     const group = (name: string) => popup.getByRole('group', { name, exact: true });
-    await expect(popup.locator('#settings .group-title')).toHaveText(['General', 'Solana', 'Ethereum']);
-    // Each field is under the chain it is of.
-    await expect(group('General').getByLabel('SignLens API')).toBeVisible();
-    await expect(group('Solana').getByLabel('RPC for lookup tables')).toBeVisible();
-    await expect(group('Solana').getByLabel('Wallet to pass requests to')).toBeVisible();
-    const ethereum = group('Ethereum');
-    const box = ethereum.getByRole('checkbox', { name: 'Explain Ethereum requests' });
-    await expect(box).toBeChecked();
-    await expect(ethereum.getByLabel('Pass Ethereum requests to')).toBeVisible();
-    await expect(ethereum.getByLabel('RPC for Ethereum')).toBeVisible();
-    await expect(ethereum.getByLabel('RPC for Base')).toBeVisible();
-    // Chrome asks nothing before a sign-in carries its site.
-    await expect(ethereum.getByRole('button', { name: 'Let SignLens check sign-ins against the site' })).toBeHidden();
+    await expect(popup.locator('#settings > .group > .group-title')).toHaveText([
+        'Your wallets',
+        'Your addresses',
+        'Address book',
+        'Before a request goes on',
+    ]);
+    const wallets = group('Your wallets');
+    await expect(wallets.getByLabel('Solana wallet')).toBeVisible();
+    await expect(wallets.getByLabel('Ethereum wallet')).toBeVisible();
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toBeHidden();
+    await expect(popup.getByRole('radio', { name: /^Refuse it/ })).toBeHidden();
+    await openAdvanced(popup);
+    for (const server of ['SignLens API', 'RPC for Solana', 'Token list', 'RPC for Ethereum', 'RPC for Base']) {
+        await expect(group('Servers').getByRole('textbox', { name: server, exact: true })).toBeVisible();
+    }
 
+    // Ethereum is on until it is turned off, which hides what it needs.
+    const box = wallets.getByRole('checkbox', { name: 'Explain Ethereum requests' });
+    await expect(box).toBeChecked();
+    // Chrome asks nothing before a sign-in carries its site.
+    await expect(wallets.getByRole('button', { name: 'Let SignLens check sign-ins against the site' })).toBeHidden();
     await box.uncheck();
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('evm'))).toEqual({ evm: false });
-    await expect(ethereum.getByLabel('Pass Ethereum requests to')).toBeHidden();
-    await expect(ethereum.getByLabel('RPC for Ethereum')).toBeHidden();
+    await expect(wallets.getByLabel('Ethereum wallet')).toBeHidden();
+    await expect(popup.getByRole('textbox', { name: 'RPC for Ethereum' })).toBeHidden();
     await popup.reload();
     await expect(box).not.toBeChecked();
-    await expect(ethereum.getByLabel('RPC for Base')).toBeHidden();
+    await openAdvanced(popup);
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toBeVisible();
+    await expect(popup.getByRole('textbox', { name: 'RPC for Base' })).toBeHidden();
 });
 
-test('the API that answers is reported with its engine and packs', async ({ configure, popup, server }) => {
+test('watch-only mode is said at the top, and its settings are open', async ({ configure, popup }) => {
+    await expect(popup.locator('#watch-note')).toBeHidden();
+    await configure({ mode: 'watch' });
+    await popup.reload();
+    await expect(popup.locator('#watch-note')).toHaveText(/^Watch-only is on\. Each request is explained and refused/);
+    await expect(popup.getByLabel('Address to connect as')).toBeVisible();
+    await popup.getByRole('radio', { name: /^Pass it to your wallet/ }).check();
+    await expect(popup.locator('#watch-note')).toBeHidden();
+});
+
+test('what is sent, and where, is listed by server', async ({ popup }) => {
+    await popup.getByText('What is sent, and where').click();
+    await expect(popup.locator('#sent dt')).toHaveText(['SignLens API', 'RPC for Solana', 'Token list', 'RPCs for Ethereum and Base']);
+    await expect(popup.locator('#sent dd').last()).toContainText('which of their functions');
+});
+
+test('a change says it is saved, and a server has its default put back', async ({ popup, worker }) => {
+    const kept = () => worker.evaluate(() => chrome.storage.local.get('rpcUrl'));
+    await openAdvanced(popup);
+    const rpc = popup.getByRole('textbox', { name: 'RPC for Solana' });
+    const back = popup.getByRole('button', { name: 'Use default RPC for Solana' });
+    await expect(back).toBeHidden();
+    await rpc.fill('https://rpc.example.com');
+    await expect(popup.locator('#save-status')).toHaveText('Saved');
+    await expect(popup.locator('#save-status')).toBeInViewport();
+    await expect.poll(kept).toEqual({ rpcUrl: 'https://rpc.example.com' });
+    await expect(popup.locator('#save-status')).toBeEmpty();
+
+    await back.click();
+    await expect(rpc).toHaveValue('https://solana-rpc.publicnode.com');
+    await expect(rpc).toBeFocused();
+    await expect(back).toBeHidden();
+    await expect.poll(kept).toEqual({});
+});
+
+test('the API that answers is reported, with its engine and packs behind Details', async ({ configure, popup, server }) => {
     await configure({ apiUrl: server.api });
     await popup.reload();
-    await expect(popup.locator('#engine-status')).toHaveText(/SignLens API ready: engine [\d.]+, \d+ programs, [\d,]+ verified tokens/);
+    await expect(popup.locator('#engine-status')).toHaveText('Connected to the SignLens API');
     await expect(popup.locator('#engine-status')).toHaveClass(/\bup\b/);
+    const more = popup.locator('#engine-more');
+    await expect(more).toBeHidden();
+    const details = popup.getByRole('button', { name: 'Details', exact: true });
+    await details.click();
+    await expect(details).toHaveAttribute('aria-expanded', 'true');
+    await expect(more).toHaveText(/^Engine [\d.]+: \d+ Solana programs, \d+ Ethereum and Base contracts, [\d,]+ verified tokens\./);
+    await details.click();
+    await expect(more).toBeHidden();
 });
 
 test('a half-typed address is flagged and not saved', async ({ popup, worker }) => {
+    await openAdvanced(popup);
     await popup.getByText('Refuse it', { exact: false }).click();
     await popup.getByLabel('Address to connect as').fill('0OIl');
     await expect(popup.locator('#address-hint')).toHaveText(/Not a Solana address/);
@@ -75,29 +130,33 @@ test('a half-typed address is flagged and not saved', async ({ popup, worker }) 
 });
 
 test('an address in plain http to another machine is flagged and not saved, and the default is not stored', async ({ popup, worker }) => {
-    await popup.getByLabel('SignLens API').fill('http://api.example.com');
-    await popup.getByLabel('SignLens API').press('Tab');
+    await openAdvanced(popup);
+    await popup.getByRole('textbox', { name: 'SignLens API' }).fill('http://api.example.com');
+    await popup.getByRole('textbox', { name: 'SignLens API' }).press('Tab');
     // One word for it, typed now or kept from before: the address is not used; and what is used instead.
     await expect(popup.locator('#apiUrl-hint')).toHaveText(
         'Not used: plain http is for this machine only (localhost, 127.0.0.1); use https. SignLens keeps using https://api.signlens.dev.',
     );
     // The field says it is wrong, and why, to whoever cannot see the red line under it.
-    await expect(popup.getByLabel('SignLens API')).toHaveAttribute('aria-invalid', 'true');
-    await expect(popup.getByLabel('SignLens API')).toHaveAccessibleDescription(/Not used: plain http is for this machine only/);
-    await popup.getByLabel('RPC for lookup tables').fill('https://rpc.example.com');
-    await popup.getByLabel('RPC for lookup tables').press('Tab');
-    await expect(popup.getByLabel('RPC for lookup tables')).toHaveAttribute('aria-invalid', 'false');
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toHaveAttribute('aria-invalid', 'true');
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toHaveAccessibleDescription(
+        /Not used: plain http is for this machine only/,
+    );
+    await popup.getByRole('textbox', { name: 'RPC for Solana' }).fill('https://rpc.example.com');
+    await popup.getByRole('textbox', { name: 'RPC for Solana' }).press('Tab');
+    await expect(popup.getByRole('textbox', { name: 'RPC for Solana' })).toHaveAttribute('aria-invalid', 'false');
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('rpcUrl'))).toEqual({ rpcUrl: 'https://rpc.example.com' });
     expect(await worker.evaluate(() => chrome.storage.local.get('apiUrl'))).toEqual({});
 
     // Set back to the default, the address is removed, so a later default reaches it.
-    await popup.getByLabel('RPC for lookup tables').fill('https://solana-rpc.publicnode.com');
-    await popup.getByLabel('RPC for lookup tables').press('Tab');
+    await popup.getByRole('textbox', { name: 'RPC for Solana' }).fill('https://solana-rpc.publicnode.com');
+    await popup.getByRole('textbox', { name: 'RPC for Solana' }).press('Tab');
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('rpcUrl'))).toEqual({});
 });
 
 test('an address pasted is kept even when the popup closes at once, with no field left', async ({ popup, worker }) => {
-    await popup.getByLabel('SignLens API').fill('https://api.example.com');
+    await openAdvanced(popup);
+    await popup.getByRole('textbox', { name: 'SignLens API' }).fill('https://api.example.com');
     await popup.close();
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('apiUrl'))).toEqual({ apiUrl: 'https://api.example.com' });
 });
@@ -110,8 +169,8 @@ test('an address kept from before that is no longer taken is flagged when the po
     await expect(popup.locator('#apiUrl-hint')).toHaveText(
         'Not used: plain http is for this machine only (localhost, 127.0.0.1); use https. SignLens asks no API until it is fixed.',
     );
-    await expect(popup.getByLabel('SignLens API')).toHaveAttribute('aria-invalid', 'true');
-    await expect(popup.getByLabel('RPC for lookup tables')).toHaveAttribute('aria-invalid', 'false');
+    await expect(popup.getByRole('textbox', { name: 'SignLens API' })).toHaveAttribute('aria-invalid', 'true');
+    await expect(popup.getByRole('textbox', { name: 'RPC for Solana' })).toHaveAttribute('aria-invalid', 'false');
     // The status line says so once, and points at the setting.
     await expect(popup.locator('#engine-status')).toHaveText(
         'SignLens API not used: its address in the settings is not one SignLens may call.',
@@ -131,8 +190,8 @@ test('the pass-through wallet is picked from the wallets the page has', async ({
     // front before the popup loads.
     await dapp.bringToFront();
     await popup.reload();
-    const select = popup.getByLabel('Wallet to pass requests to');
-    await expect(select.locator('option')).toHaveText(['First one found', 'Fake Wallet']);
+    const select = popup.getByLabel('Solana wallet');
+    await expect(select.locator('option')).toHaveText(['Ask me when a page has several', 'Fake Wallet']);
     await expect(popup.locator('#upstream-hint')).toHaveText(/Found on localhost:\d+: Fake Wallet\./);
     await select.selectOption('Fake Wallet');
     await expect.poll(() => worker.evaluate(() => chrome.storage.local.get('upstream'))).toEqual({ upstream: 'Fake Wallet' });

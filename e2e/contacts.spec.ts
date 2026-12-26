@@ -40,7 +40,10 @@ test('a lookalike of a contact is flagged', async ({ configure, dapp, popup, ser
     await expect(row.locator('.severity').first()).toHaveText('High');
     await expect(row.locator('.findings')).toContainText(`looks like Bob`);
     await expect(row.locator('.findings')).toContainText('only its first and last characters match');
-    await expect(popup.locator('#contacts-hint')).toHaveText('Line 2 not read: expected Name = address.');
+    // The line that is no contact keeps its row, marked, rather than go unseen.
+    const book = popup.getByRole('list', { name: 'Address book' });
+    await popup.getByRole('tab', { name: 'Settings' }).click();
+    await expect(book.getByRole('listitem')).toHaveText([/^Bob DV3B/, 'not a line Not used Remove']);
     expect(server.apiCalls.filter((call) => call.path === '/v2/explain')).toHaveLength(1);
     expect(JSON.stringify(server.apiCalls)).not.toContain('Bob');
 });
@@ -59,7 +62,7 @@ test('a lookalike of an Ethereum contact is flagged in the window, by the name',
         contacts: `Bob = ${genuine}\nAlice = ${RECIPIENT}`,
     });
     await popup.reload();
-    await expect(popup.locator('#contacts-hint')).toHaveText('');
+    await expect(popup.locator('.contact-unused')).toHaveCount(0);
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
     const asking = dapp.evaluate(
         ({ wallet, params }: { wallet: string; params: unknown[] }) => window.ethereumRequest(wallet, 'eth_sendTransaction', params),
@@ -131,4 +134,54 @@ test('a summary that names a contact shows the name, and a rating reports it as 
     const sent = server.apiCalls.find((c) => c.path === '/v1/feedback')?.body as { seen: { summary: string } };
     expect(sent.seen.summary).toBe('Lock 5 USDC for a contact (DV3B…L7Qp)');
     expect(JSON.stringify(server.apiCalls)).not.toContain('Bob');
+});
+
+test('the address book is a list: a contact is added by name and address, renamed, taken out, and a pasted list goes in whole', async ({
+    popup,
+    worker,
+}) => {
+    const eve = '0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91';
+    const kept = () => worker.evaluate(async () => (await chrome.storage.local.get('contacts')).contacts);
+    const rows = popup.getByRole('list', { name: 'Address book' }).getByRole('listitem');
+    const name = popup.getByRole('textbox', { name: 'Name of a new contact' });
+    const address = popup.getByRole('textbox', { name: 'Address of a new contact' });
+    const add = popup.getByRole('button', { name: 'Add the contact' });
+    const said = popup.locator('#address-book [role="status"]');
+
+    // Each field says what it lacks, and keeps what is wrong in it.
+    await add.click();
+    await expect(said).toHaveText('Give the address a name first.');
+    await expect(name).toBeFocused();
+    await name.fill('Bob');
+    await address.fill('0OIl');
+    await address.press('Enter');
+    await expect(said).toHaveText('Not a Solana or an Ethereum address: 0OIl.');
+    await expect(address).toHaveAttribute('aria-invalid', 'true');
+    await address.fill(RECIPIENT);
+    await expect(said).toBeEmpty();
+    await address.press('Enter');
+    await expect(rows).toHaveText([`Bob ${RECIPIENT} Remove`]);
+    await expect(said).toHaveText('Added Bob.');
+    await expect(name).toHaveValue('');
+    await expect(name).toBeFocused();
+
+    // The address already there takes the new name; an Ethereum one shows as wallets write it.
+    await name.fill('Robert');
+    await address.fill(RECIPIENT);
+    await add.click();
+    await expect(rows).toHaveText([`Robert ${RECIPIENT} Remove`]);
+    await name.evaluate((field, text) => {
+        const clipboardData = new DataTransfer();
+        clipboardData.setData('text', text);
+        field.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+    }, `Eve = ${eve.toLowerCase()}\nCarol = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\n`);
+    await expect(said).toHaveText('Added 2 contacts.');
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(1)).toHaveText(`Eve ${eve} Remove`);
+
+    // Taken out, the focus goes to the row now in its place.
+    await popup.getByRole('button', { name: /^Remove Robert / }).click();
+    await expect(said).toHaveText('Removed Robert.');
+    await expect(popup.getByRole('button', { name: /^Remove Eve / })).toBeFocused();
+    expect(await kept()).toBe(`Eve = ${eve.toLowerCase()}\nCarol = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`);
 });

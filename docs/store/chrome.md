@@ -50,23 +50,24 @@ carries the site and SignLens's version, which only Firefox asks about
 first (`src/shared/consent.ts`).
 
 ```text
-SignLens explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.
+SignLens explains, in plain words, each Solana or Ethereum transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.
 
 Your wallet's preview shows what leaves your wallet. SignLens says where it goes and what it is for: a deposit into a lending market, a liquidity position, a stake, a leveraged order, or a drain.
 
 How it works
 
-- In a dapp, connect SignLens as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet.
+- In a dapp, connect SignLens as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet, and MetaMask, Rabby or another Ethereum wallet.
 - Each request opens the SignLens window first: the verdict (OK, Warning or Blocked), what the transaction does, and what SignLens found.
-- Continue, and the exact transaction SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
+- Continue, and the exact request SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
 
 What it warns about
 
 - An account or a whole wallet handed to someone else, which moves nothing when you sign
 - Spending rights, an unlimited one spelled out
+- Ethereum permits, which let someone take your tokens with nothing but your signature
 - Signatures that never expire (durable nonces)
 - Addresses that only look like yours or a contact's
-- Programs it has no reviewed description of, blocked rather than guessed
+- Solana programs it has no reviewed description of and Ethereum requests it cannot explain, blocked rather than guessed
 - Multisig approvals, with the proposal's steps read from your RPC
 - A swap that pays someone else
 
@@ -150,7 +151,7 @@ as the instructions, which the store takes only up to 500 characters
 steps in full.
 
 ```text
-No wallet needed. In the popup's Settings, under "After explaining a request" choose "Refuse it (watch-only, no keys involved)", and in "Address to connect as" paste 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW, a public wallet with Kamino and Jupiter Lend positions. On app.kamino.finance or jup.ag, connect "SignLens", choose Allow, then withdraw or swap: the SignLens window explains the transaction and refuses it, so nothing is signed.
+No wallet needed. In the popup's Settings, open Advanced, and under "After explaining a request" choose "Refuse it (watch-only, no keys involved)", and in "Address to connect as" paste 2P5tkJVpceLPdnejvc5DBGd4RxkmtouYfNkb9KKPsPxW, a public wallet with Kamino and Jupiter Lend positions. On app.kamino.finance or jup.ag, connect "SignLens", choose Allow, then withdraw or swap: the SignLens window explains the transaction and refuses it, so nothing is signed.
 ```
 
 The address is the wallet of the Kamino deposit in `test/fixtures/`. On
@@ -163,29 +164,31 @@ give an address that does. A swap needs only some SOL.
 
 For Chinese (China), the name and summary are the manifest's
 (`locales/zh-Hans/manifest.ftl`). The description is the Firefox listing's
-Chinese, reviewed by a native speaker on 2026-10-31, without its Markdown
+Chinese, reviewed by a native speaker on 2026-10-31 and, for its sentences
+on Ethereum, on 2026-12-26, without its Markdown
 and with two deletions as in the English: the rating's "only once you
 allow them" (只有在您允许后，才会发送网站和 SignLens 的版本), and the privacy
 policy "below" (下方的隐私政策以及), since the store links it instead.
 
 ```text
-SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 交易；无法解释时，它也会如实说明。
+SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 或以太坊交易；无法解释时，它也会如实说明。
 
 钱包的预览只显示有什么离开您的钱包。SignLens 则说明它去向何处、用途是什么：存入借贷市场、建立流动性仓位、质押、杠杆订单，还是在盗取您的资产。
 
 工作方式
 
-- 在 DApp 中，选择 SignLens 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包。
+- 在 DApp 中，选择 SignLens 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包，以及 MetaMask、Rabby 或其他以太坊钱包。
 - 每个请求都会先打开 SignLens 的窗口：结论（正常、警告或已拦截）、此交易会做什么，以及 SignLens 的检查结果。
-- 选择继续后，SignLens 所解释的这笔交易会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
+- 选择继续后，SignLens 所解释的这个请求会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
 
 它会警示什么
 
 - 将某个账户乃至整个钱包的控制权移交给他人（签名时并不会立即转移资产）
 - 代币支出授权，无限额度的授权会明确写出
+- 以太坊的许可签名（Permit）：仅凭您的一次签名，他人就能转走您的代币
 - 永不过期的签名（持久随机数）
 - 外观与您的地址或联系人地址相似的仿冒地址
-- 尚无经审核描述文件的程序：直接拦截，而不是猜测
+- 尚无经审核描述文件的 Solana 程序，以及无法解释的以太坊请求：直接拦截，而不是猜测
 - 多签批准，并从您的 RPC 读取提案的各个步骤
 - 将兑换所得付给他人的交易
 

@@ -60,7 +60,7 @@ test('the popup names the languages the API explains in, and when they were revi
     const on = pack?.review.kind === 'reviewed' ? pack.review.on : '';
     await configure({ apiUrl: server.api });
     await popup.reload();
-    await expect(popup.locator('#engine-status')).toContainText(
+    await expect(popup.locator('#engine-more')).toContainText(
         `以英文解释；当您的浏览器要求或您在设置中选择时，也以下列语言解释：简体中文（zh-Hans），审核于 ${on}。`,
     );
 });
