@@ -283,6 +283,30 @@ test('a second request from a tab still busy is refused by SignLens, with the re
     }
 });
 
+test('a request the page would hand to another wallet than the one in the settings is refused, and asks no one', BOUNDED, async () => {
+    const refused = (behind: string, chosen: string) => ({
+        decision: 'reject',
+        refused: `the page would hand the request to ${behind}, and the settings name ${chosen}; connect again`,
+    });
+    // The window's button would say Phantom.
+    await configure({ askFirst: true, upstream: 'Phantom', evmUpstream: 'Rabby', evm: true });
+    assert.deepEqual(await sign({ wallet: 'Backpack' }), refused('"Backpack"', '"Phantom"'));
+    const message = { origin: 'https://dapp.example', message: 'aGVsbG8=', wallet: '币安钱包' };
+    assert.deepEqual(await answerRequest({ type: 'message', payload: message }, tab), refused('"????"', '"Phantom"'));
+    // An Ethereum request goes to the Ethereum wallet of the settings.
+    assert.deepEqual(await signEthereum({ wallet: 'Phantom' }), refused('"Phantom"', '"Rabby"'));
+    assert.equal(fake.opened, 0);
+    assert.equal(server.apiCalls.length, 0);
+
+    // The same name, in whatever case, as the page finds it; none in the settings, or none said by the page.
+    server.answerApi(explanation('ok'));
+    await configure({ askFirst: false, upstream: ' phantom ' });
+    assert.deepEqual(await sign({ wallet: 'Phantom' }), { decision: 'continue' });
+    assert.deepEqual(await sign(), { decision: 'continue' });
+    await configure({ askFirst: false, upstream: '' });
+    assert.deepEqual(await sign({ wallet: 'Backpack' }), { decision: 'continue' });
+});
+
 test('in watch mode, with the window off, a request is refused without asking: nothing can be signed', BOUNDED, async () => {
     await configure({ askFirst: false, mode: 'watch', address: 'Ffz5kwUjkUNw7hV4r6iCJnUoXXsAPFHkCMCmKKDypiwg' });
     server.answerApi(explanation('ok'));

@@ -46,6 +46,23 @@ function about(payload: ExplainPayload & MessagePayload, config: Settings, ether
     };
 }
 
+/**
+ * Why a request goes no further when the page would hand it to another
+ * wallet than the one the settings name, whose name the window's button
+ * has: `null` when it is the same, compared as the page finds it
+ * (injected.ts), or when either names none. The page follows the settings
+ * as they change, so this is one that missed a change: told to it only,
+ * and never kept, as no one was asked anything.
+ */
+function otherWallet(payload: MessagePayload, config: Settings, ethereum: boolean): string | null {
+    const chosen = (ethereum ? config.evmUpstream : config.upstream).trim();
+    const { wallet } = payload;
+    if (config.mode !== 'passthrough' || !chosen || typeof wallet !== 'string' || wallet.toLowerCase() === chosen.toLowerCase())
+        return null;
+    const quoted = (name: string) => JSON.stringify(printable(name, 60));
+    return `the page would hand the request to ${quoted(wallet)}, and the settings name ${quoted(chosen)}; connect again`;
+}
+
 /** The addresses the page names as signing its request: the valid ones, a few at most. */
 function named(payload: ExplainPayload): string[] {
     const accounts = Array.isArray(payload.accounts) ? payload.accounts : [];
@@ -201,6 +218,8 @@ async function answer(
     }
     // An Ethereum request from a page that kept its provider after the setting went off: refused, not explained.
     if (type === 'evm' && !config.evm) return refusal('worker-refused-evm-off');
+    const other = otherWallet(payload, config, type === 'evm');
+    if (other !== null) return { decision: 'reject', refused: other };
     let ownKeys: string[] = [];
     let ownEvm: EvmOwn = { account: null, others: [] };
     if (type === 'explain') {

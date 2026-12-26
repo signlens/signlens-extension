@@ -82,6 +82,9 @@ uses [Semantic Versioning](https://semver.org/).
 - A wallet whose name is not in plain ASCII can be chosen as a page
   connects. SignLens kept the name as its window shows it, with "?" in
   place of the other characters, and then found no wallet of that name.
+- A request is refused when the page would hand it to another wallet than
+  the one the settings name, which is the one on the window's button. A
+  page that missed a change of the settings could.
 
 ## [0.4.0] - 2026-12-04
 
