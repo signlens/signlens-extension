@@ -167,7 +167,8 @@ address stays, and the code behind it can be replaced. SignLens's
 description of such a contract is for the code that was reviewed, so
 before it explains a call to one it reads from the chain, from the RPC
 in the settings and never through the page, which code the contract
-points to now. A few, LI.FI's and Rango's among them, are diamonds: each
+points to now: from the place proxies keep it in or, when nothing is
+there, by asking the contract, as Lido's has to be. A few, LI.FI's and Rango's among them, are diamonds: each
 of their functions has code of its own that can be replaced, and it is
 that of the function called that is read. If the code is not the one
 reviewed, the call is blocked and says the contract was upgraded since; if the RPC would not
@@ -384,7 +385,8 @@ for the chain it names, and warns when the wallet is on another.
 What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
 wallet's place: for each contract a transaction calls, the one storage
-slot that says which code a proxy points to, and the one that says which
+slot that says which code a proxy points to or, when it is empty, the
+contract's own answer to that question (`implementation()`), and the one that says which
 code a diamond runs the function called in; and, when a request names a
 Uniswap (v3 or v4) or Aerodrome liquidity position only by its number, the
 position's two tokens and, for v3 and Aerodrome, who holds it. All of it

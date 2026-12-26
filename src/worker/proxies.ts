@@ -4,10 +4,16 @@
 // description was reviewed against, so it has to be told which code the
 // proxy runs now. That is read here, in the worker, from the RPC the
 // settings name for the chain: the one storage slot in which a proxy of
-// the usual kind (EIP-1967) keeps its implementation. It was read through
+// the usual kind (EIP-1967) keeps its implementation. A contract with
+// nothing there may be of an older kind, as Lido's stETH is, which says it
+// itself (`implementation()`). That answer is worth what the code that
+// gives it is: a proxy that has no such function passes the question to
+// the very code asked about, so a description may rest on it only where
+// the proxy answers for itself. It was read through
 // the wallet in the page, which shares its world with the site: a page
 // could answer in the wallet's place and have a contract explained for
 // code it no longer runs.
+import { within } from '../shared/endpoint.ts';
 import { evmAddress } from '../shared/evm-address.ts';
 import { objectFields } from '../shared/json.ts';
 import type { Settings } from '../shared/settings.ts';
@@ -18,6 +24,12 @@ export const MAX_IMPLEMENTATIONS = 8;
 
 /** Where a proxy keeps the address of its implementation (EIP-1967): the Keccak-256 of "eip1967.proxy.implementation", less one. */
 export const IMPLEMENTATION_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+
+/** `implementation()`, by which a proxy of an older kind says the address of its implementation. */
+export const IMPLEMENTATION = '0x5c60da1b';
+
+/** How long one contract may take to be read, in milliseconds, whether it is asked once or twice. */
+const READ_TIMEOUT_MS = 8_000;
 
 /** The RPC setting of each chain a proxy is read on, by the chain's number as `eth_chainId` says it. */
 const RPCS: Readonly<Record<string, 'ethereumRpcUrl' | 'baseRpcUrl'>> = { '0x1': 'ethereumRpcUrl', '0x2105': 'baseRpcUrl' };
@@ -80,19 +92,25 @@ export function rpcOf(chain: string | null, config: Pick<Settings, 'ethereumRpcU
     return setting === undefined ? '' : config[setting];
 }
 
-/** The address a storage slot holds, when it holds one and nothing else: twelve bytes of zero, then twenty that are not all zero. Null for any other answer, and for an empty slot: a contract that is no such proxy. */
+/** The address one word holds, a storage slot's or a function's answer, when it holds one and nothing else: twelve bytes of zero, then twenty that are not all zero. `undefined` for a word of zeros, which names none; null for any other answer. */
 export function slotAddress(result: unknown): string | null | undefined {
     if (typeof result !== 'string' || !/^0x[0-9a-fA-F]{64}$/.test(result)) return null;
     const word = result.slice(2).toLowerCase();
     if (!word.startsWith('0'.repeat(24))) return null;
-    // `undefined` is an answer, and says "no proxy"; `null` is no answer.
     return /^0+$/.test(word) ? undefined : `0x${word.slice(24)}`;
 }
 
+/** Of the contracts a request calls, in lowercase, those it hands data: the engine explains by its contract only a call that names a function, so a payment alone needs no more asked of whom it pays. */
+function givenData(method: string, params: readonly unknown[]): ReadonlySet<string | null> {
+    const calls = callsOf(method, params).map(objectFields);
+    const some = (data: unknown) => typeof data === 'string' && data !== '' && data !== '0x';
+    return new Set(calls.filter((call) => some(call?.data) || some(call?.input)).map((call) => evmAddress(call?.to)));
+}
+
 /**
- * For each contract a request to send calls that is a proxy of the usual
- * kind, the implementation it points to now, as the RPC of the
- * chain it runs on (`chainOf`) says: a few at most. Empty for a request that calls no contract,
+ * For each contract a request to send calls that is a proxy, the implementation it points to now, as the RPC of the
+ * chain it runs on (`chainOf`) says: a few at most. What the slot of the
+ * usual kind holds is taken before what the contract says. Empty for a request that calls no contract,
  * on a chain the settings name no RPC for, and for a contract the RPC does
  * not answer for: the engine then refuses a description that depends on it.
  */
@@ -106,23 +124,23 @@ export async function implementationsOf(
     const rpc = rpcOf(chain, config);
     const asked = callees(method, params).slice(0, MAX_IMPLEMENTATIONS);
     if (rpc === '' || asked.length === 0) return {};
+    const withData = givenData(method, params);
     const read = await Promise.all(
         asked.map(async (callee): Promise<[string, string] | null> => {
+            const until = within(READ_TIMEOUT_MS, stop);
+            // Of none, `{ address: undefined }`: `rpcCall` takes null for "not what was asked".
+            const address = (result: unknown) => {
+                const held = slotAddress(result);
+                return held === null ? null : { address: held };
+            };
+            const ask = async (what: string, asked: unknown[]) =>
+                (await rpcCall(rpc, what, [...asked, 'latest'], address, READ_TIMEOUT_MS, until)).address;
             try {
-                // An empty slot is read as `{ none: true }`: `rpcCall` takes null for "not what was asked".
-                const slot = await rpcCall(
-                    rpc,
-                    'eth_getStorageAt',
-                    [callee, IMPLEMENTATION_SLOT, 'latest'],
-                    (result) => {
-                        const address = slotAddress(result);
-                        return address === null ? null : { address };
-                    },
-                    8_000,
-                    stop,
-                );
-                return slot.address === undefined ? null : [callee, slot.address];
+                let points = await ask('eth_getStorageAt', [callee, IMPLEMENTATION_SLOT]);
+                if (points === undefined && withData.has(callee)) points = await ask('eth_call', [{ to: callee, data: IMPLEMENTATION }]);
+                return points === undefined ? null : [callee, points];
             } catch {
+                // No answer, or a contract with no such function: it reverts, or answers nothing.
                 return null;
             }
         }),

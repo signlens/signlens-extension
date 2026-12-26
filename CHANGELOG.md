@@ -73,6 +73,10 @@ uses [Semantic Versioning](https://semver.org/).
   name, and the window says they were explained for that one. Which code a
   contract runs was read on the wallet's chain, where the same address can
   run other code.
+- Staking ETH with Lido is explained. It was always blocked: Lido's
+  contract is a proxy of an older kind, which does not keep the code it
+  runs where SignLens looked. A contract with nothing there is now asked
+  itself, over the same RPC.
 - A wallet that never answers which chain or account it is on no longer
   holds a request up for ever: after ten seconds it is explained without.
 - A page could empty the list of requests, and hold SignLens up for
