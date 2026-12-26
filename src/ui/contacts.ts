@@ -19,6 +19,17 @@ function pasted(text: string): Contact[] {
     return lines.every((line) => line.contact) ? lines.flatMap((line) => line.contact ?? []) : [];
 }
 
+/** The first of `text`'s lines that is no contact, when it has several: a list, which a field's one line would run together. */
+function strayLine(text: string): string | undefined {
+    const lines = contactLines(text);
+    return lines.length > 1 ? lines.find((line) => !line.contact)?.text.trim() : undefined;
+}
+
+/** Whether `text` is an address of either kind of chain. */
+function isAddress(text: string): boolean {
+    return addressBytes(text) !== null || evmAddress(text) !== null;
+}
+
 /** Builds the address book in `host`. */
 export function addressBook(host: HTMLElement): void {
     const rows = element('ul', 'yours-list contacts-list');
@@ -118,6 +129,10 @@ export function addressBook(host: HTMLElement): void {
         name.focus();
     };
 
+    /** Says that `text`, at `field`, is no address. */
+    const notAddress = (text: string, field: HTMLInputElement) =>
+        say(t('yours-not-address', { words: text.length > 24 ? `${text.slice(0, 24)}…` : text }), true, field);
+
     /** Adds what the two fields hold; what is wrong stays in its field, said so. */
     const put = async () => {
         const [called, where] = [name.value.trim(), address.value.trim()];
@@ -126,9 +141,7 @@ export function addressBook(host: HTMLElement): void {
         if (whole.length > 0) return keep(whole);
         if (called === '') return say(t('contacts-no-name'), true, name);
         if (where === '') return say(t('contacts-no-address'), true, address);
-        if (!addressBytes(where) && !evmAddress(where)) {
-            return say(t('yours-not-address', { words: where.length > 24 ? `${where.slice(0, 24)}…` : where }), true, address);
-        }
+        if (!isAddress(where)) return notAddress(where, address);
         return keep([{ name: called, address: where }]);
     };
 
@@ -143,9 +156,18 @@ export function addressBook(host: HTMLElement): void {
         field.addEventListener('input', () => {
             if (field.getAttribute('aria-invalid') === 'true') say('');
         });
-        // A field takes one line: a list of them, pasted, is added as it is.
+        // A field takes one line: a list of them, pasted, is added as it is, or not at all. Left to the
+        // browser, its lines would be joined and read as one contact, by a name made of all but the last address.
         field.addEventListener('paste', (event) => {
-            const contacts = pasted(event.clipboardData?.getData('text') ?? '');
+            const text = event.clipboardData?.getData('text') ?? '';
+            const stray = strayLine(text);
+            if (stray !== undefined) {
+                event.preventDefault();
+                if (isAddress(stray)) say(t('contacts-no-name'), true, field);
+                else notAddress(stray, field);
+                return;
+            }
+            const contacts = pasted(text);
             if (contacts.length === 0) return;
             event.preventDefault();
             void keep(contacts);

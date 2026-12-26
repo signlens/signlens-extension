@@ -185,3 +185,32 @@ test('the address book is a list: a contact is added by name and address, rename
     await expect(popup.getByRole('button', { name: /^Remove Eve / })).toBeFocused();
     expect(await kept()).toBe(`Eve = ${eve.toLowerCase()}\nCarol = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`);
 });
+
+test('a pasted list with a line that is no contact adds nothing, and names the line', async ({ popup, worker }) => {
+    const bob = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+    const kept = () => worker.evaluate(async () => (await chrome.storage.local.get('contacts')).contacts ?? '');
+    const name = popup.getByRole('textbox', { name: 'Name of a new contact' });
+    const said = popup.locator('#address-book [role="status"]');
+    const paste = async (text: string) => {
+        await popup.evaluate((copied) => navigator.clipboard.writeText(copied), text);
+        await name.press('ControlOrMeta+v');
+    };
+
+    // Joined into the field's one line, the list would read as one contact: Carol's address, by a name made of Bob's.
+    await paste(`Bob = ${bob}\nEve = 0xd9A1\nCarol = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`);
+    await expect(said).toHaveText('Not a Solana or an Ethereum address: Eve = 0xd9A1.');
+    await expect(name).toHaveValue('');
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await name.press('Enter');
+    expect(await kept()).toBe('');
+
+    // A line that is an address lacks its name.
+    await paste(`Bob = ${bob}\nTokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`);
+    await expect(said).toHaveText('Give the address a name first.');
+    await expect(name).toHaveValue('');
+
+    // One line that is no contact is a name or an address: pasted as any text is.
+    await paste('Bob\n');
+    await expect(name).toHaveValue('Bob');
+    expect(await kept()).toBe('');
+});

@@ -47,7 +47,8 @@ uses [Semantic Versioning](https://semver.org/).
 - The address book is a list, as your addresses are: a name and an address
   to add, and Remove on each. A list of `Name = address` lines, the form
   it was typed in before, can be pasted into either field. What you have
-  is kept.
+  is kept. A pasted list with a line that is no contact adds nothing and
+  names that line.
 - The settings say what happens when no Solana wallet is chosen: SignLens
   asks which one when a page has several. They still said "First one
   found".

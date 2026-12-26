@@ -55,7 +55,8 @@ The popup's settings start with what most people set:
   requests are explained
 - **Your addresses** and your **Address book**. A contact is a name and an
   address; adding an address again gives it the new name, and a list of
-  `Name = address` lines can be pasted into either field
+  `Name = address` lines can be pasted into either field. When a line of
+  the list is no contact, none is added, and SignLens names that line
 - Uncheck **"Show the explanation and ask first"** (in pass-through mode, the
   window will then open only for transactions that are blocked or fail with an
   error)
