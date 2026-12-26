@@ -104,19 +104,22 @@ Base too, where support is early:
   Base ("Withdraw 1,000 USDC from Morpho"), with the app's fee and a
   warning when funds go into a market, since anyone can create one: its
   ID is shown to compare with the one the app shows, and
-  the calls of the contracts SignLens has a reviewed description of: so
-  far, on Ethereum, Aave v3's pool and the gateway its app uses for ETH
-  itself ("Supply 1 USDT to Aave for Your account"), and Uniswap's
-  three older routers; on Base, Uniswap's SwapRouter02 and V2 router;
-  on both, wrapping ETH into WETH and back ("Wrap 0.0127 ETH into
-  WETH"), a deposit with Relay, a swap through 1inch's router, opening a
-  Uniswap v3 liquidity position, and opening or taking out of a Uniswap
-  v4 one.
+  the calls of the contracts SignLens has a reviewed description of. Among
+  them, on Ethereum and Base: Aave v3's pool and the gateway its app uses
+  for ETH itself ("Supply 1 USDT to Aave for Your account"), Uniswap's
+  older routers and its v3 and v4 liquidity positions, wrapping ETH into
+  WETH and back ("Wrap 0.0127 ETH into WETH"), swaps through 1inch,
+  KyberSwap, OKX, 0x, Paraswap, Transit and Metric, CoW Swap's orders that
+  sell ETH, deposits with Relay and Across, Circle's USDC transfers, and
+  mints through OpenSea's SeaDrop; on Ethereum only: swaps and bridges
+  through LI.FI and Rango, swaps through Sushi, Curve, OpenOcean and
+  SWFT, deposits with THORChain and MAYAChain, and staking with Lido; on
+  Base only: Aerodrome's swaps and liquidity positions. The README has
+  [the longer list](../README.md#ethereum-and-base-early).
 - **Shown in the app's own words, with a warning:** a call SignLens has
   not reviewed yet, when the app has published its own description of
-  it: the other functions of the contracts above (Aave's switch of a
-  deposit's use as collateral, for one), and on Ethereum SWFT's swap contract, OpenSea's SeaDrop, THORChain's
-  router and Paraswap's router, of which nothing is reviewed yet. The window says "… as its app describes it",
+  it: other functions of the contracts above, such as LI.FI's bridges
+  through services not reviewed yet. The window says "… as its app describes it",
   warns that SignLens has not checked what the call does, and shows
   **"The app's own description"** open: the app's names over the values
   of the request, every one, marked as the app's claim. Nothing is said
@@ -126,8 +129,8 @@ Base too, where support is early:
   not blocked: Continue passes it on. A call SignLens has reviewed has
   the same section too, folded, to compare with what was checked.
 - **Shown and blocked:** any other typed data, a bare hash (`eth_sign`), and
-  **every other transaction** (a swap anywhere else, a deposit, any call to
-  an app's own contract): the window says the call is not explained, and passes it on
+  **every other transaction** (a call to a contract, or of a function, that
+  SignLens has not reviewed and has no app's description of): the window says the call is not explained, and passes it on
   only if you choose "Continue anyway". Several calls in one request
   (`wallet_sendCalls`) are explained one by one, and blocked when any of
   them is not.

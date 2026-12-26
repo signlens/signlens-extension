@@ -320,15 +320,19 @@ Transactions:
   and v4 pools
 - **Aerodrome** (Base): swaps through its routers, and liquidity in and out
   of its pools
-- **Aave v3**: its pool and its gateway for ETH
+- **Aave v3**: its pool and its gateway for ETH; on Ethereum also **Aave v4**
 - **Morpho**: supplying, withdrawing, borrowing and repaying through its
   app's contract
 - **Seaport**: taking or cancelling an order
-- **Other swaps**: 1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit
-  and Metric; on Ethereum also 0x, Sushi, Fraxswap and SWFT
+- **Other swaps**: 1inch, 0x, OKX, Paraswap, KyberSwap, CoW Swap's orders that
+  sell ETH, Transit and Metric; on Ethereum also LI.FI, Rango, MetaMask Swaps,
+  Curve, OpenOcean, Sushi, Fraxswap and SWFT
 - **Bridges and deposits**: Relay, Across and Circle's USDC transfers; on
-  Ethereum also Base's own bridge, THORChain, MAYAChain, Harbor and Aster
-- **Staking** (Ethereum): Lido, and MetaMask pooled staking
+  Ethereum also LI.FI, Rango, Mayan, Symbiosis, Celer cBridge, Gas.zip, the
+  bridges of Base and Arbitrum, THORChain, MAYAChain, Harbor and Aster
+- **Staking** (Ethereum): Lido, MetaMask pooled staking, Kiln and EigenLayer
+- **Savings and lending vaults** (Ethereum): Sky, Spark, Ethena, Fluid and
+  Compound's USDC market
 - **Safe** (Ethereum): creating one, and changing its owners, approvals and
   modules
 - **NFT mints** through OpenSea's SeaDrop
