@@ -66,6 +66,11 @@ uses [Semantic Versioning](https://semver.org/).
   they refused, nor keep saying it when the requests are cleared meanwhile.
 - Two of the extension's windows that add a contact, or one of your
   addresses, at the same moment both keep theirs. One could undo the other.
+- An Ethereum transaction is refused when the wallet was switched to
+  another chain while its explanation was open. It was passed on, and the
+  wallet would have sent it on a chain it was not explained for.
+- A wallet that never answers which chain or account it is on no longer
+  holds a request up for ever: after ten seconds it is explained without.
 
 ## [0.4.0] - 2026-12-04
 

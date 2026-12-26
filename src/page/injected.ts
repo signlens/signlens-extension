@@ -921,6 +921,8 @@
         'wallet_sendCalls',
     ]);
     const EVM_RDNS = 'dev.signlens';
+    // How long a wallet may take to say its chain or its accounts, which it knows; past this the request goes on without.
+    const EVM_READ_TIMEOUT_MS = 10_000;
 
     /** An error as EIP-1193 has a provider throw one: a message and a code. */
     function providerError(code: number, message: string): Error {
@@ -983,6 +985,34 @@
         return picked;
     }
 
+    /** What the wallet `behind` answers to `method`, one that reads and asks the user nothing; `null` for a refusal, or for no answer in time. */
+    function evmRead(behind: EthereumWallet, method: 'eth_chainId' | 'eth_accounts'): Promise<unknown> {
+        return new Promise((resolve) => {
+            const timer = schedule(() => resolve(null), EVM_READ_TIMEOUT_MS);
+            const answer = (value: unknown) => {
+                clearTimeout(timer);
+                resolve(value);
+            };
+            const reading = async () => apply(behind.provider.request, behind.provider, [{ method }]) as Promise<unknown>;
+            reading().then(answer, () => answer(null));
+        });
+    }
+
+    /**
+     * Whether what `method` asks for happens on the chain the wallet is on
+     * at that moment, so that it is what was explained only while the wallet
+     * stays there: a transaction, and a batch of calls that names no chain
+     * (as the engine reads a name). Not a batch that names one, which runs
+     * there, nor a message or typed data: the bytes signed, with the chain
+     * they name or without one, are the same whatever the wallet shows.
+     */
+    function evmSentWhereTheWalletIs(method: string, params: unknown): boolean {
+        if (method === 'eth_sendTransaction' || method === 'eth_signTransaction') return true;
+        if (method !== 'wallet_sendCalls') return false;
+        const named = own(Array.isArray(params) ? params[0] : null, 'chainId');
+        return typeof named !== 'string' || !/^0x[0-9a-fA-F]+$/.test(named);
+    }
+
     async function evmRequest(args: unknown): Promise<unknown> {
         const method = own(args, 'method');
         if (typeof method !== 'string') throw providerError(-32600, 'a request needs a method');
@@ -1020,23 +1050,16 @@
             text = undefined;
         }
         if (typeof text !== 'string') throw providerError(-32602, 'the request does not write as JSON');
-        let chainId: unknown = null;
-        try {
-            chainId = await apply(behind.provider.request, behind.provider, [{ method: 'eth_chainId' }]);
-        } catch {
-            // The explanation says what it can without the chain.
-        }
-        // The account the wallet would sign with, for a request that names none: read, never asked for, so a wallet that is not connected says it has none.
-        let account: unknown = null;
-        try {
-            const accounts = await apply(behind.provider.request, behind.provider, [{ method: 'eth_accounts' }]);
-            if (Array.isArray(accounts) && accounts.length > 0) account = accounts[0];
-        } catch {
-            // The explanation calls no address yours without one.
-        }
+        // The account is the one the wallet would sign with, for a request that names none: read, never asked for, so a wallet that is not connected says it has none.
+        const reading = [evmRead(behind, 'eth_chainId'), evmRead(behind, 'eth_accounts')] as const;
+        const said = await reading[0];
+        // The explanation says what it can without the chain, and calls no address yours without an account.
+        const chainId = typeof said === 'string' ? said : null;
+        const accounts = await reading[1];
+        const account: unknown = Array.isArray(accounts) ? accounts[0] : null;
         const shown = await askExtension('evm', method, {
             params: text,
-            chainId: typeof chainId === 'string' ? chainId : null,
+            chainId,
             account: typeof account === 'string' ? account : null,
             wallet: behind.name,
         });
@@ -1045,11 +1068,21 @@
             throw providerError(4100, `holds no keys: nothing was signed.${why}`);
         }
         if (!shown.passOn) throw shown.by === 'signlens' ? providerError(4100, `refused (${shown.why}).`) : rejection(shown.why);
+        const params = fromJson(text) as unknown;
+        // The wallet was switched to another chain while the window was open: the same address may be another contract there.
+        if (chainId !== null && evmSentWhereTheWalletIs(method, params)) {
+            const now = await evmRead(behind, 'eth_chainId');
+            if (typeof now !== 'string' || now.toLowerCase() !== chainId.toLowerCase()) {
+                const where =
+                    typeof now === 'string' ? `${behind.name} is on ${now} now` : `${behind.name} did not say which chain it is on now`;
+                throw providerError(4100, `the request was explained for chain ${chainId}, and ${where}; nothing was signed. Ask again.`);
+            }
+        }
         // The settings changed while the window was open: the wallet the window named is not the one behind any more.
         if (!config.evm || evmBehind() !== behind) {
             throw providerError(4100, `the request was for ${behind.name}, and the settings changed since; nothing was signed. Ask again.`);
         }
-        return forward(fromJson(text));
+        return forward(params);
     }
 
     const evmProvider: EthereumProvider & { isSignLens: true } = freeze({

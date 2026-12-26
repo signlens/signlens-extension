@@ -61,7 +61,8 @@ function realWallet(name: string, chain: string) {
     const calls: { method: string; params?: unknown; self: unknown }[] = [];
     const listeners: { event: string; listener: (...args: unknown[]) => void }[] = [];
     /** What the wallet says of its accounts: a test may change it, or make it a refusal. */
-    const says: { accounts: () => unknown; slot: (contract: unknown) => unknown } = {
+    const says: { chain: () => unknown; accounts: () => unknown; slot: (contract: unknown) => unknown } = {
+        chain: () => chain,
         accounts: () => ['0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'],
         // No contract is a proxy unless a test says so: an empty slot.
         slot: () => `0x${'0'.repeat(64)}`,
@@ -69,7 +70,7 @@ function realWallet(name: string, chain: string) {
     const provider = {
         async request(this: unknown, args: { method: string; params?: unknown }) {
             calls.push({ ...args, self: this });
-            if (args.method === 'eth_chainId') return chain;
+            if (args.method === 'eth_chainId') return says.chain();
             if (args.method === 'eth_accounts') return says.accounts();
             if (args.method === 'eth_getStorageAt') return says.slot((args.params as unknown[])[0]);
             return `${name} signed ${args.method}`;
@@ -94,6 +95,9 @@ function realWallet(name: string, chain: string) {
     };
     return { name, provider, calls, listeners, announce, says };
 }
+
+/** How long, in milliseconds, the page waits for a wallet to say its chain or its account: ten seconds, unless a test cannot wait. */
+let readFor = 10_000;
 
 const metamask = realWallet('MetaMask', '0x1');
 const rabby = realWallet('Rabby', '0x2105');
@@ -148,7 +152,11 @@ async function nextAsked(): Promise<Asked> {
 }
 
 before(async () => {
+    // The page keeps the clock it finds as it loads: here one that runs out at once where a test has no wallet answer.
+    const clock = globalThis.setTimeout;
+    globalThis.setTimeout = ((run: () => void, ms?: number) => clock(run, ms === 10_000 ? readFor : ms)) as typeof setTimeout;
     await import(new URL('./injected.ts', import.meta.url).href);
+    globalThis.setTimeout = clock;
     if (!offered) throw new Error('no port offered');
     port = offered;
     port.onmessage = (event: MessageEvent) => {
@@ -453,4 +461,86 @@ test('what a dapp subscribes to reaches the wallet behind, and stops when it uns
     assert.deepEqual(metamask.listeners.at(-1), { event: 'accountsChanged', listener });
     signlens.removeListener('accountsChanged', listener);
     assert.equal(metamask.listeners.length, before);
+});
+
+test('a transaction explained for one chain is not sent on another, which the wallet was switched to meanwhile', async () => {
+    const chain = metamask.says.chain;
+    const send = [{ to: '0x1111111111111111111111111111111111111111', value: '0x1' }];
+    const typed = ['0x00', '{"domain":{"chainId":1}}'];
+    const handed = () => metamask.calls.map((c) => c.method).filter((method) => !['eth_chainId', 'eth_accounts'].includes(method));
+    /** What becomes of the request when the wallet says `then` once the user agreed. */
+    const switched = async (method: string, params: unknown[], then: () => unknown) => {
+        metamask.says.chain = chain;
+        metamask.calls.length = 0;
+        const pending = ask({ method, params });
+        const request = await nextAsked();
+        assert.equal(request.payload.chainId, '0x1');
+        metamask.says.chain = then;
+        request.reply({ decision: 'continue' });
+        return pending;
+    };
+    try {
+        for (const [method, params] of [
+            ['eth_sendTransaction', send],
+            ['eth_signTransaction', send],
+            // A batch that names no chain goes to the wallet's.
+            ['wallet_sendCalls', [{ calls: send }]],
+            ['wallet_sendCalls', [{ calls: send, chainId: 'mainnet' }]],
+        ] as [string, unknown[]][]) {
+            const refused = await switched(method, params, () => '0x2105');
+            assert.match(refused.error ?? '', /explained for chain 0x1, and MetaMask is on 0x2105 now; nothing was signed\. Ask again/);
+            assert.equal(refused.code, 4100);
+            // One that will not say again, or never answers, may be on any.
+            const silent = await switched(method, params, () => {
+                throw new Error('locked');
+            });
+            assert.match(silent.error ?? '', /MetaMask did not say which chain it is on now/);
+            assert.deepEqual(handed(), []);
+            assert.equal((await switched(method, params, () => '0x1')).ok, `MetaMask signed ${method}`);
+        }
+        readFor = 20;
+        const never = await switched('eth_sendTransaction', send, () => new Promise(() => {}));
+        assert.match(never.error ?? '', /did not say which chain it is on now/);
+        assert.deepEqual(handed(), []);
+        readFor = 10_000;
+        // A batch that names its chain runs there, and a signature is the same whatever chain the wallet shows.
+        for (const [method, params] of [
+            ['wallet_sendCalls', [{ calls: send, chainId: '0x1' }]],
+            ['eth_signTypedData_v4', typed],
+            ['personal_sign', ['hi', '0x00']],
+        ] as [string, unknown[]][]) {
+            assert.equal((await switched(method, params, () => '0x2105')).ok, `MetaMask signed ${method}`);
+        }
+    } finally {
+        readFor = 10_000;
+        metamask.says.chain = chain;
+    }
+});
+
+test('a wallet that does not say its chain, or never answers, leaves the request without one: explained, and not held up for ever', async () => {
+    const { chain, accounts } = metamask.says;
+    try {
+        for (const quiet of [
+            () => {
+                throw new Error('unsupported');
+            },
+            () => 1,
+            () => new Promise(() => {}),
+        ]) {
+            readFor = 20;
+            metamask.says.chain = quiet;
+            metamask.says.accounts = quiet;
+            const pending = ask({ method: 'eth_sendTransaction', params: [{ to: '0x00', data: '0x' }] });
+            const request = await nextAsked();
+            assert.equal(request.payload.chainId, null);
+            assert.equal((request.payload as { account?: unknown }).account, null);
+            // Explained for no chain: there is none for it to have left.
+            request.reply({ decision: 'continue' });
+            assert.equal((await pending).ok, 'MetaMask signed eth_sendTransaction');
+        }
+    } finally {
+        readFor = 10_000;
+        metamask.says.chain = chain;
+        metamask.says.accounts = accounts;
+    }
 });

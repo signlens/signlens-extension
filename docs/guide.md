@@ -368,7 +368,11 @@ chain and its account. The chain is therefore the page's word. The
 window says which chain a transaction was explained for, under its
 verdict: check that your wallet shows the same network before you approve
 there. A transaction that names another chain than the wallet's is
-blocked.
+blocked. After Continue the wallet is asked for its chain again: a
+transaction is refused when that is not the chain it was explained for, or
+the wallet does not say, and nothing is signed. A message or typed data is
+the same signature on any chain, and a `wallet_sendCalls` that names its
+chain runs there, so those go on.
 
 What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
