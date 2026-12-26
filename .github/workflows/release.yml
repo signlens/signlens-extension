@@ -94,6 +94,8 @@ jobs:
   package:
     name: Package on ${{ matrix.os }}
     strategy:
+      # A runner of one system that never starts must not cancel the others.
+      fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
