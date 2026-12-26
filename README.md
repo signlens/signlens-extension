@@ -17,6 +17,11 @@
 </p>
 
 <p align="center">
+  <a href="#works-with"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.signlens.dev%2Fv1%2Fpacks&query=%24.descriptor_pack.programs&label=Solana%20programs%20explained&color=0e7490&logo=solana&logoColor=white" alt="Solana programs SignLens explains, counted by the live API"></a>
+  <a href="#works-with"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.signlens.dev%2Fv1%2Fpacks&query=%24.evm_descriptor_pack.contracts&label=Ethereum%20and%20Base%20contracts%20explained&color=0e7490&logo=ethereum&logoColor=white" alt="Ethereum and Base contracts SignLens explains, counted by the live API"></a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/deposit-dark.png">
     <img src="docs/images/deposit-light.png" width="440" alt="The SignLens window on a deposit: OK, Deposit 4,635.28675 USDC (verified) into Kamino Lend as collateral; what it does, from your wallet to Kamino Lend, the fee and how long it is valid; and Reject and Continue to Phantom">
