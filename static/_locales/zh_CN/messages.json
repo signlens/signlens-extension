@@ -1,4 +1,7 @@
 {
+  "description": {
+    "message": "在签名之前，看清一笔 Solana 或以太坊交易会做什么。解释每个请求，然后将其原样转交给您的钱包。"
+  },
   "name": {
     "message": "SignLens（测试版）"
   }
