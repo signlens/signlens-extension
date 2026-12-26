@@ -5,7 +5,7 @@
 <h1 align="center">SignLens</h1>
 
 <p align="center">
-  <strong>See what a Solana transaction does before you sign it.</strong><br>
+  <strong>See what a Solana or Ethereum transaction does before you sign it.</strong><br>
   Not just what leaves your wallet, but where it goes and what it does.
 </p>
 
@@ -28,12 +28,13 @@
   </picture>
 </p>
 
-SignLens works alongside the Solana wallet you already use (Phantom, Backpack,
-Solflare, or any other Wallet Standard wallet). When you connect SignLens in a
-dapp, every signing request opens in SignLens first with a plain-language
-explanation of the transaction, and is only forwarded to your wallet if you
-choose to continue. Your wallet still prompts you to approve or reject as
-usual. SignLens holds no keys and never signs anything.
+SignLens works alongside the wallets you already use: on Solana, Phantom,
+Backpack, Solflare, or any other Wallet Standard wallet; on Ethereum, MetaMask,
+Rabby, or any other wallet that dapps find through EIP-6963. When you connect
+SignLens in a dapp, every signing request opens in SignLens first with a
+plain-language explanation, and is only forwarded to your wallet if you choose
+to continue. Your wallet still prompts you to approve or reject as usual.
+SignLens holds no keys and never signs anything.
 
 - **Explains every instruction in plain language.** Deposits, swaps, liquidity
   positions, stakes, perps orders, and multisig proposals—showing who sends
@@ -49,10 +50,8 @@ usual. SignLens holds no keys and never signs anything.
 - **Open source and reproducibly built.** All browser extension code lives in
   this repository, and every release builds to identical bytes from source.
 
-**Ethereum too, and Base, early.** SignLens also appears in an Ethereum dapp's
-wallet list beside MetaMask or Rabby, and explains messages, permits and some
-transactions before passing them, unchanged, to that wallet. See
-[what it explains so far](#ethereum-and-base-early).
+**On Ethereum** SignLens explains messages, permits and transactions; support
+for Base is early. See [what it explains so far](#ethereum-and-base-early).
 
 Available in English and Simplified Chinese for Chrome, Brave, Edge, and Firefox.
 
