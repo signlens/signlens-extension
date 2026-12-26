@@ -204,7 +204,8 @@ some SOL.
 The store's listing in Simplified Chinese, for a reader whose Firefox asks
 for it: the name and summary are the extension's reviewed manifest words
 (`locales/zh-Hans/manifest.ftl`); the description and the captions were
-reviewed by a native speaker on 2026-10-31, as the interface's Chinese was.
+reviewed by a native speaker on 2026-10-31, as the interface's Chinese was,
+and the description's sentences on Ethereum on 2026-12-26.
 The privacy policy stays the English one above, the authoritative text.
 
 | Field | Value |
@@ -214,28 +215,29 @@ The privacy policy stays the English one above, the authoritative text.
 
 ### Summary
 
-在签名之前，看清一笔 Solana 交易会做什么。解释每个签名请求，然后将其原样转交给您自己的钱包。
+在签名之前，看清一笔 Solana 或以太坊交易会做什么。解释每个请求，然后将其原样转交给您的钱包。
 
 ### Description
 
 ```markdown
-**SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 交易；无法解释时，它也会如实说明。**
+**SignLens 会在您的钱包签名之前，用平实的语言解释 DApp 请您签名的每一笔 Solana 或以太坊交易；无法解释时，它也会如实说明。**
 
 钱包的预览只显示有什么离开您的钱包。SignLens 则说明它去向何处、用途是什么：存入借贷市场、建立流动性仓位、质押、杠杆订单，还是在盗取您的资产。
 
 **工作方式**
 
-- 在 DApp 中，选择 **SignLens** 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包。
+- 在 DApp 中，选择 **SignLens** 作为您的钱包进行连接。SignLens 再连接到您已在使用的钱包：Phantom、Backpack、Solflare 或其他 Solana 钱包，以及 MetaMask、Rabby 或其他以太坊钱包。
 - 每个请求都会先打开 SignLens 的窗口：结论（正常、警告或已拦截）、此交易会做什么，以及 SignLens 的检查结果。
-- 选择继续后，SignLens 所解释的这笔交易会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
+- 选择继续后，SignLens 所解释的这个请求会原样转交给您的钱包，钱包会照常请求您的批准。SignLens 不持有私钥，也不签署任何内容。
 
 **它会警示什么**
 
 - 将某个账户乃至整个钱包的控制权移交给他人（签名时并不会立即转移资产）
 - 代币支出授权，无限额度的授权会明确写出
+- 以太坊的许可签名（Permit）：仅凭您的一次签名，他人就能转走您的代币
 - 永不过期的签名（持久随机数）
 - 外观与您的地址或联系人地址相似的仿冒地址
-- 尚无经审核描述文件的程序：直接拦截，而不是猜测
+- 尚无经审核描述文件的 Solana 程序，以及无法解释的以太坊请求：直接拦截，而不是猜测
 - 多签批准，并从您的 RPC 读取提案的各个步骤
 - 将兑换所得付给他人的交易
 
