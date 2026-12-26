@@ -260,6 +260,9 @@ it does inside an embedded swap widget on another site.
 - **Marinade**: liquid staking for mSOL
 - **Jito**: restaking vaults
 - **MetaDAO**: Futarchy, Conditional Vault
+- **GMX**: positions, triggers and swaps on GMX-Solana
+- **Solana Mobile**: SKR staking
+- **Sol Incinerator**: closing empty token accounts
 - **Squads**: v4 multisig (including the inner transaction inside a proposal)
 - **Drift**: only the handover of the protocol's admin, as in the April 2026
   attack
@@ -309,14 +312,22 @@ Transactions:
 
 - **Sends and tokens**: a send of ETH; a token's or an NFT's transfer or
   approval; wrapping ETH into WETH and back
-- **Uniswap**: swaps through its routers, opening a v3 liquidity position,
-  and opening or taking out of a v4 one
-- **Aave v3** (Ethereum): its pool and its gateway for ETH
+- **Uniswap**: swaps through its routers, and liquidity in and out of v2, v3
+  and v4 pools
+- **Aerodrome** (Base): swaps through its routers, and liquidity in and out
+  of its pools
+- **Aave v3**: its pool and its gateway for ETH
 - **Morpho**: supplying, withdrawing, borrowing and repaying through its
   app's contract
 - **Seaport**: taking or cancelling an order
-- **1inch**: swaps through its router
-- **Relay**: deposits
+- **Other swaps**: 1inch, KyberSwap, CoW Swap's orders that sell ETH, Transit
+  and Metric; on Ethereum also 0x, Sushi, Fraxswap and SWFT
+- **Bridges and deposits**: Relay, Across and Circle's USDC transfers; on
+  Ethereum also Base's own bridge, THORChain, MAYAChain, Harbor and Aster
+- **Staking** (Ethereum): Lido, and MetaMask pooled staking
+- **Safe** (Ethereum): creating one, and changing its owners, approvals and
+  modules
+- **NFT mints** through OpenSea's SeaDrop
 
 A call SignLens has not reviewed, but whose app publishes its own description,
 is shown in the app's words with a warning. Everything else (other typed data,
