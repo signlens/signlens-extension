@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { until } from '../../test/chrome.fake.ts';
+import { EVM_SIGNING } from '../worker/evm.ts';
 
 interface Asked {
     type: string;
@@ -250,6 +251,21 @@ test('what does not sign goes straight to the wallet behind, as a method of it, 
     );
     assert.ok(metamask.calls.every((c) => c.self === metamask.provider));
     assert.equal('params' in (metamask.calls[0] ?? {}), false);
+});
+
+test('every method the extension explains is taken to it, and none reaches the wallet first', async () => {
+    for (const method of EVM_SIGNING) {
+        metamask.calls.length = 0;
+        const pending = ask({ method, params: [] });
+        const request = await nextAsked();
+        assert.equal(request.payload.method, method);
+        request.reply({ decision: 'reject' });
+        assert.equal((await pending).code, 4001);
+        assert.ok(
+            metamask.calls.every((call) => ['eth_chainId', 'eth_accounts'].includes(call.method)),
+            method,
+        );
+    }
 });
 
 test('a request that signs is explained first, with the chain and the account the wallet says, and passed on only on a decision to continue', async () => {

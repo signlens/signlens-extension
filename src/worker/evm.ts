@@ -33,7 +33,14 @@ import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
 import { implementationsOf } from './proxies.ts';
 
-/** The wallet methods that sign or send, which SignLens stands before: as the engine has them (`signlens-evm-decode`), and as injected.ts does. */
+/** The wallet methods that ask for transactions: one, or a batch of calls. */
+const EVM_TRANSACTIONS: readonly string[] = ['eth_sendTransaction', 'eth_signTransaction', 'wallet_sendCalls'];
+
+/**
+ * The wallet methods that sign or send, which SignLens stands before: as the
+ * engine has them (`signlens-evm-decode`). injected.ts, which imports
+ * nothing, has a copy, held to this one by its test.
+ */
 export const EVM_SIGNING: readonly string[] = [
     'personal_sign',
     'eth_sign',
@@ -41,9 +48,7 @@ export const EVM_SIGNING: readonly string[] = [
     'eth_signTypedData_v1',
     'eth_signTypedData_v3',
     'eth_signTypedData_v4',
-    'eth_sendTransaction',
-    'eth_signTransaction',
-    'wallet_sendCalls',
+    ...EVM_TRANSACTIONS,
 ];
 
 /** How every sign-in message (ERC-4361) ends its first line. */
@@ -97,7 +102,7 @@ export function namedAccount(payload: EvmPayload): string | null {
     let named: unknown;
     if (params !== null && typeof method === 'string') {
         const [first, second] = params;
-        if (method === 'eth_sendTransaction' || method === 'eth_signTransaction' || method === 'wallet_sendCalls') {
+        if (EVM_TRANSACTIONS.includes(method)) {
             named = objectFields(first)?.from;
         } else if (method === 'personal_sign') {
             named = evmAddress(first) !== null && evmAddress(second) === null ? first : second;
@@ -186,8 +191,7 @@ export async function explainEvm(
         return { rows: [{ kind: 'failed', scope: 'transaction', error, capture }] };
     }
     // A transaction is what it is on one chain only: the window says which it was explained for.
-    const sends = method === 'eth_sendTransaction' || method === 'eth_signTransaction' || method === 'wallet_sendCalls';
-    const network = sends ? /^eip155:([0-9]{1,20})$/.exec(document.chain)?.[1] : undefined;
+    const network = EVM_TRANSACTIONS.includes(method) ? /^eip155:([0-9]{1,20})$/.exec(document.chain)?.[1] : undefined;
     // The window and the history have the names; a rating reports none.
     const said = eachString(document, book.named);
     return {
