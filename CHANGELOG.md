@@ -33,6 +33,8 @@ uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Ethereum is no longer marked as early. Base still is.
+- The extension's description, in the browser and the stores, names
+  Ethereum beside Solana.
 - The settings start with what most people set: the wallets, your
   addresses, the address book and whether SignLens asks first. Watch-only
   mode, the lookups and the servers are under Advanced, which opens by

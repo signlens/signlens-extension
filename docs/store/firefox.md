@@ -53,8 +53,8 @@ release's zip, whose SHA-256 the release states.
 
 ### Summary
 
-See what a Solana transaction does before you sign it. Explains every
-signing request, then hands it unchanged to your own wallet.
+See what a Solana or Ethereum transaction does before you sign it.
+Explains each request, then hands it unchanged to your wallet.
 
 ### Description
 
