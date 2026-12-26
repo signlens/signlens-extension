@@ -3,6 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { toBase64 } from '../shared/base64.ts';
 import {
     balanceChanges,
     failureText,
@@ -13,7 +14,7 @@ import {
     tokenAccountsOf,
     watchList,
 } from './simulation.ts';
-import { type Balance, base58Decode, type RpcAccount, toBase64, tokenBalance } from './solana.ts';
+import { type Balance, base58Decode, type RpcAccount, tokenBalance } from './solana.ts';
 
 const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 const SYSTEM = '11111111111111111111111111111111';

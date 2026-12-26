@@ -1,16 +1,18 @@
-// The little of Solana's wire format the worker needs: finding the address
-// lookup tables a transaction references and reading the addresses they
-// load from the tables' accounts, the accounts a message names, and what a
-// token account holds. Everything else is the engine's job; the worker is
+// What the worker asks a Solana RPC, and reads of its answers: accounts,
+// the addresses a transaction's lookup tables load, and what a token
+// account holds. What is read of a transaction's own bytes is in
+// shared/transaction.ts. Everything else is the engine's job; the worker is
 // on the untrusted, online side and only gathers hints. Base58 is its
 // own module (base58.ts), which the pages load without the rest.
 
 export { base58Decode, base58Encode, isAddress } from '../shared/base58.ts';
 
 import { base58Encode } from '../shared/base58.ts';
+import { fromBase64 } from '../shared/base64.ts';
 import { refusedEndpoint, within } from '../shared/endpoint.ts';
 import { objectFields } from '../shared/json.ts';
 import { withoutControls } from '../shared/text.ts';
+import type { TableLookup } from '../shared/transaction.ts';
 import { t } from '../shared/words.ts';
 
 /** Owner of every address lookup table account. */
@@ -18,18 +20,6 @@ export const LOOKUP_TABLE_PROGRAM = 'AddressLookupTab1e1111111111111111111111111
 
 /** Size of the metadata that precedes the addresses in a table account. */
 const LOOKUP_TABLE_META_SIZE = 56;
-
-export interface TableLookup {
-    table: string;
-    writable: number[];
-    readonly: number[];
-}
-
-export interface MessageAccount {
-    address: string;
-    writable: boolean;
-    signer: boolean;
-}
 
 export interface LoadedAddresses {
     writable: string[];
@@ -52,111 +42,6 @@ export interface TokenHolding {
 export interface Balance {
     lamports: bigint;
     token: TokenHolding | null;
-}
-
-class Reader {
-    offset = 0;
-    private readonly bytes: Uint8Array;
-
-    constructor(bytes: Uint8Array) {
-        this.bytes = bytes;
-    }
-
-    take(count: number): Uint8Array {
-        const end = this.offset + count;
-        if (end > this.bytes.length) throw new Error(t('worker-tx-truncated'));
-        const slice = this.bytes.subarray(this.offset, end);
-        this.offset = end;
-        return slice;
-    }
-
-    u8(): number {
-        return this.take(1)[0] ?? 0;
-    }
-
-    compactU16(): number {
-        let value = 0;
-        for (let shift = 0; shift < 21; shift += 7) {
-            const byte = this.u8();
-            value |= (byte & 0x7f) << shift;
-            if ((byte & 0x80) === 0) return value;
-        }
-        throw new Error(t('worker-tx-compact-u16'));
-    }
-}
-
-/**
- * The address lookup tables `transaction` (a serialized legacy, v0 or v1
- * transaction) references, in the message's order. Only v0 has any.
- */
-export function tableLookups(transaction: Uint8Array): TableLookup[] {
-    // v1 puts the message first and has no lookup tables; a legacy or v0
-    // transaction starts with its signature count, which is never 0x81.
-    if (transaction.length === 0) throw new Error(t('worker-tx-empty'));
-    if (transaction[0] === 0x81) return [];
-    const reader = new Reader(transaction);
-    reader.take(reader.compactU16() * 64);
-    const first = reader.u8();
-    if ((first & 0x80) === 0) return [];
-    if (first !== 0x80) throw new Error(t('worker-tx-version', { version: first & 0x7f }));
-    reader.take(3);
-    reader.take(reader.compactU16() * 32);
-    reader.take(32);
-    for (let n = reader.compactU16(); n > 0; n -= 1) {
-        reader.u8();
-        reader.take(reader.compactU16());
-        reader.take(reader.compactU16());
-    }
-    const lookups: TableLookup[] = [];
-    for (let n = reader.compactU16(); n > 0; n -= 1) {
-        const table = base58Encode(reader.take(32));
-        const writable = [...reader.take(reader.compactU16())];
-        const readonly = [...reader.take(reader.compactU16())];
-        lookups.push({ table, writable, readonly });
-    }
-    if (reader.offset !== transaction.length) throw new Error(t('worker-tx-trailing'));
-    return lookups;
-}
-
-/**
- * The static accounts of `transaction` with whether each may be written,
- * in the message's order. Accounts loaded from lookup tables are not in
- * the bytes; see `tableLookups` and `loadedAddresses` for those.
- */
-export function messageAccounts(transaction: Uint8Array): MessageAccount[] {
-    if (transaction.length === 0) throw new Error(t('worker-tx-empty'));
-    const reader = new Reader(transaction);
-    let header: [number, number, number];
-    let count: number;
-    if (transaction[0] === 0x81) {
-        // v1 (SIMD-0385): the message first, the signatures after it. The
-        // header is followed by the config mask (4 bytes), the lifetime
-        // (32) and the instruction count (1), then the account count in
-        // one byte.
-        reader.u8();
-        header = [reader.u8(), reader.u8(), reader.u8()];
-        reader.take(4 + 32 + 1);
-        count = reader.u8();
-    } else {
-        reader.take(reader.compactU16() * 64);
-        const first = reader.u8();
-        if ((first & 0x80) !== 0) {
-            if (first !== 0x80) throw new Error(t('worker-tx-version', { version: first & 0x7f }));
-            header = [reader.u8(), reader.u8(), reader.u8()];
-        } else {
-            header = [first, reader.u8(), reader.u8()];
-        }
-        count = reader.compactU16();
-    }
-    const [signed, readonlySigned, readonlyUnsigned] = header;
-    const accounts: MessageAccount[] = [];
-    for (let i = 0; i < count; i += 1) {
-        const address = base58Encode(reader.take(32));
-        const signer = i < signed;
-        const writable = signer ? i < signed - readonlySigned : i < count - readonlyUnsigned;
-        accounts.push({ address, writable, signer });
-    }
-    return accounts;
 }
 
 /**
@@ -336,19 +221,4 @@ export function tokenBalance(account: RpcAccount | null | undefined): Balance | 
           }
         : null;
     return { lamports: BigInt(account.lamports), token };
-}
-
-/** The bytes of base64 `text`, in Node and in the browser alike. */
-export function fromBase64(text: string): Uint8Array {
-    const binary = atob(text);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-    return bytes;
-}
-
-/** Base64 of `bytes`. */
-export function toBase64(bytes: Uint8Array): string {
-    let binary = '';
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    return btoa(binary);
 }

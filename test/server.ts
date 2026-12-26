@@ -24,7 +24,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { base58Decode, LOOKUP_TABLE_PROGRAM, messageAccounts, tableLookups } from '../src/worker/solana.ts';
+import { messageAccounts, tableLookups } from '../src/shared/transaction.ts';
+import { base58Decode, LOOKUP_TABLE_PROGRAM } from '../src/worker/solana.ts';
 
 const DAPP = readFileSync(new URL('./dapp.html', import.meta.url));
 const FIXTURES = new URL('./fixtures/', import.meta.url);

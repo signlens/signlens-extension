@@ -6,6 +6,7 @@
 // the place of `explainRemotely`; the feedback and the status are the
 // server's, and go with it.
 
+import { toBase64 } from '../shared/base64.ts';
 import { refusedEndpoint, within } from '../shared/endpoint.ts';
 import { objectFields } from '../shared/json.ts';
 import { describe, printable } from '../shared/text.ts';
@@ -20,7 +21,6 @@ import {
 } from '../shared/types.ts';
 import { t } from '../shared/words.ts';
 import { DocumentError, EXPLANATION_SCHEMA, parseExplanation, review, tag } from './explanation.ts';
-import { toBase64 } from './solana.ts';
 
 const TIMEOUT_MS = 20_000;
 /** The longest answer read, in characters: an explanation is tens of kilobytes. */

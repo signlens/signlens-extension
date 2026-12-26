@@ -3,13 +3,14 @@
 // the explanation. The verdict and the one-line summary stay at the top
 // and the buttons at the bottom; the explanation scrolls between them.
 
+import { fromBase64 } from '../shared/base64.ts';
 import { askBeforeRating, asksBeforeRating } from '../shared/consent.ts';
 import { MAX_COMMENT, send } from '../shared/messages.ts';
 import type { Decision, ExplainedRow, Row } from '../shared/model.ts';
-import { base64Bytes, instructionPrograms } from '../shared/programs.ts';
 import { followChosenLanguage, settings } from '../shared/settings.ts';
 import { getPending, local } from '../shared/store.ts';
 import { logged, methodName, withoutScheme } from '../shared/text.ts';
+import { instructionPrograms } from '../shared/transaction.ts';
 import { type Rating, SEVERITIES, type Seen } from '../shared/types.ts';
 import { rowVerdictWord, summaryOf, verdictText, worstVerdict } from '../shared/verdict.ts';
 import { readerLanguages, t } from '../shared/words.ts';
@@ -55,7 +56,7 @@ function seenOf(row: ExplainedRow): Seen {
     }
     let programs: string[] = [];
     try {
-        programs = instructionPrograms(base64Bytes(row.transaction) ?? new Uint8Array());
+        programs = instructionPrograms(fromBase64(row.transaction));
     } catch {
         // The instructions go without their programs; the rest of the report stands.
     }

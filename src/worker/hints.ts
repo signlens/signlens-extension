@@ -4,10 +4,11 @@
 // unnamed. What was learned is kept for the worker's life, for the
 // endpoints that answered; a lookup that failed is asked again next time.
 
+import { fromBase64 } from '../shared/base64.ts';
 import { refusedEndpoint, within } from '../shared/endpoint.ts';
 import type { Settings } from '../shared/settings.ts';
 import type { Amount, Effect, Explanation, TokenHint } from '../shared/types.ts';
-import { fromBase64, isAddress, multipleAccounts, TOKEN_PROGRAMS } from './solana.ts';
+import { isAddress, multipleAccounts, TOKEN_PROGRAMS } from './solana.ts';
 
 /** Where a mint account keeps its decimals. */
 const MINT_DECIMALS_OFFSET = 44;

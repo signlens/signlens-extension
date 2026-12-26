@@ -5,19 +5,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { startTestServer } from '../../test/server.ts';
+import { fromBase64, toBase64 } from '../shared/base64.ts';
+import { messageAccounts, tableLookups } from '../shared/transaction.ts';
 import {
     ACCOUNTS_PER_CALL,
     base58Decode,
     base58Encode,
     CALLS_AT_ONCE,
-    fromBase64,
     isAddress,
     loadedAddresses,
-    messageAccounts,
     multipleAccounts,
     readAccountList,
-    tableLookups,
-    toBase64,
     tokenBalance,
 } from './solana.ts';
 
@@ -55,11 +53,6 @@ test('base58 round-trips an address and refuses what is not one', () => {
     assert.equal(base58Decode('0OIl'), null);
     assert.equal(base58Decode(`1${usdc}`), null, 'a leading 1 must mean a leading zero byte');
     assert.equal(isAddress(42), false);
-});
-
-test('base64 round-trips bytes', () => {
-    const bytes = new Uint8Array([0, 1, 2, 250, 255]);
-    assert.deepEqual(fromBase64(toBase64(bytes)), bytes);
 });
 
 test('a legacy transaction has no lookup tables and its accounts carry the right flags', () => {

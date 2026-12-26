@@ -221,7 +221,7 @@ browser APIs and rules. Each module's Node test sits beside it.
 | | `sites.ts`: in watch-only mode, the sites allowed to see the watched address, and the window that asks |
 | | `feedback.ts`: the feedback records |
 | | `welcome.ts`: which installs open the setup page |
-| | `solana.ts`: the little of Solana's wire format the worker needs |
+| | `solana.ts`: the calls to a Solana RPC, and what an account it answers with holds |
 | `src/ui/` | the extension's own pages |
 | | `popup.ts`, `pages.ts`: the popup; the pages SignLens runs on, and what the popup says over one it does not |
 | | `confirm.ts`, `connect.ts`, `address.ts`, `wallet.ts`, `windows.ts`, `dom.ts`: the window, the window that asks to show a site the watched address, the one that asks whether an address is yours, the one that asks which wallet signs, and what they share |
@@ -230,7 +230,7 @@ browser APIs and rules. Each module's Node test sits beside it.
 | | `welcome.ts`, `access.ts`, `yours.ts`: the setup page a new install opens; the access to sites the settings need, which the popup and the setup page ask for; your addresses as a list, in both |
 | `src/shared/` | what the worker and the pages both use, and nothing of either |
 | | `types.ts`: the contract: the explanation document, the request, the feedback record, the API's status |
-| | `programs.ts`: the program each instruction of a transaction calls, which a report says, read from its bytes |
+| | `transaction.ts`: what is read of a Solana transaction's own bytes, in one place: its accounts, its lookup tables, and the program each instruction calls, which a report says |
 | | `model.ts`: what SignLens keeps of a request: its rows (explained, failed, a message, a site asking, an address not yours) and what became of it |
 | | `messages.ts`: the messages and who may send what |
 | | `store.ts`: the extension's storage, typed by key, and the queue its read-then-write changes go through |
@@ -238,7 +238,7 @@ browser APIs and rules. Each module's Node test sits beside it.
 | | `consent.ts`: in Firefox, the user's say on whether a rating carries the site |
 | | `verdict.ts`: the verdict words and which is worst, for the badge and the window |
 | | `fluent.ts`, `words.ts`, `catalog.ts`: a message worded for a locale; the interface's words in its locale, else in English; the messages, compiled from `locales/` (generated) |
-| | `text.ts`, `json.ts`, `base58.ts`: text from elsewhere made safe to show; objects read from elsewhere; addresses |
+| | `text.ts`, `json.ts`, `base58.ts`, `base64.ts`: text from elsewhere made safe to show; objects read from elsewhere; addresses; bytes as text |
 | `src/manifest.test.ts`, `src/layout.test.ts`, `src/icons.test.ts`, `src/release-notes.test.ts` | the manifest, the Firefox manifest, and the host permissions against the endpoint rule; the folders, and what each may import; the icons against their one drawing; a release's notes against the changelog |
 | `locales/` | the interface's words, a folder of Fluent files per locale, English the source |
 | `static/` | the manifest, the pages, the stylesheet and the icons, copied as they are into the build |

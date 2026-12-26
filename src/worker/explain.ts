@@ -6,6 +6,7 @@
 // shown as it is. Needs `fetch` and nothing of the browser's, so it runs
 // in Node under test as it does in the worker.
 
+import { fromBase64 } from '../shared/base64.ts';
 import {
     type ExplainPayload,
     MAX_MESSAGE_BASE64,
@@ -36,7 +37,7 @@ import { GONE, STOPPED_WAITING } from './gate.ts';
 import { tokenHints, unknownMints } from './hints.ts';
 import { readerLocales } from './locale.ts';
 import { type SimulationResult, simulate } from './simulation.ts';
-import { fromBase64, isAddress, type LoadedAddresses } from './solana.ts';
+import { isAddress, type LoadedAddresses } from './solana.ts';
 import { resolveTables } from './tables.ts';
 
 /** Where a request came from, for the capture. */

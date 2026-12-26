@@ -4,8 +4,9 @@
 // read again when a transaction uses an index it lacks.
 
 import { describe } from '../shared/text.ts';
+import { tableLookups } from '../shared/transaction.ts';
 import { t } from '../shared/words.ts';
-import { fetchLookupTables, type LoadedAddresses, loadedAddresses, tableLookups } from './solana.ts';
+import { fetchLookupTables, type LoadedAddresses, loadedAddresses } from './solana.ts';
 
 /** Lookup tables read in this worker's life, by RPC and address, with when; a table can change, so not for long. */
 const tableCache = new Map<string, { at: number; data: Uint8Array }>();

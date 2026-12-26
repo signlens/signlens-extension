@@ -4,7 +4,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { base58Encode } from './base58.ts';
-import { base64Bytes, instructionPrograms } from './programs.ts';
+import { fromBase64, toBase64 } from './base64.ts';
+import { instructionPrograms } from './transaction.ts';
 
 const key = (n: number) => new Uint8Array(32).fill(n);
 const bytes = (...parts: (number | Uint8Array)[]) => Uint8Array.from(parts.flatMap((p) => (typeof p === 'number' ? [p] : [...p])));
@@ -86,6 +87,8 @@ test('a truncated transaction or an index past the keys is refused', () => {
 });
 
 test('base64 is read, and text that is not base64 is not', () => {
-    assert.deepEqual(base64Bytes('AQID'), Uint8Array.from([1, 2, 3]));
-    assert.equal(base64Bytes('***'), null);
+    const bytes = new Uint8Array([0, 1, 2, 250, 255]);
+    assert.deepEqual(fromBase64(toBase64(bytes)), bytes);
+    assert.deepEqual(fromBase64('AQID'), Uint8Array.from([1, 2, 3]));
+    assert.throws(() => fromBase64('***'));
 });

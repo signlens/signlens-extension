@@ -297,7 +297,7 @@
     // Before a session: legacy and v0, which every wallet took before v1
     // (SIMD-0385) went live.
     const BEFORE_V1: readonly TransactionVersion[] = freeze<TransactionVersion[]>(['legacy', 0]);
-    // What the extension reads (worker/solana.ts, shared/programs.ts): the most it lists.
+    // What the extension reads (shared/transaction.ts): the most it lists.
     const READ: readonly TransactionVersion[] = freeze<TransactionVersion[]>(['legacy', 0, 1]);
     const NO_SESSION: Versions = freeze({ sign: BEFORE_V1, send: BEFORE_V1 });
     // Watching, nothing is signed: all the extension reads.
