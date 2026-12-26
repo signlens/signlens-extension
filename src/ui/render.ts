@@ -424,10 +424,10 @@ function sectionIndex(section: Section): number | null {
     return kind.type === 'instruction' || kind.type === 'nested' ? kind.value.index : null;
 }
 
-/** A section as a disclosure: its title, its subtitle, and its fields as a definition list. */
 /** The engine's message that heads the section of an app's own description of a call (the engine's `evm-described-title`). */
 const APP_DESCRIPTION = 'evm-described-title';
 
+/** A section as a disclosure: its title, its subtitle, and its fields as a definition list. */
 function sectionNode(section: Section, open: boolean, nested: HTMLElement[]): HTMLDivElement {
     const label = element('span', 'section-head');
     const index = sectionIndex(section);

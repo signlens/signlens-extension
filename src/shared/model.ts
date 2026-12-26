@@ -118,8 +118,7 @@ export interface Entry {
     rows: Row[];
 }
 
-/** An answer as the window and the popup keep it: where it came from and what became of it. */
-/** What became of it is its `Outcome`: absent from a request that never got so far. */
+/** An answer as the window and the popup keep it: where it came from and what became of it (its `Outcome`, absent from a request that never got so far). */
 export interface HistoryEntry extends Entry, Partial<Outcome> {
     time: number;
     origin?: string;

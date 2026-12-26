@@ -7,9 +7,12 @@
 // What leaves the browser is the request itself, the chain, your
 // Ethereum addresses, so that the explanation can say "you", those of
 // your address book, with stand-ins for their names (contacts.ts), so
-// that it can tell a contact from a lookalike, and for a
-// contract the request calls that is a proxy, the implementation it
-// points to, which the page read from the wallet's node. The page's
+// that it can tell a contact from a lookalike, your languages, and what the
+// worker read from the RPC in the settings, never through the page: the
+// code each contract the request calls points to, if it is a proxy
+// (proxies.ts), the code that runs the function called, if it is a
+// diamond (diamonds.ts), and the tokens and the holder of a liquidity
+// position it names by number (positions.ts). The page's
 // origin goes only with a sign-in message, whose whole point is the site
 // it names, which the engine checks against it, and in Firefox only once
 // the user allowed the site to leave the browser (consent.ts). An address is yours when

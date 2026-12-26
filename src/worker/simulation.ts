@@ -9,7 +9,6 @@ import { messageAccounts } from '../shared/transaction.ts';
 import type { SimulatedChange, Simulation, TokenAccounts } from '../shared/types.ts';
 import { type Balance, type LoadedAddresses, multipleAccounts, type RpcAccount, readAccountList, rpcCall, tokenBalance } from './solana.ts';
 
-/** What `simulateTransaction` answers, as far as it is read. */
 /** A simulation's answer as read (`readSimulation`): the node's error (null when it ran through), its logs, its units, the accounts after. */
 export interface SimulationOutcome {
     err: unknown;

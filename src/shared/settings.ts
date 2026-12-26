@@ -13,7 +13,7 @@ export interface Settings {
     /** 'passthrough': explain every request, then hand it to the wallet you sign with. 'watch': connect as `address`, explain, and refuse. */
     mode: Mode;
     address: string;
-    /** Name of the wallet to pass requests to; empty for the first one found. */
+    /** Name of the wallet to pass requests to; empty until one is chosen: a connect to a page with several then asks which (requests.ts), and a page that reconnects by itself gets the first found. */
     upstream: string;
     /** The SignLens API that computes the explanations (beta). Later the engine runs inside the extension and this goes. */
     apiUrl: string;
@@ -43,12 +43,12 @@ export interface Settings {
     /**
      * Stand before an Ethereum wallet too: SignLens announces itself
      * as a wallet to Ethereum dapps, explains what is to be signed, and
-     * passes requests to the wallet named in `evmUpstream`, or the first found.
+     * passes requests to the wallet `evmUpstream` stands for.
      */
     evm: boolean;
-    /** Name of the Ethereum wallet to pass requests to, as it announces itself (MetaMask, Rabby); empty for the first one found. Apart from `upstream`: the two need not be one wallet. */
+    /** Name of the Ethereum wallet to pass requests to, as it announces itself (MetaMask, Rabby); empty until one is chosen: then the namesake of `upstream`, else the page's only one, else the reader is asked which, and never the first found. Apart from `upstream`: the two need not be one wallet. */
     evmUpstream: string;
-    /** The RPC asked what an Ethereum request does not say and an explanation needs: the tokens of a liquidity position it names by number. Asked from the worker, never through the page. */
+    /** The RPC asked what an Ethereum request does not say and an explanation needs: which code a proxy points to and a diamond runs (proxies.ts, diamonds.ts), and the tokens and the holder of a liquidity position it names by number (positions.ts). Asked from the worker, never through the page. */
     ethereumRpcUrl: string;
     /** The same, for Base. */
     baseRpcUrl: string;

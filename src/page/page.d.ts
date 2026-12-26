@@ -13,7 +13,7 @@ declare namespace SignLensPage {
         upstream: string;
         /** Whether SignLens stands before an Ethereum wallet too: off, the page gets no Ethereum provider of SignLens's. */
         evm: boolean;
-        /** The Ethereum wallet requests go to, by the name it announces; empty for the first found. */
+        /** The Ethereum wallet requests go to, by the name it announces; empty until one is chosen, never the first found. */
         evmUpstream: string;
     }
 
