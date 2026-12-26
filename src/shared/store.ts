@@ -2,8 +2,8 @@
 // (the settings and the sites allowed, which last) and in session storage
 // (what one browser session keeps: the history and the badge's count, the
 // requests waiting in a window, the wallets each tab has, the popup's
-// view), and one queue for the writes that read first, so that two at
-// once cannot undo each other. A request waiting in a window comes before
+// view), and one queue, across the pages and the worker, for the writes
+// that read first, so that two at once cannot undo each other. A request waiting in a window comes before
 // the history when the browser runs out of room. Storage holds what this
 // module wrote, perhaps under an earlier version: what it reads back is
 // taken as written, and what must hold whatever was written there (an
@@ -124,7 +124,8 @@ export async function getPending<P extends keyof Pending>(page: P, id: string): 
 }
 
 export function dropPending(page: keyof Pending, id: string): Promise<void> {
-    return session.remove(pendingKey(page, id));
+    // After a write of the same request that is still under way, which would otherwise put it back.
+    return inTurn(() => session.remove(pendingKey(page, id)));
 }
 
 /**
@@ -141,14 +142,33 @@ export function dropStalePending(): Promise<void> {
     });
 }
 
+/** The lock a write that reads first holds: one for the extension, which its pages and its worker share. */
+const LOCK = 'storage';
+
 let queue: Promise<unknown> = Promise.resolve();
 
 /**
- * Runs `write` after every write queued before it, in this context. A
- * failure is the caller's to handle, and does not stop the writes after.
+ * Runs `write` after every write queued before it, in this page and in any
+ * other of the extension's. A failure is the caller's to handle, and does
+ * not stop the writes after. Not to be called from inside a `write`: each
+ * would wait for the other.
  */
 export function inTurn<T>(write: () => Promise<T>): Promise<T> {
-    const run = queue.then(write);
+    const run = queue.then(() => locked(write));
     queue = run.catch(() => {});
     return run;
+}
+
+/** Runs `write` alone among the extension's pages. A browser that refuses the lock (it may, with storage blocked for sites) leaves the queue of this page alone, rather than nothing kept at all. */
+async function locked<T>(write: () => Promise<T>): Promise<T> {
+    let begun = false;
+    try {
+        return await navigator.locks.request(LOCK, () => {
+            begun = true;
+            return write();
+        });
+    } catch (error) {
+        if (begun) throw error;
+        return write();
+    }
 }

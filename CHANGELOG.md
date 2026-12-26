@@ -64,6 +64,8 @@ uses [Semantic Versioning](https://semver.org/).
   wallet chosen while the page's list was still loading stays chosen.
 - The settings no longer say "Saved" of a server or a watch-only address
   they refused, nor keep saying it when the requests are cleared meanwhile.
+- Two of the extension's windows that add a contact, or one of your
+  addresses, at the same moment both keep theirs. One could undo the other.
 
 ## [0.4.0] - 2026-12-04
 

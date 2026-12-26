@@ -214,3 +214,38 @@ test('a pasted list with a line that is no contact adds nothing, and names the l
     await expect(name).toHaveValue('Bob');
     expect(await kept()).toBe('');
 });
+
+test('contacts added in two windows at once are both kept', async ({ context, extensionId, popup, worker }) => {
+    const other = await context.newPage();
+    await other.goto(`chrome-extension://${extensionId}/popup.html`);
+    await expect(other.locator('#address-book')).toHaveAttribute('data-ready', 'true');
+    const lists = [
+        `Bob = ${RECIPIENT}\nEve = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`,
+        `Carol = ${LOOKALIKE}\nDan = TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`,
+    ];
+    // Both pages act at one moment, so each would read the list before the other wrote it.
+    const at = Date.now() + 500;
+    await Promise.all(
+        [popup, other].map((page, i) =>
+            page.evaluate(
+                async ({ text, moment }) => {
+                    const clipboardData = new DataTransfer();
+                    clipboardData.setData('text', text);
+                    while (Date.now() < moment) await new Promise((resolve) => setTimeout(resolve, 0));
+                    const paste = new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true });
+                    document.querySelector('.contacts-name')?.dispatchEvent(paste);
+                },
+                { text: lists[i] ?? '', moment: at },
+            ),
+        ),
+    );
+    const names = () =>
+        worker.evaluate(async () => {
+            const { contacts } = await chrome.storage.local.get('contacts');
+            return String(contacts)
+                .split('\n')
+                .map((line) => line.split(' = ')[0])
+                .sort();
+        });
+    await expect.poll(names, { timeout: 3_000 }).toEqual(['Bob', 'Carol', 'Dan', 'Eve']);
+});
