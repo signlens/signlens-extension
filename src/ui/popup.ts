@@ -35,21 +35,37 @@ function listed(items: readonly (string | number)[]): string {
     return items.join(t('popup-list-separator'));
 }
 
+/** The select of the settings' form named `name`. */
+function choice(name: 'upstream' | 'evmUpstream'): HTMLSelectElement {
+    return form.elements.namedItem(name) as HTMLSelectElement;
+}
+
+/** Shows `wallet` as the one `select` has chosen, offered there if it was not. */
+function pick(select: HTMLSelectElement, wallet: string): void {
+    if (![...select.options].some((option) => option.value === wallet)) select.append(new Option(wallet, wallet));
+    select.value = wallet;
+}
+
+/** Offers in `select` the wallets `found` on the page, then those it offered before, marked as not there. The choice in it stays: it may have been made since the search began. */
+function offer(select: HTMLSelectElement, found: readonly string[]): void {
+    const chosen = select.value;
+    const others = [...select.options].map((option) => option.value).filter((name) => name !== '' && !found.includes(name));
+    select.replaceChildren(
+        new Option(t('popup-upstream-ask'), ''),
+        ...[...new Set(found)].map((name) => new Option(name, name)),
+        ...others.map((name) => new Option(t('popup-upstream-elsewhere', { wallet: name }), name)),
+    );
+    select.value = chosen;
+}
+
 /**
  * The wallets the dapp in the current tab has announced, as the choices
- * of the pass-through wallet. The saved choice stays listed even when the
- * tab does not have it, so it is not lost by opening the popup elsewhere.
+ * of the pass-through wallet, beside the saved ones, which are in place
+ * before. A saved choice stays listed even when the tab does not have it,
+ * so it is not lost by opening the popup elsewhere.
  */
-async function showWallets(saved: string, savedEthereum: string): Promise<void> {
-    const select = form.elements.namedItem('upstream') as HTMLSelectElement;
+async function showWallets(): Promise<void> {
     const hint = byId('upstream-hint');
-    // The saved choice is in place before anything is awaited, so a save
-    // meanwhile (any input in the form) keeps it rather than clearing it.
-    select.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(saved ? [new Option(saved, saved)] : []));
-    select.value = saved;
-    const ethereum = form.elements.namedItem('evmUpstream') as HTMLSelectElement;
-    ethereum.replaceChildren(new Option(t('popup-upstream-ask'), ''), ...(savedEthereum ? [new Option(savedEthereum, savedEthereum)] : []));
-    ethereum.value = savedEthereum;
     let tabId: number | undefined;
     let url: string | undefined;
     try {
@@ -79,19 +95,9 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
             running = false;
         }
     }
-    // The page's Ethereum wallets, the saved one kept listed as the Solana one is.
     const foundEthereum = list?.ethereum ?? [];
-    const namesEthereum = [
-        ...new Set([...foundEthereum, ...(savedEthereum && !foundEthereum.includes(savedEthereum) ? [savedEthereum] : [])]),
-    ];
-    ethereum.replaceChildren(
-        new Option(t('popup-upstream-ask'), ''),
-        ...namesEthereum.map(
-            (name) => new Option(foundEthereum.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name),
-        ),
-    );
-    ethereum.value = savedEthereum;
-    if (ethereum.value !== savedEthereum) ethereum.value = '';
+    offer(choice('evmUpstream'), foundEthereum);
+    offer(choice('upstream'), found);
     // Said once: where the page has no wallet at all, the Solana one's line says why.
     const solanaSays = found.length === 0 && field('mode').value !== 'watch';
     byId('evmUpstream-note').textContent = foundEthereum.length
@@ -99,13 +105,6 @@ async function showWallets(saved: string, savedEthereum: string): Promise<void> 
         : solanaSays
           ? ''
           : t('popup-evm-upstream-none');
-    const names = [...new Set([...found, ...(saved && !found.includes(saved) ? [saved] : [])])];
-    select.replaceChildren(
-        new Option(t('popup-upstream-ask'), ''),
-        ...names.map((name) => new Option(found.includes(name) ? name : t('popup-upstream-elsewhere', { wallet: name }), name)),
-    );
-    select.value = saved;
-    if (select.value !== saved) select.value = '';
     if (found.length) {
         hint.textContent = list
             ? t('popup-upstream-found', { site: withoutScheme(list.origin), wallets: listed(found) })
@@ -170,6 +169,9 @@ function showModeFields(): void {
     // In watch mode "you" is the watched address.
     byId('my-addresses-field').hidden = watch;
     byId('token-api-field').hidden = !field('lookupTokens').checked;
+    // The wallet's name, and the RPCs, are asked for only while SignLens stands before an Ethereum wallet.
+    byId('evm-upstream-field').hidden = !field('evm').checked;
+    byId('evm-rpc-fields').hidden = !field('evm').checked;
 }
 
 function checkAddress(): void {
@@ -221,26 +223,46 @@ async function checkEngine(): Promise<void> {
     byId('engine-more').hidden = toggle.hidden || toggle.getAttribute('aria-expanded') !== 'true';
 }
 
-function save(): void {
+const CHECKS = ['askFirst', 'lookupTokens', 'simulate', 'lookupAccounts', 'evm'] as const;
+
+/** The setting the form's field `name` holds; `null` for a half-typed address, which is not saved, as a connected dapp follows every change, and for a field that is no setting. */
+function typed(name: string): Partial<Settings> | null {
+    if (name === 'mode') return { mode: field('mode').value === 'watch' ? 'watch' : 'passthrough' };
+    if (name === 'upstream' || name === 'evmUpstream') return { [name]: choice(name).value.trim() };
+    if (name === 'address') {
+        const address = field('address').value.trim();
+        return address === '' || addressBytes(address) ? { address } : null;
+    }
+    const check = CHECKS.find((each) => each === name);
+    return check ? { [check]: field(check).checked } : null;
+}
+
+/** Saves the setting the form's field `name` holds, and no other: the rest of the form may be older than what is stored. */
+function save(name: string): void {
     showModeFields();
     checkAddress();
-    const address = field('address').value.trim();
-    const update: Partial<Settings> = {
-        mode: field('mode').value === 'watch' ? 'watch' : 'passthrough',
-        // Half-typed addresses are not saved: a connected dapp follows every change.
-        ...(address === '' || addressBytes(address) ? { address } : {}),
-        upstream: (form.elements.namedItem('upstream') as HTMLSelectElement).value.trim(),
-        askFirst: field('askFirst').checked,
-        lookupTokens: field('lookupTokens').checked,
-        simulate: field('simulate').checked,
-        lookupAccounts: field('lookupAccounts').checked,
-        evm: field('evm').checked,
-        evmUpstream: (form.elements.namedItem('evmUpstream') as HTMLSelectElement).value.trim(),
-    };
-    // The wallet's name is asked for only while SignLens stands before one.
-    byId('evm-upstream-field').hidden = !field('evm').checked;
-    byId('evm-rpc-fields').hidden = !field('evm').checked;
-    void saved(local.set(update));
+    const update = typed(name);
+    if (update) void saved(local.set(update));
+}
+
+/** Shows `config` in the form: every setting as the popup opens, then each that changes, here or elsewhere. A text being typed is left alone. */
+function fill(config: Partial<Settings>): void {
+    if (config.mode !== undefined) field('mode').value = config.mode;
+    for (const name of CHECKS) if (config[name] !== undefined) field(name).checked = config[name];
+    for (const name of ['upstream', 'evmUpstream'] as const) if (config[name] !== undefined) pick(choice(name), config[name]);
+    for (const name of ['address', ...ENDPOINTS] as const) {
+        const value = config[name];
+        if (value === undefined || field(name) === document.activeElement) continue;
+        field(name).value = value;
+        if (name === 'address') continue;
+        // An address kept from before that is no longer taken (plain http to a
+        // LAN host, say) is not used: say so, rather than leave every request
+        // to fail with no word here.
+        flagEndpoint(name, endpointProblem(value));
+        showDefault(name);
+    }
+    showModeFields();
+    checkAddress();
 }
 
 /** Says in the status line `status` when the worker did not do what it was asked (`failed`), and stops saying so once it does. */
@@ -305,36 +327,24 @@ function showDefault(name: (typeof ENDPOINTS)[number]): void {
 }
 
 /**
- * The endpoints as typed, saved at each key: the popup closes on Escape or
- * a click outside without telling the field it was left, so a pasted
- * address must already be kept. A usable address is kept, one that is not
- * is not saved (and, once the field is left, `flag` says why), and the
- * default or an empty field is removed from storage, so that a later
- * default reaches it. Both writes leave before anything is awaited.
+ * The endpoint `name` as typed, saved at each key: the popup closes on
+ * Escape or a click outside without telling the field it was left, so a
+ * pasted address must already be kept. A usable address is kept, one that
+ * is not is not saved (and, once the field is left, `flag` says why), and
+ * the default or an empty field is removed from storage, so that a later
+ * default reaches it. The write leaves before anything is awaited.
  */
-async function saveEndpoints(flag: boolean): Promise<void> {
-    const update: Partial<Settings> = {};
-    const reset: (typeof ENDPOINTS)[number][] = [];
-    const refused: [(typeof ENDPOINTS)[number], string][] = [];
-    for (const name of ENDPOINTS) {
-        const value = field(name).value.trim();
-        const problem = value === '' ? null : endpointProblem(value);
-        showDefault(name);
-        if (problem) {
-            refused.push([name, problem]);
-            continue;
-        }
-        flagEndpoint(name, null);
-        if (value === '' || value === DEFAULTS[name]) reset.push(name);
-        else update[name] = value;
+async function saveEndpoint(name: (typeof ENDPOINTS)[number], flag: boolean): Promise<void> {
+    const value = field(name).value.trim();
+    const problem = value === '' ? null : endpointProblem(value);
+    showDefault(name);
+    if (problem) {
+        // What is kept in its place: the address saved before, untouched.
+        if (flag) flagEndpoint(name, problem, (await settings())[name]);
+        return;
     }
-    const writes = saved(Promise.all([local.set(update), local.remove(...reset)]).then(() => {}));
-    if (flag && refused.length > 0) {
-        // What is kept in place of each: the address saved before, untouched by these writes.
-        const config = await settings();
-        for (const [name, problem] of refused) flagEndpoint(name, problem, config[name]);
-    }
-    await writes;
+    flagEndpoint(name, null);
+    await saved(value === '' || value === DEFAULTS[name] ? local.remove(name) : local.set({ [name]: value }));
 }
 
 /** An item of a list `updateList` keeps, and how to make it the first time. */
@@ -581,36 +591,12 @@ async function start(): Promise<void> {
         },
     });
     showInstructions = config.showInstructions;
-    field('mode').value = config.mode;
-    field('address').value = config.address;
+    for (const name of ENDPOINTS) field(name).placeholder = DEFAULTS[name];
+    fill(config);
     // The list may wait on a tab that never answers: nothing else waits on it.
-    void showWallets(config.upstream, config.evmUpstream);
-    field('askFirst').checked = config.askFirst;
-    field('apiUrl').value = config.apiUrl;
-    field('rpcUrl').value = config.rpcUrl;
-    field('lookupTokens').checked = config.lookupTokens;
-    field('simulate').checked = config.simulate;
-    field('lookupAccounts').checked = config.lookupAccounts;
-    field('evm').checked = config.evm;
-    byId('evm-upstream-field').hidden = !config.evm;
-    field('tokenApiUrl').value = config.tokenApiUrl;
-    field('ethereumRpcUrl').value = config.ethereumRpcUrl;
-    field('baseRpcUrl').value = config.baseRpcUrl;
-    byId('evm-rpc-fields').hidden = !config.evm;
-    // An address kept from before that is no longer taken (plain http to a
-    // LAN host, say) is not used: say so, rather than leave every request
-    // to fail with no word here.
-    const problems = ENDPOINTS.map((name) => {
-        const problem = endpointProblem(config[name]);
-        flagEndpoint(name, problem);
-        field(name).placeholder = DEFAULTS[name];
-        showDefault(name);
-        return problem;
-    });
+    void showWallets();
     // What needs a look is not left behind a closed heading.
-    byId('advanced', HTMLDetailsElement).open = config.mode === 'watch' || problems.some(Boolean);
-    showModeFields();
-    checkAddress();
+    byId('advanced', HTMLDetailsElement).open = config.mode === 'watch' || ENDPOINTS.some((name) => endpointProblem(config[name]));
     void checkEngine();
     void showSites();
     byId('engine-toggle').addEventListener('click', () => {
@@ -620,11 +606,13 @@ async function start(): Promise<void> {
     });
 
     form.addEventListener('input', (event) => {
-        if ((ENDPOINTS as readonly string[]).includes((event.target as HTMLInputElement).name)) void saveEndpoints(false);
-        else save();
+        const { name } = event.target as HTMLInputElement;
+        const endpoint = ENDPOINTS.find((each) => each === name);
+        if (endpoint) void saveEndpoint(endpoint, false);
+        else save(name);
     });
     for (const name of ENDPOINTS) {
-        const used = () => void saveEndpoints(true).then(checkEngine).then(checkPermissions);
+        const used = () => void saveEndpoint(name, true).then(checkEngine).then(checkPermissions);
         field(name).addEventListener('change', used);
         byId(`${name}-default`).addEventListener('click', () => {
             field(name).value = DEFAULTS[name];
@@ -634,7 +622,7 @@ async function start(): Promise<void> {
         });
     }
     form.addEventListener('submit', (event) => event.preventDefault());
-    // The form saves the box with its other fields; Firefox's question about a sign-in's site goes with it (ethereum.ts).
+    // The form saves the box, as it does its other fields; Firefox's question about a sign-in's site goes with it (ethereum.ts).
     void ethereumChoice(field('evm'), byId('evm-site-field'), byId('evm-site', HTMLButtonElement), null);
 
     byId('setup-again').addEventListener('click', openSetup);
@@ -653,6 +641,14 @@ async function start(): Promise<void> {
         tab.addEventListener('click', () => showView(tab.dataset.view ?? 'requests', true));
         tab.addEventListener('keydown', onTabKey);
     }
+    onChange('local', (changes) => {
+        // One taken out of storage is its default again.
+        const changed = (Object.keys(DEFAULTS) as (keyof Settings)[]).filter((name) => name in changes);
+        fill(Object.fromEntries(changed.map((name) => [name, changes[name] ?? DEFAULTS[name]])));
+        if ('showInstructions' in changes) showInstructions = Boolean(changes.showInstructions);
+        if ('watchSites' in changes || 'address' in changes) void showSites();
+        if ('mode' in changes || 'myAddresses' in changes) void showSetup();
+    });
     const { history = [], unseen = 0, view = '' } = await session.get('history', 'unseen', 'view');
     renderHistory(history);
     showUnseen(unseen);
@@ -662,11 +658,6 @@ async function start(): Promise<void> {
     // New requests open on the requests; otherwise the view last used, and
     // the settings until there is a request to show.
     showView(unseen > 0 || !view ? (history.length > 0 ? 'requests' : 'settings') : view);
-    onChange('local', (changes) => {
-        if ('showInstructions' in changes) showInstructions = Boolean(changes.showInstructions);
-        if ('watchSites' in changes || 'address' in changes) void showSites();
-        if ('mode' in changes || 'myAddresses' in changes) void showSetup();
-    });
     onChange('session', (changes) => {
         if ('history' in changes) renderHistory(changes.history ?? []);
     });

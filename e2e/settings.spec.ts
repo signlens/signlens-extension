@@ -235,3 +235,62 @@ test('a named wallet the page does not have refuses the connect and says so in t
     await expect(popup.locator('#history > li')).toHaveCount(1);
     await expect(popup.locator('#unseen')).toBeHidden();
 });
+
+test('a change saves its own setting: another made elsewhere since the popup opened stays, and shows', async ({
+    context,
+    extensionId,
+    popup,
+    worker,
+}) => {
+    const other = await context.newPage();
+    await other.goto(`chrome-extension://${extensionId}/popup.html`);
+    await expect(other.locator('#engine-status')).toHaveClass(/\b(up|down)\b/);
+    const stored = () => worker.evaluate(() => chrome.storage.local.get(['askFirst', 'simulate', 'upstream', 'rpcUrl', 'apiUrl']));
+    await openAdvanced(popup);
+    await openAdvanced(other);
+    await other.getByRole('checkbox', { name: 'Show the explanation and ask first' }).uncheck();
+    await other.getByRole('textbox', { name: 'RPC for Solana' }).fill('https://rpc.example.com');
+    await worker.evaluate(() => chrome.storage.local.set({ upstream: 'Solflare' }));
+    await expect.poll(stored).toEqual({ askFirst: false, rpcUrl: 'https://rpc.example.com', upstream: 'Solflare' });
+
+    await popup.getByRole('checkbox', { name: 'Simulate over the RPC' }).uncheck();
+    await popup.getByRole('textbox', { name: 'SignLens API' }).fill('https://api.example.com');
+    await expect.poll(stored).toEqual({
+        askFirst: false,
+        simulate: false,
+        rpcUrl: 'https://rpc.example.com',
+        apiUrl: 'https://api.example.com',
+        upstream: 'Solflare',
+    });
+    await expect(popup.getByRole('checkbox', { name: 'Show the explanation and ask first' })).not.toBeChecked();
+    await expect(popup.getByRole('textbox', { name: 'RPC for Solana' })).toHaveValue('https://rpc.example.com');
+    await expect(popup.getByLabel('Solana wallet')).toHaveValue('Solflare');
+    await expect(other.getByRole('checkbox', { name: 'Simulate over the RPC' })).not.toBeChecked();
+});
+
+test("a wallet chosen before the page's list arrives stays chosen", async ({ configure, popup, worker }) => {
+    await configure({ upstream: 'Solflare', evmUpstream: 'Rabby' });
+    // The list waits on the tab, which here answers when told to.
+    await popup.addInitScript(() => {
+        const query = chrome.tabs.query.bind(chrome.tabs);
+        const held = new Promise<void>((resolve) => Object.assign(window, { letTabsAnswer: resolve }));
+        chrome.tabs.query = (async (what: chrome.tabs.QueryInfo) => {
+            await held;
+            return query(what);
+        }) as typeof chrome.tabs.query;
+    });
+    await popup.reload();
+    const solana = popup.getByLabel('Solana wallet');
+    const ethereum = popup.getByLabel('Ethereum wallet');
+    await expect(solana).toHaveValue('Solflare');
+    await solana.selectOption('');
+    await ethereum.selectOption('');
+    const stored = () => worker.evaluate(() => chrome.storage.local.get(['upstream', 'evmUpstream']));
+    await expect.poll(stored).toEqual({ upstream: '', evmUpstream: '' });
+    await popup.evaluate(() => (window as unknown as { letTabsAnswer(): void }).letTabsAnswer());
+    await expect(popup.locator('#upstream-hint')).not.toBeEmpty();
+    await expect(solana).toHaveValue('');
+    await expect(ethereum).toHaveValue('');
+    // The one saved before can still be chosen again.
+    await expect(solana.locator('option')).toHaveText(['Ask me when a page has several', 'Solflare (not on this page)']);
+});

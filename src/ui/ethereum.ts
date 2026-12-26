@@ -13,8 +13,8 @@ import { local, onChange } from '../shared/store.ts';
 /**
  * Keeps `box` as the setting is, wherever it changes, and `ask`, inside
  * `field`, offered while Ethereum is on and the site may not be sent.
- * `save` writes the box's change; the settings' form, which saves all its
- * fields at once, passes none.
+ * `save` writes the box's change; the settings' form, which saves each
+ * of its fields as it changes, passes none.
  */
 export async function ethereumChoice(
     box: HTMLInputElement,

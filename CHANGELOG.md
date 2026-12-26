@@ -55,6 +55,14 @@ uses [Semantic Versioning](https://semver.org/).
 - Your Ethereum addresses are listed in the mixed case your wallet shows,
   to be held against it. They were all in lowercase.
 
+### Fixed
+
+- A change in the settings saves that setting only. The popup used to save
+  every field of its form, so one opened before a change made elsewhere
+  (in another window, or by choosing a wallet as a page connected) undid
+  that change with the next one. It also shows such a change now, and a
+  wallet chosen while the page's list was still loading stays chosen.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
