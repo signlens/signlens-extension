@@ -269,7 +269,8 @@ function fill(config: Partial<Settings>): void {
 /** Says in the status line `status` when the worker did not do what it was asked (`failed`), and stops saying so once it does. */
 async function done(action: Promise<boolean>, status: string, failed: string): Promise<void> {
     const ok = await action.catch(() => false);
-    clearTimeout(savedTimer);
+    // The clock is of "Saved" in the settings' own line: stopped for another line, that word would stay for good.
+    if (status === 'save-status') clearTimeout(savedTimer);
     byId(status).classList.remove('kept');
     byId(status).textContent = ok ? '' : failed;
 }

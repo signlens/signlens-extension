@@ -2,6 +2,7 @@
 // addresses reach the wallet.
 
 import type { Page } from '@playwright/test';
+import { feePayer, fixture } from '../test/server.ts';
 import { expect, test } from './support/extension.ts';
 
 const ADDRESS = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
@@ -318,4 +319,20 @@ test('nothing says "Saved" of a value that was refused', async ({ popup }) => {
     // Nor of a name not added to the address book yet, which is kept by its own button.
     await popup.getByRole('textbox', { name: 'Name of a new contact' }).fill('Bob');
     await never();
+});
+
+test('"Saved" goes after a moment, whatever the requests say meanwhile', async ({ configure, dapp, popup }) => {
+    const transfer = fixture('legacy_durable_nonce_token_transfer');
+    await configure({ mode: 'watch', address: feePayer(transfer.bytes), askFirst: false, lookupTokens: false, simulate: false });
+    await dapp.evaluate((base64: string) => window.sign('SignLens', base64), transfer.base64);
+    await popup.reload();
+    await expect(popup.locator('#history > li')).toHaveCount(1);
+    await popup.getByRole('tab', { name: 'Settings' }).click();
+    await popup.getByRole('checkbox', { name: 'Simulate over the RPC' }).check();
+    await expect(popup.locator('#save-status')).toHaveText('Saved');
+    await popup.getByRole('tab', { name: 'Requests' }).click();
+    await popup.getByRole('button', { name: 'Clear' }).click();
+    await expect(popup.locator('#history > li')).toHaveCount(0);
+    await popup.getByRole('tab', { name: 'Settings' }).click();
+    await expect(popup.locator('#save-status')).toBeEmpty({ timeout: 5_000 });
 });

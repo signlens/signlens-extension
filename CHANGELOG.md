@@ -63,7 +63,7 @@ uses [Semantic Versioning](https://semver.org/).
   that change with the next one. It also shows such a change now, and a
   wallet chosen while the page's list was still loading stays chosen.
 - The settings no longer say "Saved" of a server or a watch-only address
-  they refused.
+  they refused, nor keep saying it when the requests are cleared meanwhile.
 
 ## [0.4.0] - 2026-12-04
 
