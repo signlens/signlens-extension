@@ -50,23 +50,24 @@ carries the site and SignLens's version, which only Firefox asks about
 first (`src/shared/consent.ts`).
 
 ```text
-SignLens explains, in plain words, each Solana transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.
+SignLens explains, in plain words, each Solana or Ethereum transaction a dapp asks you to sign, before your wallet signs it, and says so when it cannot.
 
 Your wallet's preview shows what leaves your wallet. SignLens says where it goes and what it is for: a deposit into a lending market, a liquidity position, a stake, a leveraged order, or a drain.
 
 How it works
 
-- In a dapp, connect SignLens as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet.
+- In a dapp, connect SignLens as your wallet. SignLens connects, in turn, to the wallet you already use: Phantom, Backpack, Solflare or another Solana wallet, and MetaMask, Rabby or another Ethereum wallet.
 - Each request opens the SignLens window first: the verdict (OK, Warning or Blocked), what the transaction does, and what SignLens found.
-- Continue, and the exact transaction SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
+- Continue, and the exact request SignLens explained goes to your wallet, which asks you as usual. SignLens holds no keys and signs nothing.
 
 What it warns about
 
 - An account or a whole wallet handed to someone else, which moves nothing when you sign
 - Spending rights, an unlimited one spelled out
+- Ethereum permits, which let someone take your tokens with nothing but your signature
 - Signatures that never expire (durable nonces)
 - Addresses that only look like yours or a contact's
-- Programs it has no reviewed description of, blocked rather than guessed
+- Solana programs it has no reviewed description of and Ethereum requests it cannot explain, blocked rather than guessed
 - Multisig approvals, with the proposal's steps read from your RPC
 - A swap that pays someone else
 
