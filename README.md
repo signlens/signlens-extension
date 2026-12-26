@@ -332,7 +332,7 @@ Transactions:
 A call SignLens has not reviewed, but whose app publishes its own description,
 is shown in the app's words with a warning. Everything else (other typed data,
 a bare hash, any other transaction) is shown and blocked; you can still pass
-it on with "Continue anyway". For an upgradeable (proxy) contract, SignLens
+it on with "Continue anyway". For an upgradeable contract (a proxy or a diamond), SignLens
 checks which code it currently runs and blocks the call if that is not the
 code it reviewed. See [Ethereum in Using SignLens](docs/guide.md#ethereum)
 for the details.
@@ -369,7 +369,8 @@ In short:
   Ethereum addresses in your address book (never their names) go to the
   API. The site is sent only with a sign-in message, and in Firefox only after
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
-  asked which code a proxy contract runs and which tokens a Uniswap or
+  asked which code an upgradeable contract runs, for the function called,
+  and which tokens a Uniswap or
   Aerodrome position holds; see [Ethereum](docs/guide.md#ethereum).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.

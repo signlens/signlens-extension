@@ -22,21 +22,29 @@ export const IMPLEMENTATION_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc
 /** The RPC setting of each chain a proxy is read on, by the chain's number as `eth_chainId` says it. */
 const RPCS: Readonly<Record<string, 'ethereumRpcUrl' | 'baseRpcUrl'>> = { '0x1': 'ethereumRpcUrl', '0x2105': 'baseRpcUrl' };
 
+/** The calls a request sends, as the page made them: a transaction is one, a batch lists its own. */
+export function callsOf(method: string, params: readonly unknown[]): readonly unknown[] {
+    const [first] = params;
+    if (method === 'eth_sendTransaction' || method === 'eth_signTransaction') return [first];
+    const calls = method === 'wallet_sendCalls' ? objectFields(first)?.calls : [];
+    return Array.isArray(calls) ? calls : [];
+}
+
 /**
  * The contracts a request to send calls, in lowercase, each once: a
  * transaction's `to`, or each call's of a batch.
  */
 export function callees(method: string, params: readonly unknown[]): string[] {
-    const [first] = params;
-    const calls =
-        method === 'wallet_sendCalls'
-            ? objectFields(first)?.calls
-            : method === 'eth_sendTransaction' || method === 'eth_signTransaction'
-              ? [first]
-              : [];
-    if (!Array.isArray(calls)) return [];
-    const found = calls.map((call) => evmAddress(objectFields(call)?.to)).filter((to): to is string => to !== null);
+    const found = callsOf(method, params)
+        .map((call) => evmAddress(objectFields(call)?.to))
+        .filter((to): to is string => to !== null);
     return [...new Set(found)];
+}
+
+/** The RPC the settings name for the chain the wallet is on; empty when they name none. */
+export function rpcOf(chain: string | null, config: Pick<Settings, 'ethereumRpcUrl' | 'baseRpcUrl'>): string {
+    const setting = chain === null ? undefined : RPCS[`0x${BigInt(chain).toString(16)}`];
+    return setting === undefined ? '' : config[setting];
 }
 
 /** The address a storage slot holds, when it holds one and nothing else: twelve bytes of zero, then twenty that are not all zero. Null for any other answer, and for an empty slot: a contract that is no such proxy. */
@@ -62,8 +70,7 @@ export async function implementationsOf(
     config: Pick<Settings, 'ethereumRpcUrl' | 'baseRpcUrl'>,
     stop?: AbortSignal,
 ): Promise<Record<string, string>> {
-    const setting = chain === null ? undefined : RPCS[`0x${BigInt(chain).toString(16)}`];
-    const rpc = setting === undefined ? '' : config[setting];
+    const rpc = rpcOf(chain, config);
     const asked = callees(method, params).slice(0, MAX_IMPLEMENTATIONS);
     if (rpc === '' || asked.length === 0) return {};
     const read = await Promise.all(
