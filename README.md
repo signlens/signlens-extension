@@ -347,8 +347,9 @@ In short:
 
 - **Sent to the SignLens API** (when explaining a transaction): the transaction
   bytes, addresses loaded from its Address Lookup Tables, the RPC simulation
-  outcome, your configured wallet addresses, and your address book addresses
-  (so SignLens can distinguish saved contacts from lookalike addresses).
+  outcome, your configured wallet addresses, your address book addresses
+  (so SignLens can distinguish saved contacts from lookalike addresses), and
+  your languages, to word the explanation in.
   Contact names never leave your browser, each name is replaced with a random
   per-request placeholder before leaving the extension.
 - **Retained by the API**: for each explanation, the API logs only the verdict,
@@ -370,12 +371,12 @@ In short:
 - **Ethereum requests** (while "Explain Ethereum requests" is on, as
   it is unless you turn it off): the request as the dapp made it (the text,
   typed data or transaction), the chain, your Ethereum addresses, and the
-  Ethereum addresses in your address book (never their names) go to the
-  API. The site is sent only with a sign-in message, and in Firefox only after
+  Ethereum addresses in your address book (never their names) and your
+  languages go to the API. The site is sent only with a sign-in message, and in Firefox only after
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
   asked which code an upgradeable contract runs, for the function called,
-  and which tokens a Uniswap or
-  Aerodrome position holds; see [Ethereum](docs/guide.md#ethereum).
+  which tokens a Uniswap or
+  Aerodrome position holds, and who holds the position; see [Ethereum](docs/guide.md#ethereum).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
 - **Solana's off-chain messages (`signMessage`)** never leave the extension.

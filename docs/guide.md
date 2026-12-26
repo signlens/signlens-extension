@@ -333,6 +333,9 @@ When explaining a transaction, the extension sends the SignLens API:
   so the explanation can label them as *"you"*
 - The addresses in your address book, so SignLens can distinguish saved
   contacts from lookalike (address-poisoning) addresses
+- Your languages: the one chosen in the settings, if any, then the ones your
+  browser asks for, at most eight in all, so that the explanation is worded in
+  the first of them SignLens has
 
 **Your contact names never leave your browser.** Each contact is sent with a
 fresh random placeholder per request that reveals nothing about the label, and
@@ -361,7 +364,7 @@ addresses" go with it, at most eight, so that the explanation can say "you";
 the one that signs is in the request already, as the dapp wrote it. The
 Ethereum addresses in your address book go with it too, each with a random
 placeholder for its name as for Solana, so that a lookalike of a contact is
-flagged. Your Solana addresses and contacts do not go with an Ethereum
+flagged. So do your languages, as above. Your Solana addresses and contacts do not go with an Ethereum
 request, nor your Ethereum ones with a Solana transaction.
 SignLens also reads from the wallet itself, which asks you nothing: its
 chain and its account. The chain is therefore the page's word. The
@@ -378,9 +381,10 @@ What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
 wallet's place: for each contract a transaction calls, the one storage
 slot that says which code a proxy points to, and the one that says which
-code a diamond runs the function called in; and the two tokens of a
-Uniswap (v3 or v4) or Aerodrome liquidity position, when a request names
-the position only by its number. Both go with the request, and the explanation shows
+code a diamond runs the function called in; and, when a request names a
+Uniswap (v3 or v4) or Aerodrome liquidity position only by its number, the
+position's two tokens and, for v3 and Aerodrome, who holds it. All of it
+goes with the request, and the explanation shows
 the tokens as what your RPC reports. See "What is
 sent to your RPC" below.
 
@@ -456,7 +460,9 @@ sends (for each transaction in the request):
 - The wallet method called by the dapp
 - What the window displayed to you: the verdict, the one-line summary (with any
   contact names redacted to `"a contact"`), the finding codes and severities,
-  and the program IDs read from the transaction
+  and the program IDs read from the transaction with the title each
+  instruction had
+- The language the explanation was in
 
 The raw transaction bytes (and its resolved lookup table addresses) are
 included **only** if you check **"Send this transaction to SignLens so it can
