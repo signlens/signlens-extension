@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { until } from '../../test/chrome.fake.ts';
 import { EVM_SIGNING } from '../worker/evm.ts';
+import { chainNamed } from '../worker/proxies.ts';
 
 interface Asked {
     type: string;
@@ -528,6 +529,14 @@ test('a transaction explained for one chain is not sent on another, which the wa
             ['personal_sign', ['hi', '0x00']],
         ] as [string, unknown[]][]) {
             assert.equal((await switched(method, params, () => '0x2105')).ok, `MetaMask signed ${method}`);
+        }
+        // A batch names its chain here when it does for the worker, which reads what it calls there.
+        const long = '0'.repeat(62);
+        const chains = ['0x1', '0x01', `0x${long}01`, `0x${long}001`, '0xffffffffffffffff', '0x10000000000000000', '0x', '0X1', '1', ''];
+        for (const chainId of [...chains, 1, 0, 8453, 1.5, -1, 2 ** 53 - 1, 2 ** 53, true, [1], {}, null]) {
+            const runsThere = typeof chainNamed({ chainId }) === 'bigint';
+            const { ok } = await switched('wallet_sendCalls', [{ calls: send, chainId }], () => '0x2105');
+            assert.equal(ok !== undefined, runsThere, JSON.stringify(chainId));
         }
     } finally {
         readFor = 10_000;

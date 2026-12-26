@@ -68,6 +68,11 @@ uses [Semantic Versioning](https://semver.org/).
 - An Ethereum transaction is refused when the wallet was switched to
   another chain while its explanation was open. It was passed on, and the
   wallet would have sent it on a chain it was not explained for.
+- Several calls in one request (`wallet_sendCalls`) that name another chain
+  than the wallet's are checked against the contracts of the chain they
+  name, and the window says they were explained for that one. Which code a
+  contract runs was read on the wallet's chain, where the same address can
+  run other code.
 - A wallet that never answers which chain or account it is on no longer
   holds a request up for ever: after ten seconds it is explained without.
 - A page could empty the list of requests, and hold SignLens up for

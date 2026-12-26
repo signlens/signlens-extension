@@ -34,7 +34,7 @@ import { facetsOf } from './diamonds.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
-import { implementationsOf } from './proxies.ts';
+import { chainOf, implementationsOf } from './proxies.ts';
 
 /** The wallet methods that ask for transactions: one, or a batch of calls. */
 const EVM_TRANSACTIONS: readonly string[] = ['eth_sendTransaction', 'eth_signTransaction', 'wallet_sendCalls'];
@@ -161,11 +161,13 @@ export async function explainEvm(
     if (params === null) return failed('worker-failed-evm-request');
     const chain = typeof payload.chainId === 'string' && /^0x[0-9a-fA-F]{1,16}$/.test(payload.chainId) ? payload.chainId : null;
     const site = /^https?:\/\/[^/]+$/.test(payload.origin) ? payload.origin : null;
+    // A batch runs on the chain it names, whichever the wallet is on, and what it calls is read there. The API is told the wallet's, and holds the two against each other.
+    const runsOn = chainOf(method, params, chain);
     // What the call names by number and does not say: read from the RPC, here and not in the page.
     const [positions, implementations, facets] = await Promise.all([
-        positionsOf(method, params, chain, config, stop),
-        implementationsOf(method, params, chain, config, stop),
-        facetsOf(method, params, chain, config, stop),
+        positionsOf(method, params, runsOn, config, stop),
+        implementationsOf(method, params, runsOn, config, stop),
+        facetsOf(method, params, runsOn, config, stop),
     ]);
     if (stop?.aborted) return stopped(stop.reason);
     const book = standIns(contacts);
@@ -194,7 +196,10 @@ export async function explainEvm(
         return { rows: [{ kind: 'failed', scope: 'transaction', error, capture }] };
     }
     // A transaction is what it is on one chain only: the window says which it was explained for.
-    const network = EVM_TRANSACTIONS.includes(method) ? /^eip155:([0-9]{1,20})$/.exec(document.chain)?.[1] : undefined;
+    // The document's is the wallet's, which is not where a batch that names another runs.
+    const batch = method === 'wallet_sendCalls';
+    const on = batch ? (runsOn === null ? '' : `eip155:${BigInt(runsOn)}`) : document.chain;
+    const network = EVM_TRANSACTIONS.includes(method) ? /^eip155:([0-9]{1,20})$/.exec(on)?.[1] : undefined;
     // The window and the history have the names; a rating reports none.
     const said = eachString(document, book.named);
     return {

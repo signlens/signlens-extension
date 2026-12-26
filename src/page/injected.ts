@@ -1039,7 +1039,7 @@
      * Whether what `method` asks for happens on the chain the wallet is on
      * at that moment, so that it is what was explained only while the wallet
      * stays there: a transaction, and a batch of calls that names no chain
-     * (as the engine reads a name). Not a batch that names one, which runs
+     * (read as `chainNamed` in worker/proxies.ts reads it). Not a batch that names one, which runs
      * there, nor a message or typed data: the bytes signed, with the chain
      * they name or without one, are the same whatever the wallet shows.
      */
@@ -1047,7 +1047,9 @@
         if (method === 'eth_sendTransaction' || method === 'eth_signTransaction') return true;
         if (method !== 'wallet_sendCalls') return false;
         const named = own(Array.isArray(params) ? params[0] : null, 'chainId');
-        return typeof named !== 'string' || !/^0x[0-9a-fA-F]+$/.test(named);
+        // By operators alone: `Number` is the page's.
+        if (typeof named === 'number') return !(named >= 0 && named <= 9_007_199_254_740_991 && named % 1 === 0);
+        return typeof named !== 'string' || !/^0x(?=.{1,64}$)0*[0-9a-fA-F]{1,16}$/.test(named);
     }
 
     async function evmRequest(args: unknown): Promise<unknown> {

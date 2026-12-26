@@ -378,7 +378,8 @@ blocked. After Continue the wallet is asked for its chain again: a
 transaction is refused when that is not the chain it was explained for, or
 the wallet does not say, and nothing is signed. A message or typed data is
 the same signature on any chain, and a `wallet_sendCalls` that names its
-chain runs there, so those go on.
+chain runs there, so those go on. The window then says it was explained
+for the chain it names, and warns when the wallet is on another.
 
 What an explanation rests on beyond that is read from an RPC, by
 SignLens itself and never through the page, which could answer in the
@@ -410,6 +411,7 @@ Your configured RPC (by default `solana-rpc.publicnode.com`) is queried for:
   Jupiter's `lite-api.jup.ag`)
 
 For an Ethereum request to send a transaction, the RPC set for its chain
+(for a `wallet_sendCalls` the one it names, whichever the wallet is on)
 (by default `ethereum-rpc.publicnode.com` and `base-rpc.publicnode.com`)
 is asked which code each contract the transaction calls points to, if it
 is a proxy, and which code runs the function called, if it is a diamond:

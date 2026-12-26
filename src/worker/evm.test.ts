@@ -386,6 +386,59 @@ test('the facet that runs a function of a diamond goes with the request', async 
     assert.equal('implementations' in sent(0), false);
 });
 
+test('a batch that names its chain is read on that chain, whichever the wallet is on', async () => {
+    const lifi = '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae';
+    const [onEthereum, onBase] = [`0x${'e'.repeat(40)}`, `0x${'b'.repeat(40)}`];
+    const base = await startTestServer();
+    try {
+        // The same contract on both chains, a diamond and behind a proxy, each run by other code there.
+        for (const [chain, code] of [
+            [server, onEthereum],
+            [base, onBase],
+        ] as const) {
+            chain.ethStorage(lifi, facetSlot('0x5fd9ae2e'), `0x${code.slice(2).padStart(64, '0')}`);
+            chain.ethStorage(lifi, IMPLEMENTATION_SLOT, `0x${code.slice(2).padStart(64, '0')}`);
+        }
+        /** The code read for a batch on the wallet's chain `wallet` that names `batch`, its call `call`, and what the row says it was explained for. */
+        const read = async (wallet: string | null, batch?: unknown, call?: unknown) => {
+            const before = server.apiCalls.length;
+            const params = [{ chainId: batch, calls: [{ to: lifi, data: '0x5fd9ae2e', chainId: call }] }];
+            const payload = { ...PAGE, method: 'wallet_sendCalls', params: JSON.stringify(params), chainId: wallet };
+            const entry = await explainEvm(payload, { ...config(), baseRpcUrl: base.rpc });
+            const { chain_id, facets, implementations } = sent(before) as {
+                chain_id?: string;
+                facets?: Record<string, Record<string, string>>;
+                implementations?: Record<string, string>;
+            };
+            // The API is told the wallet's chain, to hold it against the one named.
+            assert.equal(chain_id, wallet ?? undefined);
+            const facet = facets?.[lifi]?.['0x5fd9ae2e'];
+            assert.equal(implementations?.[lifi], facet);
+            return [facet, rowOf(entry, 'explained').network];
+        };
+        const file = new URL('../../test/fixtures/deposit__usdc_into_kamino_lend.explanation.json', import.meta.url);
+        // The engine's word for the chain of a batch is the wallet's.
+        server.answerApi({ ...JSON.parse(readFileSync(file, 'utf8')), chain: 'eip155:1' });
+        for (const named of ['0x2105', '0x02105', 8453]) assert.deepEqual(await read('0x1', named), [onBase, '8453'], String(named));
+        for (const named of ['0x1', 1]) assert.deepEqual(await read('0x2105', named), [onEthereum, '1'], String(named));
+        // None named: the wallet's. No chain said by the wallet: the one named.
+        assert.deepEqual(await read('0x2105'), [onBase, '8453']);
+        assert.deepEqual(await read('0x2105', null, '0x2105'), [onBase, '8453']);
+        assert.deepEqual(await read(null, '0x2105'), [onBase, '8453']);
+        // A chain the settings have no RPC for: nothing is read, on the wallet's chain or another.
+        const asked = server.calls.length + base.calls.length;
+        assert.deepEqual(await read('0x1', '0x89'), [undefined, '137']);
+        // What is no chain's number is not taken for the wallet's, nor a call for another chain than its batch: the engine refuses both.
+        for (const named of ['8453', 'base', '0x', '', 1.5, -1, true, [8453], '0x10000000000000000'])
+            assert.deepEqual(await read('0x1', named), [undefined, undefined], String(named));
+        assert.deepEqual(await read('0x1', '0x2105', '0x1'), [undefined, undefined]);
+        assert.deepEqual(await read('0x1', '0x1', 'base'), [undefined, undefined]);
+        assert.equal(server.calls.length + base.calls.length, asked);
+    } finally {
+        await base.close();
+    }
+});
+
 test('a contract behind a proxy is explained for the code reviewed, and refused for any other or for none told', async () => {
     const mine = ACCOUNT.toLowerCase();
     const supply = (implementation: string | null) => {

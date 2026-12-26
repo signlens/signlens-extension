@@ -55,7 +55,7 @@ export function functionsCalled(method: string, params: readonly unknown[]): [st
 
 /**
  * For each function a request calls of a diamond, the facet that runs it
- * now, as the RPC of the wallet's chain says: a few at most. Empty for a
+ * now, as the RPC of the chain it runs on says: a few at most. Empty for a
  * contract that is no diamond, and where nobody can be asked or answers:
  * the engine then refuses a description that depends on it.
  */

@@ -31,6 +31,39 @@ export function callsOf(method: string, params: readonly unknown[]): readonly un
 }
 
 /**
+ * The chain a transaction, a batch or one of its calls names (`chainId`),
+ * as the engine reads it: a quantity in hexadecimal, or a number.
+ * `undefined` when it names none; null for anything else, which the engine
+ * refuses. injected.ts, which imports nothing, has a copy, held to this one
+ * by its test.
+ */
+export function chainNamed(request: unknown): bigint | null | undefined {
+    const named = objectFields(request)?.chainId;
+    if (named === undefined || named === null) return undefined;
+    if (typeof named === 'number') return Number.isSafeInteger(named) && named >= 0 ? BigInt(named) : null;
+    // A chain's number has at most sixty-four bits, however many zeros are before it.
+    return typeof named === 'string' && /^0x(?=.{1,64}$)0*[0-9a-fA-F]{1,16}$/.test(named) ? BigInt(named) : null;
+}
+
+/**
+ * The chain a request to send runs on, where what it calls is read: the
+ * one it names, else the one the wallet is on. The same address can be
+ * another contract on another chain, or the same one run by other code.
+ * Null when neither says, when what is named is not a chain's number, and
+ * for a batch with a call that names another chain than the batch's.
+ */
+export function chainOf(method: string, params: readonly unknown[], wallet: string | null): string | null {
+    const named = chainNamed(params[0]);
+    const chain = named === undefined ? (wallet === null ? null : BigInt(wallet)) : named;
+    if (chain === null) return null;
+    const elsewhere = callsOf(method, params).some((call) => {
+        const own = chainNamed(call);
+        return own !== undefined && own !== chain;
+    });
+    return elsewhere ? null : `0x${chain.toString(16)}`;
+}
+
+/**
  * The contracts a request to send calls, in lowercase, each once: a
  * transaction's `to`, or each call's of a batch.
  */
@@ -41,7 +74,7 @@ export function callees(method: string, params: readonly unknown[]): string[] {
     return [...new Set(found)];
 }
 
-/** The RPC the settings name for the chain the wallet is on; empty when they name none. */
+/** The RPC the settings name for a chain; empty when they name none. */
 export function rpcOf(chain: string | null, config: Pick<Settings, 'ethereumRpcUrl' | 'baseRpcUrl'>): string {
     const setting = chain === null ? undefined : RPCS[`0x${BigInt(chain).toString(16)}`];
     return setting === undefined ? '' : config[setting];
@@ -58,8 +91,8 @@ export function slotAddress(result: unknown): string | null | undefined {
 
 /**
  * For each contract a request to send calls that is a proxy of the usual
- * kind, the implementation it points to now, as the RPC of the wallet's
- * chain says: a few at most. Empty for a request that calls no contract,
+ * kind, the implementation it points to now, as the RPC of the
+ * chain it runs on (`chainOf`) says: a few at most. Empty for a request that calls no contract,
  * on a chain the settings name no RPC for, and for a contract the RPC does
  * not answer for: the engine then refuses a description that depends on it.
  */

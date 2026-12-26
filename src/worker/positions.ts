@@ -188,7 +188,7 @@ type Read = [string, string] | [string, string, string];
 
 /**
  * For a request to send one transaction to the position manager of the
- * wallet's chain, the tokens of each position it names, as the engine
+ * chain it runs on, the tokens of each position it names, as the engine
  * takes them: `{manager: {number: [lower, higher]}}`, with the holder
  * third for the v3 manager. Empty for any other
  * request, and for a position the RPC does not answer for: the engine then
