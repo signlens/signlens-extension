@@ -243,6 +243,7 @@ function save(name: string): void {
     checkAddress();
     const update = typed(name);
     if (update) void saved(local.set(update));
+    else if (name === 'address') notSaved();
 }
 
 /** Shows `config` in the form: every setting as the popup opens, then each that changes, here or elsewhere. A text being typed is left alone. */
@@ -301,6 +302,12 @@ async function saved(write: Promise<void>): Promise<void> {
     }, SAVED_AFTER_MS);
 }
 
+/** What a field holds now was refused, and the field says so: "Saved", said or about to be of what it held before, would be read as of this. */
+function notSaved(): void {
+    clearTimeout(savedTimer);
+    byId('save-status').textContent = '';
+}
+
 /**
  * Says what is wrong with endpoint `name`, and what SignLens uses instead:
  * `kept`, the address it keeps (typed now, a bad address is not saved), or
@@ -339,6 +346,7 @@ async function saveEndpoint(name: (typeof ENDPOINTS)[number], flag: boolean): Pr
     const problem = value === '' ? null : endpointProblem(value);
     showDefault(name);
     if (problem) {
+        notSaved();
         // What is kept in its place: the address saved before, untouched.
         if (flag) flagEndpoint(name, problem, (await settings())[name]);
         return;

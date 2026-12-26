@@ -62,6 +62,8 @@ uses [Semantic Versioning](https://semver.org/).
   (in another window, or by choosing a wallet as a page connected) undid
   that change with the next one. It also shows such a change now, and a
   wallet chosen while the page's list was still loading stays chosen.
+- The settings no longer say "Saved" of a server or a watch-only address
+  they refused.
 
 ## [0.4.0] - 2026-12-04
 

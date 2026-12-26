@@ -294,3 +294,28 @@ test("a wallet chosen before the page's list arrives stays chosen", async ({ con
     // The one saved before can still be chosen again.
     await expect(solana.locator('option')).toHaveText(['Ask me when a page has several', 'Solflare (not on this page)']);
 });
+
+test('nothing says "Saved" of a value that was refused', async ({ popup }) => {
+    await openAdvanced(popup);
+    const status = popup.locator('#save-status');
+    const never = async () => {
+        // Past the moment the word would come (0.4 s), before it would go again (2 s more).
+        await popup.waitForTimeout(1_000);
+        expect(await status.textContent()).toBe('');
+    };
+    const api = popup.getByRole('textbox', { name: 'SignLens API' });
+    await api.fill('http://192.168.1.10:8787');
+    await never();
+    // Good so far, and then no longer: what was kept a moment ago is not what the field holds.
+    await api.fill('https://api.example.com');
+    await api.fill('https://api.example.com:x');
+    await never();
+    await popup.getByText('Refuse it', { exact: false }).click();
+    await expect(status).toHaveText('Saved');
+    await expect(status).toBeEmpty();
+    await popup.getByLabel('Address to connect as').fill('0OIl');
+    await never();
+    // Nor of a name not added to the address book yet, which is kept by its own button.
+    await popup.getByRole('textbox', { name: 'Name of a new contact' }).fill('Bob');
+    await never();
+});
