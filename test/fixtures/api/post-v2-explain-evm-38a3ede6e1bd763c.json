@@ -1,0 +1,1252 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xec8287faef6cd7fc9887be6e40d6abc0ccb29d2f",
+          "to": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+          "value": "0xec9c58de0a8000",
+          "data": "0xaf7060fdc1a6993e501800caad0f9d1489436990afd8dee9c5725290e6e261c2ad7f2ffc00000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000ec8287faef6cd7fc9887be6e40d6abc0ccb29d2f0000000000000000000000000000000000000000000000000000000005fc75470000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023078000000000000000000000000000000000000000000000000000000000000000000000000000000000000a929c559e5e6537359680f39cb4e3708e1a14dd1000000000000000000000000a929c559e5e6537359680f39cb4e3708e1a14dd10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000ec9c58de0a800000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000ad3f0bde25b249939e398d2c31b0757d009222de99c6e461d3de15000000000000000000ec9c58de0a800000000000000000000000000005fc754704939e398d2c31b0757d009222de99c6e461d3de151231deb6f5749ef6ce6943a275a1d3e7486f4eaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea0b86991c6218b36c1d19d4a2e9eb0ce3606eb480604fc1710f75f90ac00110204f7fc09038246ce130103fd011400050205f7fc01ff00000000000000000000000000000000000000"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xec8287faef6cd7fc9887be6e40d6abc0ccb29d2f",
+      "facets": {
+        "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae": {
+          "0xaf7060fd": "0x02db8a1c2170aee6cd17715ecd1c567c9b296e2c"
+        }
+      },
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "0.0666 ETH",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 18,
+                      "description": null,
+                      "id": "native",
+                      "symbol": "ETH",
+                      "trust": "fact"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "66600000000000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "0.0666 "
+                        },
+                        {
+                          "text": "ETH",
+                          "value": {
+                            "type": "text",
+                            "value": "ETH"
+                          }
+                        }
+                      ],
+                      "text": "0.0666 ETH"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xec82…9D2f)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xec82…9D2f"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xec82…9D2f)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "LI.FI Diamond (0x1231…4EaE)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                    "is_self": false,
+                    "label": {
+                      "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                      "parts": [
+                        {
+                          "text": "LI.FI Diamond"
+                        }
+                      ],
+                      "text": "LI.FI Diamond"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "LI.FI Diamond",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                              "parts": [
+                                {
+                                  "text": "LI.FI Diamond"
+                                }
+                              ],
+                              "text": "LI.FI Diamond"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0x1231…4EaE"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "LI.FI Diamond (0x1231…4EaE)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You send 0.0666 ETH from Your account (0xec82…9D2f) to LI.FI Diamond (0x1231…4EaE)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 18,
+                "description": null,
+                "id": "native",
+                "symbol": "ETH",
+                "trust": "fact"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "66600000000000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "0.0666 "
+                  },
+                  {
+                    "text": "ETH",
+                    "value": {
+                      "type": "text",
+                      "value": "ETH"
+                    }
+                  }
+                ],
+                "text": "0.0666 ETH"
+              }
+            },
+            "from": {
+              "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xec82…9D2f"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xec82…9D2f)"
+              }
+            },
+            "to": {
+              "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+              "is_self": false,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                "parts": [
+                  {
+                    "text": "LI.FI Diamond"
+                  }
+                ],
+                "text": "LI.FI Diamond"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "LI.FI Diamond",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                        "parts": [
+                          {
+                            "text": "LI.FI Diamond"
+                          }
+                        ],
+                        "text": "LI.FI Diamond"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x1231…4EaE"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "LI.FI Diamond (0x1231…4EaE)"
+              }
+            }
+          }
+        },
+        {
+          "message": {
+            "id": "effect-receive",
+            "parts": [
+              {
+                "text": "You receive "
+              },
+              {
+                "text": "≥ 100.431175 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "at_least",
+                    "note": null,
+                    "note_words": null,
+                    "units": "100431175",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "≥ 100.431175 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "≥ 100.431175 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " into "
+              },
+              {
+                "text": "Your account (0xec82…9D2f)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xec82…9D2f"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xec82…9D2f)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "LI.FI Diamond (0x1231…4EaE)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                    "is_self": false,
+                    "label": {
+                      "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                      "parts": [
+                        {
+                          "text": "LI.FI Diamond"
+                        }
+                      ],
+                      "text": "LI.FI Diamond"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "LI.FI Diamond",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                              "parts": [
+                                {
+                                  "text": "LI.FI Diamond"
+                                }
+                              ],
+                              "text": "LI.FI Diamond"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                            "is_self": false,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0x1231…4EaE"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "LI.FI Diamond (0x1231…4EaE)"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": "You receive ≥ 100.431175 USDC into Your account (0xec82…9D2f) from LI.FI Diamond (0x1231…4EaE)"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "at_least",
+              "note": null,
+              "note_words": null,
+              "units": "100431175",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "≥ 100.431175 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "≥ 100.431175 USDC"
+              }
+            },
+            "from": {
+              "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+              "is_self": false,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                "parts": [
+                  {
+                    "text": "LI.FI Diamond"
+                  }
+                ],
+                "text": "LI.FI Diamond"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "LI.FI Diamond",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/name",
+                        "parts": [
+                          {
+                            "text": "LI.FI Diamond"
+                          }
+                        ],
+                        "text": "LI.FI Diamond"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+                      "is_self": false,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0x1231…4EaE"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "LI.FI Diamond (0x1231…4EaE)"
+              }
+            },
+            "to": {
+              "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xec82…9D2f"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xec82…9D2f)"
+              }
+            }
+          }
+        }
+      ],
+      "findings": [],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-label-at-value",
+                "parts": [
+                  {
+                    "text": "You give"
+                  }
+                ],
+                "text": "You give"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "66600000000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.0666 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0.0666 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-label-_min_amount_out",
+                "parts": [
+                  {
+                    "text": "You receive at least"
+                  }
+                ],
+                "text": "You receive at least"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "100431175",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "100.431175 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "100.431175 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-label-_receiver",
+                "parts": [
+                  {
+                    "text": "Paid to"
+                  }
+                ],
+                "text": "Paid to"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xec82…9D2f"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xec82…9D2f)"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-title",
+            "parts": [
+              {
+                "text": "Swap"
+              }
+            ],
+            "text": "Swap"
+          }
+        },
+        {
+          "collapsed": true,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-at-value",
+                "parts": [
+                  {
+                    "text": "Amount to send"
+                  }
+                ],
+                "text": "Amount to send"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 18,
+                    "description": null,
+                    "id": "native",
+                    "symbol": "ETH",
+                    "trust": "fact"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "66600000000000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "0.0666 "
+                      },
+                      {
+                        "text": "ETH",
+                        "value": {
+                          "type": "text",
+                          "value": "ETH"
+                        }
+                      }
+                    ],
+                    "text": "0.0666 ETH"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_min_amount_out",
+                "parts": [
+                  {
+                    "text": "Minimum to Receive"
+                  }
+                ],
+                "text": "Minimum to Receive"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "100431175",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "100.431175 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "100.431175 USDC"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_receiver",
+                "parts": [
+                  {
+                    "text": "Recipient"
+                  }
+                ],
+                "text": "Recipient"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                  "is_self": true,
+                  "label": {
+                    "id": "evm-your-account",
+                    "parts": [
+                      {
+                        "text": "Your account"
+                      }
+                    ],
+                    "text": "Your account"
+                  },
+                  "label_trust": "verified",
+                  "stand_in": null,
+                  "words": {
+                    "id": "address-labelled",
+                    "parts": [
+                      {
+                        "text": "Your account",
+                        "value": {
+                          "type": "words",
+                          "value": {
+                            "id": "evm-your-account",
+                            "parts": [
+                              {
+                                "text": "Your account"
+                              }
+                            ],
+                            "text": "Your account"
+                          }
+                        }
+                      },
+                      {
+                        "text": " ("
+                      },
+                      {
+                        "short": {
+                          "address": "0xec8287FaeF6cD7fc9887BE6e40D6ABC0Ccb29D2f",
+                          "is_self": true,
+                          "label": null,
+                          "label_trust": "verified",
+                          "stand_in": null,
+                          "words": null
+                        },
+                        "text": "0xec82…9D2f"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ],
+                    "text": "Your account (0xec82…9D2f)"
+                  }
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_transaction_id",
+                "parts": [
+                  {
+                    "text": "Transaction Id"
+                  }
+                ],
+                "text": "Transaction Id"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "bytes",
+                "value": "c1a6993e501800caad0f9d1489436990afd8dee9c5725290e6e261c2ad7f2ffc"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_integrator",
+                "parts": [
+                  {
+                    "text": "Integrator"
+                  }
+                ],
+                "text": "Integrator"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "text",
+                "value": ""
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_referrer",
+                "parts": [
+                  {
+                    "text": "Referrer"
+                  }
+                ],
+                "text": "Referrer"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "text",
+                "value": "0x"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_swap_data-call_data",
+                "parts": [
+                  {
+                    "text": "Swap Data Call Data"
+                  }
+                ],
+                "text": "Swap Data Call Data"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "bytes",
+                "value": "3f0bde25b249939e398d2c31b0757d009222de99c6e461d3de15000000000000000000ec9c58de0a800000000000000000000000000005fc754704939e398d2c31b0757d009222de99c6e461d3de151231deb6f5749ef6ce6943a275a1d3e7486f4eaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea0b86991c6218b36c1d19d4a2e9eb0ce3606eb480604fc1710f75f90ac00110204f7fc09038246ce130103fd011400050205f7fc01ff"
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_swap_data-call_to",
+                "parts": [
+                  {
+                    "text": "Swap Data Call To"
+                  }
+                ],
+                "text": "Swap Data Call To"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xa929c559E5e6537359680F39CB4E3708E1a14dd1",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_swap_data-approve_to",
+                "parts": [
+                  {
+                    "text": "Swap Data Approve To"
+                  }
+                ],
+                "text": "Swap Data Approve To"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xa929c559E5e6537359680F39CB4E3708E1a14dd1",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-app-label-_swap_data-requires_deposit",
+                "parts": [
+                  {
+                    "text": "Swap Data Requires Deposit"
+                  }
+                ],
+                "text": "Swap Data Requires Deposit"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "bool",
+                "value": true
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-title",
+            "parts": [
+              {
+                "text": "Swap"
+              }
+            ],
+            "text": "Swap"
+          },
+          "title": {
+            "id": "evm-described-title",
+            "parts": [
+              {
+                "text": "The app's own description"
+              }
+            ],
+            "text": "The app's own description"
+          }
+        }
+      ],
+      "summary": {
+        "id": "1:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae/faf7060fd-summary",
+        "parts": [
+          {
+            "text": "Swap "
+          },
+          {
+            "text": "0.0666 ETH",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 18,
+                  "description": null,
+                  "id": "native",
+                  "symbol": "ETH",
+                  "trust": "fact"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "66600000000000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "0.0666 "
+                    },
+                    {
+                      "text": "ETH",
+                      "value": {
+                        "type": "text",
+                        "value": "ETH"
+                      }
+                    }
+                  ],
+                  "text": "0.0666 ETH"
+                }
+              }
+            }
+          },
+          {
+            "text": " for at least "
+          },
+          {
+            "text": "100.431175 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "100431175",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "100.431175 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "100.431175 USDC"
+                }
+              }
+            }
+          },
+          {
+            "text": " through LI.FI"
+          }
+        ],
+        "text": "Swap 0.0666 ETH for at least 100.431175 USDC through LI.FI"
+      },
+      "text": "Swap 0.0666 ETH for at least 100.431175 USDC through LI.FI\nOK\n\n== Swap\n  You give: 0.0666 ETH\n  You receive at least: 100.431175 USDC\n  Paid to: Your account (0xec82…9D2f)\n\n== The app's own description | Swap (claimed, unverified) [collapsed]\n  Amount to send: 0.0666 ETH\n  Minimum to Receive: 100.431175 USDC\n  Recipient: Your account (0xec82…9D2f)\n  Transaction Id: 0xc1a6993e501800caad0f9d1489436990afd8dee9c5725290e6e261c2ad7f2ffc\n  Integrator: \n  Referrer: 0x\n  Swap Data Call Data: 0x3f0bde25b249939e398d2c31b0757d009222de99c6e461d3de15000000000000000000ec9c58de0a800000000000000000000000000005fc754704939e398d2c31b0757d009222de99c6e461d3de151231deb6f5749ef6ce6943a275a1d3e7486f4eaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea0b86991c6218b36c1d19d4a2e9eb0ce3606eb480604fc1710f75f90ac00110204f7fc09038246ce130103fd011400050205f7fc01ff\n  Swap Data Call To: 0xa929c559E5e6537359680F39CB4E3708E1a14dd1\n  Swap Data Approve To: 0xa929c559E5e6537359680F39CB4E3708E1a14dd1\n  Swap Data Requires Deposit: yes\n\nEffects:\n  - You send 0.0666 ETH from Your account (0xec82…9D2f) to LI.FI Diamond (0x1231…4EaE)\n  - You receive ≥ 100.431175 USDC into Your account (0xec82…9D2f) from LI.FI Diamond (0x1231…4EaE)\n",
+      "verdict": "ok"
+    }
+  }
+}

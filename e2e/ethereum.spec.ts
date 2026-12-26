@@ -2,7 +2,9 @@
 // announces itself as a wallet, explains what a dapp asks to be signed, and
 // hands the request, unchanged, to the wallet behind it on Continue.
 
+import { readFileSync } from 'node:fs';
 import type { BrowserContext, Page } from '@playwright/test';
+import { facetSlot } from '../src/worker/diamonds.ts';
 import { clickToClose, expect, liveGate, test } from './support/extension.ts';
 
 const WALLET = 'SignLens';
@@ -246,6 +248,39 @@ test('a contract behind a proxy is explained for the code SignLens reviewed, and
     expect((await second.asking).error).toContain('User rejected the request in SignLens');
     // The wallet in the page was asked nothing of the chain's storage: a page could answer in its place.
     expect(await dapp.evaluate(() => window.ethereumCalls.some((call) => call.method === 'eth_getStorageAt'))).toBe(false);
+});
+
+test('a function of a diamond is explained for the code SignLens reviewed, and blocked once other code runs it', async ({
+    configure,
+    context,
+    dapp,
+    server,
+}) => {
+    // A swap of 0.0666 ETH for USDC through LI.FI, from a mainnet transaction. LI.FI's contract is a diamond (ERC-2535):
+    // which code runs this function now is read from the contract's storage, over the RPC of the settings.
+    const file = new URL('../test/fixtures/lifi_swap_eth_for_usdc.transaction.json', import.meta.url);
+    const transaction = JSON.parse(readFileSync(file, 'utf8')) as { from: string; to: string; data: string };
+    await configure({ ...ON, myAddresses: transaction.from, ethereumRpcUrl: server.rpc });
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const runBy = (facet: string) =>
+        server.ethStorage(transaction.to, facetSlot(transaction.data.slice(0, 10)), `0x${facet.replace('0x', '').padStart(64, '0')}`);
+
+    runBy('0x02db8a1c2170aee6cd17715ecd1c567c9b296e2c');
+    const first = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(first.gate.locator('#band-summary')).toHaveText('Swap 0.0666 ETH for at least 100.431175 USDC through LI.FI');
+    await expect(first.gate.locator('#band-verdict')).toHaveText(/ok/i);
+    await clickToClose(first.gate.getByRole('button', { name: `Continue to ${BEHIND}` }));
+    expect((await first.asking).ok).toBe('signed eth_sendTransaction');
+    expect(await handed(dapp)).toEqual([{ method: 'eth_sendTransaction', params: [transaction] }]);
+
+    // LI.FI's owner put another contract in its place since: the same call is blocked, and says why.
+    runBy('0x1111111111111111111111111111111111111111');
+    const second = await ask(context, dapp, 'eth_sendTransaction', [transaction]);
+    await expect(second.gate.locator('#band-verdict')).toHaveText(/blocked/i);
+    await expect(second.gate.locator('.findings li').first()).toContainText('The code of LI.FI Diamond was replaced');
+    await clickToClose(second.gate.getByRole('button', { name: 'Reject' }));
+    expect((await second.asking).code).toBe(4001);
+    expect(await handed(dapp)).toHaveLength(1);
 });
 
 test("a liquidity position's tokens are read from the RPC of the settings, not through the page, and name what is paid", async ({

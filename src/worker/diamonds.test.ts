@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, test } from 'node:test';
 import { startTestServer, type TestServer } from '../../test/server.ts';
 import { facetAddress, facetSlot, facetsOf, functionsCalled } from './diamonds.ts';
@@ -82,4 +85,36 @@ test('an RPC that refuses, or answers with what is no entry, tells nothing', asy
     server.ethStorage(LIFI, SLOT, ENTRY);
     server.refuse('eth_getStorageAt', 500, 'no');
     assert.deepEqual(await facetsOf('eth_sendTransaction', send, '0x1', config()), {});
+});
+
+test('an RPC that never answers is given up after eight seconds, or once the page goes', async (t) => {
+    const silent = createServer(() => {});
+    await new Promise<void>((resolve) => silent.listen(0, '127.0.0.1', resolve));
+    t.after(() => {
+        silent.closeAllConnections();
+        silent.close();
+    });
+    const { port } = silent.address() as AddressInfo;
+    const rpc = `http://127.0.0.1:${port}`;
+    const send = [{ to: LIFI, data: SWAP }];
+    const read = (stop?: AbortSignal) => facetsOf('eth_sendTransaction', send, '0x1', { ethereumRpcUrl: rpc, baseRpcUrl: rpc }, stop);
+
+    // The page goes: at once, long before the eight seconds.
+    const gone = new AbortController();
+    const connected = once(silent, 'request');
+    const reading = read(gone.signal);
+    await connected;
+    gone.abort('the page went');
+    const from = performance.now();
+    assert.deepEqual(await reading, {});
+    assert.ok(performance.now() - from < 4_000);
+
+    // The clock, a hundred times as fast.
+    const timeout = AbortSignal.timeout.bind(AbortSignal);
+    const clock = t.mock.method(AbortSignal, 'timeout', (ms: number) => timeout(ms / 100));
+    assert.deepEqual(await read(), {});
+    assert.deepEqual(
+        clock.mock.calls.map((call) => call.arguments),
+        [[8_000]],
+    );
 });

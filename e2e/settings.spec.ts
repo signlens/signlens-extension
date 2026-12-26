@@ -336,3 +336,44 @@ test('"Saved" goes after a moment, whatever the requests say meanwhile', async (
     await popup.getByRole('tab', { name: 'Settings' }).click();
     await expect(popup.locator('#save-status')).toBeEmpty({ timeout: 5_000 });
 });
+
+test('the settings an earlier version kept are read as they were, and stay', async ({ popup, worker }) => {
+    // All that 0.4.0's popup wrote at the first change, its address book the text typed in it.
+    const kept = {
+        mode: 'watch',
+        address: ADDRESS,
+        upstream: 'Solflare',
+        askFirst: false,
+        contacts: `Bob = EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\n\nnot a line\nEve=0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91\n`,
+        myAddresses: ADDRESS,
+        lookupTokens: false,
+        simulate: false,
+        lookupAccounts: false,
+        showInstructions: true,
+        evm: true,
+        evmUpstream: 'Rabby',
+        rpcUrl: 'https://rpc.example.com',
+        baseRpcUrl: 'https://base.example.com',
+    };
+    await worker.evaluate((settings) => chrome.storage.local.set(settings), kept);
+    await popup.reload();
+    await expect(popup.locator('#engine-status')).toHaveClass(/\b(up|down)\b/);
+    await expect(popup.getByRole('list', { name: 'Address book' }).getByRole('listitem')).toHaveText([
+        /^Bob EPjF/,
+        'not a line Not used Remove',
+        /^Eve 0xd9A1b0B1e1aE382DbDc898Ea68012FfcB2853a91/,
+    ]);
+    // Watch-only mode is on, which opens Advanced.
+    await expect(popup.getByRole('radio', { name: /^Refuse it/ })).toBeChecked();
+    await expect(popup.getByLabel('Address to connect as')).toHaveValue(ADDRESS);
+    await expect(popup.getByRole('textbox', { name: 'RPC for Solana' })).toHaveValue(kept.rpcUrl);
+    await expect(popup.getByRole('textbox', { name: 'RPC for Base' })).toHaveValue(kept.baseRpcUrl);
+    for (const name of ['Show the explanation and ask first', 'Simulate over the RPC', 'Read the accounts an explanation needs']) {
+        await expect(popup.getByRole('checkbox', { name })).not.toBeChecked();
+    }
+    await popup.getByRole('radio', { name: /^Pass it to your wallet/ }).check();
+    await expect(popup.getByLabel('Solana wallet')).toHaveValue('Solflare');
+    await expect(popup.getByLabel('Ethereum wallet')).toHaveValue('Rabby');
+    // One change, and all the rest as it was.
+    await expect.poll(() => worker.evaluate(() => chrome.storage.local.get(null))).toEqual({ ...kept, mode: 'passthrough' });
+});
