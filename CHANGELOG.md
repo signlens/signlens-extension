@@ -71,6 +71,10 @@ uses [Semantic Versioning](https://semver.org/).
   wallet would have sent it on a chain it was not explained for.
 - A wallet that never answers which chain or account it is on no longer
   holds a request up for ever: after ten seconds it is explained without.
+- A page could empty the list of requests, and hold SignLens up for
+  seconds, with a small Ethereum request of lists nested thousands deep:
+  the copy kept to be saved grew far past the request. It is now about as
+  long as the request, and the list drops the copy before other requests.
 
 ## [0.4.0] - 2026-12-04
 

@@ -38,8 +38,12 @@ function size(value: unknown): number {
     return new TextEncoder().encode(JSON.stringify(value)).length;
 }
 
-/** `row` without what takes the room: the full text, then the sections and the bytes to save. */
+/** `row` without what takes the room: the full text, then the sections and the bytes to save, which are all there is of a request that failed. */
 function slimmer(row: Row, step: 1 | 2): Row {
+    if (row.kind === 'failed' && step === 2) {
+        const { capture: _capture, ...rest } = row;
+        return rest;
+    }
     if (row.kind !== 'explained') return row;
     const text = t('worker-history-slimmed');
     return step === 1 ? { ...row, text } : { ...row, text, sections: [], capture: '' };

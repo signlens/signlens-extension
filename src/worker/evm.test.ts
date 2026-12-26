@@ -297,6 +297,23 @@ test('what the API refuses, or does not serve, is a request not explained, never
     assert.match(old.error, /does not explain Ethereum requests yet/);
 });
 
+test('what is kept to save of a request grows with its length alone, however deep its lists nest', async () => {
+    server.refuseApi(400);
+    // Indented a step for each list, ten thousand characters would take fifty million.
+    const deep = JSON.stringify(JSON.parse(`${'['.repeat(5_000)}${']'.repeat(5_000)}`));
+    const row = rowOf(
+        await explainEvm({ ...PAGE, method: 'eth_signTypedData_v4', params: deep, chainId: '0x1', account: null }, config()),
+        'failed',
+    );
+    assert.ok(row.capture && row.capture.length < deep.length + 500, `${row.capture?.length} characters`);
+    assert.equal(JSON.stringify(JSON.parse(row.capture).params), deep);
+    // Each part on a line of its own, for a person to find.
+    assert.match(
+        row.capture,
+        /^\{\n {2}"captured": \{.*\},\n {2}"method": "eth_signTypedData_v4",\n {2}"params": \[.*\],\n {2}"chain_id": "0x1"\n\}\n$/,
+    );
+});
+
 test('the methods SignLens stands before are the ones the engine answers', () => {
     assert.deepEqual([...EVM_SIGNING].sort(), [
         'eth_sendTransaction',

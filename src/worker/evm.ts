@@ -117,12 +117,15 @@ export interface EvmOwn {
 /**
  * A request as `signlens explain-evm` reads it, to save: what the API was
  * asked, without the wording it was asked in or your address book, and under `captured`, which
- * the engine does not read, when and from which site.
+ * the engine does not read, when and from which site. A line for each
+ * part and no indentation within one, which would grow with the square
+ * of how deep a page nests its lists.
  */
 function captureOf(request: EvmRequest, site: string | null): string {
     const { render: _render, locale: _locale, contacts: _contacts, ...asked } = request;
     const captured = { by: 'the SignLens extension, before signing', at: new Date().toISOString(), ...(site ? { site } : {}) };
-    return `${JSON.stringify({ captured, ...asked }, null, 2)}\n`;
+    const parts = Object.entries({ captured, ...asked }).map(([name, part]) => `  ${JSON.stringify(name)}: ${JSON.stringify(part)}`);
+    return `{\n${parts.join(',\n')}\n}\n`;
 }
 
 /**

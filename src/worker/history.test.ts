@@ -129,6 +129,25 @@ test('an answer over its share is slimmed, and pushes none of the others out', a
     assert.equal(kept[0]?.rows[0]?.kind === 'explained' && kept[0].rows[0].summary.text, 'Send 1 SOL');
 });
 
+test('a request that failed, whatever it holds, pushes none of the others out: its bytes to save go first', async () => {
+    const failed = (time: number, capture: string): HistoryEntry => ({
+        time,
+        mode: 'passthrough',
+        upstream: '',
+        rows: [{ kind: 'failed', scope: 'transaction', error: 'the API is away', capture }],
+    });
+    for (let i = 0; i < 3; i += 1) await remember(large(i, 100_000));
+    await remember(failed(3, 'x'.repeat(1_000)));
+    await remember(failed(4, 'x'.repeat(HISTORY_BYTES)));
+    const kept = fake.session.history as HistoryEntry[];
+    assert.deepEqual(
+        kept.map((e) => e.time),
+        [4, 3, 2, 1, 0],
+    );
+    assert.deepEqual(kept[0]?.rows, [{ kind: 'failed', scope: 'transaction', error: 'the API is away' }]);
+    assert.equal(kept[1]?.rows[0]?.kind === 'failed' && kept[1].rows[0].capture?.length, 1_000);
+});
+
 test('a write the browser refuses for room drops the oldest answers until it fits, and the newest last of all', async () => {
     for (let i = 0; i < 6; i += 1) await remember(large(i, 100_000));
     fake.sessionQuota = 350_000;
