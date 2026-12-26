@@ -23,7 +23,6 @@ uses [Semantic Versioning](https://semver.org/).
   RPC is asked which code runs it now, and the answer goes with the
   request (`facets`). The RPC can tell from the question which function
   is called.
-
 - The settings list what is sent, and where, server by server. That the
   RPCs for Ethereum and Base are asked which code contracts run, and can
   tell which function is called, was not said there before.

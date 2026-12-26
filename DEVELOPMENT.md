@@ -215,7 +215,9 @@ browser APIs and rules. Each module's Node test sits beside it.
 | `src/worker/` | the background service worker |
 | | `background.ts`, `alive.ts`: keeps the wallets each page has and routes the messages; stays up while it holds a request |
 | | `requests.ts`: a page's request answered: explained, shown, decided on, kept |
-| | `explain.ts`, `tables.ts`, `simulation.ts`, `hints.ts`, `contacts.ts`: what a request is explained with: the lookup tables and the simulation over your RPC, names for unlisted tokens, the address book with stand-ins for its names, and the API's answer as rows, the names put back |
+| | `explain.ts`, `tables.ts`, `simulation.ts`, `accounts.ts`, `hints.ts`, `contacts.ts`: what a request is explained with: the lookup tables, the simulation and the accounts an explanation asks for over your RPC, names for unlisted tokens, the address book with stand-ins for its names, and the API's answer as rows, the names put back |
+| | `evm.ts`, `proxies.ts`, `diamonds.ts`, `positions.ts`: the same for an Ethereum request: what goes with it, and what is read for it from the RPC of its chain: the code a proxy points to, the code that runs one function of a diamond, a liquidity position's tokens and holder |
+| | `locale.ts`: the reader's languages, as the API takes them |
 | | `api.ts`, `explanation.ts`: the API client, and the explanation document as this version reads it, checked field by field or refused with where it fails |
 | | `gate.ts`, `history.ts`: the window and the user's decision; the popup's history and the badge |
 | | `sites.ts`: in watch-only mode, the sites allowed to see the watched address, and the window that asks |
@@ -227,7 +229,8 @@ browser APIs and rules. Each module's Node test sits beside it.
 | | `confirm.ts`, `connect.ts`, `address.ts`, `wallet.ts`, `windows.ts`, `dom.ts`: the window, the window that asks to show a site the watched address, the one that asks whether an address is yours, the one that asks which wallet signs, and what they share |
 | | `render.ts`: one row of a request as the window and the popup show it |
 | | `localize.ts`: a page's elements worded by `data-l10n-id`, and a message's markup laid out as elements |
-| | `welcome.ts`, `access.ts`, `yours.ts`: the setup page a new install opens; the access to sites the settings need, which the popup and the setup page ask for; your addresses as a list, in both |
+| | `welcome.ts`, `access.ts`, `yours.ts`, `ethereum.ts`, `language.ts`: the setup page a new install opens; and what it shares with the popup: the access to sites the settings need, your addresses as a list, whether Ethereum requests are explained, the language |
+| | `contacts.ts`: the address book as a list, in the popup |
 | `src/shared/` | what the worker and the pages both use, and nothing of either |
 | | `types.ts`: the contract: the explanation document, the request, the feedback record, the API's status |
 | | `transaction.ts`: what is read of a Solana transaction's own bytes, in one place: its accounts, its lookup tables, and the program each instruction calls, which a report says |
@@ -239,6 +242,7 @@ browser APIs and rules. Each module's Node test sits beside it.
 | | `verdict.ts`: the verdict words and which is worst, for the badge and the window |
 | | `fluent.ts`, `words.ts`, `catalog.ts`: a message worded for a locale; the interface's words in its locale, else in English; the messages, compiled from `locales/` (generated) |
 | | `text.ts`, `json.ts`, `base58.ts`, `base64.ts`: text from elsewhere made safe to show; objects read from elsewhere; addresses; bytes as text |
+| | `evm-address.ts`, `keccak.ts`: Ethereum addresses as they are written and compared; the hash its contracts' storage is laid out by |
 | `src/manifest.test.ts`, `src/layout.test.ts`, `src/icons.test.ts`, `src/release-notes.test.ts` | the manifest, the Firefox manifest, and the host permissions against the endpoint rule; the folders, and what each may import; the icons against their one drawing; a release's notes against the changelog |
 | `locales/` | the interface's words, a folder of Fluent files per locale, English the source |
 | `static/` | the manifest, the pages, the stylesheet and the icons, copied as they are into the build |
