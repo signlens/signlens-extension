@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, test } from 'node:test';
 import { type FakeChrome, installFakeChrome, until } from '../../test/chrome.fake.ts';
-import { explanation, startTestServer, type TestServer } from '../../test/server.ts';
+import { explanation, startTestServer, type TestServer, words } from '../../test/server.ts';
 import type { Reply } from '../shared/messages.ts';
 import type { HistoryEntry } from '../shared/model.ts';
 import type { Settings } from '../shared/settings.ts';
@@ -89,6 +89,24 @@ test('what SignLens would refuse waits for the user, the window off or not; thei
     assert.deepEqual(await asking, { decision: 'reject' });
     assert.equal(history()[0]?.decision, 'reject');
     assert.equal(fake.badge, '?');
+});
+
+test('a finding marked High waits for the user, the window off or not; a lesser one goes on', BOUNDED, async () => {
+    await configure({ askFirst: false });
+    const finding = (severity: string) => ({
+        severity,
+        code: 'TOKEN_ACCOUNT_NOT_YOURS',
+        message: words('The tokens go to another.'),
+        instruction: 0,
+    });
+    server.answerApi(explanation('warn', { findings: [finding('warning')] }));
+    assert.deepEqual(await sign(), { decision: 'continue' });
+    assert.equal(fake.opened, 0);
+    server.answerApi(explanation('warn', { findings: [finding('warning'), finding('high')] }));
+    const asking = sign();
+    gate.decide(await windowId(), 'reject');
+    assert.deepEqual(await asking, { decision: 'reject' });
+    assert.equal(history()[0]?.unasked, undefined);
 });
 
 test(

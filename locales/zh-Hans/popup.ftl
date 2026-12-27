@@ -80,7 +80,7 @@ popup-other-address = 另一个地址
 ## The settings: the choices, each named by its bold words (…-name) and described by the rest of its line (…-more)
 
 popup-ask-first-name = 显示解释并先询问
-popup-ask-first-more = 关闭后，请求会直接转交给您的钱包，即使带有警告也是如此。只有已拦截或未能解释的请求仍会先询问您。
+popup-ask-first-more = 关闭后，请求会直接转交给您的钱包，即使带有警告也是如此。只有已拦截、未能解释或含有“高危”检查结果的请求仍会先询问您。
 popup-simulate-name = 通过 RPC 模拟交易
 popup-simulate-more = 将余额变动与解释对照。会将整笔交易发送给 RPC。
 popup-accounts-name = 读取解释所需的账户

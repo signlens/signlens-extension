@@ -52,6 +52,13 @@ export function worstVerdict(list: readonly Row[]): VerdictWord {
     return list.length === 0 ? 'error' : list.map(rowVerdictWord).reduce(worse, 'message');
 }
 
+/** Whether a row has a finding as serious as High: one whose verdict is a warning, the same as for lesser ones, but which nobody should pass on unread. */
+export function hasHigh(list: readonly Row[]): boolean {
+    return list.some(
+        (row) => row.kind === 'explained' && row.findings.some(({ severity }) => severity === 'high' || severity === 'critical'),
+    );
+}
+
 /** A row in one line: what the band and a history row lead with. */
 export function summaryOf(row: Row): string {
     switch (row.kind) {

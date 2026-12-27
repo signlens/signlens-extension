@@ -57,12 +57,13 @@ let nextRequest = 0;
 /**
  * Whether a request waits for the user's decision in the window: always
  * with "Show the explanation and ask first" on (`askFirst`). Off, still
- * when SignLens would refuse what would otherwise go on to the wallet: a
- * blocked transaction, or one it could not explain. Watch mode passes
- * nothing on, so there off means never.
+ * when SignLens would refuse what would otherwise go on to the wallet (a
+ * blocked transaction, or one it could not explain), or found something
+ * High in it (`high`), as money going to another's account. Watch mode
+ * passes nothing on, so there off means never.
  */
-export function mustAsk(askFirst: boolean, mode: Mode, worst: VerdictWord): boolean {
-    return askFirst || (mode === 'passthrough' && (worst === 'blocked' || worst === 'error'));
+export function mustAsk(askFirst: boolean, mode: Mode, worst: VerdictWord, high: boolean): boolean {
+    return askFirst || (mode === 'passthrough' && (high || worst === 'blocked' || worst === 'error'));
 }
 
 /** A request from the tab `tabId` begins, or `null` while the tab's last one is still in flight. */

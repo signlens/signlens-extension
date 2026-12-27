@@ -58,8 +58,8 @@ The popup's settings start with what most people set:
   `Name = address` lines can be pasted into either field. When a line of
   the list is no contact, none is added, and SignLens names that line
 - Uncheck **"Show the explanation and ask first"** (in pass-through mode, the
-  window will then open only for transactions that are blocked or fail with an
-  error)
+  window will then open only for requests that are blocked, fail with an
+  error, or have a finding marked **High**)
 
 **Advanced**, closed until you open it, holds the rest:
 - **Watch-only mode** (connect as any address, explain transactions, and
@@ -252,9 +252,10 @@ private address book.
 Every signing request opens the SignLens window before reaching your wallet,
 once SignLens has gathered the necessary on-chain context and queried the API.
 If **"Show the explanation and ask first"** is unchecked in pass-through mode,
-the window opens only when SignLens blocks the transaction or encounters an
-error; **OK** and **Warning** transactions are forwarded automatically and
-logged in the popup as *"passed on, not asked"*.
+the window opens only when SignLens blocks the request, encounters an error,
+or finds something it marks **High**, such as tokens going to an account that
+is not yours; **OK** requests, and those with lesser warnings, are forwarded
+automatically and logged in the popup as *"passed on, not asked"*.
 
 Inside the window:
 - The **verdict** and **one-line summary** stay pinned at the top, and the

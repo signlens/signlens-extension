@@ -190,16 +190,19 @@ test('a refusal says its reason both ways: in English for the page, and as a mes
     nothingLeft();
 });
 
-test('with the window off, what SignLens would refuse still waits for the user, in pass-through mode', () => {
+test('with the window off, what SignLens would refuse or found High still waits for the user, in pass-through mode', () => {
     for (const worst of ['ok', 'warning', 'blocked', 'error', 'message'] as const) {
-        assert.equal(mustAsk(true, 'passthrough', worst), true, worst);
-        assert.equal(mustAsk(true, 'watch', worst), true, worst);
-        // Watch mode passes nothing on: with the window off, nothing waits.
-        assert.equal(mustAsk(false, 'watch', worst), false, worst);
+        for (const high of [false, true]) {
+            assert.equal(mustAsk(true, 'passthrough', worst, high), true, worst);
+            assert.equal(mustAsk(true, 'watch', worst, high), true, worst);
+            // Watch mode passes nothing on: with the window off, nothing waits.
+            assert.equal(mustAsk(false, 'watch', worst, high), false, worst);
+        }
     }
-    assert.equal(mustAsk(false, 'passthrough', 'blocked'), true);
-    assert.equal(mustAsk(false, 'passthrough', 'error'), true);
-    assert.equal(mustAsk(false, 'passthrough', 'ok'), false);
-    assert.equal(mustAsk(false, 'passthrough', 'warning'), false);
-    assert.equal(mustAsk(false, 'passthrough', 'message'), false);
+    assert.equal(mustAsk(false, 'passthrough', 'blocked', false), true);
+    assert.equal(mustAsk(false, 'passthrough', 'error', false), true);
+    assert.equal(mustAsk(false, 'passthrough', 'warning', true), true);
+    assert.equal(mustAsk(false, 'passthrough', 'ok', false), false);
+    assert.equal(mustAsk(false, 'passthrough', 'warning', false), false);
+    assert.equal(mustAsk(false, 'passthrough', 'message', false), false);
 });

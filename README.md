@@ -194,7 +194,8 @@ From the popup settings, you can:
   turn **"Explain Ethereum requests"** off
 - Manage your addresses and your address book of trusted contacts
 - Uncheck **"Show the explanation and ask first"** so the window only interrupts
-  you when a transaction is blocked or fails to decode
+  you when a request is blocked, could not be explained, or has a finding
+  marked High
 - Read what is sent, and where
 - Under **Advanced**, switch to **watch-only mode** (connect as any address
   to inspect and explain transactions without signing), turn off what is looked

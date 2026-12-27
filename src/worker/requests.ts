@@ -20,7 +20,7 @@ import { type Entry, failure, type HistoryEntry, type Outcome, refusal, requestE
 import { addAddresses, ownKeysFor, parseAddresses, parseContacts, type Settings, settings, watched } from '../shared/settings.ts';
 import { session } from '../shared/store.ts';
 import { describe, logged, printable, withoutControls } from '../shared/text.ts';
-import { worstVerdict } from '../shared/verdict.ts';
+import { hasHigh, worstVerdict } from '../shared/verdict.ts';
 import { t } from '../shared/words.ts';
 import { type EvmOwn, explainEvm, namedAccount } from './evm.ts';
 import { explainTransactions, showMessage } from './explain.ts';
@@ -273,7 +273,7 @@ async function answer(
         entry = { ...entry, rows: result.rows };
         return entry;
     };
-    const asked = gate.mustAsk(config.askFirst, config.mode, worst);
+    const asked = gate.mustAsk(config.askFirst, config.mode, worst, hasHigh(result.rows));
     let outcome: Outcome = { decision: config.mode === 'passthrough' ? 'continue' : 'reject' };
     if (asked) {
         try {

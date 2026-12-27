@@ -31,6 +31,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- With "Show the explanation and ask first" off, a request with a finding
+  marked High opens the window too, as one that is blocked or could not be
+  explained does. It went on to your wallet unseen.
 - Ethereum is no longer marked as early. Base still is.
 - The extension's description, in the browser and the stores, names
   Ethereum beside Solana.

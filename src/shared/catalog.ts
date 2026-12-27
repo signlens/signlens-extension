@@ -467,7 +467,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-api-label': { value: ['SignLens API'] },
         'popup-ask-first-more': {
             value: [
-                'When off, a request goes straight to your wallet, even with a warning. Only one that is blocked or could not be explained still asks.',
+                'When off, a request goes straight to your wallet, even with a warning. Only one that is blocked, could not be explained, or has a finding marked High still asks.',
             ],
         },
         'popup-ask-first-more-watch': { value: ['When off, a request is refused without this window. Its explanation is under Requests.'] },
@@ -1322,7 +1322,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-api-label': { value: ['[SígñLéñs ÁPÍ·····]'] },
         'popup-ask-first-more': {
             value: [
-                '[Whéñ óff, á réqúést góés stráíght tó ýóúr wállét, évéñ wíth á wárñíñg. Óñlý óñé thát ís blóçkéd ór çóúld ñót bé éxpláíñéd stíll ásks.·····················································]',
+                '[Whéñ óff, á réqúést góés stráíght tó ýóúr wállét, évéñ wíth á wárñíñg. Óñlý óñé thát ís blóçkéd, çóúld ñót bé éxpláíñéd, ór hás á fíñdíñg márkéd Hígh stíll ásks.································································]',
             ],
         },
         'popup-ask-first-more-watch': {
@@ -2327,9 +2327,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-address-label': { value: ['连接时使用的地址'] },
         'popup-advanced': { value: ['高级'] },
         'popup-api-label': { value: ['SignLens API'] },
-        'popup-ask-first-more': {
-            value: ['关闭后，请求会直接转交给您的钱包，即使带有警告也是如此。只有已拦截或未能解释的请求仍会先询问您。'],
-        },
         'popup-ask-first-more-watch': { value: ['关闭后，请求会直接被拒绝，不打开此窗口。解释可在“请求”中查看。'] },
         'popup-ask-first-name': { value: ['显示解释并先询问'] },
         'popup-base-rpc-label': { value: ['Base 的 RPC'] },

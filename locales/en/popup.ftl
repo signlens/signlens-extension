@@ -138,7 +138,7 @@ popup-other-address = another address
 # A choice, named by its bold words (…-name); the line under them says what it does (…-more). The other pages and the notes quote this one by its name.
 popup-ask-first-name = Show the explanation and ask first
 # What happens with popup-ask-first-name off. In watch-only mode popup-ask-first-more-watch stands in its place.
-popup-ask-first-more = When off, a request goes straight to your wallet, even with a warning. Only one that is blocked or could not be explained still asks.
+popup-ask-first-more = When off, a request goes straight to your wallet, even with a warning. Only one that is blocked, could not be explained, or has a finding marked High still asks.
 popup-ask-first-more-watch = When off, a request is refused without this window. Its explanation is under Requests.
 popup-simulate-name = Simulate over the RPC
 popup-simulate-more = Compares the balance changes with the explanation. Sends the whole transaction to the RPC.
