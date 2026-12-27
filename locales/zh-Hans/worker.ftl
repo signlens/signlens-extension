@@ -18,6 +18,10 @@ worker-simulation-not-parsed = 未运行（交易未能解析）
 worker-simulation-unavailable = 未运行（{ $error }）
 worker-simulation-failed = 失败
 worker-simulation-changes = { $count } 项余额变动，未验证
+worker-preview-changes = { $count } 项余额和授权变动，未验证
+worker-preview-call-fails = { $count } 个调用中的第 { $at } 个会失败
+worker-preview-no-ether = RPC 未显示转移的以太币
+worker-preview-too-long = 请求过长
 
 ## Why a transaction of a request was not explained: its row in the window and the popup, after “Not explained:” (worker/explain.ts, worker/api.ts)
 

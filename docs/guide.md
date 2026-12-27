@@ -321,6 +321,11 @@ whether the explanation was clear.
   RPC claims cross-checked against the decoded instructions: if the simulation
   reports more funds leaving your accounts than the decoded instructions state,
   SignLens raises a finding; if they agree, it shows a quiet confirmation line.
+  On Ethereum and Base the RPC set for the chain runs the transaction
+  without sending it (`eth_simulateV1`), and what would leave and reach
+  your account, and who would be allowed to take from it later, is shown
+  the same way. A call that cannot be explained stays blocked, whatever the
+  simulation says: a contract can act differently once you sign.
 - **Unlisted tokens** outside SignLens's built-in verified list are resolved
   via your RPC and token list and explicitly marked as unverified claims.
 - **Account-dependent instructions**: Some instructions only reference an
@@ -431,9 +436,14 @@ position managers (v3 or v4), or to Aerodrome's on Base, names by number,
 eight at most, and for a position of v3 or Aerodrome who holds it, since
 anyone can add liquidity to such a position and a page could have you pay
 into one that is not yours. The RPC sees the
-position's number and your IP address; nothing else of the request is sent
-to it. With no answer, the call is explained without the tokens' names, or
-refused.
+position's number and your IP address. With no answer, the call is
+explained without the tokens' names, or refused.
+
+When **Simulation** is enabled, the same RPC is also asked what the
+transaction would do, and for that sees your address and the whole
+transaction. When it would give a spender an allowance, the RPC is asked
+how much that spender was allowed before. With simulation off, nothing of
+the request is sent to it but what the paragraph above says.
 
 Simulation, account lookup, and token lookup are enabled by default and can
 each be turned off in settings. Even if a dapp labels a request as targeting a

@@ -8,6 +8,13 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- What an Ethereum or Base transaction would do if it ran now, as your RPC
+  for the chain says (`eth_simulateV1`): what would leave and reach your
+  account, the NFTs that would move and who would be allowed to take from
+  it later. It is shown as a claim, also for a call that cannot be
+  explained, which stays blocked whatever it says, and is held against the
+  explanation of one that can. The RPC sees your address and the whole
+  transaction for it; "Simulate over the RPC" turns it off.
 - The address book takes Ethereum addresses. They go with an Ethereum
   request, at most 64, each with a random stand-in for its name as a
   Solana contact's: the window shows a contact by name and warns of an

@@ -1,0 +1,691 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/explain/evm",
+    "body": {
+      "method": "eth_sendTransaction",
+      "params": [
+        {
+          "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+          "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "data": "0xa9059cbb000000000000000000000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb00000000000000000000000000000000000000000000000000000000004c4b40"
+        }
+      ],
+      "chain_id": "0x1",
+      "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "simulation": {
+        "failure": null,
+        "changes": [
+          {
+            "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "delta": "-5000000"
+          },
+          {
+            "token": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+            "delta": "-100000000"
+          }
+        ],
+        "items": [],
+        "allowances": [],
+        "omitted": 0
+      },
+      "render": true,
+      "locale": [
+        "en-US"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "actions": [],
+      "chain": "eip155:1",
+      "effects": [
+        {
+          "message": {
+            "id": "effect-send",
+            "parts": [
+              {
+                "text": "You send "
+              },
+              {
+                "text": "5 USDC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 6,
+                      "description": null,
+                      "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                      "symbol": "USDC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "5000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "5 "
+                        },
+                        {
+                          "text": "USDC",
+                          "value": {
+                            "type": "text",
+                            "value": "USDC"
+                          }
+                        }
+                      ],
+                      "text": "5 USDC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " from "
+              },
+              {
+                "text": "Your account (0xd8dA…6045)",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                    "is_self": true,
+                    "label": {
+                      "id": "evm-your-account",
+                      "parts": [
+                        {
+                          "text": "Your account"
+                        }
+                      ],
+                      "text": "Your account"
+                    },
+                    "label_trust": "verified",
+                    "stand_in": null,
+                    "words": {
+                      "id": "address-labelled",
+                      "parts": [
+                        {
+                          "text": "Your account",
+                          "value": {
+                            "type": "words",
+                            "value": {
+                              "id": "evm-your-account",
+                              "parts": [
+                                {
+                                  "text": "Your account"
+                                }
+                              ],
+                              "text": "Your account"
+                            }
+                          }
+                        },
+                        {
+                          "text": " ("
+                        },
+                        {
+                          "short": {
+                            "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                            "is_self": true,
+                            "label": null,
+                            "label_trust": "verified",
+                            "stand_in": null,
+                            "words": null
+                          },
+                          "text": "0xd8dA…6045"
+                        },
+                        {
+                          "text": ")"
+                        }
+                      ],
+                      "text": "Your account (0xd8dA…6045)"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " to "
+              },
+              {
+                "text": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                "value": {
+                  "type": "address",
+                  "value": {
+                    "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                    "is_self": false,
+                    "label": null,
+                    "label_trust": "fact",
+                    "stand_in": null,
+                    "words": null
+                  }
+                }
+              }
+            ],
+            "text": "You send 5 USDC from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB"
+          },
+          "type": "transfer",
+          "value": {
+            "amount": {
+              "asset": {
+                "decimals": 6,
+                "description": null,
+                "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                "symbol": "USDC",
+                "trust": "verified"
+              },
+              "bound": "exact",
+              "note": null,
+              "note_words": null,
+              "units": "5000000",
+              "words": {
+                "id": "amount",
+                "parts": [
+                  {
+                    "text": "5 "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "5 USDC"
+              }
+            },
+            "from": {
+              "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+              "is_self": true,
+              "label": {
+                "id": "evm-your-account",
+                "parts": [
+                  {
+                    "text": "Your account"
+                  }
+                ],
+                "text": "Your account"
+              },
+              "label_trust": "verified",
+              "stand_in": null,
+              "words": {
+                "id": "address-labelled",
+                "parts": [
+                  {
+                    "text": "Your account",
+                    "value": {
+                      "type": "words",
+                      "value": {
+                        "id": "evm-your-account",
+                        "parts": [
+                          {
+                            "text": "Your account"
+                          }
+                        ],
+                        "text": "Your account"
+                      }
+                    }
+                  },
+                  {
+                    "text": " ("
+                  },
+                  {
+                    "short": {
+                      "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+                      "is_self": true,
+                      "label": null,
+                      "label_trust": "verified",
+                      "stand_in": null,
+                      "words": null
+                    },
+                    "text": "0xd8dA…6045"
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                "text": "Your account (0xd8dA…6045)"
+              }
+            },
+            "to": {
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            }
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "SIMULATION_DISAGREES",
+          "instruction": null,
+          "message": {
+            "id": "evm-simulation-unstated-out",
+            "parts": [
+              {
+                "text": "The simulation shows "
+              },
+              {
+                "text": "1 WBTC",
+                "value": {
+                  "type": "amount",
+                  "value": {
+                    "asset": {
+                      "decimals": 8,
+                      "description": null,
+                      "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                      "symbol": "WBTC",
+                      "trust": "verified"
+                    },
+                    "bound": "exact",
+                    "note": null,
+                    "note_words": null,
+                    "units": "100000000",
+                    "words": {
+                      "id": "amount",
+                      "parts": [
+                        {
+                          "text": "1 "
+                        },
+                        {
+                          "text": "WBTC",
+                          "value": {
+                            "type": "text",
+                            "value": "WBTC"
+                          }
+                        }
+                      ],
+                      "text": "1 WBTC"
+                    }
+                  }
+                }
+              },
+              {
+                "text": " leaving your account, which this explanation does not state"
+              }
+            ],
+            "text": "The simulation shows 1 WBTC leaving your account, which this explanation does not state"
+          },
+          "severity": "high"
+        }
+      ],
+      "locale": {
+        "asked": [
+          "en-US"
+        ],
+        "direction": "ltr",
+        "fallbacks": 0,
+        "review": null,
+        "used": "en"
+      },
+      "raw": null,
+      "schema": "signlens-explanation/2",
+      "sections": [
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-token",
+                "parts": [
+                  {
+                    "text": "Token contract"
+                  }
+                ],
+                "text": "Token contract"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-to",
+                "parts": [
+                  {
+                    "text": "To"
+                  }
+                ],
+                "text": "To"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "address",
+                "value": {
+                  "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+                  "is_self": false,
+                  "label": null,
+                  "label_trust": "fact",
+                  "stand_in": null,
+                  "words": null
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-label-amount",
+                "parts": [
+                  {
+                    "text": "Amount"
+                  }
+                ],
+                "text": "Amount"
+              },
+              "trust": "fact",
+              "value": {
+                "type": "amount",
+                "value": {
+                  "asset": {
+                    "decimals": 6,
+                    "description": null,
+                    "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                    "symbol": "USDC",
+                    "trust": "verified"
+                  },
+                  "bound": "exact",
+                  "note": null,
+                  "note_words": null,
+                  "units": "5000000",
+                  "words": {
+                    "id": "amount",
+                    "parts": [
+                      {
+                        "text": "5 "
+                      },
+                      {
+                        "text": "USDC",
+                        "value": {
+                          "type": "text",
+                          "value": "USDC"
+                        }
+                      }
+                    ],
+                    "text": "5 USDC"
+                  }
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "instruction",
+            "value": {
+              "index": 0
+            }
+          },
+          "subtitle": null,
+          "title": {
+            "id": "evm-token-transfer-title",
+            "parts": [
+              {
+                "text": "Token transfer"
+              }
+            ],
+            "text": "Token transfer"
+          }
+        },
+        {
+          "collapsed": false,
+          "fields": [
+            {
+              "help": null,
+              "label": {
+                "id": "evm-simulation-label-result",
+                "parts": [
+                  {
+                    "text": "Result"
+                  }
+                ],
+                "text": "Result"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-simulation-would-succeed",
+                  "parts": [
+                    {
+                      "text": "would succeed"
+                    }
+                  ],
+                  "text": "would succeed"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-simulation-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "USDC",
+                    "value": {
+                      "type": "text",
+                      "value": "USDC"
+                    }
+                  }
+                ],
+                "text": "Your USDC"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-simulation-change",
+                  "parts": [
+                    {
+                      "text": "−"
+                    },
+                    {
+                      "text": "5 USDC",
+                      "value": {
+                        "type": "amount",
+                        "value": {
+                          "asset": {
+                            "decimals": 6,
+                            "description": null,
+                            "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                            "symbol": "USDC",
+                            "trust": "verified"
+                          },
+                          "bound": "exact",
+                          "note": null,
+                          "note_words": null,
+                          "units": "5000000",
+                          "words": {
+                            "id": "amount",
+                            "parts": [
+                              {
+                                "text": "5 "
+                              },
+                              {
+                                "text": "USDC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "USDC"
+                                }
+                              }
+                            ],
+                            "text": "5 USDC"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "text": "−5 USDC"
+                }
+              }
+            },
+            {
+              "help": null,
+              "label": {
+                "id": "evm-simulation-your-token",
+                "parts": [
+                  {
+                    "text": "Your "
+                  },
+                  {
+                    "text": "WBTC",
+                    "value": {
+                      "type": "text",
+                      "value": "WBTC"
+                    }
+                  }
+                ],
+                "text": "Your WBTC"
+              },
+              "trust": "claimed",
+              "value": {
+                "type": "words",
+                "value": {
+                  "id": "evm-simulation-change",
+                  "parts": [
+                    {
+                      "text": "−"
+                    },
+                    {
+                      "text": "1 WBTC",
+                      "value": {
+                        "type": "amount",
+                        "value": {
+                          "asset": {
+                            "decimals": 8,
+                            "description": null,
+                            "id": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+                            "symbol": "WBTC",
+                            "trust": "verified"
+                          },
+                          "bound": "exact",
+                          "note": null,
+                          "note_words": null,
+                          "units": "100000000",
+                          "words": {
+                            "id": "amount",
+                            "parts": [
+                              {
+                                "text": "1 "
+                              },
+                              {
+                                "text": "WBTC",
+                                "value": {
+                                  "type": "text",
+                                  "value": "WBTC"
+                                }
+                              }
+                            ],
+                            "text": "1 WBTC"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "text": "−1 WBTC"
+                }
+              }
+            }
+          ],
+          "kind": {
+            "type": "claims"
+          },
+          "subtitle": {
+            "id": "evm-simulation-subtitle",
+            "parts": [
+              {
+                "text": "what a node says would happen now. A contract can act differently once you sign"
+              }
+            ],
+            "text": "what a node says would happen now. A contract can act differently once you sign"
+          },
+          "title": {
+            "id": "evm-simulation-title",
+            "parts": [
+              {
+                "text": "Simulated outcome"
+              }
+            ],
+            "text": "Simulated outcome"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evm-send-summary",
+        "parts": [
+          {
+            "text": "Send "
+          },
+          {
+            "text": "5 USDC",
+            "value": {
+              "type": "amount",
+              "value": {
+                "asset": {
+                  "decimals": 6,
+                  "description": null,
+                  "id": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+                  "symbol": "USDC",
+                  "trust": "verified"
+                },
+                "bound": "exact",
+                "note": null,
+                "note_words": null,
+                "units": "5000000",
+                "words": {
+                  "id": "amount",
+                  "parts": [
+                    {
+                      "text": "5 "
+                    },
+                    {
+                      "text": "USDC",
+                      "value": {
+                        "type": "text",
+                        "value": "USDC"
+                      }
+                    }
+                  ],
+                  "text": "5 USDC"
+                }
+              }
+            }
+          },
+          {
+            "text": " to "
+          },
+          {
+            "short": {
+              "address": "0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB",
+              "is_self": false,
+              "label": null,
+              "label_trust": "fact",
+              "stand_in": null,
+              "words": null
+            },
+            "text": "0xbBbB…BBbB"
+          }
+        ],
+        "text": "Send 5 USDC to 0xbBbB…BBbB"
+      },
+      "text": "Send 5 USDC to 0xbBbB…BBbB\nWARNING: review the findings before approving\n\nFindings:\n  [HIGH] The simulation shows 1 WBTC leaving your account, which this explanation does not state\n\n== Token transfer\n  Token contract: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  To: 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n  Amount: 5 USDC\n\n== Simulated outcome | what a node says would happen now. A contract can act differently once you sign (claimed, unverified)\n  Result: would succeed\n  Your USDC: −5 USDC\n  Your WBTC: −1 WBTC\n\nEffects:\n  - You send 5 USDC from Your account (0xd8dA…6045) to 0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB\n",
+      "verdict": "warn"
+    }
+  }
+}

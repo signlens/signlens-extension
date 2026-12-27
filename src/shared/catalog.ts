@@ -324,6 +324,10 @@ export interface Args {
     readonly 'worker-list-separator': undefined;
     readonly 'worker-message-not-text': { readonly count: Value; readonly hex: Value };
     readonly 'worker-method-unknown': { readonly method: Value };
+    readonly 'worker-preview-call-fails': { readonly at: Value; readonly count: Value };
+    readonly 'worker-preview-changes': { readonly count: Value };
+    readonly 'worker-preview-no-ether': undefined;
+    readonly 'worker-preview-too-long': undefined;
     readonly 'worker-refused-address-not-kept': { readonly error: Value };
     readonly 'worker-refused-evm-off': undefined;
     readonly 'worker-refused-no-decision': undefined;
@@ -593,7 +597,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-sent-evm': {
             value: [
-                'The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them.',
+                'The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them. To simulate a transaction, your address and the whole transaction.',
             ],
         },
         'popup-sent-evm-title': { value: ['RPCs for Ethereum and Base'] },
@@ -1149,6 +1153,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 ', which may sign something it cannot explain. It was not passed on to your wallet.',
             ],
         },
+        'worker-preview-call-fails': { value: ['call ', { arg: 'at' }, ' of ', { arg: 'count' }, ' would fail'] },
+        'worker-preview-changes': { value: [{ arg: 'count' }, ' change(s) to balances and permissions, unverified'] },
+        'worker-preview-no-ether': { value: ['the RPC does not show the ETH that moves'] },
+        'worker-preview-too-long': { value: ['the request is too long'] },
         'worker-refused-address-not-kept': { value: ['could not keep your address: ', { arg: 'error' }] },
         'worker-refused-evm-off': { value: ["explaining Ethereum requests is off in SignLens's settings"] },
         'worker-refused-no-decision': { value: ['no decision in time'] },
@@ -1480,7 +1488,7 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'popup-sent-evm': {
             value: [
-                '[Thé áddréssés óf thé çóñtráçts á tráñsáçtíóñ çálls, áñd whíçh óf théír fúñçtíóñs, tó léárñ whíçh çódé rúñs ñów. Thé ñúmbérs óf íts líqúídítý pósítíóñs óñ Úñíswáp áñd Áéródrómé, tó léárñ théír tókéñs áñd whó hólds thém.·······················································································]',
+                '[Thé áddréssés óf thé çóñtráçts á tráñsáçtíóñ çálls, áñd whíçh óf théír fúñçtíóñs, tó léárñ whíçh çódé rúñs ñów. Thé ñúmbérs óf íts líqúídítý pósítíóñs óñ Úñíswáp áñd Áéródrómé, tó léárñ théír tókéñs áñd whó hólds thém. Tó símúláté á tráñsáçtíóñ, ýóúr áddréss áñd thé whólé tráñsáçtíóñ.··················································································································]',
             ],
         },
         'popup-sent-evm-title': { value: ['[RPÇs fór Éthéréúm áñd Básé··········]'] },
@@ -2177,6 +2185,12 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 ', whíçh máý sígñ sóméthíñg ít çáññót éxpláíñ. Ít wás ñót pásséd óñ tó ýóúr wállét.··········································]',
             ],
         },
+        'worker-preview-call-fails': { value: ['[çáll ', { arg: 'at' }, ' óf ', { arg: 'count' }, ' wóúld fáíl········]'] },
+        'worker-preview-changes': {
+            value: ['[', { arg: 'count' }, ' çháñgé(s) tó báláñçés áñd pérmíssíóñs, úñvérífíéd····················]'],
+        },
+        'worker-preview-no-ether': { value: ['[thé RPÇ dóés ñót shów thé ÉTH thát móvés················]'] },
+        'worker-preview-too-long': { value: ['[thé réqúést ís tóó lóñg·········]'] },
         'worker-refused-address-not-kept': { value: ['[çóúld ñót kéép ýóúr áddréss: ', { arg: 'error' }, '············]'] },
         'worker-refused-evm-off': { value: ["[éxpláíñíñg Éthéréúm réqúésts ís óff íñ SígñLéñs's séttíñgs·······················]"] },
         'worker-refused-no-decision': { value: ['[ñó déçísíóñ íñ tímé········]'] },
@@ -2450,11 +2464,6 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-sent-api': {
             value: [
                 '每笔请您签名的交易，连同 RPC 对它的查询结果、您的地址和您地址簿中的地址；名称留在您的浏览器中。在以太坊上还包括每条消息、所在的链，登录时还包括网站。Solana 消息不会发送。服务器记录结论、程序名称、检查结果代码和一个哈希值，不记录发送的内容。只有在您评价时才会发送评价；只有当您勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。',
-            ],
-        },
-        'popup-sent-evm': {
-            value: [
-                '交易调用的合约的地址以及所调用的函数，用于查询当前运行的代码；交易在 Uniswap 和 Aerodrome 上的流动性仓位编号，用于查询其代币和持有者。',
             ],
         },
         'popup-sent-evm-title': { value: ['以太坊和 Base 的 RPC'] },

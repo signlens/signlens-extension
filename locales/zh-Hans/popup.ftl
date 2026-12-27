@@ -132,5 +132,5 @@ popup-sent-api = 每笔请您签名的交易，连同 RPC 对它的查询结果�
 popup-sent-rpc = 交易中指明的查找表和账户，以及未收录代币的地址。模拟交易时，还包括整笔交易。
 popup-sent-tokens = 未收录代币的地址。
 popup-sent-evm-title = 以太坊和 Base 的 RPC
-popup-sent-evm = 交易调用的合约的地址以及所调用的函数，用于查询当前运行的代码；交易在 Uniswap 和 Aerodrome 上的流动性仓位编号，用于查询其代币和持有者。
+popup-sent-evm = 交易调用的合约的地址以及所调用的函数，用于查询当前运行的代码；交易在 Uniswap 和 Aerodrome 上的流动性仓位编号，用于查询其代币和持有者。模拟交易时，还包括您的地址和整笔交易。
 popup-sent-ip = 以上各方也会看到您的 IP 地址。

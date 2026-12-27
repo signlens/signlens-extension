@@ -387,7 +387,9 @@ In short:
   you allow it. Your RPCs for Ethereum and Base (publicnode's by default) are
   asked which code an upgradeable contract runs, for the function called,
   which tokens a Uniswap or
-  Aerodrome position holds, and who holds the position; see [Ethereum](docs/guide.md#ethereum).
+  Aerodrome position holds, and who holds the position, and simulate the
+  transaction, which shows them your address and all of it and whose outcome
+  goes to the API, unless you turn simulation off; see [Ethereum](docs/guide.md#ethereum).
 - **Feedback ratings** send nothing unless you click a rating button, and the
   feedback bar explains what data is included before you submit.
 - **Solana's off-chain messages (`signMessage`)** never leave the extension.

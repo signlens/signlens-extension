@@ -44,6 +44,14 @@ worker-simulation-unavailable = not run ({ $error })
 worker-simulation-failed = failed
 # $count: how many balances the simulation says would change; “(s)” leaves the count's plural open, as the English has it.
 worker-simulation-changes = { $count } balance change(s), unverified
+# As worker-simulation-changes, for an Ethereum transaction that would also let someone take from the account. $count: the balances that would change and the permissions given.
+worker-preview-changes = { $count } change(s) to balances and permissions, unverified
+# In place of $error in worker-simulation-unavailable, for a batch of Ethereum calls. $at: the call's place in the batch, from 1. $count: how many calls it has.
+worker-preview-call-fails = call { $at } of { $count } would fail
+# In place of $error in worker-simulation-unavailable. ETH is a token's symbol.
+worker-preview-no-ether = the RPC does not show the ETH that moves
+# In place of $error in worker-simulation-unavailable.
+worker-preview-too-long = the request is too long
 
 ## Why a transaction of a request was not explained: its row in the window and the popup, after “Not explained:” (worker/explain.ts, worker/api.ts)
 

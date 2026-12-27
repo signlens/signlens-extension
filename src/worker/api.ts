@@ -109,6 +109,20 @@ export async function explainRemotely(
     return explained(apiUrl, '/v2/explain', JSON.stringify({ transaction: toBase64(bytes), ...request }), stop);
 }
 
+/** What a node says an Ethereum transaction would do to the account that sends it, as the engine takes it. Every number is in decimal text. */
+export interface EvmSimulation {
+    /** Why it would fail; with one there is nothing else. */
+    failure: string | null;
+    /** How the account's balances would change, by token; with no `token`, the chain's own. The network's fee is not in it. */
+    changes?: { token?: string; delta: string }[];
+    /** The NFTs that would leave or reach it. */
+    items?: { collection: string; id: string; delta: string }[];
+    /** Who would be allowed to take from it: up to `amount` of a token, the NFT `id`, or with neither every one of a collection. */
+    allowances?: { contract: string; spender: string; amount?: string; id?: string }[];
+    /** How many of these were left out. */
+    omitted?: number;
+}
+
 /** An Ethereum wallet request as the API's `/v2/explain/evm` takes it: the request as the page made it, and what the extension knows beside it. */
 export interface EvmRequest {
     method: string;
@@ -129,6 +143,8 @@ export interface EvmRequest {
     facets?: Record<string, Record<string, string>>;
     /** For each liquidity position the request names, read from your RPC: its manager, its number, its two tokens in order, and for a v3 position who holds it. */
     positions?: Record<string, Record<string, [string, string] | [string, string, string]>>;
+    /** What your RPC says the transaction would do now: a claim. */
+    simulation?: EvmSimulation;
     render?: boolean;
     locale?: string[];
 }

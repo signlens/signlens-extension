@@ -11,8 +11,9 @@
 // worker read from the RPC in the settings, never through the page: the
 // code each contract the request calls points to, if it is a proxy
 // (proxies.ts), the code that runs the function called, if it is a
-// diamond (diamonds.ts), and the tokens and the holder of a liquidity
-// position it names by number (positions.ts). The page's
+// diamond (diamonds.ts), the tokens and the holder of a liquidity
+// position it names by number (positions.ts), and what the RPC says the
+// transaction would do (preview.ts). The page's
 // origin goes only with a sign-in message, whose whole point is the site
 // it names, which the engine checks against it, and in Firefox only once
 // the user allowed the site to leave the browser (consent.ts). An address is yours when
@@ -34,6 +35,7 @@ import { facetsOf } from './diamonds.ts';
 import { stopped } from './explain.ts';
 import { readerLocales } from './locale.ts';
 import { positionsOf } from './positions.ts';
+import { type Preview, previewOf } from './preview.ts';
 import { chainOf, implementationsOf } from './proxies.ts';
 
 /** The wallet methods that ask for transactions: one, or a batch of calls. */
@@ -136,6 +138,28 @@ function captureOf(request: EvmRequest, site: string | null): string {
     return `{\n${parts.join(',\n')}\n}\n`;
 }
 
+/** The line that says whether a preview ran and what it came to, or null when none was asked for. */
+function previewNote(preview: Preview | null): string | null {
+    if (preview === null) return null;
+    if ('unavailable' in preview) return t('worker-simulation-unavailable', { error: preview.unavailable });
+    const { failure, changes = [], items = [], allowances = [], omitted = 0 } = preview.simulation;
+    if (failure !== null) return t('worker-simulation-failed');
+    const balances = changes.length + items.length;
+    if (allowances.length + omitted === 0) return t('worker-simulation-changes', { count: balances });
+    return t('worker-preview-changes', { count: balances + allowances.length + omitted });
+}
+
+/** The most bytes of a request the API reads. */
+const MAX_BODY = 64 * 1024;
+
+/** The request with what the preview showed, which is left out where the API would refuse the whole for its length: the explanation comes first. */
+function withPreview(asked: EvmRequest, preview: Preview | null): { request: EvmRequest; preview: Preview | null } {
+    if (preview === null || 'unavailable' in preview) return { request: asked, preview };
+    const request = { ...asked, simulation: preview.simulation };
+    if (new TextEncoder().encode(JSON.stringify(request)).length <= MAX_BODY) return { request, preview };
+    return { request: asked, preview: { unavailable: t('worker-preview-too-long') } };
+}
+
 /**
  * Explains an `evm` request through the API, as one row, for `own`, with
  * the Ethereum `contacts` of the address book. Refused before
@@ -164,14 +188,15 @@ export async function explainEvm(
     // A batch runs on the chain it names, whichever the wallet is on, and what it calls is read there. The API is told the wallet's, and holds the two against each other.
     const runsOn = chainOf(method, params, chain);
     // What the call names by number and does not say: read from the RPC, here and not in the page.
-    const [positions, implementations, facets] = await Promise.all([
+    const [positions, implementations, facets, previewed] = await Promise.all([
         positionsOf(method, params, runsOn, config, stop),
         implementationsOf(method, params, runsOn, config, stop),
         facetsOf(method, params, runsOn, config, stop),
+        previewOf(method, params, runsOn, own.account, config, stop),
     ]);
     if (stop?.aborted) return stopped(stop.reason);
     const book = standIns(contacts);
-    const request: EvmRequest = {
+    const asked: EvmRequest = {
         method,
         params,
         ...(chain ? { chain_id: chain } : {}),
@@ -186,6 +211,7 @@ export async function explainEvm(
         render: true,
         locale,
     };
+    const { request, preview } = withPreview(asked, previewed);
     const capture = captureOf(request, site);
     const document = await explainEvmRemotely(config.apiUrl, request, stop);
     // A call given up because the page went is not the API's failure.
@@ -208,9 +234,9 @@ export async function explainEvm(
                 kind: 'explained',
                 verdict: verdictOf(said),
                 text: withoutControls(said.text),
-                // Nothing is shown as read for it: no lookup tables, no simulation, no token names. A position's tokens, when read, are in the explanation as a claim.
+                // Nothing is shown as read for it: no lookup tables, no token names. A position's tokens, when read, are in the explanation as a claim.
                 tables: null,
-                simulation: null,
+                simulation: previewNote(preview),
                 hints: [],
                 capture,
                 summary: said.summary,

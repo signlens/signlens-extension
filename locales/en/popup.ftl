@@ -190,7 +190,7 @@ popup-sent-tokens = The addresses of unlisted tokens.
 # Names the two servers popup-ethereum-rpc-label and popup-base-rpc-label at once.
 popup-sent-evm-title = RPCs for Ethereum and Base
 # Uniswap and Aerodrome are names.
-popup-sent-evm = The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them.
+popup-sent-evm = The addresses of the contracts a transaction calls, and which of their functions, to learn which code runs now. The numbers of its liquidity positions on Uniswap and Aerodrome, to learn their tokens and who holds them. To simulate a transaction, your address and the whole transaction.
 popup-sent-ip = Each of these also sees your IP address.
 
 popup-setup-again = Open the setup page

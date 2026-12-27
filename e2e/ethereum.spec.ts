@@ -403,3 +403,56 @@ test('with several Ethereum wallets and none chosen, a connect asks which, keeps
     await expect(select.locator('option')).toHaveText(['Ask me when a page has several', BEHIND, 'Other Ethereum Wallet']);
     await expect(select).toHaveValue('Other Ethereum Wallet');
 });
+
+test('what the RPC says a transaction would do is held against the explanation, and unblocks nothing', async ({
+    configure,
+    context,
+    dapp,
+    server,
+}) => {
+    const usdc = '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    const stranger = '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+    const word = (hex: string) => hex.replace('0x', '').toLowerCase().padStart(64, '0');
+    const transfer = (token: string, from: string, to: string, units: number) => ({
+        address: token,
+        topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', `0x${word(from)}`, `0x${word(to)}`],
+        data: `0x${word(units.toString(16))}`,
+    });
+    await configure({ ...ON, simulate: true, ethereumRpcUrl: server.rpc });
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const send = { from: ACCOUNT, to: usdc, data: `0xa9059cbb${word(stranger)}${word((5_000_000).toString(16))}` };
+
+    // As explained: said quietly.
+    server.ethSimulation({ status: '0x1', logs: [transfer(usdc, ACCOUNT, stranger, 5_000_000)] });
+    const agreed = await ask(context, dapp, 'eth_sendTransaction', [send]);
+    await expect(agreed.gate.locator('#band-summary')).toHaveText('Send 5 USDC to 0xbBbB…BBbB');
+    await expect(agreed.gate.locator('#band-verdict')).toHaveText(/ok/i);
+    await expect(agreed.gate.locator('.findings')).toContainText('The simulation agrees with this explanation');
+    await expect(agreed.gate.getByText('Simulated outcome').first()).toBeAttached();
+    await clickToClose(agreed.gate.getByRole('button', { name: 'Reject' }));
+    await agreed.asking;
+
+    // More leaves than it says: a warning, first.
+    const wbtc = '0x2260fac5e5542a773aa44fbcfedf7c193bc2c599';
+    server.ethSimulation({
+        status: '0x1',
+        logs: [transfer(usdc, ACCOUNT, stranger, 5_000_000), transfer(wbtc, ACCOUNT, stranger, 100_000_000)],
+    });
+    const more = await ask(context, dapp, 'eth_sendTransaction', [send]);
+    await expect(more.gate.locator('#band-verdict')).toHaveText(/warning/i);
+    await expect(more.gate.locator('.findings li').first()).toContainText(
+        'The simulation shows 1 WBTC leaving your account, which this explanation does not state',
+    );
+    await clickToClose(more.gate.getByRole('button', { name: 'Reject' }));
+    await more.asking;
+
+    // A call no one has described: blocked, however good its outcome looks, which is shown.
+    server.ethSimulation({ status: '0x1', logs: [transfer(usdc, stranger, ACCOUNT, 900_000_000)] });
+    const unknown = await ask(context, dapp, 'eth_sendTransaction', [{ from: ACCOUNT, to: stranger, data: '0x12345678' }]);
+    await expect(unknown.gate.locator('#band-verdict')).toHaveText(/blocked/i);
+    await expect(unknown.gate.getByText('+900 USDC').first()).toBeAttached();
+    await clickToClose(unknown.gate.getByRole('button', { name: 'Reject' }));
+    expect((await unknown.asking).code).toBe(4001);
+    // Asked by the extension, never through the wallet in the page.
+    expect(await dapp.evaluate(() => window.ethereumCalls.some((call) => call.method === 'eth_simulateV1'))).toBe(false);
+});

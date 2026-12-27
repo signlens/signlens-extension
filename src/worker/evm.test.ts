@@ -524,3 +524,63 @@ test("a function its app describes and no one reviewed is shown in the app's wor
         ],
     );
 });
+
+test('what the RPC says a transaction would do goes to the API beside it, and the row says that it ran', async () => {
+    const usdc = '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48';
+    const topic = (address: string) => `0x${address.slice(2).toLowerCase().padStart(64, '0')}`;
+    const transfer = {
+        address: usdc,
+        topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', topic(ACCOUNT), topic(POOL)],
+        data: `0x${(5).toString(16).padStart(64, '0')}`,
+    };
+    const file = new URL('../../test/fixtures/deposit__usdc_into_kamino_lend.explanation.json', import.meta.url);
+    server.answerApi({ ...JSON.parse(readFileSync(file, 'utf8')), chain: 'eip155:1' });
+    const mine: EvmOwn = { account: ACCOUNT.toLowerCase(), others: [] };
+    const row = async (settings: Partial<Settings> = {}, own = mine, data = '0xa9059cbb') => {
+        const params = JSON.stringify([{ from: ACCOUNT, to: usdc, data }]);
+        const payload = { ...PAGE, method: 'eth_sendTransaction', params, chainId: '0x1' };
+        return rowOf(await explainEvm(payload, { ...config(), ...settings }, own), 'explained');
+    };
+    // A node without the method: explained all the same, and the row says why there is no preview.
+    assert.match((await row()).simulation ?? '', /^not run \(.*does not exist/);
+    assert.equal('simulation' in sent(0), false);
+    server.ethSimulation({ status: '0x1', logs: [transfer] });
+    const previewed = await row();
+    assert.equal(previewed.simulation, '1 balance change(s), unverified');
+    const simulation = { failure: null, changes: [{ token: usdc, delta: '-5' }], items: [], allowances: [], omitted: 0 };
+    assert.deepEqual(sent(1).simulation, simulation);
+    // It is saved with the request, which explains the same again.
+    assert.deepEqual(JSON.parse(previewed.capture ?? '').simulation, simulation);
+    server.ethSimulation({ status: '0x0', logs: [], error: { message: 'execution reverted' } });
+    assert.equal((await row()).simulation, 'failed');
+    assert.deepEqual(sent(2).simulation, { failure: 'execution reverted' });
+    // A permission is counted beside the balances.
+    const approval = {
+        ...transfer,
+        topics: ['0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925', ...transfer.topics.slice(1)],
+    };
+    server.ethSimulation({ status: '0x1', logs: [approval] });
+    assert.equal((await row()).simulation, '1 change(s) to balances and permissions, unverified');
+    // Where the API would refuse the whole for its length, the explanation goes without.
+    const token = (at: number) => `0x${at.toString(16).padStart(40, '0')}`;
+    server.ethSimulation({ status: '0x1', logs: Array.from({ length: 32 }, (_, at) => ({ ...transfer, address: token(at + 1) })) });
+    const long = await row({}, mine, `0x${'00'.repeat(29_900)}`);
+    assert.equal(long.simulation, '32 balance change(s), unverified');
+    server.ethSimulation({
+        status: '0x1',
+        logs: Array.from({ length: 32 }, (_, at) => [
+            { ...transfer, address: token(at + 1), data: `0x${'f'.repeat(64)}` },
+            { ...approval, address: token(at + 1), data: `0x${'f'.repeat(64)}` },
+        ]).flat(),
+    });
+    const longer = await row({}, mine, `0x${'00'.repeat(29_900)}`);
+    assert.equal(longer.simulation, 'not run (the request is too long)');
+    assert.equal('simulation' in sent(4), true);
+    assert.equal('simulation' in sent(5), false);
+    // Off in the settings: not asked.
+    const asked = server.calls.filter((call) => call.method === 'eth_simulateV1').length;
+    assert.equal((await row({ simulate: false })).simulation, null);
+    // Nor for an account that is not yours, as the page says one while you only watch.
+    assert.equal((await row({}, { account: null, others: [] })).simulation, null);
+    assert.equal(server.calls.filter((call) => call.method === 'eth_simulateV1').length, asked);
+});
