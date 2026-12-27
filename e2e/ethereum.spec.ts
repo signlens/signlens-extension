@@ -108,6 +108,17 @@ test('a text to sign is shown as it is, and Continue hands the same request to t
     expect(await handed(dapp)).toEqual([{ method: 'personal_sign', params }]);
 });
 
+test('with the window off, a request with nothing marked High is passed on at once', async ({ configure, dapp }) => {
+    await configure({ ...ON, askFirst: false });
+    const params = ['I agree to the terms.\nVersion 3', ACCOUNT];
+    const signed = await dapp.evaluate(
+        ({ wallet, params }: { wallet: string; params: unknown[] }) => window.ethereumRequest(wallet, 'personal_sign', params),
+        { wallet: WALLET, params },
+    );
+    expect(signed.ok).toBe('signed personal_sign');
+    expect(await handed(dapp)).toEqual([{ method: 'personal_sign', params }]);
+});
+
 test('an unlimited permit is explained as the approval it is, with its warning', async ({ configure, context, dapp, popup }) => {
     await configure(ON);
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);

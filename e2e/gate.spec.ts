@@ -115,14 +115,14 @@ test('a message goes through the gate too', async ({ configure, context, dapp })
     expect(await dapp.evaluate(() => window.fakeCalls)).toEqual([{ method: 'signMessage', count: 1 }]);
 });
 
-test('with the window off, a request SignLens would not refuse is passed on at once', async ({ configure, dapp }) => {
+test('with the window off, a request with a finding marked High waits for the user', async ({ configure, context, dapp }) => {
+    // Bound to a durable nonce.
     const transfer = fixture('legacy_durable_nonce_token_transfer');
     await configure({ askFirst: false, lookupTokens: false, simulate: false, mode: 'passthrough', upstream: 'Fake Wallet' });
-    const answer = await dapp.evaluate(({ wallet, base64 }: { wallet: string; base64: string }) => window.sign(wallet, base64), {
-        wallet: WALLET,
-        base64: transfer.base64,
-    });
-    expect(answer.signed).toBe(1);
+    const { signing, gate } = await askToSign(context, dapp, transfer.base64);
+    expect(await dapp.evaluate(() => window.fakeCalls)).toEqual([]);
+    await clickToClose(gate.getByRole('button', { name: 'Continue to Fake Wallet' }));
+    expect((await signing).signed).toBe(1);
 });
 
 test('with the window off, a request SignLens would block still waits for the user', async ({ configure, context, dapp, server }) => {
