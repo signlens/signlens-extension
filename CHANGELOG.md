@@ -65,6 +65,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- An address, or a contact, typed while the one before it was being saved
+  stays in its field. It was cleared with the one just added.
 - A change in the settings saves that setting only. The popup used to save
   every field of its form, so one opened before a change made elsewhere
   (in another window, or by choosing a wallet as a page connected) undid

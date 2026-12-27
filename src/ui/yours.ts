@@ -98,7 +98,8 @@ export function yourAddresses(
 
     /** Adds what the field holds: each address in it once; what is not one stays in the field, said so. */
     const put = async () => {
-        const words = input.value.split(/[\s,;]+/).filter(Boolean);
+        const typed = input.value;
+        const words = typed.split(/[\s,;]+/).filter(Boolean);
         if (words.length === 0) {
             say(t('yours-empty'), true);
             input.focus();
@@ -114,8 +115,11 @@ export function yourAddresses(
             say(t('yours-not-added', { error: describe(error) }), true);
             return;
         }
-        input.value = notAddresses.join(' ');
-        input.setAttribute('aria-invalid', String(notAddresses.length > 0));
+        // What was typed while the addresses were saved is the next one, and stays.
+        if (input.value === typed) {
+            input.value = notAddresses.join(' ');
+            input.setAttribute('aria-invalid', String(notAddresses.length > 0));
+        }
         if (notAddresses.length > 0) say(t('yours-not-address', { words: listed(notAddresses.map(quoted)) }), true);
         else if (fresh.length > 0) say(t('yours-added', { addresses: listed(fresh.map((address) => short(asWalletsWrite(address)))) }));
         else say(t('yours-already'));

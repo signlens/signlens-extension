@@ -111,14 +111,16 @@ export function addressBook(host: HTMLElement): void {
 
     /** Keeps `contacts`, a new name taking the place of the one an address had. */
     const keep = async (contacts: Contact[]) => {
+        const typed = [name.value, address.value];
         try {
             await addContacts(contacts);
         } catch (error) {
             say(t('yours-not-added', { error: describe(error) }), true);
             return;
         }
-        name.value = '';
-        address.value = '';
+        // What was typed while the contact was saved is the next one, and stays.
+        if (name.value === typed[0]) name.value = '';
+        if (address.value === typed[1]) address.value = '';
         show((await settings()).contacts);
         const [first] = contacts;
         say(
