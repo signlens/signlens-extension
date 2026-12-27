@@ -7,31 +7,31 @@
   "response": {
     "status": 200,
     "body": {
-      "build": null,
+      "build": "3f1797cb5496",
       "descriptor_pack": {
-        "created_at": 1797984000,
+        "created_at": 1798243200,
         "programs": 67,
         "source": "packs/descriptors"
       },
       "engine": "0.3.0",
       "evm_descriptor_pack": {
-        "contracts": 55,
-        "created_at": 1797984000,
-        "explained": 160,
-        "functions": 274,
+        "contracts": 155,
+        "created_at": 1798329600,
+        "explained": 426,
+        "functions": 642,
         "source": "packs/evm"
       },
       "locales": [
         {
           "direction": "ltr",
           "locale": "zh-Hans",
-          "messages": 8083,
+          "messages": 8111,
           "review": {
             "by": [
               "a native speaker"
             ],
             "kind": "reviewed",
-            "on": "2026-12-23"
+            "on": "2026-12-27"
           },
           "serves": []
         }
