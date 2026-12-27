@@ -364,6 +364,12 @@ In short:
   addresses or the site). Full transaction bytes are **not** stored unless you
   explicitly check *"Send this transaction to SignLens so it can be looked
   into"* when submitting feedback.
+- **Where the API runs**: on two servers, one SignLens runs itself and one it
+  rents from Google Cloud in the United States. Cloudflare sends each request to
+  the one nearer to you, and to the other when one is down; Google processes the
+  requests that reach its server for SignLens. Each server keeps its own log and
+  the ratings it receives, and SignLens copies the ratings to its own computer
+  to read them.
 - **Your IP address** is visible to Cloudflare, as with any Cloudflare-hosted
   service. The SignLens API uses it only in memory as a keyed hash for rate
   limiting and never writes it to disk or logs.
