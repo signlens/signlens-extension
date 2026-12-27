@@ -6,6 +6,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
 ### Added
 
 - What an Ethereum or Base transaction would do if it ran now, as your RPC
@@ -56,7 +58,7 @@ uses [Semantic Versioning](https://semver.org/).
   itself when watch-only mode is on or a server's address is not used.
 - The settings say what happens with "Show the explanation and ask first"
   off: a request goes straight to your wallet, even with a warning, unless
-  it is blocked or could not be explained.
+  it is blocked, could not be explained or has a finding marked High.
 - The popup says "Connected to the SignLens API" in place of the engine's
   version and counts, which are behind "Details".
 - The address book is a list, as your addresses are: a name and an address
@@ -676,7 +678,8 @@ before it, so everything below is new.
   A release runs every test, the live API included, and carries a build
   provenance attestation.
 
-[Unreleased]: https://github.com/signlens/signlens-extension/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/signlens/signlens-extension/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/signlens/signlens-extension/releases/tag/v0.5.0
 [0.4.0]: https://github.com/signlens/signlens-extension/releases/tag/v0.4.0
 [0.3.3]: https://github.com/signlens/signlens-extension/releases/tag/v0.3.3
 [0.3.2]: https://github.com/signlens/signlens-extension/releases/tag/v0.3.2
