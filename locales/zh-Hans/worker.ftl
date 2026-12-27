@@ -79,6 +79,7 @@ worker-connect-failed-named =
         [0] 无
        *[other] { $found }
     }）。请在扩展程序的设置中选择钱包。
+worker-method-unknown = SignLens 不认识 { $method }，它可能会签署 SignLens 无法解释的内容。此请求未转交给您的钱包。
 
 ## Why SignLens refused a request, after “Refused by SignLens:” in the popup's history (worker/gate.ts, worker/requests.ts, worker/sites.ts). The page that asked is told the English, which its developers read; the reader reads this.
 

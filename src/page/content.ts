@@ -29,6 +29,7 @@
         'evm',
         'wallets',
         'connect-failed',
+        'unknown-method',
         'choose',
     ];
     const WAITING: readonly SignLensPage.Request[] = ['connect', 'explain', 'message', 'evm', 'choose'];

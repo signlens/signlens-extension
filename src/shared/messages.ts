@@ -87,6 +87,11 @@ export interface WalletsPayload extends FromPage {
     ethereum?: unknown;
 }
 
+/** A method a page asked its Ethereum wallet for that SignLens does not know, and did not pass on. */
+export interface MethodPayload extends FromPage {
+    method?: unknown;
+}
+
 /** Which wallet SignLens passes requests to, as the user chose it in the wallet window, or why none was. */
 export type ChooseReply = { wallet: string } | { error: string };
 
@@ -139,6 +144,7 @@ const PAGE: Readonly<Record<SignLensPage.Request, true>> = {
     evm: true,
     wallets: true,
     'connect-failed': true,
+    'unknown-method': true,
     choose: true,
 };
 export const PAGE_REQUESTS = Object.keys(PAGE) as readonly SignLensPage.Request[];
@@ -155,6 +161,7 @@ export interface PagePayloads extends Record<Exclude<SignLensPage.Request, 'conf
     evm: EvmPayload;
     wallets: WalletsPayload;
     'connect-failed': WalletsPayload;
+    'unknown-method': MethodPayload;
     choose: WalletsPayload;
 }
 
@@ -195,6 +202,7 @@ export interface Replies {
     evm: Reply;
     wallets: true;
     'connect-failed': boolean;
+    'unknown-method': boolean;
     choose: ChooseReply;
     status: ApiStatus | { error: string };
     'wallet-list': WalletList | null;
@@ -235,6 +243,7 @@ const READERS: { [T in MessageType]: Reader<T> } = {
     evm: pageRequest('evm'),
     wallets: pageRequest('wallets'),
     'connect-failed': pageRequest('connect-failed'),
+    'unknown-method': pageRequest('unknown-method'),
     choose: pageRequest('choose'),
     feedback: ({ payload }) => ({ type: 'feedback', payload: fields(payload) }),
     'wallet-list': ({ tabId }) => ({ type: 'wallet-list', tabId: typeof tabId === 'number' ? tabId : null }),

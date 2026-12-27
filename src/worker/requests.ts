@@ -16,7 +16,7 @@ import type {
     WaitingMessage,
     WalletsPayload,
 } from '../shared/messages.ts';
-import { type Entry, failure, type HistoryEntry, type Outcome, refusal, requestError, type WalletChoice } from '../shared/model.ts';
+import { type Entry, failed, failure, type HistoryEntry, type Outcome, refusal, requestError, type WalletChoice } from '../shared/model.ts';
 import { addAddresses, ownKeysFor, parseAddresses, parseContacts, type Settings, settings, watched } from '../shared/settings.ts';
 import { session } from '../shared/store.ts';
 import { describe, logged, printable, withoutControls } from '../shared/text.ts';
@@ -412,4 +412,25 @@ export async function connectFailed(origin: string, wallets: string[]): Promise<
         },
         here,
     );
+}
+
+/**
+ * A request of the page at `origin` for an Ethereum `method` SignLens does
+ * not know, which the page's wallet refused (injected.ts): kept for the
+ * popup, as the dapp may show nothing. One row per site, as for a connect
+ * that failed: some dapps try such methods on every load, and the same one
+ * again changes nothing.
+ */
+export async function methodUnknown(origin: string, method: unknown): Promise<void> {
+    const config = await settings();
+    const name = printable(method, 60);
+    const here = (entry: HistoryEntry) => {
+        const [row] = entry.rows;
+        return (entry.origin ?? '') === origin && row?.kind === 'failed' && row.said?.id === 'worker-method-unknown';
+    };
+    const { history = [] } = await session.get('history');
+    if (history.some((entry) => here(entry) && entry.method === name)) return;
+    await showBadge('error');
+    const { rows } = failed('worker-method-unknown', { method: JSON.stringify(name) });
+    await remember({ ...about({ origin, method: name }, config, true), rows }, here);
 }

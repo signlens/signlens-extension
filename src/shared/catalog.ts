@@ -323,6 +323,7 @@ export interface Args {
     readonly 'worker-limited': { readonly at: Value; readonly count: Value };
     readonly 'worker-list-separator': undefined;
     readonly 'worker-message-not-text': { readonly count: Value; readonly hex: Value };
+    readonly 'worker-method-unknown': { readonly method: Value };
     readonly 'worker-refused-address-not-kept': { readonly error: Value };
     readonly 'worker-refused-evm-off': undefined;
     readonly 'worker-refused-no-decision': undefined;
@@ -1141,6 +1142,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'worker-list-separator': { value: [', '] },
         'worker-message-not-text': { value: ['(', { arg: 'count' }, ' bytes, not text) ', { arg: 'hex' }] },
+        'worker-method-unknown': {
+            value: [
+                'SignLens does not know ',
+                { arg: 'method' },
+                ', which may sign something it cannot explain. It was not passed on to your wallet.',
+            ],
+        },
         'worker-refused-address-not-kept': { value: ['could not keep your address: ', { arg: 'error' }] },
         'worker-refused-evm-off': { value: ["explaining Ethereum requests is off in SignLens's settings"] },
         'worker-refused-no-decision': { value: ['no decision in time'] },
@@ -2162,6 +2170,13 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'worker-list-separator': { value: ['[, ·]'] },
         'worker-message-not-text': { value: ['[(', { arg: 'count' }, ' býtés, ñót téxt) ', { arg: 'hex' }, '········]'] },
+        'worker-method-unknown': {
+            value: [
+                '[SígñLéñs dóés ñót kñów ',
+                { arg: 'method' },
+                ', whíçh máý sígñ sóméthíñg ít çáññót éxpláíñ. Ít wás ñót pásséd óñ tó ýóúr wállét.··········································]',
+            ],
+        },
         'worker-refused-address-not-kept': { value: ['[çóúld ñót kéép ýóúr áddréss: ', { arg: 'error' }, '············]'] },
         'worker-refused-evm-off': { value: ["[éxpláíñíñg Éthéréúm réqúésts ís óff íñ SígñLéñs's séttíñgs·······················]"] },
         'worker-refused-no-decision': { value: ['[ñó déçísíóñ íñ tímé········]'] },

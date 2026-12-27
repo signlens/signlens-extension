@@ -25,7 +25,7 @@ import { apiStatus } from './api.ts';
 import { sendRating } from './feedback.ts';
 import * as gate from './gate.ts';
 import { clearHistory, forgetEarlierAnswers, markSeen } from './history.ts';
-import { answerRequest, connectFailed } from './requests.ts';
+import { answerRequest, connectFailed, methodUnknown } from './requests.ts';
 import { revoke } from './sites.ts';
 import { opensSetup } from './welcome.ts';
 
@@ -139,6 +139,13 @@ const ANSWERS: { [T in Answered]: Answer<T> } = {
     'connect-failed': {
         reply: async (message) => {
             await connectFailed(message.payload.origin, walletNames(message.payload.wallets));
+            return true;
+        },
+        failed: () => false,
+    },
+    'unknown-method': {
+        reply: async (message) => {
+            await methodUnknown(message.payload.origin, message.payload.method);
             return true;
         },
         failed: () => false,

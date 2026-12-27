@@ -31,6 +31,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- An Ethereum wallet method SignLens does not know is refused, with the
+  error a wallet gives for one it does not support (4200), and listed
+  under Requests. It went on to the wallet unexplained, though it may
+  sign: `wallet_sendTransaction` and `wallet_grantPermissions` did.
+  Reading the chain, the accounts and switching chains go straight to the
+  wallet as before.
 - With "Show the explanation and ask first" off, a request with a finding
   marked High opens the window too, as one that is blocked or could not be
   explained does. It went on to your wallet unseen.

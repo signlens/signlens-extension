@@ -43,6 +43,8 @@ let pageConfig: { mode: 'passthrough' | 'watch'; upstream: string; evm?: boolean
     upstream: '',
 };
 const asked: Asked[] = [];
+/** The methods the page told the extension it does not know. */
+const unknown: unknown[] = [];
 
 function detailEvent(type: string, detail: unknown): Event {
     const event = new Event(type);
@@ -164,6 +166,7 @@ before(async () => {
     port.onmessage = (event: MessageEvent) => {
         const data = realData.call(event) as { id?: number; type: string; payload: Asked['payload'] };
         if (data.id === undefined) {
+            if (data.type === 'unknown-method') unknown.push(data.payload.method);
             if (data.type !== 'wallets') return;
             walletsTold += 1;
             const { ethereum } = data.payload;
@@ -252,6 +255,40 @@ test('what does not sign goes straight to the wallet behind, as a method of it, 
     );
     assert.ok(metamask.calls.every((c) => c.self === metamask.provider));
     assert.equal('params' in (metamask.calls[0] ?? {}), false);
+});
+
+test('a method that reads by its name, or sends what is signed already, goes straight through too', async () => {
+    const methods = ['eth_getBalance', 'eth_estimateGas', 'wallet_getCapabilities', 'zks_estimateFee', 'eth_sendRawTransaction'];
+    for (const method of [...methods, 'wallet_switchEthereumChain', 'wallet_requestPermissions']) {
+        assert.equal((await ask({ method, params: [] })).ok, `MetaMask signed ${method}`);
+    }
+    assert.equal(asked.length, 0);
+});
+
+test('a method SignLens does not know is refused, never reaches the wallet, and is told to the extension', async () => {
+    const methods = [
+        'wallet_sendTransaction',
+        'wallet_grantPermissions',
+        'wallet_sendPreparedCalls',
+        'wallet_connect',
+        'eth_signUserOperation',
+        'eth_signTypedData_v5',
+        'eth_SIGN',
+        'eth_getsigned',
+        'x eth_getBalance',
+        'eth_decrypt',
+        '__proto__',
+        '',
+    ];
+    for (const method of methods) {
+        const refused = await ask({ method, params: [] });
+        assert.equal(refused.code, 4200, method);
+        assert.match(refused.error ?? '', /does not know .*not passed on to MetaMask/, method);
+    }
+    assert.deepEqual(metamask.calls, []);
+    await until(() => unknown.length === methods.length);
+    assert.deepEqual(unknown, methods);
+    assert.equal(asked.length, 0);
 });
 
 test('every method the extension explains is taken to it, and none reaches the wallet first', async () => {

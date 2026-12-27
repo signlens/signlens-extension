@@ -134,8 +134,14 @@ Base too, where support is early:
   only if you choose "Continue anyway". Several calls in one request
   (`wallet_sendCalls`) are explained one by one, and blocked when any of
   them is not.
-- **Untouched:** everything that does not sign (reading the chain, your
+- **Untouched:** what is known to sign nothing (reading the chain, your
   accounts, switching chains) goes straight to your wallet.
+- **Refused:** a wallet method SignLens does not know, such as
+  `wallet_grantPermissions`, which hands a site a lasting permission. It may
+  sign something SignLens cannot explain, so it does not reach your wallet:
+  the site gets the error a wallet gives for a method it does not support
+  (4200), and the popup lists it under **Requests**, once per site. To use
+  such a feature, connect the site to your wallet directly.
 
 Requests go to the wallet chosen under **"Ethereum wallet"**, which
 lists the Ethereum wallets of the page in the current tab. A wallet chosen

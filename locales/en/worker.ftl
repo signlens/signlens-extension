@@ -134,6 +134,9 @@ worker-connect-failed-named =
        *[other] { $found }
     }). Choose a wallet in the extension's settings.
 
+# A site asked an Ethereum wallet for a method SignLens does not know, in the popup's history. $method: its name, as the site wrote it, in double quotes.
+worker-method-unknown = SignLens does not know { $method }, which may sign something it cannot explain. It was not passed on to your wallet.
+
 ## Why SignLens refused a request, after “Refused by SignLens:” in the popup's history (worker/gate.ts, worker/requests.ts, worker/sites.ts). The page that asked is told the English, which its developers read; the reader reads this.
 
 # The page's tab closed, reloaded or went elsewhere while SignLens was explaining or asking: no one was left to pass the request to.

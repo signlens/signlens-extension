@@ -73,6 +73,16 @@ test('SignLens is an Ethereum wallet unless the settings turn it off', async ({ 
     await expect.poll(names).toEqual([BEHIND]);
 });
 
+test('a method SignLens does not know never reaches the wallet, and the popup says so', async ({ configure, dapp, popup }) => {
+    await configure(ON);
+    await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);
+    const refused = await dapp.evaluate((wallet: string) => window.ethereumRequest(wallet, 'wallet_grantPermissions', [{}]), WALLET);
+    expect(refused.error).toContain('does not know "wallet_grantPermissions"');
+    expect(await handed(dapp)).toEqual([]);
+    await popup.reload();
+    await expect(popup.locator('body')).toContainText('SignLens does not know "wallet_grantPermissions"');
+});
+
 test('a text to sign is shown as it is, and Continue hands the same request to the wallet behind', async ({ configure, context, dapp }) => {
     await configure(ON);
     await expect.poll(() => dapp.evaluate(() => window.ethereumWalletNames())).toContain(WALLET);

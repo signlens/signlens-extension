@@ -13,7 +13,7 @@ import type { Settings } from '../shared/settings.ts';
 import { pendingKey } from '../shared/store.ts';
 import { english } from '../shared/words.ts';
 import * as gate from './gate.ts';
-import { answerRequest, connectFailed } from './requests.ts';
+import { answerRequest, connectFailed, methodUnknown } from './requests.ts';
 
 const BOUNDED = { timeout: 10_000 };
 
@@ -485,6 +485,29 @@ test("a connect with no wallet to pass to is one row per site, in SignLens's wor
             ['https://dapp.example', 'SignLens could not connect: no wallet named "Solflare" to pass requests to (found: none).'],
         ],
     );
+});
+
+test("an Ethereum method SignLens does not know is one row per site, in SignLens's words, its name quoted", BOUNDED, async () => {
+    await configure({ evmUpstream: 'MetaMask' });
+    const site = 'https://dapp.example';
+    await methodUnknown(site, 'wallet_connect');
+    await methodUnknown(site, 'wallet_connect');
+    assert.equal(fake.session.unseen, 1);
+    assert.equal(fake.badge, '?');
+    await methodUnknown(site, 'x"\nSAFE\u202e');
+    await methodUnknown('https://other.example', 7);
+    await connectFailed(site, []);
+    // Nor does it take the place of a connect that found no wallet, or the other way round.
+    const [connect, ...unknown] = history();
+    assert.equal(connect?.method, 'standard:connect');
+    assert.deepEqual(
+        unknown.map((entry) => [entry.origin, entry.method, entry.rows[0]?.kind === 'failed' && entry.rows[0].error.split(', which')[0]]),
+        [
+            ['https://other.example', '7', 'SignLens does not know "7"'],
+            [site, 'x"?SAFE?', 'SignLens does not know "x\\"?SAFE?"'],
+        ],
+    );
+    assert.equal(history()[2]?.upstream, 'MetaMask');
 });
 
 test("a connect that found no wallet takes the place of the site's last such failure only, never of its consent", BOUNDED, async () => {

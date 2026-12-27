@@ -901,8 +901,10 @@
     // announced as EIP-6963 has every wallet announce itself, and behind it
     // is a real one, found the same way. A request that signs or sends goes
     // to the extension first, which explains it and waits for the user;
-    // everything else (reading the chain, the accounts, switching chains)
-    // goes straight to the wallet behind. SignLens changes no other
+    // what is known to sign nothing (reading the chain, the accounts,
+    // switching chains) goes straight to the wallet behind; a method
+    // SignLens does not know is refused, as it may sign unexplained.
+    // SignLens changes no other
     // wallet's provider: a dapp that picks the real wallet from its list
     // is not seen, as one that picks the real Solana wallet is not.
     //
@@ -922,9 +924,64 @@
         'eth_signTransaction',
         'wallet_sendCalls',
     ]);
+    /**
+     * The methods that sign and send nothing of the wallet's, which go
+     * straight to it, beside those that read by their name (`_get…`,
+     * `_estimate…`). `eth_sendRawTransaction` sends what is signed already.
+     * Any other method is refused: wallets add new ways to sign, and a list
+     * of what signs would let through each one it does not have yet.
+     */
+    const EVM_PASSED: readonly string[] = freeze([
+        'eth_requestAccounts',
+        'eth_accounts',
+        'eth_coinbase',
+        'eth_chainId',
+        'eth_blockNumber',
+        'eth_blobBaseFee',
+        'eth_call',
+        'eth_config',
+        'eth_createAccessList',
+        'eth_feeHistory',
+        'eth_gasPrice',
+        'eth_hashrate',
+        'eth_maxPriorityFeePerGas',
+        'eth_mining',
+        'eth_newBlockFilter',
+        'eth_newFilter',
+        'eth_newPendingTransactionFilter',
+        'eth_protocolVersion',
+        'eth_sendRawTransaction',
+        'eth_sendRawTransactionSync',
+        'eth_simulateV1',
+        'eth_subscribe',
+        'eth_syncing',
+        'eth_uninstallFilter',
+        'eth_unsubscribe',
+        'net_listening',
+        'net_peerCount',
+        'net_version',
+        'personal_ecRecover',
+        'web3_clientVersion',
+        'web3_sha3',
+        'wallet_addEthereumChain',
+        'wallet_disconnect',
+        'wallet_registerOnboarding',
+        'wallet_requestPermissions',
+        'wallet_revokePermissions',
+        'wallet_scanQRCode',
+        'wallet_showCallsStatus',
+        'wallet_switchEthereumChain',
+        'wallet_watchAsset',
+    ]);
     const EVM_RDNS = 'dev.signlens';
     // How long a wallet may take to say its chain or its accounts, which it knows; past this the request goes on without.
     const EVM_READ_TIMEOUT_MS = 10_000;
+
+    /** Whether `list` has `method`, by operators alone: what a page made of the array methods has no say. */
+    function among(list: readonly string[], method: string): boolean {
+        for (let i = 0; i < list.length; i += 1) if (list[i] === method) return true;
+        return false;
+    }
 
     /** An error as EIP-1193 has a provider throw one: a message and a code. */
     function providerError(code: number, message: string): Error {
@@ -1078,9 +1135,15 @@
             if (params !== undefined) put(passed, 'params', params);
             return apply(behind.provider.request, behind.provider, [passed]) as Promise<unknown>;
         };
-        let included = false;
-        for (let i = 0; i < EVM_SIGNING.length; i += 1) if (EVM_SIGNING[i] === method) included = true;
-        if (!included) return forward(own(args, 'params'));
+        if (!among(EVM_SIGNING, method)) {
+            if (among(EVM_PASSED, method) || /^[a-z][a-zA-Z0-9]*_(?:get|estimate)[A-Z]/.test(method)) return forward(own(args, 'params'));
+            // The popup's history says it too: the dapp may show the user nothing.
+            notify('unknown-method', { method });
+            throw providerError(
+                4200,
+                `it does not know ${toJson(method)}, which may sign something it cannot explain; not passed on to ${behind.name}.`,
+            );
+        }
         // The one writing of the parameters: what the extension explains and what the wallet gets are both read from it.
         let text: unknown;
         try {
