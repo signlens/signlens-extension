@@ -2,7 +2,7 @@
   "by": [
     "a native speaker"
   ],
-  "on": "2026-12-26",
+  "on": "2026-12-27",
   "digests": {
     "access-allow": "b2da1a098733b62b",
     "access-allow-local": "c69ebe8f4bc9fdb7",
@@ -57,7 +57,7 @@
     "popup-address-label": "2751e720cafa4554",
     "popup-advanced": "9f088dbebd6c3c70",
     "popup-api-label": "3a4a595724ba0805",
-    "popup-ask-first-more": "6f91f2306b7bce0a",
+    "popup-ask-first-more": "ea817c755810eec9",
     "popup-ask-first-more-watch": "7c09481a2308e90e",
     "popup-ask-first-name": "ac2bf1d36e52a659",
     "popup-base-rpc-label": "41222676e8bc2dff",
@@ -316,6 +316,7 @@
     "worker-limited": "5d369b431e1732b8",
     "worker-list-separator": "12d7d02910d393c7",
     "worker-message-not-text": "d71284e2fb14541e",
+    "worker-method-unknown": "40e0a888e9956094",
     "worker-refused-address-not-kept": "2af33d7d2d71250f",
     "worker-refused-evm-off": "cc8651a36c105cba",
     "worker-refused-no-decision": "e3b9c903ffe37b91",

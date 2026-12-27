@@ -2342,6 +2342,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'popup-address-label': { value: ['连接时使用的地址'] },
         'popup-advanced': { value: ['高级'] },
         'popup-api-label': { value: ['SignLens API'] },
+        'popup-ask-first-more': {
+            value: ['关闭后，请求会直接转交给您的钱包，即使带有警告也是如此。只有已拦截、未能解释或含有“高危”检查结果的请求仍会先询问您。'],
+        },
         'popup-ask-first-more-watch': { value: ['关闭后，请求会直接被拒绝，不打开此窗口。解释可在“请求”中查看。'] },
         'popup-ask-first-name': { value: ['显示解释并先询问'] },
         'popup-base-rpc-label': { value: ['Base 的 RPC'] },
@@ -2889,6 +2892,9 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         },
         'worker-list-separator': { value: ['、'] },
         'worker-message-not-text': { value: ['（', { arg: 'count' }, ' 字节，非文本）', { arg: 'hex' }] },
+        'worker-method-unknown': {
+            value: ['SignLens 不认识 ', { arg: 'method' }, '，它可能会签署 SignLens 无法解释的内容。此请求未转交给您的钱包。'],
+        },
         'worker-refused-address-not-kept': { value: ['无法保存您的地址：', { arg: 'error' }] },
         'worker-refused-evm-off': { value: ['SignLens 的设置中已关闭对以太坊请求的解释'] },
         'worker-refused-no-decision': { value: ['未在时限内作出决定'] },
