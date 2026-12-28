@@ -2,7 +2,7 @@
   "by": [
     "a native speaker"
   ],
-  "on": "2026-12-27",
+  "on": "2026-12-28",
   "digests": {
     "access-allow": "b2da1a098733b62b",
     "access-allow-local": "c69ebe8f4bc9fdb7",
@@ -113,7 +113,7 @@
     "popup-rpc-label": "247fd0fb655f7db3",
     "popup-saved": "b5c120b316c237a0",
     "popup-sent-api": "06037705147bb729",
-    "popup-sent-evm": "28b8dc447ee3cf1c",
+    "popup-sent-evm": "1de98c71e5e45f25",
     "popup-sent-evm-title": "e0ed58ea9a5c1217",
     "popup-sent-ip": "3ae67864e25e8c72",
     "popup-sent-rpc": "0827228a5e38dc93",
@@ -317,6 +317,10 @@
     "worker-list-separator": "12d7d02910d393c7",
     "worker-message-not-text": "d71284e2fb14541e",
     "worker-method-unknown": "40e0a888e9956094",
+    "worker-preview-call-fails": "86311e055f306d97",
+    "worker-preview-changes": "1d72c7aebb134039",
+    "worker-preview-no-ether": "03d74f99cf9041b1",
+    "worker-preview-too-long": "3b5d0024385ec8dd",
     "worker-refused-address-not-kept": "2af33d7d2d71250f",
     "worker-refused-evm-off": "cc8651a36c105cba",
     "worker-refused-no-decision": "e3b9c903ffe37b91",

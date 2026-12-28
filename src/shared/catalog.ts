@@ -2466,6 +2466,11 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
                 '每笔请您签名的交易，连同 RPC 对它的查询结果、您的地址和您地址簿中的地址；名称留在您的浏览器中。在以太坊上还包括每条消息、所在的链，登录时还包括网站。Solana 消息不会发送。服务器记录结论、程序名称、检查结果代码和一个哈希值，不记录发送的内容。只有在您评价时才会发送评价；只有当您勾选“将交易本身发送给 SignLens，以便调查”时，才会保存该交易。',
             ],
         },
+        'popup-sent-evm': {
+            value: [
+                '交易调用的合约的地址以及所调用的函数，用于查询当前运行的代码；交易在 Uniswap 和 Aerodrome 上的流动性仓位编号，用于查询其代币和持有者。模拟交易时，还包括您的地址和整笔交易。',
+            ],
+        },
         'popup-sent-evm-title': { value: ['以太坊和 Base 的 RPC'] },
         'popup-sent-ip': { value: ['以上各方也会看到您的 IP 地址。'] },
         'popup-sent-rpc': { value: ['交易中指明的查找表和账户，以及未收录代币的地址。模拟交易时，还包括整笔交易。'] },
@@ -2904,6 +2909,10 @@ export const CATALOGS: Readonly<Record<string, Catalog>> = {
         'worker-method-unknown': {
             value: ['SignLens 不认识 ', { arg: 'method' }, '，它可能会签署 SignLens 无法解释的内容。此请求未转交给您的钱包。'],
         },
+        'worker-preview-call-fails': { value: [{ arg: 'count' }, ' 个调用中的第 ', { arg: 'at' }, ' 个会失败'] },
+        'worker-preview-changes': { value: [{ arg: 'count' }, ' 项余额和授权变动，未验证'] },
+        'worker-preview-no-ether': { value: ['RPC 未显示转移的以太币'] },
+        'worker-preview-too-long': { value: ['请求过长'] },
         'worker-refused-address-not-kept': { value: ['无法保存您的地址：', { arg: 'error' }] },
         'worker-refused-evm-off': { value: ['SignLens 的设置中已关闭对以太坊请求的解释'] },
         'worker-refused-no-decision': { value: ['未在时限内作出决定'] },
