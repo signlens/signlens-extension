@@ -13,6 +13,10 @@
       ],
       "chain_id": "0x1",
       "account": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "render": true,
+      "locale": [
+        "en-US"
+      ],
       "simulation": {
         "failure": null,
         "changes": [
@@ -24,11 +28,7 @@
         "items": [],
         "allowances": [],
         "omitted": 0
-      },
-      "render": true,
-      "locale": [
-        "en-US"
-      ]
+      }
     }
   },
   "response": {
