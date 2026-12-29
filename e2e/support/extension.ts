@@ -53,11 +53,20 @@ export const test = base.extend<Fixtures & Options>({
         await context.close();
     },
 
-    /** The extension's background worker. */
+    /**
+     * The extension's background worker, once it has started. As it starts
+     * it drops the requests left waiting in storage (`dropStalePending`),
+     * and would take one a test writes there with them: so this waits for
+     * the last listener it adds, then for its turn at the storage
+     * (store.ts's lock).
+     */
     worker: async ({ context }, use) => {
         let [worker] = context.serviceWorkers();
         worker ??= await context.waitForEvent('serviceworker');
-        await use(worker);
+        const started = worker;
+        await expect.poll(() => started.evaluate(() => chrome.runtime.onMessage.hasListeners())).toBe(true);
+        await started.evaluate(() => navigator.locks.request('storage', () => {}));
+        await use(started);
     },
 
     extensionId: async ({ worker }, use) => {
